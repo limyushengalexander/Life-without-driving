@@ -83,3 +83,27 @@ Format: date and time (Boston), tool, the prompt in Japanese and English, and wh
 - **JA:** pushして
 - **EN:** Push it.
 - **Done:** Committed the build brief, plan, prompt log and the README and CLAUDE.md changes, and pushed to `main`.
+
+### 16:22 — Claude Code
+
+- **JA:** なおしていいよ
+- **EN:** Go ahead and change it.
+- **Done:** Updated the notes outside this repo so that this repo's build brief and plan are the main copies.
+
+### 16:25 — Claude Code
+
+- **JA:** R1の今の状況を教えて、次やることは？
+- **EN:** What's the status of R1, and what's next?
+- **Done:** Summarised R1 status (data checked, plan proposed, no code yet) and the next steps.
+
+### 16:28 — Claude Code
+
+- **JA:** 作り方の案はどこで見れるの
+- **EN:** Where can we see the proposed plan?
+- **Done:** Wrote the R1 plan as `docs/units/r1-gtfs-import.md` (English and Japanese) so both of us can review it.
+
+### 16:30 — Claude Code
+
+- **EN:** push it
+- **JA:** push して
+- **Done:** Committed the R1 unit plan and the prompt log, and pushed to `main`.

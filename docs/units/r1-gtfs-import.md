@@ -1,0 +1,83 @@
+# Unit: fixed-route data import (R1)
+
+**Status:** plan proposed, waiting for approval. No code yet.
+
+## Goal
+
+Import the An-bus GTFS feed into SQLite, keeping its source, retrieval date and valid service dates (R1).
+Missing values stay missing (NULL), never 0.
+
+## Input and output
+
+- **Input:** a GTFS zip file (`feed.zip`) and its source details.
+- **Output:** a SQLite database with the GTFS tables and a `feeds` table that records where the data came from.
+
+## Parts
+
+| File | What it does |
+|---|---|
+| `scripts/fetch_gtfs.py` | Downloads the feed to `data/raw/annaka/` and writes `manifest.json`: source URL, licence, retrieval time, file hash. |
+| `src/lwd/data/gtfs_import.py` | Loads `stops`, `routes`, `trips`, `stop_times`, `calendar`, `calendar_dates` and `feed_info` into SQLite. Empty values become NULL. The `feeds` table keeps source, licence, retrieval date and valid dates. |
+| `tests/fixtures/mini_gtfs/` | A small hand-made GTFS feed: 2 routes, a few trips, one holiday exception. Our own data, so it can be committed. |
+| `tests/test_gtfs_import.py` | Tests against the small feed. |
+
+Python standard library (`csv`, `sqlite3`, `zipfile`, `urllib`) and `pytest`. The downloaded feed and the database
+stay out of git (`data/raw/` and `*.sqlite` are in `.gitignore`).
+
+## Tests (done when all pass)
+
+1. Row counts match the small feed.
+2. An empty value in the feed is NULL in the database, not 0 or an empty string.
+3. The `feeds` table has the source, licence, retrieval date and valid dates.
+4. A date removed in `calendar_dates` (a holiday) is not a service day.
+
+Then a check on the real feed: 4 routes, 60 trips, 2,419 stop times.
+
+## Not in this unit
+
+- Journey search (R3)
+- Fetching on a schedule or updating automatically
+- Other feeds (JR, on-demand)
+
+---
+
+# 単位: 路線データの読み込み（R1）
+
+**状態：** 作り方の案を出し、承認を待っている。コードはまだない。
+
+## 目的
+
+あんバスの GTFS を SQLite に読み込む。出どころ・取得日・有効な運行日も一緒に残す（R1）。
+欠けた値は 0 にせず、欠けたまま（NULL）にする。
+
+## 入力と出力
+
+- **入力：** GTFS の zip ファイル（`feed.zip`）と、その出どころの情報
+- **出力：** GTFS の表と、データの出どころを記録する `feeds` 表を持つ SQLite のデータベース
+
+## 部品
+
+| ファイル | 役割 |
+|---|---|
+| `scripts/fetch_gtfs.py` | データを `data/raw/annaka/` に落とし、`manifest.json` に出どころの URL、ライセンス、取得日時、ファイルのハッシュを書く |
+| `src/lwd/data/gtfs_import.py` | `stops`、`routes`、`trips`、`stop_times`、`calendar`、`calendar_dates`、`feed_info` を SQLite に読み込む。空の値は NULL にする。`feeds` 表に出どころ・ライセンス・取得日・有効期間を残す |
+| `tests/fixtures/mini_gtfs/` | 手で作った小さな GTFS。2路線・数便・祝日の例外1件。自作なのでリポジトリに入れてよい |
+| `tests/test_gtfs_import.py` | 小さな GTFS を使ったテスト |
+
+Python の標準機能（`csv`、`sqlite3`、`zipfile`、`urllib`）と `pytest` を使う。落としたデータとデータベースは
+git に入れない（`data/raw/` と `*.sqlite` は `.gitignore` で除外済み）。
+
+## テスト（全部通れば完了）
+
+1. 件数が小さな GTFS と合う
+2. 空の値は、0 や空文字ではなく NULL になっている
+3. `feeds` 表に、出どころ・ライセンス・取得日・有効期間がある
+4. `calendar_dates` で除かれた日（祝日）は運行日にならない
+
+そのあと本物のデータで確かめる：4路線、60便、2,419行。
+
+## この単位でやらないこと
+
+- 経路の判定（R3）
+- 定期的な取得や自動更新
+- ほかのデータ（JR、オンデマンド）
