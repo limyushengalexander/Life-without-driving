@@ -205,3 +205,32 @@ Format: date and time (Boston), tool, the prompt in Japanese and English, and wh
 - **EN:** Push it.
 - **Done:** Marked the R3 unit as "written before plan approval; review pending", listing the choices still to
   approve. Committed and pushed to `main`.
+
+### 17:40 — Claude Code
+
+- **JA:** バス停を名前で指定して大丈夫なの？uniqueなの？
+- **EN:** Is it safe to identify stops by name? Are names unique?
+- **Done:** Checked the real feed. Names are not unique per stop pole (167 poles, 89 names; most names have 2 poles,
+  one per direction), but within this feed every name is one place: poles with the same name are at most 113 m
+  apart. Recommended moving to stop IDs (the number before "_" in stop_id) before adding other feeds.
+
+### 17:45 — Claude Code
+
+- **JA:** 結局安中市でしかつくらないからこのままでいいよね？
+- **EN:** We're only building for Annaka anyway, so we can keep it as it is, right?
+- **Done:** Agreed, with two conditions: revisit if a feed from another area is added, and have screens offer a list of
+  stops instead of free typing. Recorded the decision in `docs/units/r3-journey-check.md`.
+
+### 17:50 — Claude Code
+
+- **JA:** 乗り換えなし・歩きなし／結果の理由の分け方／手で確かめた2件の、出発できる時刻と帰りの期限　それぞれについて承認すべきポイントを指摘して。英語と日本語で
+- **EN:** For each of these — no transfers and no walking; how result reasons are split; the earliest departure and
+  return deadline in the two hand-checked outings — point out what we need to approve. In English and Japanese.
+- **Done:** Listed the approval points for each, in English and Japanese. Found one gap: the engine ignores
+  max_walk_min and max_transfers values other than 0 without saying so.
+
+### 17:55 — Claude Code
+
+- **EN:** push it
+- **JA:** push して
+- **Done:** Committed the stop-name decision in the R3 unit doc and the prompt log, and pushed to `main`.

@@ -2,7 +2,7 @@
 
 **Status:** first version written in the Nov 13 meeting (direct buses, no walking). 15 tests pass, including the two
 hand-checked outings on the real data. **The plan was not approved before the code was written. Review it together
-and change anything that doesn't fit.** Choices still to approve: stops given by name; direct buses and no walking;
+and change anything that doesn't fit.** Choices still to approve: direct buses and no walking;
 the result codes below; the earliest departure and return deadline in the two hand-checked outings (09:00 / 13:00
 and 15:30 / 20:00).
 
@@ -27,6 +27,10 @@ destination, return journey (R3). Return one result with its reason (R4).
 ```
 
 - `origin` and `stop` are stop names as written in the timetable. A name can cover several stop poles.
+- **Decided (Nov 13):** keep stop names, because we only build for Annaka. In the An-bus feed every name is one
+  place (poles with the same name are at most 113 m apart). Revisit if we add a feed from another area, or a feed
+  whose names clash. Screens should offer a list of stops rather than free typing (names use full-width digits,
+  e.g. ３).
 - `destinations` is a list. The class version uses one destination.
 - First version: direct buses only (`max_transfers: 0`) and no walking (`max_walk_min: 0`). Walking and transfers
   come later.
@@ -88,8 +92,7 @@ Walking between stops, transfers, more than one destination in a day, on-demand,
 # 単位: 外出の判定（R2、R3、R4）
 
 **状態：** 11/13 の会議で最初の版を作成（乗り換えなし・歩きなし）。テスト15件すべて通過。本物のデータで手で確かめた
-2件も含む。**案を承認する前にコードを書いた。2人で見直し、合わないところは直す。** 承認が要る点：バス停を名前で
-指定すること、乗り換えなし・歩きなし、下の結果の理由、手で確かめた2件の出発できる時刻と帰りの期限（9:00／13:00、
+2件も含む。**案を承認する前にコードを書いた。2人で見直し、合わないところは直す。** 承認が要る点：乗り換えなし・歩きなし、下の結果の理由、手で確かめた2件の出発できる時刻と帰りの期限（9:00／13:00、
 15:30／20:00）。
 
 ## 目的
@@ -101,6 +104,9 @@ Walking between stops, transfers, more than one destination in a day, on-demand,
 
 上の英語版の JSON の形。
 - `origin` と `stop` は時刻表にあるバス停の名前。1つの名前に乗り場が複数あることがある
+- **決定（11/13）：** 安中市だけで作るので、バス停は名前のままにする。あんバスでは同じ名前は同じ場所（同じ名前の乗り場は
+  最大113m の範囲）。別の地域のデータや、名前がぶつかるデータを足すときに見直す。画面では、自由に打たせずバス停の
+  一覧から選ばせる（名前に全角の数字が入る。例：３）
 - `destinations` はリスト。授業版では目的地は1件
 - 最初の版は、乗り換えなし（`max_transfers: 0`）・歩きなし（`max_walk_min: 0`）。歩きと乗り換えは後で足す
 
