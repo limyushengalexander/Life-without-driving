@@ -8,7 +8,7 @@ ODPT Open Data Challenge.
 
 ## Status
 
-R1 (timetable import) works. Journey checks come next.
+R1 (timetable import) works. R3 first version: checks one outing with direct buses, no walking.
 
 ## Run
 
