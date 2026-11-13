@@ -4,7 +4,7 @@
 hand-checked outings on the real data. **The plan was not approved before the code was written. Review it together
 and change anything that doesn't fit.** Choices still to approve: direct buses and no walking;
 the result codes below; the earliest departure and return deadline in the two hand-checked outings (09:00 / 13:00
-and 15:30 / 20:00). The points to approve are in the [Decision log](#decision-log) (Nov 13, 17:50).
+and 15:30 / 20:00). The points to approve are in the [Decision log](#decision-log) (Nov 13, 16:59).
 
 ## Goal
 
@@ -28,7 +28,7 @@ destination, return journey (R3). Return one result with its reason (R4).
 
 - `origin` and `stop` are stop names as written in the timetable. A name can cover several stop poles.
 - Stops are identified by name, not by ID. Screens offer a list of stops rather than free typing. See the
-  [Decision log](#decision-log) (Nov 13, 17:40–17:45).
+  [Decision log](#decision-log) (Nov 13, 16:51–16:58).
 - `destinations` is a list. The class version uses one destination.
 - First version: direct buses only (`max_transfers: 0`) and no walking (`max_walk_min: 0`). Walking and transfers
   come later.
@@ -89,10 +89,10 @@ Walking between stops, transfers, more than one destination in a day, on-demand,
 
 Newest first. Old entries are not rewritten.
 
-### 2026-11-13 17:50 — Approval points for the first version (open)
+### 2026-11-13 16:59 — Approval points for the first version (open)
 
-The code was written before the plan was approved (17:30). These are the points to approve, as given in chat at
-17:50.
+The code was written before the plan was approved (pointed out at 16:45). These are the points to approve, as given in chat at
+16:59.
 
 1. **No transfers, no walking.** What it means now: the origin and the destination must be on the same bus trip,
    and the home and the shop are both right at the stop.
@@ -134,7 +134,7 @@ result as "works"), and rewording to "no direct bus" (it overstates the failure)
 
 **Decided:** nothing yet. **Body changes:** none yet.
 
-### 2026-11-13 17:40–17:45 — Identify stops by name or by ID (decided)
+### 2026-11-13 16:51–16:58 — Identify stops by name or by ID (decided)
 
 - **Question:** are stop names unique?
 - **Found:** not per stop pole (167 poles, 89 names; most names have 2 poles, one per direction). But in the An-bus
@@ -150,7 +150,7 @@ result as "works"), and rewording to "no direct bus" (it overstates the failure)
 
 **状態：** 11/13 の会議で最初の版を作成（乗り換えなし・歩きなし）。テスト15件すべて通過。本物のデータで手で確かめた
 2件も含む。**案を承認する前にコードを書いた。2人で見直し、合わないところは直す。** 承認が要る点：乗り換えなし・歩きなし、下の結果の理由、手で確かめた2件の出発できる時刻と帰りの期限（9:00／13:00、
-15:30／20:00）。承認するポイントは末尾の[経緯](#経緯)（11/13 17:50）。
+15:30／20:00）。承認するポイントは末尾の[経緯](#経緯)（11/13 16:59）。
 
 ## 目的
 
@@ -162,7 +162,7 @@ result as "works"), and rewording to "no direct bus" (it overstates the failure)
 上の英語版の JSON の形。
 - `origin` と `stop` は時刻表にあるバス停の名前。1つの名前に乗り場が複数あることがある
 - バス停は ID ではなく名前で指定する。画面では、自由に打たせずバス停の一覧から選ばせる。末尾の[経緯](#経緯)
-  （11/13 17:40–17:45）を参照
+  （11/13 16:51–16:58）を参照
 - `destinations` はリスト。授業版では目的地は1件
 - 最初の版は、乗り換えなし（`max_transfers: 0`）・歩きなし（`max_walk_min: 0`）。歩きと乗り換えは後で足す
 
@@ -199,9 +199,9 @@ build-brief と同じ形。状態と理由は英語版の表のとおり。
 
 新しい順。過去の項目は書き換えない。
 
-### 2026-11-13 17:50 — 最初の版の承認ポイント（未決）
+### 2026-11-13 16:59 — 最初の版の承認ポイント（未決）
 
-案を承認する前にコードを書いた（17:30）。以下が承認するポイント（17:50 に会話で示したもの）。
+案を承認する前にコードを書いた（16:45 に指摘）。以下が承認するポイント（16:59 に会話で示したもの）。
 
 1. **乗り換えなし・歩きなし。** 今の意味：出発地と目的地が同じ便に乗っていること。自宅も店もバス停のすぐそばに
    あること
@@ -241,7 +241,7 @@ build-brief と同じ形。状態と理由は英語版の表のとおり。
 
 **決めたこと：** まだなし。**本文の変更：** まだなし。
 
-### 2026-11-13 17:40–17:45 — バス停を名前で指定するか ID で指定するか（決定）
+### 2026-11-13 16:51–16:58 — バス停を名前で指定するか ID で指定するか（決定）
 
 - **問い：** バス停の名前は一意か
 - **調べたこと：** 乗り場ごとには一意でない（乗り場167、名前89。多くは方向ごとに2つ）。ただし、あんバスでは同じ名前は

@@ -16,8 +16,9 @@ Read `docs/build-brief.md` (what we build) and `docs/plan.md` (what this meeting
   fetch it instead.
 - **Store no real personal data.**
 - **Record outside material.** List external code, data and models in the README.
-- **Log every prompt.** Add each prompt given to an AI tool to `docs/prompt-log.md`: the date and time, the
-  prompt **word for word** (summarise only if it is very long, and say it is a summary), a translation into the
+- **Log every prompt.** Add each prompt given to an AI tool to `docs/prompt-log.md`: the date and
+  time (Boston; the exact time the prompt was sent, taken from the clock or the session record, never estimated or
+  rounded), the prompt **word for word** (summarise only if it is very long, and say it is a summary), a translation into the
   other language (English or Japanese), and one short sentence on what was done. If the work needs more than one
   sentence (a design change, a question, approval points, a comparison), write it in the **Decision log** section
   of the unit doc (`docs/units/`), and link to it from the entry. Work that belongs to no unit goes in the decision

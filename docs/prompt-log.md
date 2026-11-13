@@ -3,21 +3,25 @@
 Every prompt given to an AI tool while building this project, in the original language and in translation.
 New entries go at the end. Old entries are not rewritten.
 
+Times are Boston time, taken from the clock when the prompt is sent. On 2026-11-13 at 18:05, at the user's
+request, the times of that day's earlier entries were corrected. They had been estimated in 5-minute steps and ran
+up to about 45 minutes late. The correct times come from the Claude Code session records and match the git commit times.
+
 Format: date and time (Boston), tool, the prompt in Japanese and English, and one short sentence on what was done.
-Details go in an md file in `docs/`, linked from the entry (from 2026-11-13 18:00).
+Details go in an md file in `docs/`, linked from the entry (from 2026-11-13 17:14).
 
 ---
 
 ## 2026-11-13
 
-### 15:45 — Claude Code
+### 15:44 — Claude Code
 
 - **JA:** 今からプロンプトを全部日英で保存してくれる？共同作業なので。Claude.mdにも書いておいて
 - **EN:** From now on, can you save every prompt in both Japanese and English? We're working on this together.
   Write it in CLAUDE.md too.
 - **Done:** Created this log and added the "Log every prompt" rule to `CLAUDE.md`.
 
-### 15:40 — Claude Code (recorded at 15:50, because it came before this log started)
+### 15:41 — Claude Code (recorded after 15:47, because it came before this log started)
 
 - **JA:** じゃあまずR1からはじめて
 - **EN:** Then let's start with R1.
@@ -37,39 +41,39 @@ Details go in an md file in `docs/`, linked from the entry (from 2026-11-13 18:0
       values stay NULL, source and dates are kept, a holiday is not a service day.
     - Python standard library plus pytest. The downloaded feed stays out of git.
 
-### 15:50 — Claude Code
+### 15:47 — Claude Code
 
 - **JA:** R1でさっきやったことをもう一回説明して、logに書いて
 - **EN:** Explain again what we just did for R1, and write it in the log.
 - **Done:** Explained the R1 work so far and recorded it in the entry above.
 
-### 15:55 — Claude Code
+### 15:48 — Claude Code
 
 - **JA:** P2のプランのタイムスケジュールにR1とかの記号を対応させて書いて
 - **EN:** Map the requirement numbers (R1 and so on) onto the P2 plan's schedule.
 - **Done:** Mapped R1–R8 onto the meetings until the class final. R8 (plain-language explanation) has no slot yet.
 
-### 16:00 — Claude Code
+### 15:50 — Claude Code
 
 - **JA:** build briefは共有していないの？なんで分かれてるの
 - **EN:** Haven't we shared the build brief? Why is it split?
 - **Done:** Explained the two versions: the full one on Drive (plan, roles, hours) and the repo one without them,
   because the repo is public.
 
-### 16:02 — Claude Code
+### 15:52 — Claude Code
 
 - **JA:** いまは限定公開にして、作業ファイルもおいて、最後に取り除くのと、最初からオープンでGoogle Driveにわけるのどちらがいい？
 - **EN:** Which is better: make the repo private for now, keep the working files in it and remove them at the end,
   or keep it public from the start and keep those files on Google Drive?
 - **Done:** Compared the two options and gave a recommendation.
 
-### 16:08 — Claude Code
+### 15:56 — Claude Code
 
 - **JA:** 非公開にして、作業用にすることにした。
 - **EN:** We've made the repo private and decided to use it as our working space.
 - **Done:** Confirmed the repo is private. Proposed which files to move into it.
 
-### 16:12 — Claude Code
+### 15:57 — Claude Code
 
 - **JA:** 議事録とかはgoogle driveのままでいいよ。planとかbuild-briefはレポジトリでいいんじゃないの？日本語もあったほうがいい。あと、planとbuild-briefはどうちがうの
 - **EN:** Keep the minutes and similar files on Google Drive. The plan and the build brief can live in the repo,
@@ -79,43 +83,43 @@ Details go in an md file in `docs/`, linked from the entry (from 2026-11-13 18:0
   column for each unit. Created `docs/plan.md` in English and Japanese, with the schedule, R1–R8 for each meeting,
   homework and hours. Added both to the README.
 
-### 16:20 — Claude Code
+### 15:59 — Claude Code
 
 - **JA:** pushして
 - **EN:** Push it.
 - **Done:** Committed the build brief, plan, prompt log and the README and CLAUDE.md changes, and pushed to `main`.
 
-### 16:22 — Claude Code
+### 16:02 — Claude Code
 
 - **JA:** なおしていいよ
 - **EN:** Go ahead and change it.
 - **Done:** Updated the notes outside this repo so that this repo's build brief and plan are the main copies.
 
-### 16:25 — Claude Code
+### 16:03 — Claude Code
 
 - **JA:** R1の今の状況を教えて、次やることは？
 - **EN:** What's the status of R1, and what's next?
 - **Done:** Summarised R1 status (data checked, plan proposed, no code yet) and the next steps.
 
-### 16:28 — Claude Code
+### 16:03 — Claude Code
 
 - **JA:** 作り方の案はどこで見れるの
 - **EN:** Where can we see the proposed plan?
 - **Done:** Wrote the R1 plan as `docs/units/r1-gtfs-import.md` (English and Japanese) so both of us can review it.
 
-### 16:30 — Claude Code
+### 16:05 — Claude Code
 
 - **EN:** push it
 - **JA:** push して
 - **Done:** Committed the R1 unit plan and the prompt log, and pushed to `main`.
 
-### 16:32 — Claude Code
+### 16:08 — Claude Code
 
 - **JA:** tests/fixtures/mini_gtfs/ これはなに？
 - **EN:** What is `tests/fixtures/mini_gtfs/`?
 - **Done:** Explained the small hand-made test feed and why the tests use it instead of the real feed.
 
-### 16:35 — Claude Code
+### 16:11 — Claude Code
 
 - **JA:** すすめて。
 - **EN:** Go ahead.
@@ -128,20 +132,20 @@ Details go in an md file in `docs/`, linked from the entry (from 2026-11-13 18:0
     2,419 stop times, 167 stop poles, no missing times. Nov 15 (Sunday) and Nov 23 (holiday) have no service.
   - Marked R1 as done in `docs/units/r1-gtfs-import.md` and added run steps to the README.
 
-### 16:50 — Claude Code
+### 16:14 — Claude Code
 
 - **JA:** この結果は私はどうやって確かめたらいいの
 - **EN:** How can I check these results myself?
 - **Done:** Suggested four checks that don't rely on the AI's word: run the tests, read the small test feed by eye,
   compare the database with the raw files, and compare one trip with the city's published timetable.
 
-### 16:55 — Claude Code
+### 16:15 — Claude Code
 
 - **JA:** とりあえずpushして
 - **EN:** Push it for now.
 - **Done:** Committed the R1 code, tests, fixture and docs, and pushed to `main`. The manual checks are still to do.
 
-### 17:00 — Claude Code
+### 16:21 — Claude Code
 
 - **JA:** （trips.txt の1行を選んで）これは取り込んだ側のファイルだよね？何を意味している？市が出している時刻表と比べるにはどうしたらいいの？
 - **EN:** (Selecting one line of trips.txt) This is the file we imported from, right? What does it mean? How do we
@@ -151,13 +155,13 @@ Details go in an md file in `docs/`, linked from the entry (from 2026-11-13 18:0
   (`https://www.city.annaka.lg.jp/uploaded/attachment/21618.pdf`) and how to compare one trip by eye. Noted that
   the city also publishes a Shinetsu Line timetable PDF.
 
-### 17:02 — Claude Code
+### 16:27 — Claude Code
 
 - **JA:** 次のステップは？
 - **EN:** What's the next step?
 - **Done:** Listed the next steps: finish today's checks and decisions, then prepare R3 for Nov 18.
 
-### 17:10 — Claude Code
+### 16:30 — Claude Code
 
 - **JA:** 手で確かめる１件の外出は？
 - **EN:** Which outing should we check by hand?
@@ -166,21 +170,21 @@ Details go in an md file in `docs/`, linked from the entry (from 2026-11-13 18:0
   (2) Sat Nov 14, 15:58 → 16:27, 60 min shopping, no later trip to the mall on Saturdays (no suitable journey).
   Both still need checking by eye against the city's PDF.
 
-### 17:15 — Claude Code
+### 16:32 — Claude Code
 
 - **JA:** google map上でこのバスルート見れるの？ビジュアルで理解したいんだけど
 - **EN:** Can we see this bus route on Google Maps? I'd like to understand it visually.
 - **Done:** Made a KML file of the KS route (two route patterns) and its 46 stops from the GTFS shapes, for import
   into Google My Maps. Not committed (derived from the downloaded data).
 
-### 17:20 — Claude Code
+### 16:39 — Claude Code
 
 - **JA:** 手で確かめた。次はあなたがプログラムを作る？
 - **EN:** I've checked it by hand. Is the next step for you to write the program?
 - **Done:** Explained the next unit (R2 input + R3 journey check) and its order: unit plan, tests from the two
   hand-checked outings, then code. Asked whether both outings matched the PDF and whether to start now or on Nov 18.
 
-### 17:25 — Claude Code
+### 16:41 — Claude Code
 
 - **JA:** いまmeeting中だから進められるだけ進めたい。
 - **EN:** We're in the meeting now, so I want to get as far as we can.
@@ -193,21 +197,21 @@ Details go in an md file in `docs/`, linked from the entry (from 2026-11-13 18:0
   - All 15 tests pass. Hand-checked outing 1: works by the timetable (09:18 → 09:47, back 12:07 → 12:28).
     Outing 2: no suitable journey, the last bus back leaves before the activity ends.
 
-### 17:30 — Claude Code
+### 16:45 — Claude Code
 
 - **JA:** 作り方の案を承認するステップを飛ばしてない？ちゃんと何をしているか理解しながら進めたいんだけど。
 - **EN:** Didn't you skip the step where we approve the plan? I want to understand what we're doing as we go.
 - **Done:** Confirmed that the approval step was skipped for R3. Held the commit, and went through the plan and the
   design choices made without approval so they can be approved or changed.
 
-### 17:35 — Claude Code
+### 16:47 — Claude Code
 
 - **JA:** pushして
 - **EN:** Push it.
 - **Done:** Marked the R3 unit as "written before plan approval; review pending", listing the choices still to
   approve. Committed and pushed to `main`.
 
-### 17:40 — Claude Code
+### 16:51 — Claude Code
 
 - **JA:** バス停を名前で指定して大丈夫なの？uniqueなの？
 - **EN:** Is it safe to identify stops by name? Are names unique?
@@ -215,14 +219,14 @@ Details go in an md file in `docs/`, linked from the entry (from 2026-11-13 18:0
   one per direction), but within this feed every name is one place: poles with the same name are at most 113 m
   apart. Recommended moving to stop IDs (the number before "_" in stop_id) before adding other feeds.
 
-### 17:45 — Claude Code
+### 16:58 — Claude Code
 
 - **JA:** 結局安中市でしかつくらないからこのままでいいよね？
 - **EN:** We're only building for Annaka anyway, so we can keep it as it is, right?
 - **Done:** Agreed, with two conditions: revisit if a feed from another area is added, and have screens offer a list of
   stops instead of free typing. Recorded the decision in `docs/units/r3-journey-check.md`.
 
-### 17:50 — Claude Code
+### 16:59 — Claude Code
 
 - **JA:** 乗り換えなし・歩きなし／結果の理由の分け方／手で確かめた2件の、出発できる時刻と帰りの期限　それぞれについて承認すべきポイントを指摘して。英語と日本語で
 - **EN:** For each of these — no transfers and no walking; how result reasons are split; the earliest departure and
@@ -230,13 +234,13 @@ Details go in an md file in `docs/`, linked from the entry (from 2026-11-13 18:0
 - **Done:** Listed the approval points for each, in English and Japanese. Found one gap: the engine ignores
   max_walk_min and max_transfers values other than 0 without saying so.
 
-### 17:55 — Claude Code
+### 17:01 — Claude Code
 
 - **EN:** push it
 - **JA:** push して
 - **Done:** Committed the stop-name decision in the R3 unit doc and the prompt log, and pushed to `main`.
 
-### 18:00 — Claude Code
+### 17:14 — Claude Code
 
 - **JA:** 続きをする。プロンプトの記録指示が良くなかったのかもしれない（蒸留とかそういう目的ではないが！）ので、やり方を変える。これまで通り英語と日本語でシンプルに記述して。複雑な事柄はmdに起こしてそれを参照するようにして。
 - **EN:** Let's continue. The instructions for logging prompts may not have been good (it's not for anything like
@@ -244,7 +248,7 @@ Details go in an md file in `docs/`, linked from the entry (from 2026-11-13 18:0
   things in an md file and link to it.
 - **Done:** Changed the logging rule in `CLAUDE.md`: one short sentence per entry, details in a linked md file.
 
-### 18:05 — Claude Code
+### 17:18 — Claude Code
 
 - **JA:** prompt-log.mdについて、基本的には全文をそのまま記録してくれる？よほどながければ要約してもいいです。複雑な承認がいる項目（例えばさっきのポイントを抽出してみたいなの）は、関連するmdファイルを作ってもいいよ。
   特にunitsに入ってる設計方針の変更や問なんかはそのmdファイルに何を考えてどう更新したかをそのまま書いていけばいいんじゃないかと思うんだけど、どう思う？
@@ -254,30 +258,62 @@ Details go in an md file in `docs/`, linked from the entry (from 2026-11-13 18:0
   thought and how we updated it. What do you think?
 - **Done:** Agreed and proposed a two-layer unit doc: the current design in the body, plus a dated decision log at the end.
 
-### 18:08 — Claude Code
+### 17:47 — Claude Code
 
 - **JA:** そうして
 - **EN:** Do that.
 - **Done:** Updated the logging rule in `CLAUDE.md` and added a decision log to the R3 unit doc, with the
-  [stop-name decision and the 17:50 approval points](units/r3-journey-check.md#decision-log).
+  [stop-name decision and the 16:59 approval points](units/r3-journey-check.md#decision-log).
 
-### 18:10 — Claude Code
+### 17:48 — Claude Code
 
-- **JA:** 前書いてたのはこれだよ（17:50 の承認ポイントの全文を貼り付け。長いので要約。全文は下のリンク先）
-- **EN:** This is what you wrote before. (Pasted the full 17:50 approval points. Summarised here because it is long;
+- **JA:** 前書いてたのはこれだよ（16:59 の承認ポイントの全文を貼り付け。長いので要約。全文は下のリンク先）
+- **EN:** This is what you wrote before. (Pasted the full 16:59 approval points. Summarised here because it is long;
   the full text is at the link below.)
 - **Done:** Replaced the rewritten version in the R3 decision log with the
-  [original 17:50 text](units/r3-journey-check.md#decision-log), in English and Japanese.
+  [original 16:59 text](units/r3-journey-check.md#decision-log), in English and Japanese.
 
-### 18:15 — Claude Code
+### 17:50 — Claude Code
 
 - **JA:** この会話は下のフォルダに移動したほうがいい？
 - **EN:** Should this conversation move to the folder below (this repo)?
 - **Done:** Recommended starting a new session in this repo for the build work, and keeping meeting and plan work
   in the ODPT notes folder.
 
-### 18:17 — Claude Code
+### 17:51 — Claude Code
 
 - **JA:** 1だけにする
 - **EN:** Just do option 1.
 - **Done:** Committed the logging rule and the R3 decision log, and pushed to `main`.
+
+### 18:00 — Claude Code
+
+- **JA:** 文脈を理解して
+- **EN:** Understand the context.
+- **Done:** Read the build brief, plan, unit docs, prompt log and code; ran the tests (15 pass); summarised where
+  the project stands.
+
+### 18:02 — Claude Code
+
+- **JA:** 別の作業をする
+- **EN:** Let's do something else.
+- **Done:** Asked which task to work on next.
+
+### 18:03 — Claude Code
+
+- **JA:** プロンプトの時刻がずれていた部分を修正して。今後プロンプト記録するときは正確な時刻を書いてね。
+- **EN:** Fix the parts where the prompt times were off. From now on, write the exact time when you log a prompt.
+- **Done:** Corrected the Nov 13 times in this log and in the R3 unit doc using the session records, which match the
+  git commit times. The earlier times had been estimated.
+
+### 18:07 — Claude Code
+
+- **JA:** CLAUDE.md に足す
+- **EN:** Add it to CLAUDE.md.
+- **Done:** Added to the logging rule in `CLAUDE.md` that times must be the exact send time, never estimated.
+
+### 18:09 — Claude Code
+
+- **JA:** push して
+- **EN:** Push it.
+- **Done:** Committed the corrected times, the exact-time rule and the prompt log, and pushed to `main`.
