@@ -107,3 +107,35 @@ Format: date and time (Boston), tool, the prompt in Japanese and English, and wh
 - **EN:** push it
 - **JA:** push して
 - **Done:** Committed the R1 unit plan and the prompt log, and pushed to `main`.
+
+### 16:32 — Claude Code
+
+- **JA:** tests/fixtures/mini_gtfs/ これはなに？
+- **EN:** What is `tests/fixtures/mini_gtfs/`?
+- **Done:** Explained the small hand-made test feed and why the tests use it instead of the real feed.
+
+### 16:35 — Claude Code
+
+- **JA:** すすめて。
+- **EN:** Go ahead.
+- **Done:** Built R1 test first.
+  - Added `pyproject.toml` (Python 3.9+, pytest via uv) and a small hand-made feed in `tests/fixtures/mini_gtfs/`
+    (2 routes, 4 stops, 3 trips; one stop without coordinates, one stop time without times, Nov 23 removed).
+  - Wrote 4 tests in `tests/test_gtfs_import.py`; they failed first because the code did not exist.
+  - Wrote `src/lwd/data/gtfs_import.py` (`import_feed`, `active_service_ids`); all 4 tests pass.
+  - Wrote `scripts/fetch_gtfs.py`; downloaded the real An-bus feed and imported it: 4 routes, 60 trips,
+    2,419 stop times, 167 stop poles, no missing times. Nov 15 (Sunday) and Nov 23 (holiday) have no service.
+  - Marked R1 as done in `docs/units/r1-gtfs-import.md` and added run steps to the README.
+
+### 16:50 — Claude Code
+
+- **JA:** この結果は私はどうやって確かめたらいいの
+- **EN:** How can I check these results myself?
+- **Done:** Suggested four checks that don't rely on the AI's word: run the tests, read the small test feed by eye,
+  compare the database with the raw files, and compare one trip with the city's published timetable.
+
+### 16:55 — Claude Code
+
+- **JA:** とりあえずpushして
+- **EN:** Push it for now.
+- **Done:** Committed the R1 code, tests, fixture and docs, and pushed to `main`. The manual checks are still to do.

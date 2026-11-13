@@ -1,6 +1,7 @@
 # Unit: fixed-route data import (R1)
 
-**Status:** plan proposed, waiting for approval. No code yet.
+**Status:** done (2026-11-13). Plan approved in the meeting. All 4 tests pass. Real feed imported: 4 routes, 60 trips,
+2,419 stop times, 167 stop poles (89 stop names), no missing times; Nov 15 (Sunday) and Nov 23 (holiday) have no service.
 
 ## Goal
 
@@ -33,6 +34,14 @@ stay out of git (`data/raw/` and `*.sqlite` are in `.gitignore`).
 
 Then a check on the real feed: 4 routes, 60 trips, 2,419 stop times.
 
+## Run
+
+```
+uv sync
+uv run pytest
+uv run python scripts/fetch_gtfs.py   # downloads to data/raw/annaka/ and imports into data/lwd.sqlite
+```
+
 ## Not in this unit
 
 - Journey search (R3)
@@ -43,7 +52,8 @@ Then a check on the real feed: 4 routes, 60 trips, 2,419 stop times.
 
 # 単位: 路線データの読み込み（R1）
 
-**状態：** 作り方の案を出し、承認を待っている。コードはまだない。
+**状態：** 完了（2026-11-13）。会議で案を承認。テスト4つすべて通過。本物のデータを読み込み済み：4路線、60便、
+2,419行、乗り場167（バス停名89）、欠けた時刻なし。11/15（日曜）と 11/23（祝日）は運行なし。
 
 ## 目的
 
@@ -75,6 +85,10 @@ git に入れない（`data/raw/` と `*.sqlite` は `.gitignore` で除外済�
 4. `calendar_dates` で除かれた日（祝日）は運行日にならない
 
 そのあと本物のデータで確かめる：4路線、60便、2,419行。
+
+## 動かし方
+
+英語版の「Run」を見てください。
 
 ## この単位でやらないこと
 

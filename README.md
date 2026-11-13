@@ -8,11 +8,17 @@ ODPT Open Data Challenge.
 
 ## Status
 
-Early setup. There is nothing to run yet.
+R1 (timetable import) works. Journey checks come next.
 
 ## Run
 
-To be added with the first working code.
+Needs [uv](https://docs.astral.sh/uv/).
+
+```
+uv sync
+uv run pytest                          # tests
+uv run python scripts/fetch_gtfs.py    # download the An-bus timetable and import it into data/lwd.sqlite
+```
 
 ## Documents
 
