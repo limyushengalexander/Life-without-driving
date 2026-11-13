@@ -16,5 +16,12 @@ To be added with the first working code.
 
 ## Documents
 
-- [Build brief](docs/build-brief.md): requirements, scope and the shape of a result
+- [Build brief](docs/build-brief.md): what we build — requirements, scope, the shape of a result, data, units
+- [Plan](docs/plan.md): when and who — meetings, requirements per meeting, homework and hours
+- [Prompt log](docs/prompt-log.md): every prompt given to an AI tool, in Japanese and English
 - [CLAUDE.md](CLAUDE.md): instructions for AI coding tools
+
+## Data
+
+- Annaka City route bus (An-bus) GTFS, from the GTFS Data Repository (gtfs-data.jp), published by Annaka City under
+  CC BY 4.0.

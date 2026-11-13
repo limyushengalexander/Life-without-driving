@@ -1,0 +1,85 @@
+# Prompt log
+
+Every prompt given to an AI tool while building this project, in the original language and in translation.
+New entries go at the end. Old entries are not rewritten.
+
+Format: date and time (Boston), tool, the prompt in Japanese and English, and what was done.
+
+---
+
+## 2026-11-13
+
+### 15:45 — Claude Code
+
+- **JA:** 今からプロンプトを全部日英で保存してくれる？共同作業なので。Claude.mdにも書いておいて
+- **EN:** From now on, can you save every prompt in both Japanese and English? We're working on this together.
+  Write it in CLAUDE.md too.
+- **Done:** Created this log and added the "Log every prompt" rule to `CLAUDE.md`.
+
+### 15:40 — Claude Code (recorded at 15:50, because it came before this log started)
+
+- **JA:** じゃあまずR1からはじめて
+- **EN:** Then let's start with R1.
+- **Done:** Started R1 (import the fixed-route timetable). No code written yet.
+  - Downloaded the An-bus GTFS feed from the GTFS Data Repository
+    (`https://api.gtfs-data.jp/v2/organizations/annakacity/feeds/annakashi-rosenbus/files/feed.zip`, Annaka City,
+    CC BY 4.0, 85 KB, timetable revision of 2026-03-02, valid 2026-05-15 to 2027-03-31). Saved outside the repo.
+  - Checked its contents: 4 routes (KS North Shuttle, LL and RL South Loop, MS Matsuida–Annaka Shuttle), 60 trips,
+    89 stop names, 2,419 stop times, flat fare ¥300. The Annaka Station–City Hall line and the Usui line are not in
+    the feed. No service on Sundays, public holidays (including Nov 23) or Dec 30–Jan 3. No missing times.
+  - Proposed a plan for R1, waiting for approval:
+    - `scripts/fetch_gtfs.py`: download the feed to `data/raw/annaka/` and write `manifest.json` (source URL,
+      licence, retrieval time, file hash).
+    - `src/lwd/data/gtfs_import.py`: load stops, routes, trips, stop_times, calendar, calendar_dates and feed_info
+      into SQLite. Empty values become NULL, not 0. A `feeds` table keeps source, retrieval date and valid dates.
+    - `tests/test_gtfs_import.py`: test with a small hand-made GTFS (2 routes, a few trips): row counts, empty
+      values stay NULL, source and dates are kept, a holiday is not a service day.
+    - Python standard library plus pytest. The downloaded feed stays out of git.
+
+### 15:50 — Claude Code
+
+- **JA:** R1でさっきやったことをもう一回説明して、logに書いて
+- **EN:** Explain again what we just did for R1, and write it in the log.
+- **Done:** Explained the R1 work so far and recorded it in the entry above.
+
+### 15:55 — Claude Code
+
+- **JA:** P2のプランのタイムスケジュールにR1とかの記号を対応させて書いて
+- **EN:** Map the requirement numbers (R1 and so on) onto the P2 plan's schedule.
+- **Done:** Mapped R1–R8 onto the meetings until the class final. R8 (plain-language explanation) has no slot yet.
+
+### 16:00 — Claude Code
+
+- **JA:** build briefは共有していないの？なんで分かれてるの
+- **EN:** Haven't we shared the build brief? Why is it split?
+- **Done:** Explained the two versions: the full one on Drive (plan, roles, hours) and the repo one without them,
+  because the repo is public.
+
+### 16:02 — Claude Code
+
+- **JA:** いまは限定公開にして、作業ファイルもおいて、最後に取り除くのと、最初からオープンでGoogle Driveにわけるのどちらがいい？
+- **EN:** Which is better: make the repo private for now, keep the working files in it and remove them at the end,
+  or keep it public from the start and keep those files on Google Drive?
+- **Done:** Compared the two options and gave a recommendation.
+
+### 16:08 — Claude Code
+
+- **JA:** 非公開にして、作業用にすることにした。
+- **EN:** We've made the repo private and decided to use it as our working space.
+- **Done:** Confirmed the repo is private. Proposed which files to move into it.
+
+### 16:12 — Claude Code
+
+- **JA:** 議事録とかはgoogle driveのままでいいよ。planとかbuild-briefはレポジトリでいいんじゃないの？日本語もあったほうがいい。あと、planとbuild-briefはどうちがうの
+- **EN:** Keep the minutes and similar files on Google Drive. The plan and the build brief can live in the repo,
+  can't they? Japanese versions would help too. Also, what's the difference between the plan and the build brief?
+- **Done:** Explained the difference (build brief = what we build; plan = when and who). Replaced
+  `docs/build-brief.md` with the full version in English and Japanese, adding the data source and a requirements
+  column for each unit. Created `docs/plan.md` in English and Japanese, with the schedule, R1–R8 for each meeting,
+  homework and hours. Added both to the README.
+
+### 16:20 — Claude Code
+
+- **JA:** pushして
+- **EN:** Push it.
+- **Done:** Committed the build brief, plan, prompt log and the README and CLAUDE.md changes, and pushed to `main`.

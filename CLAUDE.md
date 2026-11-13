@@ -1,6 +1,6 @@
 # Life Without Driving: project instructions
 
-Read `docs/build-brief.md` before starting work.
+Read `docs/build-brief.md` (what we build) and `docs/plan.md` (what this meeting covers) before starting work.
 
 ## Rules
 
@@ -16,6 +16,9 @@ Read `docs/build-brief.md` before starting work.
   fetch it instead.
 - **Store no real personal data.**
 - **Record outside material.** List external code, data and models in the README.
+- **Log every prompt.** Add each prompt given to an AI tool to `docs/prompt-log.md`: the date and time, the
+  original text, an English translation (or a Japanese one if the original is English), and one line on what was
+  done. Add new entries at the end and never rewrite old ones. Leave out tokens, passwords and personal data.
 
 ## Stack
 
