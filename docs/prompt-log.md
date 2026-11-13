@@ -3,7 +3,8 @@
 Every prompt given to an AI tool while building this project, in the original language and in translation.
 New entries go at the end. Old entries are not rewritten.
 
-Format: date and time (Boston), tool, the prompt in Japanese and English, and what was done.
+Format: date and time (Boston), tool, the prompt in Japanese and English, and one short sentence on what was done.
+Details go in an md file in `docs/`, linked from the entry (from 2026-11-13 18:00).
 
 ---
 
@@ -234,3 +235,36 @@ Format: date and time (Boston), tool, the prompt in Japanese and English, and wh
 - **EN:** push it
 - **JA:** push して
 - **Done:** Committed the stop-name decision in the R3 unit doc and the prompt log, and pushed to `main`.
+
+### 18:00 — Claude Code
+
+- **JA:** 続きをする。プロンプトの記録指示が良くなかったのかもしれない（蒸留とかそういう目的ではないが！）ので、やり方を変える。これまで通り英語と日本語でシンプルに記述して。複雑な事柄はmdに起こしてそれを参照するようにして。
+- **EN:** Let's continue. The instructions for logging prompts may not have been good (it's not for anything like
+  distillation!), so let's change how we do it. Keep writing simply in English and Japanese, as before. Put complex
+  things in an md file and link to it.
+- **Done:** Changed the logging rule in `CLAUDE.md`: one short sentence per entry, details in a linked md file.
+
+### 18:05 — Claude Code
+
+- **JA:** prompt-log.mdについて、基本的には全文をそのまま記録してくれる？よほどながければ要約してもいいです。複雑な承認がいる項目（例えばさっきのポイントを抽出してみたいなの）は、関連するmdファイルを作ってもいいよ。
+  特にunitsに入ってる設計方針の変更や問なんかはそのmdファイルに何を考えてどう更新したかをそのまま書いていけばいいんじゃないかと思うんだけど、どう思う？
+- **EN:** For prompt-log.md, can you basically record the full text as it is? You can summarise if it's really long.
+  For items that need complex approval (like the points you just pulled out), you can make a related md file.
+  In particular, for design changes and questions in the units, I think we could write in that md file what we
+  thought and how we updated it. What do you think?
+- **Done:** Agreed and proposed a two-layer unit doc: the current design in the body, plus a dated decision log at the end.
+
+### 18:08 — Claude Code
+
+- **JA:** そうして
+- **EN:** Do that.
+- **Done:** Updated the logging rule in `CLAUDE.md` and added a decision log to the R3 unit doc, with the
+  [stop-name decision and the 17:50 approval points](units/r3-journey-check.md#decision-log).
+
+### 18:10 — Claude Code
+
+- **JA:** 前書いてたのはこれだよ（17:50 の承認ポイントの全文を貼り付け。長いので要約。全文は下のリンク先）
+- **EN:** This is what you wrote before. (Pasted the full 17:50 approval points. Summarised here because it is long;
+  the full text is at the link below.)
+- **Done:** Replaced the rewritten version in the R3 decision log with the
+  [original 17:50 text](units/r3-journey-check.md#decision-log), in English and Japanese.

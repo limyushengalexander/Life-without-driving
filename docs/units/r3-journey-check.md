@@ -4,7 +4,7 @@
 hand-checked outings on the real data. **The plan was not approved before the code was written. Review it together
 and change anything that doesn't fit.** Choices still to approve: direct buses and no walking;
 the result codes below; the earliest departure and return deadline in the two hand-checked outings (09:00 / 13:00
-and 15:30 / 20:00).
+and 15:30 / 20:00). The points to approve are in the [Decision log](#decision-log) (Nov 13, 17:50).
 
 ## Goal
 
@@ -27,10 +27,8 @@ destination, return journey (R3). Return one result with its reason (R4).
 ```
 
 - `origin` and `stop` are stop names as written in the timetable. A name can cover several stop poles.
-- **Decided (Nov 13):** keep stop names, because we only build for Annaka. In the An-bus feed every name is one
-  place (poles with the same name are at most 113 m apart). Revisit if we add a feed from another area, or a feed
-  whose names clash. Screens should offer a list of stops rather than free typing (names use full-width digits,
-  e.g. ３).
+- Stops are identified by name, not by ID. Screens offer a list of stops rather than free typing. See the
+  [Decision log](#decision-log) (Nov 13, 17:40–17:45).
 - `destinations` is a list. The class version uses one destination.
 - First version: direct buses only (`max_transfers: 0`) and no walking (`max_walk_min: 0`). Walking and transfers
   come later.
@@ -87,13 +85,72 @@ Same shape as the build brief:
 
 Walking between stops, transfers, more than one destination in a day, on-demand, screens.
 
+## Decision log
+
+Newest first. Old entries are not rewritten.
+
+### 2026-11-13 17:50 — Approval points for the first version (open)
+
+The code was written before the plan was approved (17:30). These are the points to approve, as given in chat at
+17:50.
+
+1. **No transfers, no walking.** What it means now: the origin and the destination must be on the same bus trip,
+   and the home and the shop are both right at the stop.
+   - **"No bus" may really mean "no direct bus".** An outing that needs a change of route (for example KS to MS at
+     Annaka Station) comes back as `no_outward_trip`, and its reason says "No bus goes from…". That overstates the
+     failure. Should the reason say "No direct bus" until transfers exist?
+   - **Walking time is zero.** Real outings take a few minutes on foot at each end, so results are optimistic.
+     Fine for the midpoint, or should we add a simple fixed walk time (for example, minutes given in the outing)
+     now?
+   - **A gap:** the input has `max_walk_min` and `max_transfers`, but the engine ignores any value other than 0
+     without saying so. Should it return `unable_to_determine` (or refuse the input) when they are not 0?
+   - **When to add transfers:** before the class final, or in the ODPT version?
+2. **How result reasons are split.** There are 3 statuses and 9 reason codes (see Output).
+   - **Are these the conditions we want to name?** The P2 idea is to name the condition that stops an outing. The
+     codes map to "last bus too early" (`return_after_last_departure`), "deadline too tight"
+     (`return_after_deadline`), "no service that day" and so on. These are what the scenario comparison (R6) will
+     count. Is anything missing, such as "first bus too late"?
+   - **Only the first failure is reported.** The outward journey is checked first. If both outward and return
+     fail, we only see the outward reason.
+   - **Missing times.** If a usable bus exists, we answer even if another trip has missing times. We only answer
+     `unable_to_determine` when nothing usable is left and a trip with missing times might have worked. OK?
+   - **Sunday and holidays** count as `no_suitable_journey` (the data says no bus), not `unable_to_determine`. OK?
+   - **Which bus is chosen.** Outward: the earliest arrival after the earliest departure. Return: the earliest
+     arrival home. Is that the journey a resident would pick?
+   - **Language.** Reason text is English with Japanese stop names. Which language do the screens use?
+3. **Earliest departure and return deadline in the two hand-checked outings.** What we checked by hand were the
+   bus times. The conditions were chosen by the AI: outing 1 leaves after 09:00 and must be home by 13:00; outing 2
+   leaves after 15:30 and must be home by 20:00.
+   - **These values decide the answer.** With a deadline of 12:00, outing 1 would fail (`return_after_deadline`).
+   - **Are they realistic?** For example, an older resident shopping in the morning and home by lunch. We should
+     agree on who the outing is for, and write it down.
+   - **Where they are recorded.** Right now the values are only in the test code. They should go into the test
+     outing set (R5) with the reason for each value, so a reviewer can check them without reading code.
+   - **The dates.** Tue Nov 17 and Sat Nov 14 fall in the current timetable (valid to Mar 31, 2027). If the city
+     changes the timetable, the expected answers have to be checked again.
+
+**Recommended to fix soon** (after approval): the silent ignoring of values other than 0 (it can report a wrong
+result as "works"), and rewording to "no direct bus" (it overstates the failure).
+
+**Decided:** nothing yet. **Body changes:** none yet.
+
+### 2026-11-13 17:40–17:45 — Identify stops by name or by ID (decided)
+
+- **Question:** are stop names unique?
+- **Found:** not per stop pole (167 poles, 89 names; most names have 2 poles, one per direction). But in the An-bus
+  feed every name is one place: poles with the same name are at most 113 m apart.
+- **Options:** move to stop IDs (the number before "_" in `stop_id`), or keep names.
+- **Decided:** keep names, because we only build for Annaka. Revisit if we add a feed from another area, or a feed
+  whose names clash. Screens offer a list of stops instead of free typing (names use full-width digits, e.g. ３).
+- **Body changes:** Input (R2), the bullet on stop names.
+
 ---
 
 # 単位: 外出の判定（R2、R3、R4）
 
 **状態：** 11/13 の会議で最初の版を作成（乗り換えなし・歩きなし）。テスト15件すべて通過。本物のデータで手で確かめた
 2件も含む。**案を承認する前にコードを書いた。2人で見直し、合わないところは直す。** 承認が要る点：乗り換えなし・歩きなし、下の結果の理由、手で確かめた2件の出発できる時刻と帰りの期限（9:00／13:00、
-15:30／20:00）。
+15:30／20:00）。承認するポイントは末尾の[経緯](#経緯)（11/13 17:50）。
 
 ## 目的
 
@@ -104,9 +161,8 @@ Walking between stops, transfers, more than one destination in a day, on-demand,
 
 上の英語版の JSON の形。
 - `origin` と `stop` は時刻表にあるバス停の名前。1つの名前に乗り場が複数あることがある
-- **決定（11/13）：** 安中市だけで作るので、バス停は名前のままにする。あんバスでは同じ名前は同じ場所（同じ名前の乗り場は
-  最大113m の範囲）。別の地域のデータや、名前がぶつかるデータを足すときに見直す。画面では、自由に打たせずバス停の
-  一覧から選ばせる（名前に全角の数字が入る。例：３）
+- バス停は ID ではなく名前で指定する。画面では、自由に打たせずバス停の一覧から選ばせる。末尾の[経緯](#経緯)
+  （11/13 17:40–17:45）を参照
 - `destinations` はリスト。授業版では目的地は1件
 - 最初の版は、乗り換えなし（`max_transfers: 0`）・歩きなし（`max_walk_min: 0`）。歩きと乗り換えは後で足す
 
@@ -138,3 +194,59 @@ build-brief と同じ形。状態と理由は英語版の表のとおり。
 ## この単位でやらないこと
 
 バス停の間の歩き、乗り換え、1日に複数の目的地、オンデマンド、画面。
+
+## 経緯
+
+新しい順。過去の項目は書き換えない。
+
+### 2026-11-13 17:50 — 最初の版の承認ポイント（未決）
+
+案を承認する前にコードを書いた（17:30）。以下が承認するポイント（17:50 に会話で示したもの）。
+
+1. **乗り換えなし・歩きなし。** 今の意味：出発地と目的地が同じ便に乗っていること。自宅も店もバス停のすぐそばに
+   あること
+   - **「便がない」は、実は「直通の便がない」かもしれない。** 路線の乗り換えが要る外出（例：安中駅で KS から MS へ）は
+     `no_outward_trip` になり、理由に「〜へ行くバスがない」と出る。失敗を言いすぎている。乗り換えを作るまでは
+     「直通の便がない」と書くべきか
+   - **歩く時間が0分。** 本当は両端で数分歩くので、結果は甘めに出る。中間はこのままでよいか。簡単な固定の歩き時間
+     （外出ごとに分数を入れる）を今入れるか
+   - **見つけた穴：** 入力に `max_walk_min` と `max_transfers` があるが、0 以外の値が来てもエンジンは何も言わずに
+     無視する。0 以外のときは `unable_to_determine` を返す（または入力を受け付けない）ようにするか
+   - **乗り換えをいつ足すか：** 授業の最終までか、ODPT 版か
+2. **結果の理由の分け方。** 状態は3つ、理由は9種類（出力を参照）
+   - **名前を付けたい条件はこれでよいか。** P2 の考え方は「外出を止めている条件に名前を付ける」こと。理由は
+     「最終便が早すぎる」（`return_after_last_departure`）、「期限が厳しい」（`return_after_deadline`）、
+     「その日は運休」などに対応していて、シナリオ比較（R6）で数えるのはこれになる。「始発が遅すぎる」など、
+     足りないものはないか
+   - **最初の失敗しか出さない。** 先に行きを確かめるので、行きも帰りも駄目なときは、行きの理由しか見えない
+   - **時刻の欠け。** 使える便が1つでもあれば、ほかの便に欠けがあっても答えを出す。使える便がなく、欠けのある便
+     なら行けたかもしれないときだけ `unable_to_determine` にする。これでよいか
+   - **日曜・祝日**は、データが「便なし」と言っているので `no_suitable_journey`（判定できない、ではない）。
+     これでよいか
+   - **どの便を選ぶか。** 行きは「出発できる時刻より後で、一番早く着く便」、帰りは「一番早く帰り着く便」。住民が
+     実際に選ぶ便と合っているか
+   - **言葉。** 理由の文は英語で、バス停の名前は日本語。画面はどちらの言葉にするか
+3. **手で確かめた2件の、出発できる時刻と帰りの期限。** 手で確かめたのはバスの時刻。条件は AI が決めた：1件目は
+   9:00 以降に出て 13:00 までに帰る。2件目は 15:30 以降に出て 20:00 までに帰る
+   - **この値で答えが決まる。** 期限を 12:00 にすると、1件目は失敗（`return_after_deadline`）になる
+   - **現実的か。** 例：高齢の住民が午前中に買い物をして、昼までに帰る。誰の外出なのかを2人で決めて、書いておく
+     必要がある
+   - **どこに書くか。** 今はテストのコードの中にしかない。テスト用の外出セット（R5）に、値ごとの理由と一緒に
+     書いておけば、コードを読まずに確認できる
+   - **日付。** 11/17（火）と 11/14（土）は今の時刻表の有効期間内（2027/3/31 まで）。市が時刻表を変えたら、
+     正解を確かめ直す必要がある
+
+**すぐ直したほうがよいもの**（承認後に直す）：0 以外の値を黙って無視する穴（間違った結果を「成立」と出すおそれが
+ある）と、「直通の便がない」への言い換え（失敗を言いすぎている）。
+
+**決めたこと：** まだなし。**本文の変更：** まだなし。
+
+### 2026-11-13 17:40–17:45 — バス停を名前で指定するか ID で指定するか（決定）
+
+- **問い：** バス停の名前は一意か
+- **調べたこと：** 乗り場ごとには一意でない（乗り場167、名前89。多くは方向ごとに2つ）。ただし、あんバスでは同じ名前は
+  同じ場所（同じ名前の乗り場は最大113m の範囲）
+- **選択肢：** ID（`stop_id` の "_" の前の番号）に移るか、名前のままにするか
+- **決定：** 安中市だけで作るので名前のまま。別の地域のデータや、名前がぶつかるデータを足すときに見直す。画面では
+  自由に打たせず一覧から選ばせる（名前に全角の数字が入る。例：３）
+- **本文の変更：** 入力（R2）のバス停の名前の項目

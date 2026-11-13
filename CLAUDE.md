@@ -17,8 +17,16 @@ Read `docs/build-brief.md` (what we build) and `docs/plan.md` (what this meeting
 - **Store no real personal data.**
 - **Record outside material.** List external code, data and models in the README.
 - **Log every prompt.** Add each prompt given to an AI tool to `docs/prompt-log.md`: the date and time, the
-  original text, an English translation (or a Japanese one if the original is English), and one line on what was
-  done. Add new entries at the end and never rewrite old ones. Leave out tokens, passwords and personal data.
+  prompt **word for word** (summarise only if it is very long, and say it is a summary), a translation into the
+  other language (English or Japanese), and one short sentence on what was done. If the work needs more than one
+  sentence (a design change, a question, approval points, a comparison), write it in the **Decision log** section
+  of the unit doc (`docs/units/`), and link to it from the entry. Work that belongs to no unit goes in the decision
+  log of `docs/build-brief.md` or `docs/plan.md`. Create a new md file only when no existing doc fits. Don't put
+  lists or details in the prompt log. Add new entries at the end and never rewrite old ones. Leave out tokens,
+  passwords and personal data.
+- **Unit docs have two layers.** The body is the current design: rewrite it when a decision changes it. The
+  Decision log at the end lists dated entries, newest first. Each entry gives the question, what we considered,
+  what we decided (or left open), and what changed in the body. Never rewrite old entries.
 
 ## Stack
 
