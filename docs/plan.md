@@ -3,20 +3,23 @@
 When we build what, and who does what. What we build is in [build-brief.md](build-brief.md). This plan changes as
 we go. Hours are estimates. English first, Japanese below. If the two differ, fix both.
 
-The overall order is: class midpoint (around Nov 19), class final (around Dec 3), ODPT submission (Jan 11, 09:59
-Boston time). We do most of the work together in the meetings. Meetings end by 18:00. Dec 11 is off.
+The overall order is: class midpoint (Nov 19), class final (Dec 3), ODPT submission (Jan 11, 09:59 Boston time).
+We do most of the work together in the meetings. Meetings end by 18:00. Dec 11 is off.
 
-## Until the class final (around Dec 3)
+## Until the class final (Dec 3)
 
-| When | What we do together | Requirements | Taka's homework | Alex's homework |
-|---|---|---|---|---|
-| **Nov 13, 15:30–17:00** | Check one outing by hand; result format; route data import; outward journey check | R5 (first case), R2 (input format), R4 (format), **R1**, R3 (outward) | None | None |
-| **Nov 18, 16:00–17:30** | Return journey check; comparison with hand-checked results; midpoint demo plan | **R3**, R5, R7 | None | Prepare the midpoint demo, 1h |
-| **Around Nov 19** | **Class midpoint**: one or two outings end to end on real timetable data | R1–R5, R7 | — | — |
-| **Nov 20, 3h (start to confirm)** | Midpoint feedback; all five outings; result card; test outing set | **R5**, R4, R7 | None | Continue the screens, 3h |
-| **Nov 27, 10:00–12:00** | Scenario comparison; screens; user test preparation | **R6**, R2 (input screen), R4, R7 | Fixes, 2h; help with user tests, 1h (optional) | User tests, 1.5h; README, 1h; final presentation, 1.5h |
-| **Around Dec 3** | **Class final** | R1–R7 (R8 to decide) | — | — |
-| **Subtotal** | **8h** | | **3h** | **8h** |
+| When                                    | What we do together                                                                                                                                                                                                                               | Requirements                                                                | Taka's homework                                | Alex's homework                                                                        |
+| --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- | ---------------------------------------------- | -------------------------------------------------------------------------------------- |
+| **Nov 13, 15:30–17:00**          | Check one outing by hand; result format; route data import; outward journey check                                                                                                                                                                 | R5 (first case), R2 (input format), R4 (format), **R1**, R3 (outward) | None                                           | None                                                                                   |
+| **Nov 18, 16:00–17:30**          | Run one outing end to end on the real data (outward, activity, return) and show it as command output; compare with the hand-checked results; video script and what the Code and Demo parts show; decide the R3 approval points the midpoint needs | **R3**, R5, R7                                                        | None                                           | Record and submit the midpoint video, 1h                                               |
+| **Nov 19**                        | **Class midpoint**: submit the repository link and a video of about 4 minutes (Alex submits)                                                                                                                                                | R1, R4; R2, R3 (first version); R5, R7 (in part)                            | —                                             | —                                                                                     |
+| **Nov 20, 3h (start to confirm)** | Midpoint feedback; remaining R3 approval points; all five outings; result card; test outing set                                                                                                                                                   | **R5**, R4, R7                                                        | None                                           | Continue the screens, 3h                                                               |
+| **Nov 27, 10:00–12:00**          | Scenario comparison; screens; user test preparation                                                                                                                                                                                               | **R6**, R2 (input screen), R4, R7                                     | Fixes, 2h; help with user tests, 1h (optional) | User tests, 1.5h; README (install, run, understand the project), 1h; final video, 1.5h |
+| **Dec 3**                         | **Class final**: submit the working implementation, the repository with its README, and a video of about 3.5 minutes (Alex submits)                                                                                                         | R1–R7 (R8 to decide)                                                       | —                                             | —                                                                                     |
+| **Subtotal**                      | **8h**                                                                                                                                                                                                                                      |                                                                             | **3h**                                   | **8h**                                                                           |
+
+The Requirements column lists the requirements each meeting works on. **Bold** means the meeting finishes that
+requirement.
 
 **R8** (plain-language explanation) has no meeting yet. Either add about 30 minutes on Nov 27, or treat it as a
 stretch goal for the class version. If Nov 27 runs short, give R6 priority over the screens: comparing journeys
@@ -24,18 +27,18 @@ helped and harmed is the strength the professors pointed out.
 
 ## After the class final (rough estimate)
 
-| Stage | What we do together | Taka's homework | Alex's homework |
-|---|---|---|---|
-| **Decide the ODPT scope** | About 3h: review the class version and agree what to build | None | None |
-| **Build the ODPT version** | About 6h: Anna-car, ride logs, public version without login | Check the ride logs, 2h | None |
-| **Finish and submit** | About 6h: finish the screens, collect video material, final check | Polish the screens, 2h; description and data list, 2h; submit, 0.5h | Video and PDF, 4h; final check, 0.5h |
-| **Subtotal** | **About 15h** | **About 6.5h** | **About 4.5h** |
+| Stage                            | What we do together                                               | Taka's homework                                                     | Alex's homework                      |
+| -------------------------------- | ----------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------ |
+| **Decide the ODPT scope**  | About 3h: review the class version and agree what to build        | None                                                                | None                                 |
+| **Build the ODPT version** | About 6h: Anna-car, ride logs, public version without login       | Check the ride logs, 2h                                             | None                                 |
+| **Finish and submit**      | About 6h: finish the screens, collect video material, final check | Polish the screens, 2h; description and data list, 2h; submit, 0.5h | Video and PDF, 4h; final check, 0.5h |
+| **Subtotal**               | **About 15h**                                               | **About 6.5h**                                                | **About 4.5h**                 |
 
 ## Total
 
-| | Meetings | Homework | Total |
-|---|---|---|---|
-| **Taka** | About 23h | About 9.5h | About 32.5h |
+|                | Meetings  | Homework    | Total       |
+| -------------- | --------- | ----------- | ----------- |
+| **Taka** | About 23h | About 9.5h  | About 32.5h |
 | **Alex** | About 23h | About 12.5h | About 35.5h |
 
 **Each meeting:** the first 15 minutes set what we will build and what "done" means. In the main session, one person
@@ -45,7 +48,25 @@ next small tasks.
 **Main areas:** Taka takes data, the engine, comparison, fixes, and the ODPT features and public release. Alex takes
 the screen foundation, design decisions, presentations and documents.
 
-## Ready for the midpoint demo
+## Ready for the midpoint (Nov 19)
+
+**What to submit** (from the professor): a link to the GitHub repository, and a video of about 4 minutes. Slides,
+screen recordings, a live demonstration or a mix are all fine. Alex records and submits it.
+
+| Part         | Time  | What it covers                                 |
+| ------------ | ----- | ---------------------------------------------- |
+| Introduction | 10 s  | The team and the project                       |
+| Pitch        | 30 s  | The problem and why it matters                 |
+| Technology   | 30 s  | Technologies, models and tools                 |
+| Code         | 1 min | The most important parts of the implementation |
+| Demo         | 1 min | What works now. A partial prototype is fine    |
+| Risks        | 30 s  | Challenges and uncertainties that remain       |
+| Next steps   | 30 s  | What we will finish before the final           |
+
+The professor does not expect a finished product. They want to see meaningful implementation progress, evidence
+that the technical approach works, and a credible path to completion.
+
+**What we show:**
 
 - Working repository with the route data import and a simple way to run the app
 - Journey engine running on real timetable data: one or two outings checked from outward journey to return journey
@@ -60,14 +81,52 @@ the screen foundation, design decisions, presentations and documents.
 **Main risk:** we only have two 90-minute meetings before the midpoint. If we fall behind, one outing running end to
 end is still a useful demo, and we can explain any problems we found in the data.
 
+**Repository access:** the repository is private. Before submitting, decide how the professor can see it.
+
+## Ready for the final (Dec 3)
+
+**What to submit** (from the professor):
+
+- A working, polished implementation
+- The GitHub repository: complete source code and a README explaining how to install, run and understand the
+  project
+- A video of about 3.5 minutes: the problem, the technology, the code, a working demonstration, and important
+  risks or limitations
+
+**What the professor asks us to keep in mind:** focus on what we have actually built, not what we intend to build.
+A well-executed project is better than an ambitious but incomplete one. Explain our engineering decisions: the
+decision logs in `docs/units/` are the source for this.
+
+**Done when:** someone other than the person who wrote the README can follow its install and run steps on a fresh
+copy of the repository.
+
 ## Still to confirm
 
-- The exact midpoint and final dates.
+- The submission times on Nov 19 and Dec 3 (the dates are confirmed).
+- The link to the professor's video templates (Alex).
+- How to give the professor access to the private repository.
 - The start time for 3-hour meetings, which must end by 18:00.
 - Whether we can both meet on Dec 25 and Jan 1.
 - ODPT build time will probably be tight. On Dec 4, we can decide whether to add work sessions or narrow the scope.
 - Whether the repository must be public for the class. At the end, we publish a clean copy rather than making this
   one public, because removed files stay in the git history.
+
+## Decision log
+
+Newest first. Old entries are not rewritten.
+
+### 2026-11-17 — Class deliverables confirmed (decided)
+
+- **Question:** the professor sent the midpoint and final deliverables (via Alex). What changes in the plan?
+- **Considered:** the professor's text; what R3 already does (the return journey works in the first version); the
+  private repository; which R3 approval points the midpoint video needs.
+- **Decided:** dates are Nov 19 and Dec 3. Nov 18 runs one outing end to end and plans the video; the R3
+  approval points the midpoint does not need move to Nov 20. Alex records and submits the videos. The README must
+  cover install, run and understanding the project. Still open: submission times, the template link, repository
+  access.
+- **Body changes:** dates in the intro and table; Nov 18, 19, 20, 27 and Dec 3 rows (Nov 19 now shows which
+  requirements are only partly ready); a legend for the Requirements column; the midpoint section; a new final
+  section; Still to confirm.
 
 ---
 
@@ -76,38 +135,40 @@ end is still a useful demo, and we can explain any problems we found in the data
 いつ何を作り、誰が何をするか。何を作るかは [build-brief.md](build-brief.md) にあります。この計画は進めながら
 変えます。時間は見積もりです。英語が先、日本語が後です。食い違いがあれば両方を直します。
 
-全体は、授業の中間（11/19ごろ）、授業の最終（12/3ごろ）、ODPT の応募（1/11 09:59 ボストン）の順です。作業の大半は
+全体は、授業の中間（11/19）、授業の最終（12/3）、ODPT の応募（1/11 09:59 ボストン）の順です。作業の大半は
 定例で一緒に進めます。定例は18時までに終えます。12/11 は休みです。
 
-## 授業の最終（12/3ごろ）まで
+## 授業の最終（12/3）まで
 
-| いつ | 2人でやること | 要件 | Taka の宿題 | Alex の宿題 |
-|---|---|---|---|---|
-| **11/13 15:30〜17:00** | 1件を手で確認、判定結果の形、路線の読み込み、行きの判定 | R5（1件目）、R2（入力の形）、R4（形）、**R1**、R3（行き） | なし | なし |
-| **11/18 16:00〜17:30** | 帰りの判定、手で確認した結果との照合、中間の実演の計画 | **R3**、R5、R7 | なし | 中間の実演の準備 1h |
-| **11/19ごろ** | **授業の中間**：本物の時刻表で1〜2件を通しで動かす | R1〜R5、R7 | — | — |
-| **11/20、3h（開始時刻は要確認）** | 中間の指摘の反映、5件の照合、結果カード、テスト用の外出セット | **R5**、R4、R7 | なし | 画面の続き 3h |
-| **11/27 10:00〜12:00** | シナリオ比較、画面、ユーザーテストの準備 | **R6**、R2（入力画面）、R4、R7 | 修正 2h、ユーザーテストの協力 1h（任意） | ユーザーテスト 1.5h、README 1h、最終発表 1.5h |
-| **12/3ごろ** | **授業の最終** | R1〜R7（R8 は未定） | — | — |
-| **小計** | **8h** | | **3h** | **8h** |
+| いつ                                    | 2人でやること                                                                                                                                                                             | 要件                                                            | Taka の宿題                              | Alex の宿題                                                                |
+| --------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- | ---------------------------------------- | -------------------------------------------------------------------------- |
+| **11/13 15:30〜17:00**            | 1件を手で確認、判定結果の形、路線の読み込み、行きの判定                                                                                                                                   | R5（1件目）、R2（入力の形）、R4（形）、**R1**、R3（行き） | なし                                     | なし                                                                       |
+| **11/18 16:00〜17:30**            | 本物のデータで1件を通しで動かし（行き・用事・帰り）、コマンドの出力で見せる。手で確認した結果との照合。動画の台本と、Code・Demo で映すもの。R3 の承認ポイントのうち中間に要るものを決める | **R3**、R5、R7                                            | なし                                     | 中間の動画の録画と提出 1h                                                  |
+| **11/19**                         | **授業の中間**：リポジトリのリンクと約4分の動画を提出（Alex が提出）                                                                                                                | R1、R4。R2・R3（最初の版）。R5・R7（一部）                      | —                                       | —                                                                         |
+| **11/20、3h（開始時刻は要確認）** | 中間の指摘の反映、R3 の残りの承認ポイント、5件の照合、結果カード、テスト用の外出セット                                                                                                    | **R5**、R4、R7                                            | なし                                     | 画面の続き 3h                                                              |
+| **11/27 10:00〜12:00**            | シナリオ比較、画面、ユーザーテストの準備                                                                                                                                                  | **R6**、R2（入力画面）、R4、R7                            | 修正 2h、ユーザーテストの協力 1h（任意） | ユーザーテスト 1.5h、README（install・run・中身の説明）1h、最終の動画 1.5h |
+| **12/3**                          | **授業の最終**：動く実装、README つきのリポジトリ、約3.5分の動画を提出（Alex が提出）                                                                                               | R1〜R7（R8 は未定）                                             | —                                       | —                                                                         |
+| **小計**                          | **8h**                                                                                                                                                                              |                                                                 | **3h**                             | **8h**                                                               |
+
+要件の欄は、その回に扱う要件。**太字**は、その回で完了させる要件。
 
 **R8**（平易な説明）を入れる定例がまだありません。11/27 に30分ほど足すか、授業版では余裕があれば扱いにするか。
 11/27 の時間が足りなければ、画面より R6 を優先します。助かる移動と困る移動の比較は、教授が強みと言った点です。
 
 ## 授業の最終の後（概算）
 
-| 段階 | 2人でやること | Taka の宿題 | Alex の宿題 |
-|---|---|---|---|
-| **ODPT 版の範囲を決める** | 約3h：授業版を振り返り、作るものを決める | なし | なし |
-| **ODPT 版を作る** | 約6h：あんなカー、乗車記録、ログインなしの公開版 | 乗車記録の確認 2h | なし |
-| **仕上げと応募** | 約6h：画面の仕上げ、動画の素材、最終確認 | 画面の磨き込み 2h、説明文とデータ一覧 2h、提出 0.5h | 動画と PDF 4h、最終確認 0.5h |
-| **小計** | **約15h** | **約6.5h** | **約4.5h** |
+| 段階                            | 2人でやること                                    | Taka の宿題                                         | Alex の宿題                  |
+| ------------------------------- | ------------------------------------------------ | --------------------------------------------------- | ---------------------------- |
+| **ODPT 版の範囲を決める** | 約3h：授業版を振り返り、作るものを決める         | なし                                                | なし                         |
+| **ODPT 版を作る**         | 約6h：あんなカー、乗車記録、ログインなしの公開版 | 乗車記録の確認 2h                                   | なし                         |
+| **仕上げと応募**          | 約6h：画面の仕上げ、動画の素材、最終確認         | 画面の磨き込み 2h、説明文とデータ一覧 2h、提出 0.5h | 動画と PDF 4h、最終確認 0.5h |
+| **小計**                  | **約15h**                                  | **約6.5h**                                    | **約4.5h**             |
 
 ## 合計
 
-| | 定例 | 宿題 | 合計 |
-|---|---|---|---|
-| **Taka** | 約23h | 約9.5h | 約32.5h |
+|                | 定例  | 宿題    | 合計    |
+| -------------- | ----- | ------- | ------- |
+| **Taka** | 約23h | 約9.5h  | 約32.5h |
 | **Alex** | 約23h | 約12.5h | 約35.5h |
 
 **定例の進め方：** 最初の15分で、今日作るものと完了の条件を決めます。本編は1人が AI を操作し、もう1人が確認して、
@@ -116,7 +177,24 @@ end is still a useful demo, and we can explain any problems we found in the data
 **主な範囲：** Taka はデータ、エンジン、比較、修正、ODPT の機能追加と公開を持ちます。Alex は画面の土台、設計判断、
 発表、資料を持ちます。
 
-## 中間の実演で見せるもの
+## 中間（11/19）に向けて
+
+**提出するもの**（先生から）：GitHub リポジトリのリンクと、約4分の動画。スライド・画面録画・実演、どれでも、組み合わせても
+よい。録画と提出は Alex。
+
+| 部分         | 時間 | 中身                             |
+| ------------ | ---- | -------------------------------- |
+| Introduction | 10秒 | チームとプロジェクトの紹介       |
+| Pitch        | 30秒 | 何の問題を解くか、なぜ大事か     |
+| Technology   | 30秒 | 使っている技術・モデル・ツール   |
+| Code         | 1分  | 実装の一番大事なところ           |
+| Demo         | 1分  | 今動くもの。途中段階の試作でよい |
+| Risks        | 30秒 | 残っている課題と不確かなこと     |
+| Next steps   | 30秒 | 最終までに仕上げること           |
+
+先生は完成品を求めていない。見たいのは、意味のある実装の進み、技術のやり方が通用する証拠、完成までの確かな道筋。
+
+**見せるもの：**
 
 - 路線データを読み込め、簡単に動かせるレポジトリ
 - 実際の時刻表で動く判定エンジン（1〜2件を行きから帰りまで判定）
@@ -131,11 +209,43 @@ end is still a useful demo, and we can explain any problems we found in the data
 **主なリスク：** 中間の前の定例は90分の2回だけです。遅れた場合も、1件を通しで動かせれば実演として意味があり、
 データで見つかった問題も説明できます。
 
+**リポジトリの見せ方：** リポジトリは非公開です。提出の前に、先生がどう見られるようにするかを決めます。
+
+## 最終（12/3）に向けて
+
+**提出するもの**（先生から）：
+
+- 動いて、仕上がった実装
+- GitHub リポジトリ：完全なソースと、install・run・中身の説明を書いた README
+- 約3.5分の動画：問題、技術、コード、動く実演、大事なリスクや限界
+
+**先生が言っていること：** 作るつもりのものではなく、実際に作ったものに絞る。野心的で未完成なものより、よくできたものの
+ほうがよい。設計の判断を説明する（材料は `docs/units/` の Decision log）。
+
+**完了の条件：** README を書いた人以外が、まっさらなリポジトリの写しで、README の install と run の手順をたどれる。
+
 ## まだ確認が要ること
 
-- 中間と最終の正確な日付。
+- 11/19 と 12/3 の提出の時刻（日付は確定）。
+- 先生の動画テンプレートのリンク（Alex）。
+- 非公開のリポジトリを先生に見せる方法。
 - 3時間の定例の開始時刻（18時までに終える必要がある）。
 - 12/25 と 1/1 に2人とも集まれるか。
 - ODPT 版は時間が足りない可能性が高い。12/4 に、作業枠を足すか範囲を絞るかを決める。
 - 授業でレポジトリの公開が必要か。最後は、このレポジトリを公開にせず、きれいな写しを公開する
   （消したファイルも git の履歴に残るため）。
+
+## 経緯
+
+新しい順。過去の項目は書き換えない。
+
+### 2026-11-17 — 授業の提出物が確定（決定）
+
+- **問い：** 先生から中間と最終の提出物が届いた（Alex 経由）。計画の何が変わるか
+- **考えたこと：** 先生の原文、R3 がすでにできていること（最初の版で帰りまで判定できる）、非公開のリポジトリ、中間の動画に
+  R3 の承認ポイントのどれが要るか
+- **決めたこと：** 日付は 11/19 と 12/3。11/18 は1件を通しで動かし、動画の計画を立てる。中間に要らない R3 の承認
+  ポイントは 11/20 に回す。動画の録画と提出は Alex。README は install・run・中身の説明を含める。まだ決まっていないのは、
+  提出の時刻、テンプレートのリンク、リポジトリの見せ方
+- **本文の変更：** 冒頭と表の日付、11/18・11/19・11/20・11/27・12/3 の行（11/19 は、一部しかできていない要件を分けて書く）、
+  要件の欄の凡例、中間の節、最終の節（新規）、まだ確認が要ること

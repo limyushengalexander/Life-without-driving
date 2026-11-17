@@ -317,3 +317,71 @@ Details go in an md file in `docs/`, linked from the entry (from 2026-11-13 17:1
 - **JA:** push して
 - **EN:** Push it.
 - **Done:** Committed the corrected times, the exact-time rule and the prompt log, and pushed to `main`.
+
+## 2026-11-17
+
+### 13:23 — Claude Code (a message from another Claude session, ODPT総合2)
+
+- **JA:** （要約。長いため）1.125 の中間（11/19）と最終（12/3）の提出物が分かったので、plan.md の更新案を作って本人の承認を取ってほしい。直す点の案：日付の確定、中間の節に提出物と動画の構成を足す、11/18 の中身と承認ポイントの振り分け、12/3 に向けた README の作業。終わったらコミットのハッシュを返してほしい。
+- **EN:** (Summary, because it is long.) The 1.125 midpoint (Nov 19) and final (Dec 3) deliverables are known; draft
+  a plan.md update and get the user's approval. Suggested changes: confirm the dates, add the deliverables and video
+  structure to the midpoint section, rethink Nov 18 and which approval points to move, add README work for Dec 3.
+  Send back the commit hash when done.
+- **Done:** Drafted the plan.md changes and showed them to the user for approval.
+
+### 13:33 — Claude Code
+
+- **JA:** 4ばんはどういうこと？
+- **EN:** What does number 4 mean?
+- **Done:** Explained item 4 (README work for Dec 3) and that "a note on help" was unclear.
+
+### 13:34 — Claude Code
+
+- **JA:** （要約。長いため）Alex のメッセージ「FYI taka, we can let claude take a look at this on wed. This is from my prof」と、先生の文（中間と最終の提出物、動画の構成、注意点）を貼り付け。
+- **EN:** (Summary, because it is long.) Pasted Alex's message "FYI taka, we can let claude take a look at this on
+  wed. This is from my prof" and the professor's text (midpoint and final deliverables, video structure, reminders).
+- **Done:** Found that the professor's text has no "note on help", and updated the proposal from the original text.
+
+### 13:38 — Claude Code
+
+- **JA:** planをどう変えるかを見せて。
+- **EN:** Show me how the plan will change.
+- **Done:** Wrote the proposed plan.md in a scratch file and showed the diff.
+
+### 13:42 — Claude Code
+
+- **JA:** 全体の一時ファイルはどうやったら読めるの
+- **EN:** How can I read the whole scratch file?
+- **Done:** Sent the file and gave commands to open it.
+
+### 13:43 — Claude Code
+
+- **JA:** VS codede
+- **EN:** In VS Code.
+- **Done:** Opened the proposal in VS Code.
+
+### 13:45 — Claude Code
+
+- **JA:** 11/19にR1-5,R7が要件になっているが、11/18までにそれらを仕上げるということか
+- **EN:** Nov 19 lists R1–R5 and R7 as requirements. Does that mean we finish them all by Nov 18?
+- **Done:** Explained that the column lists requirements worked on, not finished, and proposed clearer wording.
+
+### 13:46 — Claude Code
+
+- **JA:** それも入れて
+- **EN:** Put that in too.
+- **Done:** Added the partial status for Nov 19 and a legend for the Requirements column to the proposal.
+
+### 13:58 — Claude Code
+
+- **JA:** すこしいじった。確認してこれを反映して
+- **EN:** I changed it a little. Check it and apply it.
+- **Done:** Checked the edits and applied the proposal to `docs/plan.md`, with a
+  [decision log entry](plan.md#decision-log). Removed "1.125 is Alex's project" in English too, to match the
+  Japanese edit.
+
+### 14:01 — Claude Code
+
+- **JA:** すすめて
+- **EN:** Go ahead.
+- **Done:** Committed the plan.md update and the prompt log, pushed to `main`, and sent the commit hash to ODPT総合2.
