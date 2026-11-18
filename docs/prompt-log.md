@@ -663,3 +663,36 @@ Details go in an md file in `docs/`, linked from the entry (from 2026-11-13 17:1
 - **JA:** プッシュして. 次何すべき？
 - **EN:** Push it. What should we do next?
 - **Done:** Pushed `--from-disk` and its tests, and listed the remaining steps for the midpoint.
+
+### 17:30 — Claude Code
+
+- **EN:** So for the planner side, can you tell me the difference between what we're doing for the class and what we're doing for ODPT? In terms of the planner taking the data from what the residents output,
+- **JA:** 担当者の側について、授業版と ODPT 版で何が違うか教えて。担当者が住民の出したデータを使うという点で。
+- **Done:** Compared the class and ODPT planner designs from the proposal documents, and what is built today.
+
+### 17:33 — Claude Code
+
+- **EN:** So am I right to say that for the class project, apart from data that the transport planner already has, the transport planner will also be able to see anonymized aggregated resident data that the residents put into the app?
+- **JA:** 授業版では、担当者がもともと持っているデータに加えて、住民がアプリに入れたデータを匿名化・集計したものも担当者が見られる、という理解で合っている？
+- **Done:** Answered: not quite. The planner's data is our test outings, not data the planner brings; resident data is
+  an optional demo with fictional submissions, not yet decided or built.
+
+### 17:35 — Claude Code
+
+- **EN:** Yeah, that's what I mean. Like for this project, you won't actually take actual resident data, but we just need to show that it could take fictional resident data, aggregate them, and that is how the town planner can see the information.
+- **JA:** そう、そういう意味。このプロジェクトでは実際の住民のデータは取らないけど、架空の住民のデータを取り込んで集計できること、そしてそれが担当者の見る情報になる、ということを見せればいい。
+- **Done:** Confirmed this matches the proposal's optional class demo, and asked whether to record it as part of the
+  class scope.
+
+### 17:36 — Claude Code
+
+- **EN:** For the final submission or presentation on December the 3rd, yeah, that is what we want to see for the planner side as well.
+- **JA:** 12/3 の最終の提出・発表では、担当者の側でもそれを見せたい。
+- **Done:** Recorded it as R9 in the [build brief](build-brief.md#decision-log) (requirement, unit and decision log)
+  and noted it in the plan's decision log. Not pushed.
+
+### 17:38 — Claude Code
+
+- **EN:** push it
+- **JA:** push して
+- **Done:** Committed and pushed R9 in the build brief and the plan note.

@@ -15,6 +15,7 @@ English first, Japanese below. If the two differ, fix both.
 | R6 | Apply a hypothetical timetable change and show which outings improve, worsen, stay the same or stay unresolved. |
 | R7 | Show the assumptions and data date with every result. |
 | R8 | Explain a result in plain language. The result itself still comes from code, and still appears if the AI fails. |
+| R9 | Show the planner grouped checks from **fictional** resident submissions: coarse groups only (area, time band, activity type), small groups withheld or merged, counts labelled as checks, not residents or demand, and kept separate from the test-outing results. No real resident data. |
 
 For R2, the engine's input should be a list of destinations, even though the class version uses only one. This
 lets the ODPT version add more destinations without rebuilding the engine.
@@ -72,6 +73,7 @@ class version.
 | Test outing set | R5 | It covers works, fails and unable to determine, with some cases kept unseen | Both |
 | Scenario comparison | R6 | It shows which test outings improve, worsen, stay the same or stay unresolved | Both |
 | Plain-language explanation | R8 | It explains a result, and the result still appears if the AI fails | To decide |
+| Resident checks for the planner (fictional) | R9 | The planner sees grouped checks from fictional submissions, labelled as checks, separate from test outings; a resident's own outing is never shown | To decide |
 
 Each unit follows the same steps: write down the expected input and output, write the test, approve the AI's plan,
 check the result, have one other person review it, and show it at the next meeting.
@@ -88,6 +90,18 @@ check the result, have one other person review it, and show it at the next meeti
 ## Decision log
 
 Newest first. Old entries are not rewritten.
+
+### 2026-11-18 17:36 — R9: the planner sees grouped checks from fictional resident submissions (decided, for Dec 3)
+
+- **Question:** for the class final, should the planner also see what residents enter, without real data?
+- **Considered:** the proposal keeps it optional for the class version (Solution Flow 13–15) and says the planner
+  must not depend on it. Earlier today it was listed only as an option after the midpoint (plan decision log, 17:14).
+- **Decided (Alex, in the Nov 18 meeting):** yes, for Dec 3. Fictional submissions only. Group coarsely before
+  keeping anything; withhold or merge small groups; label counts as checks, not residents or demand; keep it apart
+  from the test-outing results; a resident's own outing is never shown to the planner. "Store real personal data"
+  and "measure actual demand" stay in "What it will not do".
+- **Open:** who builds it and when; it adds to the hours question (plan decision log, 16:50).
+- **Body changes:** section 1, new R9; section 5, new unit.
 
 ### 2026-11-18 16:36 — The 1.125 proposal documents compared with the current build (open)
 
@@ -138,6 +152,7 @@ Newest first. Old entries are not rewritten.
 | R6 | 仮の時刻表変更を当てて、改善・悪化・変わらない・未解決の外出を示す。 |
 | R7 | どの結果にも、前提とデータの日付を表示する。 |
 | R8 | 結果を平易な言葉で説明する。結果そのものはコードが出し、AI が止まっても表示される。 |
+| R9 | **架空の**住民の申し込みをまとめて、担当者に見せる。粗いまとまり（地域、時間帯、用事の種類）だけにし、少人数のまとまりは出さないか合わせる。数は「判定の回数」と書き、住民の数や需要とは書かない。テスト用の外出の結果とは分ける。実在の住民のデータは使わない。 |
 
 R2 について、授業版で使う目的地は1件でも、エンジンの入力は目的地のリストにする。こうしておくと、ODPT 版で
 エンジンを作り直さずに目的地を増やせる。
@@ -180,6 +195,7 @@ ODPT の JR 東日本のデータはチャレンジ限定のライセンスで�
 | テスト用の外出セット | R5 | 行ける・行けない・判定できないを含み、一部を未見のまま残す | 2人 |
 | シナリオ比較 | R6 | テスト用の外出が、改善・悪化・変わらない・未解決のどれかを示せる | 2人 |
 | 平易な説明 | R8 | 結果を説明でき、AI が止まっても結果は表示される | 未定 |
+| 担当者向けの住民の判定（架空） | R9 | 担当者が、架空の申し込みのまとめを、判定の回数として、テスト用の外出と分けて見られる。住民一人ひとりの外出は見えない | 未定 |
 
 どの単位も同じ手順で進めます。入力と出力を書く、テストを書く、AI の計画を承認する、結果を確かめる、
 もう1人が確認する、次の定例で見せる、の順です。
@@ -194,6 +210,17 @@ ODPT の JR 東日本のデータはチャレンジ限定のライセンスで�
 ## 経緯
 
 新しい順。過去の項目は書き換えない。
+
+### 2026-11-18 17:36 — R9：担当者が、架空の住民の申し込みのまとめを見る（決定、12/3 向け）
+
+- **問い：** 授業の最終で、担当者は、実在のデータを使わずに、住民が入れたものも見られるようにするか
+- **考えたこと：** 提案では授業版の任意の機能（Solution Flow の13〜15）で、担当者はそれに頼ってはいけないとしている。今日の早い時間には、
+  中間の後の選択肢として書いただけだった（plan.md の経緯、17:14）
+- **決めたこと（Alex、11/18 の定例）：** 12/3 に向けて入れる。架空の申し込みだけ。残す前に粗くまとめる。少人数のまとまりは出さないか合わせる。
+  数は判定の回数と書き、住民の数や需要とは書かない。テスト用の外出の結果とは分ける。住民一人ひとりの外出は担当者に見せない。
+  「実在の個人データの保存」と「実際の需要の測定」は「やらないこと」に残す
+- **未決：** 誰がいつ作るか。時間の問い（plan.md の経緯、16:50）に加わる
+- **本文の変更：** 1に R9 を追加。5に単位を追加
 
 ### 2026-11-18 16:36 — 1.125 の提案の文書と、今作っているものの比較（未決）
 

@@ -115,6 +115,12 @@ copy of the repository.
 
 Newest first. Old entries are not rewritten.
 
+### 2026-11-18 17:36 — R9 added for the class final (decided)
+
+- The planner will also see grouped checks from fictional resident submissions by Dec 3. Details and rules in the
+  [build brief decision log](build-brief.md#decision-log). Not scheduled yet; it adds to the hours question (16:50).
+- **Body changes:** none yet (scheduling to follow).
+
 ### 2026-11-18 17:26 — Romanized stop names as a switch for the class demo (decided)
 
 - **Question:** the class audience reads English, but the An-bus feed has no English stop names. Can we show them in
@@ -317,6 +323,12 @@ Newest first. Old entries are not rewritten.
 ## 経緯
 
 新しい順。過去の項目は書き換えない。
+
+### 2026-11-18 17:36 — 授業の最終に R9 を追加（決定）
+
+- 12/3 までに、担当者は架空の住民の申し込みのまとめも見られるようにする。詳しい決まりは [build-brief の経緯](build-brief.md#decision-log)。
+  日程はまだ。時間の問い（16:50）に加わる
+- **本文の変更：** まだなし（日程は後で）
 
 ### 2026-11-18 17:26 — 授業のデモ用に、ローマ字のバス停名を切り替えで出す（決定）
 
