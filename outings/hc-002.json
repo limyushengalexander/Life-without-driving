@@ -8,8 +8,8 @@
   "max_walk_min": 0,
   "max_transfers": 0,
   "about": {
-    "who": "To decide (R3 approval points, Nov 18).",
-    "why_values": "Earliest departure 15:30 and return deadline 20:00 were chosen by the AI on Nov 13 and are not yet approved.",
+    "who": "An older resident who has stopped driving, going shopping (decided Nov 18).",
+    "why_values": "An afternoon shop, home by evening: leave after 15:30, home by 20:00. Values proposed by the AI on Nov 13, approved on Nov 18.",
     "hand_checked": "Bus times checked by hand against the city's KS timetable on Nov 13: 15:58 -> 16:27; no later trip to the mall on Saturdays. Expected: no_suitable_journey / return_after_last_departure."
   }
 }

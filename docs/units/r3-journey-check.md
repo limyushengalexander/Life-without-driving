@@ -111,6 +111,21 @@ Walking between stops, transfers, more than one destination in a day, on-demand,
 
 Newest first. Old entries are not rewritten.
 
+### 2026-11-18 16:57 — Why the times in the two hand-checked outings (decided)
+
+- **Question:** why 09:00 / 13:00 and 15:30 / 20:00 (Nov 13 approval point 3, open since 16:55)?
+- **Decided:** for an older resident who has stopped driving. Outing 1: a morning shop, home by lunch. Outing 2: an
+  afternoon shop, home by evening; it fails because the last bus back leaves before the shop is done. The values
+  stay as they are.
+- **Body changes:** none. `about.why_values` in both outing files.
+
+### 2026-11-18 16:55 — Who the two hand-checked outings are for (decided; times still open)
+
+- **Question:** who are the two hand-checked outings for (Nov 13 approval point 3)?
+- **Decided:** an older resident who has stopped driving, going shopping. Both outings.
+- **Open:** why 09:00 / 13:00 (outing 1) and 15:30 / 20:00 (outing 2).
+- **Body changes:** none. `about.who` in `outings/hc-001.json` and `hc-002.json`.
+
 ### 2026-11-18 16:52 — Command-line check built (done)
 
 - **What:** the command, the outing files and the "No direct bus" wording, as decided at 16:24. 21 tests pass. The
@@ -283,6 +298,20 @@ build-brief と同じ形。状態と理由は英語版の表のとおり。
 ## 経緯
 
 新しい順。過去の項目は書き換えない。
+
+### 2026-11-18 16:57 — 手で確かめた2件の時刻の理由（決定）
+
+- **問い：** なぜ 9:00／13:00 と 15:30／20:00 か（11/13 の承認ポイント3。16:55 から未決）
+- **決めたこと：** 運転をやめた高齢の住民として。1件目：午前に買い物をして、昼までに帰る。2件目：午後に買い物をして、夜までに帰る。
+  買い物が終わる前に帰りの最終便が出るので不成立。値はそのまま
+- **本文の変更：** なし。外出のファイル2つの `about.why_values`
+
+### 2026-11-18 16:55 — 手で確かめた2件は誰の外出か（決定。時刻は未決）
+
+- **問い：** 手で確かめた2件は誰の外出か（11/13 の承認ポイント3）
+- **決めたこと：** 運転をやめた高齢の住民の買い物。2件とも
+- **未決：** なぜ 9:00／13:00（1件目）と 15:30／20:00（2件目）か
+- **本文の変更：** なし。`outings/hc-001.json` と `hc-002.json` の `about.who`
 
 ### 2026-11-18 16:52 — コマンドでの判定を作った（完了）
 
