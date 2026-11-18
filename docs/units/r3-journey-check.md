@@ -1,7 +1,8 @@
 # Unit: journey check (R2, R3, R4)
 
-**Status:** first version written in the Nov 13 meeting (direct buses, no walking). 15 tests pass, including the two
-hand-checked outings on the real data. **The plan was not approved before the code was written. Review it together
+**Status:** first version written in the Nov 13 meeting (direct buses, no walking). On Nov 18 a command was added
+to check one outing from a file (see Run). 21 tests pass, including the two hand-checked outings on the real data,
+run through the engine and through the command. **The plan was not approved before the code was written. Review it together
 and change anything that doesn't fit.** Choices still to approve: direct buses and no walking;
 the result codes below; the earliest departure and return deadline in the two hand-checked outings (09:00 / 13:00
 and 15:30 / 20:00). The points to approve are in the [Decision log](#decision-log) (Nov 13, 16:59).
@@ -30,6 +31,9 @@ destination, return journey (R3). Return one result with its reason (R4).
 - Stops are identified by name, not by ID. Screens offer a list of stops rather than free typing. See the
   [Decision log](#decision-log) (Nov 13, 16:51–16:58).
 - `destinations` is a list. The class version uses one destination.
+- Outings are kept as JSON files in `outings/`, one file per outing. A file may add `about`: who the outing is for,
+  why each value was chosen, and the hand-checked result. The engine ignores it. This is the start of the test
+  outing set (R5).
 - First version: direct buses only (`max_transfers: 0`) and no walking (`max_walk_min: 0`). Walking and transfers
   come later.
 
@@ -55,10 +59,10 @@ Same shape as the build brief:
 |---|---|---|
 | `works_by_timetable` | `ok` | Outward and return journeys exist and the return arrives by the deadline |
 | `no_suitable_journey` | `no_service_on_date` | No bus runs on that date |
-| `no_suitable_journey` | `no_outward_trip` | No bus from the origin reaches the destination after the earliest departure |
+| `no_suitable_journey` | `no_outward_trip` | No direct bus from the origin reaches the destination after the earliest departure |
 | `no_suitable_journey` | `return_after_last_departure` | The last bus back leaves before the activity ends |
 | `no_suitable_journey` | `return_after_deadline` | A bus back exists, but it arrives after the deadline |
-| `no_suitable_journey` | `no_return_trip` | No bus goes from the destination back to the origin that day |
+| `no_suitable_journey` | `no_return_trip` | No direct bus goes from the destination back to the origin that day |
 | `unable_to_determine` | `unknown_stop` | A stop name is not in the timetable |
 | `unable_to_determine` | `date_outside_timetable` | The date is outside the timetable's valid dates |
 | `unable_to_determine` | `missing_time` | A needed stop time is missing in the data |
@@ -71,6 +75,21 @@ Same shape as the build brief:
    and getting off later on the same trip. A trip may pass the same stop twice (loop routes).
 4. Activity: arrival time plus `activity_min`.
 5. Return: the earliest arrival back at the origin, boarding at the destination no earlier than the activity end.
+6. The command (`scripts/check_outing.py`) reads the outing file and opens the database through the data layer
+   (`src/lwd/data/outings.py`, `open_database` and `feed_ids` in `timetable.py`), then calls the engine. It uses the
+   only feed in the database, or `--feed-id` when there is more than one.
+
+Until transfers exist, the reasons say "No direct bus…", so a journey that needs a change is not reported as "no bus".
+
+## Run
+
+```
+uv run python scripts/check_outing.py outings/hc-001.json
+```
+
+Prints the result JSON, a blank line, then plain lines (status, reason, outward, activity, return, assumptions,
+data). Output is in English. Any result exits 0; the command exits 2 only when it cannot run (no database, unreadable
+outing file, unclear feed).
 
 ## Tests
 
@@ -80,6 +99,9 @@ Same shape as the build brief:
      (the 10:25 trip skips the mall). **works_by_timetable**.
   2. Sat Nov 14: 15:58 → 16:27, 60 min, no later trip to the mall on Saturdays.
      **no_suitable_journey / return_after_last_departure**.
+- The command (`tests/test_check_outing.py`): a working outing exits 0; an unknown stop is a result, not an error;
+  a missing database exits non-zero with a message; the files in `outings/` match the hand-checked tests; the two
+  hand-checked outings run through the command on the real data.
 
 ## Not in this unit
 
@@ -88,6 +110,13 @@ Walking between stops, transfers, more than one destination in a day, on-demand,
 ## Decision log
 
 Newest first. Old entries are not rewritten.
+
+### 2026-11-18 16:52 — Command-line check built (done)
+
+- **What:** the command, the outing files and the "No direct bus" wording, as decided at 16:24. 21 tests pass. The
+  two hand-checked outings run through the command on the real data and match.
+- **Body changes:** Status; Input (outing files); Output table (direct bus); How it works (step 6 and the wording);
+  new Run section; Tests.
 
 ### 2026-11-18 16:24 — Command-line check approved (decided, in the Nov 18 meeting)
 
@@ -190,8 +219,8 @@ result as "works"), and rewording to "no direct bus" (it overstates the failure)
 
 # 単位: 外出の判定（R2、R3、R4）
 
-**状態：** 11/13 の会議で最初の版を作成（乗り換えなし・歩きなし）。テスト15件すべて通過。本物のデータで手で確かめた
-2件も含む。**案を承認する前にコードを書いた。2人で見直し、合わないところは直す。** 承認が要る点：乗り換えなし・歩きなし、下の結果の理由、手で確かめた2件の出発できる時刻と帰りの期限（9:00／13:00、
+**状態：** 11/13 の会議で最初の版を作成（乗り換えなし・歩きなし）。11/18 に、外出1件をファイルから判定するコマンドを足した
+（動かし方を参照）。テスト21件すべて通過。本物のデータで手で確かめた2件を、エンジンとコマンドの両方で流している。**案を承認する前にコードを書いた。2人で見直し、合わないところは直す。** 承認が要る点：乗り換えなし・歩きなし、下の結果の理由、手で確かめた2件の出発できる時刻と帰りの期限（9:00／13:00、
 15:30／20:00）。承認するポイントは末尾の[経緯](#経緯)（11/13 16:59）。
 
 ## 目的
@@ -206,13 +235,15 @@ result as "works"), and rewording to "no direct bus" (it overstates the failure)
 - バス停は ID ではなく名前で指定する。画面では、自由に打たせずバス停の一覧から選ばせる。末尾の[経緯](#経緯)
   （11/13 16:51–16:58）を参照
 - `destinations` はリスト。授業版では目的地は1件
+- 外出は `outings/` に1件1ファイルの JSON で置く。ファイルには `about`（誰の外出か、値ごとの理由、手で確かめた結果）を
+  足してよい。エンジンは使わない。テスト用の外出セット（R5）の始まり
 - 最初の版は、乗り換えなし（`max_transfers: 0`）・歩きなし（`max_walk_min: 0`）。歩きと乗り換えは後で足す
 
 ## 出力（R4）
 
 build-brief と同じ形。状態と理由は英語版の表のとおり。
-- 時刻表上は成立／その日はバスがない／行きの便がない／用事が終わる前に最終便が出る／帰りが期限に間に合わない／
-  その日は帰る方向の便がそもそもない
+- 時刻表上は成立／その日はバスがない／行きの直通の便がない／用事が終わる前に最終便が出る／帰りが期限に間に合わない／
+  その日は帰る方向の直通の便がない
 - 判定できない：バス停の名前が時刻表にない／日付が時刻表の有効期間の外／必要な時刻がデータにない
 
 ## しくみ
@@ -223,6 +254,16 @@ build-brief と同じ形。状態と理由は英語版の表のとおり。
    （ループの路線では、同じバス停を2回通ることがある）
 4. 用事：着いた時刻に `activity_min` を足す
 5. 帰り：用事が終わってから目的地で乗り、出発地に一番早く着く便
+6. コマンド（`scripts/check_outing.py`）は、データの層（`src/lwd/data/outings.py`、`timetable.py` の `open_database` と
+   `feed_ids`）を通して外出のファイルを読み、データベースを開き、エンジンを呼ぶ。データベースにある時刻表データが1つならそれを
+   使い、複数あれば `--feed-id` で指定する
+
+乗り換えを作るまでは、理由の文は「No direct bus…」とする。乗り換えが要る外出を「バスがない」と言わないため。
+
+## 動かし方
+
+英語版の「Run」のコマンド。結果の JSON、空行、読める数行（状態、理由、行き、用事、帰り、前提、データ）の順に出る。出力は英語。
+結果が何でも終了コードは 0。コマンドが動けないとき（データベースがない、外出のファイルが読めない、時刻表データが決まらない）だけ 2
 
 ## テスト
 
@@ -232,6 +273,8 @@ build-brief と同じ形。状態と理由は英語版の表のとおり。
      （10:25 の便はベイシアに寄らない）。**時刻表上は成立**
   2. 11/14（土）：15:58 → 16:27、用事60分、土曜はそのあとベイシアに寄る便がない。
      **適した便なし（用事が終わる前に最終便が出る）**
+- コマンド（`tests/test_check_outing.py`）：成り立つ外出は終了コード 0。ないバス停は結果であってエラーではない。データベースが
+  ないときはメッセージを出して 0 以外。`outings/` のファイルが手で確かめたテストと同じ。手で確かめた2件を本物のデータでコマンドから流す
 
 ## この単位でやらないこと
 
@@ -240,6 +283,12 @@ build-brief と同じ形。状態と理由は英語版の表のとおり。
 ## 経緯
 
 新しい順。過去の項目は書き換えない。
+
+### 2026-11-18 16:52 — コマンドでの判定を作った（完了）
+
+- **やったこと：** 16:24 に決めたとおり、コマンド、外出のファイル、「No direct bus」の言い換え。テスト21件すべて通過。手で確かめた
+  2件を本物のデータでコマンドから流し、一致した
+- **本文の変更：** 状態、入力（外出のファイル）、出力（直通の便）、しくみ（6と言い換え）、動かし方（新規）、テスト
 
 ### 2026-11-18 16:24 — コマンドでの判定を承認（決定、11/18 の定例）
 

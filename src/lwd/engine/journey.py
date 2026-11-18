@@ -100,7 +100,7 @@ def check_outing(outing: dict, day: DayTimetable) -> dict:
             return done("unable_to_determine", "missing_time",
                         f"A bus from {origin} to {stop} has no time in the data.")
         return done("no_suitable_journey", "no_outward_trip",
-                    f"No bus goes from {origin} to {stop} after {outing['earliest_departure']}.")
+                    f"No direct bus goes from {origin} to {stop} after {outing['earliest_departure']}.")
     trip, depart, arrive = out
     result["outward"] = {"trip_id": trip.trip_id, "depart": _hhmm(depart), "arrive": _hhmm(arrive)}
 
@@ -130,4 +130,4 @@ def check_outing(outing: dict, day: DayTimetable) -> dict:
         return done("no_suitable_journey", "return_after_last_departure",
                     f"{stop} is reached at {_hhmm(arrive)} and the activity ends at {_hhmm(end)}, "
                     f"but the last bus back leaves before that.")
-    return done("no_suitable_journey", "no_return_trip", f"No bus goes from {stop} back to {origin} that day.")
+    return done("no_suitable_journey", "no_return_trip", f"No direct bus goes from {stop} back to {origin} that day.")

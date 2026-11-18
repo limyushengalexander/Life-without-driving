@@ -8,7 +8,8 @@ ODPT Open Data Challenge.
 
 ## Status
 
-R1 (timetable import) works. R3 first version: checks one outing with direct buses, no walking.
+R1 (timetable import) works. R3 first version: checks one outing with direct buses, no walking, from the command
+line (`scripts/check_outing.py`, outings in `outings/`).
 
 ## Run
 
@@ -18,6 +19,7 @@ Needs [uv](https://docs.astral.sh/uv/).
 uv sync
 uv run pytest                          # tests
 uv run python scripts/fetch_gtfs.py    # download the An-bus timetable and import it into data/lwd.sqlite
+uv run python scripts/check_outing.py outings/hc-001.json   # check one outing by the published timetable
 ```
 
 ## Documents

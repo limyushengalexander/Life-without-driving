@@ -115,6 +115,25 @@ copy of the repository.
 
 Newest first. Old entries are not rewritten.
 
+### 2026-11-18 16:50 — The proposal's scope does not fit the hours left (open, to think about later)
+
+- **Question:** even with option A for the midpoint, can we finish everything in the 1.125 proposal by Dec 3?
+- **Found (rough estimates):** the remaining proposal work is about 27–40 hours: transfers and walking 4–6 h; fares
+  and a budget limit 1–2 h (the An-bus fare is a flat ¥300, but no fare table was imported); resident page 2–3 h;
+  planner table 2–3 h, map +2 h; accounts and role checks with tests 4–6 h; AI explanation and 20-prompt evaluation
+  4–6 h; 2–3 timetable scenarios and comparison 3–4 h; 10–15 hand-checked cases 3–5 h; proxy tests and
+  reproducible README 2–3 h; labelled data refresh and saved fictional outings 1–2 h. This plan has about 16
+  person-hours left (meetings 5 h × 2, homework Taka 3 h, Alex 8 h).
+- **Considered:** (1) add hours; (2) narrow the scope and explain it in the video and README (keep: resident page and
+  result card, 10–15 cases, scenario comparison, a simple AI explanation; shrink: one transfer, fixed walking time,
+  planner table without map; decide first: accounts and role checks, which the proposal makes core); (3) both.
+  Individual homework can cover the gap (about 6–12 h more each over two weeks) if: the hours are written in this
+  plan; work is split by area (Taka: data, engine, comparison; Alex: screens, design, presentation; AI and accounts
+  to assign); each unit still gets a review by the other person (a branch per piece of work); and the result shape
+  is fixed first so screens and engine can be built in parallel.
+- **Decided:** nothing yet. The proposal is Alex's submission, so Alex decides what to keep or change.
+- **Body changes:** none yet.
+
 ### 2026-11-18 16:43 — Can the midpoint show what the proposal promised? (open)
 
 - **Question:** the 1.125 proposal promises for the midpoint a working engine, both workspaces (resident and planner),
@@ -265,6 +284,22 @@ Newest first. Old entries are not rewritten.
 ## 経緯
 
 新しい順。過去の項目は書き換えない。
+
+### 2026-11-18 16:50 — 提案の範囲が、残りの時間に収まらない（未決、後で考える）
+
+- **問い：** 中間を A にしても、12/3 までに 1.125 の提案の中身を全部仕上げられるか
+- **分かったこと（大まかな見積もり）：** 提案の残りの作業は約27〜40時間。乗り換えと徒歩 4〜6時間、運賃と予算の上限 1〜2時間（あんバスは
+  一律300円だが、運賃の表は取り込んでいない）、住民の画面 2〜3時間、担当者の一覧 2〜3時間と地図 +2時間、アカウントと役割のチェックと
+  そのテスト 4〜6時間、AI の説明と20問の評価 4〜6時間、時刻表の変更2〜3通りと比較 3〜4時間、手で確かめるケース10〜15件 3〜5時間、
+  ユーザーテストと再現できる README 2〜3時間、データ更新の実演と架空の外出の保存 1〜2時間。この計画の残りは約16人時（定例5時間×2人、
+  宿題 Taka 3時間・Alex 8時間）
+- **考えたこと：** (1) 時間を足す。(2) 範囲を絞り、動画と README で理由を言う（残す：住民の画面と結果カード、ケース10〜15件、時刻表の
+  変更の比較、簡単な AI の説明。小さくする：乗り換え1回、徒歩は固定の分数、担当者は一覧だけで地図なし。先に方針を決める：提案で中核の
+  アカウントと役割のチェック）。(3) 両方。宿題で個別に作業すれば差は埋められる（2週間で1人あたり約6〜12時間増）。条件は、時間をこの
+  計画に書くこと、範囲で分けること（Taka：データ・エンジン・比較、Alex：画面・設計・発表。AI とアカウントは担当を決める）、どの単位も
+  もう1人が確認すること（作業ごとにブランチ）、画面とエンジンを並行して作れるよう結果の形を先に固めること
+- **決めたこと：** まだなし。提案は Alex の提出物なので、何を残し何を変えるかは Alex が決める
+- **本文の変更：** まだなし
 
 ### 2026-11-18 16:43 — 中間で、提案が約束したものを見せられるか（未決）
 

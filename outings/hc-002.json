@@ -1,0 +1,15 @@
+{
+  "outing_id": "hc-002",
+  "date": "2026-11-14",
+  "origin": "みのりが丘３番街",
+  "destinations": [{ "stop": "ベイシアモール入口", "activity_min": 60 }],
+  "earliest_departure": "15:30",
+  "return_deadline": "20:00",
+  "max_walk_min": 0,
+  "max_transfers": 0,
+  "about": {
+    "who": "To decide (R3 approval points, Nov 18).",
+    "why_values": "Earliest departure 15:30 and return deadline 20:00 were chosen by the AI on Nov 13 and are not yet approved.",
+    "hand_checked": "Bus times checked by hand against the city's KS timetable on Nov 13: 15:58 -> 16:27; no later trip to the mall on Saturdays. Expected: no_suitable_journey / return_after_last_departure."
+  }
+}

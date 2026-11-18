@@ -8,6 +8,7 @@ from __future__ import annotations
 import sqlite3
 from dataclasses import dataclass, field
 from datetime import date
+from pathlib import Path
 from typing import Optional
 
 from lwd.data.gtfs_import import active_service_ids
@@ -45,6 +46,18 @@ def gtfs_time_to_min(value: Optional[str]) -> Optional[int]:
         return None
     h, m, *_ = value.split(":")
     return int(h) * 60 + int(m)
+
+
+def open_database(path) -> sqlite3.Connection:
+    """Open an existing database read-only. sqlite3.connect would silently create an empty file instead."""
+    p = Path(path)
+    if not p.is_file():
+        raise FileNotFoundError(f"Database not found: {p}. Run scripts/fetch_gtfs.py first.")
+    return sqlite3.connect(f"file:{p.resolve()}?mode=ro", uri=True)
+
+
+def feed_ids(conn: sqlite3.Connection) -> list[str]:
+    return [r[0] for r in conn.execute("SELECT feed_id FROM feeds ORDER BY feed_id")]
 
 
 def load_day(conn: sqlite3.Connection, feed_id: str, day: date) -> DayTimetable:

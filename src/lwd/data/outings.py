@@ -1,0 +1,20 @@
+"""Read an outing from a JSON file (R2 format). Part of the data layer.
+
+An outing file may also have an "about" field: who the outing is for, why each value was chosen, and the
+hand-checked result. The engine ignores it.
+"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+REQUIRED = ("outing_id", "date", "origin", "destinations", "earliest_departure", "return_deadline")
+
+
+def load_outing(path: Path | str) -> dict:
+    outing = json.loads(Path(path).read_text(encoding="utf-8"))
+    missing = [key for key in REQUIRED if key not in outing]
+    if missing:
+        raise ValueError(f"{path}: missing {', '.join(missing)}")
+    return outing
