@@ -115,6 +115,33 @@ copy of the repository.
 
 Newest first. Old entries are not rewritten.
 
+### 2026-11-18 16:43 — Can the midpoint show what the proposal promised? (open)
+
+- **Question:** the 1.125 proposal promises for the midpoint a working engine, both workspaces (resident and planner),
+  role checks and a baseline map ([build brief decision log](build-brief.md#decision-log), gap 1). Can we build that
+  today? The video is due Nov 19 and Alex records it tonight.
+- **Found:**
+
+  | Part | Now | Today? | Rough time |
+  |---|---|---|---|
+  | Working engine | Done (direct buses, no walking); runs from the command line on the real data | — | — |
+  | Resident workspace (form → calculation → result) | None | A minimal one-page form tonight is possible | About 2 h, including plan approval and tests |
+  | Planner workspace (batch → table) | None | A table only is possible, but only two test outings exist | About 1–2 h |
+  | Baseline map | None | Hard today. All 167 stop poles have coordinates, but a map, display and colouring take time | 2 h or more |
+  | Role checks (login and permissions) | None; whether to have login is still open | Should not be done today. A login that only looks real is not the server-side permission check the proposal describes, and showing it would mislead | Several hours, after deciding the approach |
+
+- **Options:**
+  - **A (recommended):** show honest progress. Demo: the command on the real data (two outings). Screens: wireframes
+    of both workspaces, clearly labelled as the design for what comes next, never shown as working. In Next steps and
+    Risks, say in one or two sentences what changed from the proposal (for example: we made the engine correct
+    first; screens and permissions come before the final). This fits the professor's "focus on what you have
+    actually built" and "a partial prototype is fine".
+  - **B:** A, plus a minimal resident page tonight. About 2 hours, finished before Alex records. Tight; rushing risks
+    skipping plan approval and tests.
+  - **C:** also build the map or role checks. Not realistic today.
+- **Decided:** nothing yet. To decide with Alex.
+- **Body changes:** none yet.
+
 ### 2026-11-17 — Class deliverables confirmed (decided)
 
 - **Question:** the professor sent the midpoint and final deliverables (via Alex). What changes in the plan?
@@ -238,6 +265,30 @@ Newest first. Old entries are not rewritten.
 ## 経緯
 
 新しい順。過去の項目は書き換えない。
+
+### 2026-11-18 16:43 — 中間で、提案が約束したものを見せられるか（未決）
+
+- **問い：** 1.125 の提案は、中間で、動くエンジン、2つの画面（住民と担当者）、役割のチェック、基準の地図を見せると約束している
+  （[build-brief の経緯](build-brief.md#decision-log) の差1）。今日作れるか。動画の提出は 11/19 で、Alex は今夜録画する
+- **分かったこと：**
+
+  | 中身 | 今 | 今日できるか | 目安 |
+  |---|---|---|---|
+  | 動くエンジン | できている（直通の便、徒歩なし）。本物のデータでコマンドから動く | ― | ― |
+  | 住民の画面（フォーム → 計算 → 結果） | ない | 最小限の1ページなら今夜できる | 約2時間（案の承認・テスト込み） |
+  | 担当者の画面（まとめて判定 → 一覧） | ない | 一覧表だけなら可能。ただし判定する外出が2件しかない | 約1〜2時間 |
+  | 基準の地図 | ない | 今日は厳しい。バス停の座標は167か所すべてあるが、地図の表示と色分けに時間がかかる | 2時間以上 |
+  | 役割のチェック（ログインと権限） | ない。ログインを入れるかも未決 | 今日はやるべきでない。見た目だけのログインは、提案が言うサーバー側の権限のチェックとは別物で、見せると誤解を招く | 数時間。先に方針を決める |
+
+- **選択肢：**
+  - **A（推奨）：** 正直に途中を見せる。Demo は本物のデータでのコマンド（2件）。画面は2つの画面のワイヤーフレームを、次に作るものの
+    設計とはっきり示して見せる。動いているようには見せない。Next steps と Risks で、提案から変えたことを1〜2文で言う（例：中間では
+    エンジンの正しさを先に固めた。画面と権限は最終までに作る）。先生の「実際に作ったものに絞る」「途中段階の試作でよい」に合う
+  - **B：** A に加えて、住民の画面を最小限だけ今夜作る。約2時間で、Alex の録画より前に終える必要がある。ぎりぎりで、急ぐと案の承認と
+    テストを飛ばしやすい
+  - **C：** 地図や役割のチェックまで作る。今日は現実的でない
+- **決めたこと：** まだなし。Alex と決める
+- **本文の変更：** まだなし
 
 ### 2026-11-17 — 授業の提出物が確定（決定）
 

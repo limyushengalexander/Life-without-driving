@@ -504,3 +504,29 @@ Details go in an md file in `docs/`, linked from the entry (from 2026-11-13 17:1
 - **EN:** 1 (put it in the build brief's decision log and link to it).
 - **Done:** Added a decision log to the build brief with the
   [comparison of the 1.125 proposal documents and the current build](build-brief.md#decision-log), and pushed it.
+
+### 16:37 — Claude Code
+
+- **JA:** すすめて
+- **EN:** Go ahead.
+- **Done:** Wrote the command that checks one outing from a file, and changed the reasons to "No direct bus".
+
+### 16:40 — Claude Code
+
+- **JA:** テストで何をしてどうなったか見せてほしいんだけど。どうやったら見えるの
+- **EN:** I want to see what the tests did and what happened. How can I see that?
+- **Done:** Ran the tests with `-v` and explained each test and its result.
+
+### 16:42 — Claude Code
+
+- **JA:** #1は今日実現可能？（比較の表の #1 の行を貼り付け：中間で動くエンジンと2つの画面、役割のチェック、基準の地図）
+- **EN:** Is #1 doable today? (Pasted row #1 of the comparison: working engine, both workspaces, role checks and a
+  baseline map at the midpoint.)
+- **Done:** Estimated each part of #1 against the time left and gave options.
+
+### 16:43 — Claude Code
+
+- **JA:** これをプッシュして
+- **EN:** Push this.
+- **Done:** Added the estimate to the [plan's decision log](plan.md#decision-log) and pushed it. Today's code is not
+  in this push.
