@@ -40,6 +40,7 @@ Then a check on the real feed: 4 routes, 60 trips, 2,419 stop times.
 uv sync
 uv run pytest
 uv run python scripts/fetch_gtfs.py   # downloads to data/raw/annaka/ and imports into data/lwd.sqlite
+uv run python scripts/fetch_gtfs.py --from-disk   # re-imports the downloaded zip; checks its sha256 against manifest.json
 ```
 
 ## Not in this unit

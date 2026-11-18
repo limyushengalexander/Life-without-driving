@@ -651,3 +651,15 @@ Details go in an md file in `docs/`, linked from the entry (from 2026-11-13 17:1
 - **JA:** プッシュして
 - **EN:** Push it.
 - **Done:** Committed and pushed the romaji switch, the translations import and their tests.
+
+### 17:27 — Claude Code
+
+- **JA:** すすめて
+- **EN:** Go ahead.
+- **Done:** Added `--from-disk` to the fetch script, to re-import the downloaded zip without downloading again.
+
+### 17:29 — Claude Code
+
+- **JA:** プッシュして. 次何すべき？
+- **EN:** Push it. What should we do next?
+- **Done:** Pushed `--from-disk` and its tests, and listed the remaining steps for the midpoint.

@@ -3,6 +3,8 @@
 Usage:
     uv run python scripts/fetch_gtfs.py            # download, then import into data/lwd.sqlite
     uv run python scripts/fetch_gtfs.py --no-import
+    uv run python scripts/fetch_gtfs.py --from-disk  # re-import data/raw/annaka/feed.zip without downloading;
+                                                     # source and retrieval date come from its manifest.json
 
 The downloaded file and the database stay out of git (see .gitignore).
 """
@@ -32,9 +34,9 @@ FEEDS = {
 }
 
 
-def fetch(key: str) -> tuple[Path, dict]:
+def fetch(key: str, raw_dir: Path) -> tuple[Path, dict]:
     feed = FEEDS[key]
-    out_dir = ROOT / "data" / "raw" / key
+    out_dir = raw_dir / key
     out_dir.mkdir(parents=True, exist_ok=True)
     zip_path = out_dir / "feed.zip"
 
@@ -53,15 +55,37 @@ def fetch(key: str) -> tuple[Path, dict]:
     return zip_path, manifest
 
 
+def from_disk(key: str, raw_dir: Path) -> tuple[Path, dict]:
+    """The zip and manifest saved by an earlier download. The zip must match the manifest's hash."""
+    out_dir = raw_dir / key
+    manifest_path = out_dir / "manifest.json"
+    if not manifest_path.is_file():
+        raise SystemExit(f"No manifest at {manifest_path}. Download first: uv run python scripts/fetch_gtfs.py")
+    manifest = json.loads(manifest_path.read_text())
+    zip_path = out_dir / manifest.get("file", "feed.zip")
+    if not zip_path.is_file():
+        raise SystemExit(f"No feed file at {zip_path}. Download first: uv run python scripts/fetch_gtfs.py")
+    sha = hashlib.sha256(zip_path.read_bytes()).hexdigest()
+    if sha != manifest.get("sha256"):
+        raise SystemExit(f"{zip_path} does not match the sha256 in {manifest_path}. Download again; nothing imported.")
+    return zip_path, manifest
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--feed", default="annaka", choices=sorted(FEEDS))
     parser.add_argument("--db", default=str(ROOT / "data" / "lwd.sqlite"))
+    parser.add_argument("--raw-dir", default=str(ROOT / "data" / "raw"))
     parser.add_argument("--no-import", action="store_true")
+    parser.add_argument("--from-disk", action="store_true", help="re-import the downloaded zip; do not download")
     args = parser.parse_args()
 
-    zip_path, manifest = fetch(args.feed)
-    print(f"Downloaded {manifest['bytes']:,} bytes to {zip_path.relative_to(ROOT)}")
+    if args.from_disk:
+        zip_path, manifest = from_disk(args.feed, Path(args.raw_dir))
+        print(f"Using {zip_path} (retrieved {manifest['retrieved_at']})")
+    else:
+        zip_path, manifest = fetch(args.feed, Path(args.raw_dir))
+        print(f"Downloaded {manifest['bytes']:,} bytes to {zip_path}")
 
     if not args.no_import:
         feed_id = import_feed(
