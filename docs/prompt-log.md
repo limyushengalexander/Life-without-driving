@@ -426,3 +426,81 @@ Details go in an md file in `docs/`, linked from the entry (from 2026-11-13 17:1
 - **JA:** pushしてから始めて
 - **EN:** Push first, then start.
 - **Done:** Committed and pushed the R3 command-line draft, the midpoint video outline and the prompt log.
+
+### 16:17 — Claude Code
+
+- **JA:** 明日ワイヤーフレームも見せられる？
+- **EN:** Can we also show a wireframe tomorrow?
+- **Done:** Checked: no wireframe for this app exists yet. Gave options and their cost to today's meeting.
+
+### 16:19 — Claude Code
+
+- **JA:** 明日の提出用にフェイクでいいからワイヤーフレークを作りたい。それは後でいい。まずは今日の手順通り進める。まず何をみたらいい？
+- **EN:** For tomorrow's submission I want to make a wireframe, even a fake one. That can wait. First let's follow today's
+  steps. What should I look at first?
+- **Done:** Noted the wireframe for after the main work, and pointed to the command-line draft in the R3 unit doc.
+
+### 16:23 — Claude Code
+
+- **JA:** outings/でいい、出力は英語と日本語？（なにか問題ある）、直通の便に変えて
+- **EN:** `outings/` is fine. Output in English and Japanese? (Any problem with that?) Change it to "direct bus".
+- **Done:** Explained the cost of Japanese reasons and recorded the decisions in the
+  [R3 decision log](units/r3-journey-check.md#decision-log) before the language was settled (corrected below).
+
+### 16:24 — Claude Code
+
+- **JA:** まって
+- **EN:** Wait.
+- **Done:** Stopped before writing tests.
+
+### 16:24 — Claude Code
+
+- **JA:** 勝手に進めないで。英語だけでいい。
+- **EN:** Don't go ahead on your own. English only is fine.
+- **Done:** Apologised and proposed a fix to the decision log entry, waiting for approval.
+
+### 16:25 — Claude Code
+
+- **JA:** 画面は日本語で出せるんでしょ？最終的に
+- **EN:** We can show the screens in Japanese in the end, right?
+- **Done:** Explained that the result's codes and times let a screen use Japanese templates later.
+
+### 16:25 — Claude Code
+
+- **JA:** OK、すすめて
+- **EN:** OK, go ahead.
+- **Done:** Corrected the [R3 decision log](units/r3-journey-check.md#decision-log) entry (English only; feed choice
+  decided) and wrote the tests for the command first.
+
+### 16:27 — Claude Code
+
+- **JA:** 以前Alexのプロポーサルを読んだことあるよね？どこに保存している？
+- **EN:** We've read Alex's proposal before, right? Where is it saved?
+- **Done:** Found it on Google Drive (shared by Alex); it is not saved in this repo or the ODPT notes.
+
+### 16:32 — Claude Code
+
+- **JA:** 1.125のフォルダの中にいま５つの関連文書があり、これをもとにプロポーサルを作っている。今やってることと矛盾しないか確認して。
+- **EN:** There are now five related documents in the 1.125 folder, and the proposal is being built from them. Check
+  that they don't contradict what we are doing now.
+- **Done:** Read the five documents on Drive and compared them with the plan, build brief and today's work.
+  Nothing changed.
+
+### 16:34 — Claude Code
+
+- **JA:** これを翻訳して。もう一緒に作業している。
+- **EN:** Translate this. We're already working together.
+- **Done:** Translated the comparison of the five 1.125 documents with our current work into English.
+
+### 16:35 — Claude Code
+
+- **JA:** これをプロンプトのログに流して。ぷるして読んでもらうから。
+- **EN:** Put this in the prompt log. I'll have them pull and read it.
+- **Done:** Asked whether to follow the rule (details in a decision log, linked from here) or make an exception.
+
+### 16:36 — Claude Code
+
+- **JA:** １
+- **EN:** 1 (put it in the build brief's decision log and link to it).
+- **Done:** Added a decision log to the build brief with the
+  [comparison of the 1.125 proposal documents and the current build](build-brief.md#decision-log), and pushed it.

@@ -85,6 +85,40 @@ check the result, have one other person review it, and show it at the next meeti
 3. **Test cases:** start with five and grow toward 20–30?
 4. **AI explanation (R8):** build it after the core works, or leave it as a stretch goal?
 
+## Decision log
+
+Newest first. Old entries are not rewritten.
+
+### 2026-11-18 16:36 — The 1.125 proposal documents compared with the current build (open)
+
+- **Question:** Alex is preparing the 1.125 submission from five documents in the course's Drive folder
+  (proposal.pdf, proposal.pptx, Life_Without_Driving_Flows.pptx, P2 - Solution Flow.docx, P2 - Solution Flow
+  Q&A.docx, all dated Oct 29). Do they contradict what we are building now?
+- **Found — where they agree:** an outing is origin → one destination → time there → return; code calculates and AI
+  explains; the four result kinds; missing data is never "no service"; source, retrieval date and service dates are
+  kept; Python and SQLite; test outings are ours, with hand-checked answers and a held-out subset. The `outings/`
+  files drafted on Nov 18 match "each case has a date, origin, destination, visit duration, return/walking limits,
+  manually checked result + sources".
+- **Found — where they differ:**
+
+  | # | The documents (Alex's proposal) | This brief, plan.md and the code | Weight |
+  |---|---|---|---|
+  | 1 | Midpoint (~Nov 19): working engine + both workspaces (resident and planner), role checks, baseline map. The Solution Flow: "demonstrate the complete form → calculation → planner workflow" at the midpoint | Midpoint shows command output only. No screens, roles or map | High. The video must explain what changed from the proposal. A wireframe could help |
+  | 2 | Accounts and role checks are class core. A pass condition: UI, API and AI-tool tests block other users' private data | Question 1 below ("Login") is open | High. The proposal already commits to it |
+  | 3 | AI explanation and a 20-prompt evaluation are class core ("1.125 core – … AI evaluation") | R8 is "to decide" or a stretch goal | High |
+  | 4 | At most one transfer each way, and walking connections (class scope) | Direct buses only, no walking | Medium. Following the proposal, transfers and walking are needed before the class final |
+  | 5 | Fares and a budget limit in the input and the result | R2 has no cost. The engine does not handle fares | Medium |
+  | 6 | Number of hand-checked cases: proposal.pdf says 20–30, proposal.pptx says 10–15 | Question 3 below: start with five, grow toward 20–30 | Medium. The two proposal files disagree; the pptx was edited later (Oct 29 14:11; the pdf 10:44) |
+  | 7 | FastAPI, pandas, RAG + LLM, a map (Leaflet or Google Maps) | Python standard library and SQLite only; stack "to be confirmed" | Low. The video names only what we actually use |
+  | 8 | Planner map, batch runs, 3–5 destinations | No map in this brief; one origin–destination pair so far | Low to medium. Scope for the final |
+  | 9 | If a case starts at a bus stop, say so; home-to-home needs a checked walking link | Our outings start and end at a bus stop | Low. Say "from the stop" in the result or the outing file |
+
+- **Considered:** today's command, tests and outing files can go ahead; nothing conflicts. Small addition: the
+  city's KS timetable PDF as the source in the outing files.
+- **Decided:** nothing yet. To settle with Alex: how the midpoint video explains the gap (1); login (2) and AI
+  evaluation (3), which change this brief's requirements and section 6.
+- **Body changes:** none yet.
+
 ---
 
 # 開発の方針（Build Brief）
@@ -156,3 +190,36 @@ ODPT の JR 東日本のデータはチャレンジ限定のライセンスで�
 2. **画面：** 2つの作業画面にするか、当面は1つの簡単な画面にするか。どちらでも、助かる移動と困る移動の比較は残したい。
 3. **テストケース：** 5件から始めて、20〜30件へ増やすか。
 4. **AI の説明（R8）：** 中核が動いてから作るか、余裕があれば扱いにするか。
+
+## 経緯
+
+新しい順。過去の項目は書き換えない。
+
+### 2026-11-18 16:36 — 1.125 の提案の文書と、今作っているものの比較（未決）
+
+- **問い：** Alex は、授業の Drive フォルダにある5つの文書（proposal.pdf、proposal.pptx、Life_Without_Driving_Flows.pptx、
+  P2 - Solution Flow.docx、P2 - Solution Flow Q&A.docx。どれも 10/29）をもとに 1.125 の提出物を作っている。今作っているものと
+  食い違わないか
+- **分かったこと（一致）：** 外出の定義（出発地 → 目的地1つ → そこでの時間 → 帰り）。計算はコード、説明は AI。結果は4種類。
+  欠けたデータを「便なし」にしない。出どころ・取得日・有効期間を残す。Python と SQLite。テスト用の外出は自分たちで決め、
+  手で確かめた答えを持ち、一部を見ないで残す。11/18 に下書きした `outings/` のファイルは、文書の「各ケースに日付・出発地・
+  目的地・滞在時間・期限・手で確かめた結果と出典」と合う
+- **分かったこと（差）：**
+
+  | # | 文書（Alex の提案） | この方針・plan.md・コード | 重さ |
+  |---|---|---|---|
+  | 1 | 中間（~11/19）：動くエンジンと、住民・担当者の2つの画面、役割のチェック、基準の地図。Solution Flow は「中間で、フォーム → 計算 → 担当者の流れを通しで見せる」 | 中間はコマンドの出力だけ。画面・役割・地図はない | 大。動画で提案からの変更を説明する必要がある。ワイヤーフレームが助けになる |
+  | 2 | アカウントと役割のチェックは授業版の中核。合格の条件に「UI・API・AI ツールから他人のデータに触れない」 | 下の6の1（ログイン）が未決 | 大。提案ではもう約束している |
+  | 3 | AI の説明と20問での評価は授業版の中核 | R8 は未定、または余裕があれば | 大 |
+  | 4 | 乗り換えは片道1回まで、徒歩も含める（授業版の範囲） | 直通の便だけ、徒歩なし | 中。提案に従えば、授業の最終までに乗り換えと徒歩が要る |
+  | 5 | 運賃と予算の上限を入力と結果に含む | R2 に費用はない。エンジンは運賃を扱わない | 中 |
+  | 6 | 手で確かめるケースの数：proposal.pdf は 20–30件、proposal.pptx は 10–15件 | 下の6の3：5件から 20–30件へ | 中。提案の2つのファイルの間でも違う。pptx のほうが後で直されている（10/29 14:11、pdf は 10:44） |
+  | 7 | FastAPI、pandas、RAG + LLM、地図（Leaflet か Google Maps） | Python の標準機能と SQLite だけ。stack は要確認 | 小。動画では実際に使っているものだけを言う |
+  | 8 | 担当者の地図、まとめての判定、3–5か所の目的地 | 地図はこの方針にない。外出は1区間だけ | 小〜中。最終に向けた範囲の話 |
+  | 9 | 出発地がバス停ならそう言う。家から家までには徒歩の確認が要る | 今の外出はバス停から出てバス停に戻る | 小。結果か外出のファイルに「バス停から」と書く |
+
+- **考えたこと：** 今日のコマンド・テスト・外出のファイルはこのまま進めてよい。食い違いはない。小さな足しとして、外出のファイルに
+  市の KS 線の時刻表 PDF を出典として入れる
+- **決めたこと：** まだなし。Alex と決めること：中間の動画で差をどう説明するか（1）、ログイン（2）と AI の評価（3）。2と3は、
+  この方針の要件と6の「一緒に決めること」を変える
+- **本文の変更：** まだなし

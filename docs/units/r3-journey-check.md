@@ -89,6 +89,17 @@ Walking between stops, transfers, more than one destination in a day, on-demand,
 
 Newest first. Old entries are not rewritten.
 
+### 2026-11-18 16:24 — Command-line check approved (decided, in the Nov 18 meeting)
+
+- **Question:** approve the Nov 17 draft (below) and its three open points.
+- **Decided:** the draft as written. Folder name `outings/`. Output in English only. The wording "No bus goes…"
+  becomes "No direct bus goes…" for the outward and return reasons, until transfers exist. The command uses the only
+  feed in the database, or `--feed-id` when there is more than one.
+- **Note:** a Japanese screen later is not blocked. The result carries `status`, `reason_code`, times and stop names,
+  so a screen can fill a Japanese template per reason code, written in code. The screen language is still open
+  (Nov 13 approval points).
+- **Body changes:** to follow once the code passes its tests.
+
 ### 2026-11-17 — Draft: run one outing from the command line (open, to approve on Nov 18)
 
 Drafted before the Nov 18 meeting so the meeting can start from approval. No code written.
@@ -229,6 +240,16 @@ build-brief と同じ形。状態と理由は英語版の表のとおり。
 ## 経緯
 
 新しい順。過去の項目は書き換えない。
+
+### 2026-11-18 16:24 — コマンドでの判定を承認（決定、11/18 の定例）
+
+- **問い：** 11/17 の下書き（下）と、その3つの未決の点を承認するか
+- **決めたこと：** 下書きのとおり。フォルダの名前は `outings/`。出力は英語だけ。乗り換えを作るまでは、行きと帰りの理由の文の
+  「No bus goes…」を「No direct bus goes…」にする。コマンドは、データベースにある時刻表データが1つならそれを使い、
+  複数あれば `--feed-id` で指定する
+- **メモ：** 後で画面を日本語にする妨げにはならない。結果には `status`、`reason_code`、時刻、バス停の名前があるので、画面は
+  理由ごとの日本語の文の型（コードに書く）に当てはめればよい。画面の言語はまだ未決（11/13 の承認ポイント）
+- **本文の変更：** コードがテストを通ってから
 
 ### 2026-11-17 — 下書き：1件の外出をコマンドで判定する（未決、11/18 に承認）
 
