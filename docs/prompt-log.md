@@ -385,3 +385,44 @@ Details go in an md file in `docs/`, linked from the entry (from 2026-11-13 17:1
 - **JA:** すすめて
 - **EN:** Go ahead.
 - **Done:** Committed the plan.md update and the prompt log, pushed to `main`, and sent the commit hash to ODPT総合2.
+
+### 14:02 — Claude Code
+
+- **JA:** 明日やることは？９０分で終わる？
+- **EN:** What do we do tomorrow? Will it fit in 90 minutes?
+- **Done:** Listed the Nov 18 work with time estimates and what can be prepared today.
+
+### 14:04 — Claude Code
+
+- **JA:** 下書きして
+- **EN:** Draft them.
+- **Done:** Drafted the command-line plan for one outing in the
+  [R3 decision log](units/r3-journey-check.md#decision-log) and a video outline in
+  [midpoint-video.md](midpoint-video.md). No code written; nothing committed.
+
+### 14:13 — Claude Code
+
+- **JA:** introductionde（送信の途中で中断）
+- **EN:** In the introduction… (sent, then interrupted)
+- **Done:** Nothing; the message was interrupted.
+
+### 14:14 — Claude Code
+
+- **JA:** videoで私の名前が出たらまずいのでは？
+- **EN:** Wouldn't it be a problem if my name appears in the video?
+- **Done:** Removed the names from the video outline's Introduction and marked it to decide with Alex. Listed what to
+  check first.
+
+## 2026-11-18
+
+### 16:08 — Claude Code
+
+- **JA:** いまから会合を始めるので今日のアジェンダを出して
+- **EN:** We're starting the meeting now, so show today's agenda.
+- **Done:** Showed the Nov 18 agenda from the ODPT notes, with notes on what is not yet shared in the repo.
+
+### 16:09 — Claude Code
+
+- **JA:** pushしてから始めて
+- **EN:** Push first, then start.
+- **Done:** Committed and pushed the R3 command-line draft, the midpoint video outline and the prompt log.

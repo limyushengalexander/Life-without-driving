@@ -89,6 +89,37 @@ Walking between stops, transfers, more than one destination in a day, on-demand,
 
 Newest first. Old entries are not rewritten.
 
+### 2026-11-17 — Draft: run one outing from the command line (open, to approve on Nov 18)
+
+Drafted before the Nov 18 meeting so the meeting can start from approval. No code written.
+
+- **Question:** the engine is only called from the tests. How do we run one outing on the real data and show the
+  result, for the midpoint demo?
+- **Proposal:**
+  - **Input:** an outing file in JSON, in the R2 format above. One file per outing in a new folder `outings/`
+    (our own data, so it can be committed). Each file also says who the outing is for and why each value was
+    chosen, so a reviewer can check the values without reading code. This is the start of the test outing set (R5).
+    First files: `outings/hc-001.json` and `outings/hc-002.json`, the two hand-checked outings.
+  - **Command:** `uv run python scripts/check_outing.py outings/hc-001.json` (optional `--db`, default
+    `data/lwd.sqlite`).
+  - **Output:** the result JSON in the build-brief shape, then a few plain lines: status, reason, outward bus,
+    activity, return bus, assumptions, data version. Exit code 0 for any result, including
+    `no_suitable_journey` and `unable_to_determine` (a result is not an error). Non-zero only when the command
+    cannot run (no database, unreadable file).
+  - **Layers:** reading the outing file goes in the data layer (`src/lwd/data/outings.py`). The script only
+    connects the data layer and the engine. The engine is unchanged.
+- **Tests (written first):**
+  1. On the small test feed, an outing that works prints `works_by_timetable` and exits 0.
+  2. An outing with an unknown stop prints `unable_to_determine` and still exits 0.
+  3. A missing database gives a clear message and a non-zero exit.
+  4. Reading `outings/hc-001.json` gives the same outing as the hand-checked test, so the files and the tests
+     cannot drift apart.
+- **Not in this step:** showing the data retrieval date (R7, to Nov 20), screens, more than the two outings.
+- **To decide on Nov 18:** the folder name `outings/`; whether the plain lines are English or Japanese; whether the
+  `reason` wording "No bus goes…" becomes "No direct bus goes…" before the demo (from the Nov 13 approval points).
+
+**Decided:** nothing yet. **Body changes:** none yet.
+
 ### 2026-11-13 16:59 — Approval points for the first version (open)
 
 The code was written before the plan was approved (pointed out at 16:45). These are the points to approve, as given in chat at
@@ -198,6 +229,32 @@ build-brief と同じ形。状態と理由は英語版の表のとおり。
 ## 経緯
 
 新しい順。過去の項目は書き換えない。
+
+### 2026-11-17 — 下書き：1件の外出をコマンドで判定する（未決、11/18 に承認）
+
+11/18 の定例を承認から始められるよう、前日に下書きした。コードはまだ書いていない。
+
+- **問い：** 今、エンジンを呼んでいるのはテストだけ。中間の実演で、本物のデータで1件を判定して結果を見せるにはどうするか
+- **案：**
+  - **入力：** 外出1件を JSON のファイルにする（上の R2 の形）。新しいフォルダ `outings/` に1件1ファイル（自作のデータなので
+    リポジトリに入れてよい）。ファイルには、誰の外出か、値ごとの理由も書く。コードを読まずに値を確かめられる。
+    テスト用の外出セット（R5）の始まりにもなる。最初は手で確かめた2件、`outings/hc-001.json` と `outings/hc-002.json`
+  - **コマンド：** `uv run python scripts/check_outing.py outings/hc-001.json`（`--db` は省略でき、既定は `data/lwd.sqlite`）
+  - **出力：** build-brief の形の結果の JSON と、その下に数行の平文（状態、理由、行きの便、用事、帰りの便、前提、データの版）。
+    結果が `no_suitable_journey` や `unable_to_determine` でも終了コードは 0（結果であって、エラーではない）。
+    0 以外になるのは、コマンドが動けないときだけ（データベースがない、ファイルが読めない）
+  - **層：** 外出のファイルを読むのはデータの層（`src/lwd/data/outings.py`）。スクリプトはデータの層とエンジンをつなぐだけ。
+    エンジンは変えない
+- **テスト（先に書く）：**
+  1. 小さな見本の時刻表で、成り立つ外出は `works_by_timetable` と出て、終了コード 0
+  2. ないバス停の外出は `unable_to_determine` と出て、それでも終了コード 0
+  3. データベースがないときは、分かるメッセージを出して、終了コードは 0 以外
+  4. `outings/hc-001.json` を読むと、手で確かめたテストと同じ外出になる（ファイルとテストが食い違わないように）
+- **このステップでやらないこと：** データの取得日の表示（R7、11/20 へ）、画面、2件より多い外出
+- **11/18 に決めること：** フォルダの名前 `outings/`。平文の行を英語にするか日本語にするか。実演の前に、理由の文の
+  「No bus goes…」を「No direct bus goes…」に変えるか（11/13 の承認ポイントから）
+
+**決めたこと：** まだなし。**本文の変更：** まだなし。
 
 ### 2026-11-13 16:59 — 最初の版の承認ポイント（未決）
 
