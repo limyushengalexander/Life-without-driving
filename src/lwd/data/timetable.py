@@ -106,3 +106,11 @@ def load_day(conn: sqlite3.Connection, feed_id: str, day: date) -> DayTimetable:
         for trip_id, (route_id, stops) in sorted(by_trip.items())
     ]
     return result
+
+
+def stop_name_list(conn: sqlite3.Connection, feed_id: str) -> list[str]:
+    """Stop names for a pick list, so names are chosen rather than typed."""
+    return [r[0] for r in conn.execute(
+        "SELECT DISTINCT stop_name FROM stops WHERE feed_id = ? AND stop_name IS NOT NULL ORDER BY stop_name",
+        (feed_id,),
+    )]

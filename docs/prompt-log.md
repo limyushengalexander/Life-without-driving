@@ -576,3 +576,42 @@ Details go in an md file in `docs/`, linked from the entry (from 2026-11-13 17:1
 - **JA:** とりあえずプッシュして
 - **EN:** Push it for now.
 - **Done:** Committed and pushed who the outings are for and why their times were chosen.
+
+### 17:00 — Claude Code
+
+- **JA:** まだ１時間あるので、プロポーサルで中間までにやると約束したことをできない？
+- **EN:** We still have an hour. Can't we do what the proposal promised for the midpoint?
+- **Done:** Proposed a one-hour plan (a minimal local web page with a resident form and a planner table); map and
+  role checks left out. Waiting for approval.
+
+### 17:01 — Claude Code
+
+- **JA:** すすめて
+- **EN:** Go ahead.
+- **Done:** Wrote the tests for a minimal local web page (resident form and planner table) first.
+
+### 17:02 — Claude Code
+
+- **JA:** すすめて
+- **EN:** Go ahead.
+- **Done:** Wrote the minimal local web page (resident form, planner table) and the data-layer functions it uses.
+
+### 17:06 — Claude Code
+
+- **JA:** プランナーが見てるデータはなに？
+- **EN:** What data is the planner looking at?
+- **Done:** Explained that the planner page runs the outing files in outings/ against the imported An-bus timetable.
+
+### 17:11 — Claude Code
+
+- **JA:** 住民の検索履歴を（個人情報なしに）プランナーが見ることはできないの？なんでやらないことにしたんだっけ。
+- **EN:** Can't the planner see residents' search history (without personal data)? Why did we decide not to do it?
+- **Done:** Found it was never decided against: the proposal keeps it optional, for reasons of adoption, privacy
+  and "searches are not people". Explained what a class demo could do.
+
+### 17:13 — Claude Code
+
+- **JA:** ではそのまますすめて
+- **EN:** Then go ahead as it is.
+- **Done:** Recorded the web page and the search-records option in the [plan's decision log](plan.md#decision-log),
+  added a Run line to the README, and pushed the web page and its tests.

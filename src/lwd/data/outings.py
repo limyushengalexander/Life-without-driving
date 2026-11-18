@@ -18,3 +18,8 @@ def load_outing(path: Path | str) -> dict:
     if missing:
         raise ValueError(f"{path}: missing {', '.join(missing)}")
     return outing
+
+
+def list_outings(folder: Path | str) -> list[dict]:
+    """Every outing file in a folder, in file-name order."""
+    return [load_outing(p) for p in sorted(Path(folder).glob("*.json"))]

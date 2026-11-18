@@ -115,6 +115,24 @@ copy of the repository.
 
 Newest first. Old entries are not rewritten.
 
+### 2026-11-18 17:14 — Midpoint: plan A plus a minimal local web page (decided); search records for the planner (option, later)
+
+- **Question 1:** with an hour left in the meeting, can we show part of what the proposal promised for the midpoint
+  (16:43 entry)?
+- **Decided 1:** plan A, plus a minimal local web page: a resident form (stops from a list → result card) and a
+  planner table (every outing in `outings/` through the same engine). Python standard library only (`wsgiref`), run
+  with `uv run python scripts/serve.py`. 3 tests; 24 pass in all. Login, roles and the map are not built; every page
+  says so. The planner uses the test outings and the imported timetable only, computed each time the page opens
+  (the proposal precomputes them in a batch).
+- **Question 2:** can the planner see residents' searches, without personal data? Was this decided against?
+- **Found 2:** it was never decided against. The proposal keeps it optional: the planner must work without residents;
+  removing names is not enough to stay anonymous (coarse groups, small groups withheld, consent); searches are not
+  people, and this brief excludes measuring demand.
+- **Considered 2:** class version: a demo with fictional submissions (coarse area, time band, destination type),
+  counts labelled "searches". Public ODPT version: a privacy design before collecting anything real.
+- **Decided 2:** not now. An option for after the midpoint, to weigh with the scope question (16:50 entry).
+- **Body changes:** none.
+
 ### 2026-11-18 16:50 — The proposal's scope does not fit the hours left (open, to think about later)
 
 - **Question:** even with option A for the midpoint, can we finish everything in the 1.125 proposal by Dec 3?
@@ -284,6 +302,22 @@ Newest first. Old entries are not rewritten.
 ## 経緯
 
 新しい順。過去の項目は書き換えない。
+
+### 2026-11-18 17:14 — 中間は、プラン A と最小限の Web ページ（決定）。担当者が住民の検索の記録を見ること（選択肢、後で）
+
+- **問い1：** 定例の残り1時間で、提案が中間に約束したものの一部を見せられるか（16:43 の項目）
+- **決めたこと1：** プラン A に、最小限の Web ページを足す。住民のフォーム（バス停を一覧から選ぶ → 結果カード）と、担当者の表（`outings/`
+  の外出をすべて同じエンジンに流す）。Python の標準機能（`wsgiref`）だけで、`uv run python scripts/serve.py` で動かす。テスト3件、全体で
+  24件通過。ログイン・役割・地図は作っていない。どのページにもそう書いてある。担当者はテスト用の外出と取り込んだ時刻表だけを使い、ページを
+  開くたびに計算する（提案では前もってまとめて計算する）
+- **問い2：** 担当者は、個人情報なしに住民の検索を見られないか。やらないと決めたのか
+- **分かったこと2：** やらないと決めたことはない。提案では任意の機能。理由は、担当者の画面は住民なしで使える必要があること、名前を消す
+  だけでは匿名にならないこと（粗いまとまり、少人数のまとまりは出さない、同意）、検索の数は人の数ではなく、この方針は需要の測定をしない
+  こと
+- **考えたこと2：** 授業版は架空の申し込みで見せる（粗い地域、時間帯、行き先の種類）。数は「検索」と書く。公開する ODPT 版は、本物を
+  集める前に個人情報の設計をする
+- **決めたこと2：** 今はやらない。中間の後の選択肢として、範囲の問い（16:50 の項目）と一緒に考える
+- **本文の変更：** なし
 
 ### 2026-11-18 16:50 — 提案の範囲が、残りの時間に収まらない（未決、後で考える）
 

@@ -1,0 +1,86 @@
+"""Tests for the minimal local web page (plan.md decision log, 2026-11-18): a resident form and a planner table.
+
+The page is a WSGI app (Python standard library), so the tests call it directly without starting a server.
+These tests use the real An-bus data and the outing files in outings/.
+"""
+
+import io
+import re
+from pathlib import Path
+from urllib.parse import urlencode
+from wsgiref.util import setup_testing_defaults
+
+import pytest
+
+from lwd.web.app import make_app
+
+ROOT = Path(__file__).resolve().parent.parent
+REAL_DB = ROOT / "data" / "lwd.sqlite"
+pytestmark = pytest.mark.skipif(not REAL_DB.exists(), reason="run scripts/fetch_gtfs.py first")
+
+
+def call(app, method, path, form=None):
+    body = urlencode(form or {}).encode()
+    environ = {}
+    setup_testing_defaults(environ)
+    environ.update(
+        REQUEST_METHOD=method,
+        PATH_INFO=path,
+        CONTENT_TYPE="application/x-www-form-urlencoded",
+        CONTENT_LENGTH=str(len(body)),
+    )
+    environ["wsgi.input"] = io.BytesIO(body)
+    status = {}
+
+    def start_response(s, headers):
+        status["code"] = s
+
+    out = b"".join(app(environ, start_response)).decode("utf-8")
+    return status["code"], out
+
+
+@pytest.fixture
+def app():
+    return make_app(REAL_DB, ROOT / "outings")
+
+
+HC_001_FORM = {
+    "origin": "みのりが丘３番街",
+    "destination": "ベイシアモール入口",
+    "date": "2026-11-17",
+    "activity_min": "60",
+    "earliest_departure": "09:00",
+    "return_deadline": "13:00",
+}
+
+
+# 1
+def test_resident_form_gives_the_same_result_as_the_command(app):
+    code, page = call(app, "POST", "/resident", HC_001_FORM)
+    assert code.startswith("200")
+    assert "works_by_timetable" in page
+    for t in ("09:18", "09:47", "12:07", "12:28"):
+        assert t in page
+
+
+# 2
+def test_unknown_stop_shows_unable_to_determine_not_an_error(app):
+    code, page = call(app, "POST", "/resident", {**HC_001_FORM, "origin": "Nowhere"})
+    assert code.startswith("200")
+    assert "unable_to_determine" in page
+
+
+# 3
+def test_planner_table_lists_every_outing_with_its_result(app):
+    code, page = call(app, "GET", "/planner")
+    assert code.startswith("200")
+    rows = re.findall(r"<tr>.*?</tr>", page, flags=re.S)
+
+    def row_for(outing_id):
+        found = [r for r in rows if f">{outing_id}<" in r]
+        assert len(found) == 1, outing_id
+        return found[0]
+
+    assert "works_by_timetable" in row_for("hc-001")
+    assert "no_suitable_journey" in row_for("hc-002")
+    assert "return_after_last_departure" in row_for("hc-002")
