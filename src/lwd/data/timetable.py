@@ -114,3 +114,17 @@ def stop_name_list(conn: sqlite3.Connection, feed_id: str) -> list[str]:
         "SELECT DISTINCT stop_name FROM stops WHERE feed_id = ? AND stop_name IS NOT NULL ORDER BY stop_name",
         (feed_id,),
     )]
+
+
+def stop_readings(conn: sqlite3.Connection, feed_id: str) -> dict[str, str]:
+    """Stop name -> its official kana reading (GTFS-JP translations, language ja-Hrkt). Empty if the feed has none."""
+    if not conn.execute("SELECT name FROM sqlite_master WHERE name = 'translations'").fetchone():
+        return {}
+    rows = conn.execute(
+        """SELECT DISTINCT s.stop_name, t.translation
+           FROM translations t JOIN stops s ON s.feed_id = t.feed_id AND s.stop_id = t.record_id
+           WHERE t.feed_id = ? AND t.table_name = 'stops' AND t.field_name = 'stop_name'
+             AND t.language = 'ja-Hrkt' AND t.translation IS NOT NULL""",
+        (feed_id,),
+    )
+    return {name: reading for name, reading in rows if name}

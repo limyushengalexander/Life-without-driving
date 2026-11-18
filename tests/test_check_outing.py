@@ -119,3 +119,17 @@ def test_command_on_real_data_matches_hand_checked_outing_2():
     assert p.returncode == 0, p.stderr
     r = result_of(p.stdout)
     assert (r["status"], r["reason_code"]) == ("no_suitable_journey", "return_after_last_departure")
+
+
+@needs_real_data
+def test_plain_lines_show_romanized_stop_names_with_the_switch():
+    p = run_command(ROOT / "outings" / "hc-001.json", "--db", REAL_DB, "--romaji")
+    plain = p.stdout.split("\n\n", 1)[1]
+    assert "Minorigaoka 3 bangai (みのりが丘３番街)" in plain
+
+
+@needs_real_data
+def test_plain_lines_are_japanese_only_by_default():
+    p = run_command(ROOT / "outings" / "hc-001.json", "--db", REAL_DB)
+    assert "みのりが丘３番街" in p.stdout
+    assert "Minorigaoka" not in p.stdout

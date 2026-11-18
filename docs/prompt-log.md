@@ -615,3 +615,39 @@ Details go in an md file in `docs/`, linked from the entry (from 2026-11-13 17:1
 - **EN:** Then go ahead as it is.
 - **Done:** Recorded the web page and the search-records option in the [plan's decision log](plan.md#decision-log),
   added a Run line to the README, and pushed the web page and its tests.
+
+### 17:17 — Claude Code
+
+- **JA:** バス停の名前を英語にできる？明日のデモのために
+- **EN:** Can we show the stop names in English, for tomorrow's demo?
+- **Done:** Checked the feed: no English stop names, only official kana readings. Gave options.
+
+### 17:19 — Claude Code
+
+- **JA:** Aで
+- **EN:** Option A (romanize the official kana readings in code).
+- **Done:** Checked the readings and found they have no word breaks, so long names become one word. Asked again.
+
+### 17:21 — Claude Code
+
+- **JA:** Aのままで
+- **EN:** Keep option A as it is.
+- **Done:** Wrote tests first, then imported the feed's translations and showed stop names as romanized readings.
+
+### 17:24 — Claude Code
+
+- **JA:** これは、ODPTで出すときはいらないよね？今回のデモ用にしたほうがいいよね？
+- **EN:** We won't need this for the ODPT submission, right? Shouldn't it be just for this demo?
+- **Done:** Agreed it is for the English-speaking class audience, and proposed an on/off switch instead of removing it.
+
+### 17:25 — Claude Code
+
+- **JA:** 切り替えにして
+- **EN:** Make it a switch.
+- **Done:** Made romanized stop names an option (`--romaji`), off by default, with tests for both.
+
+### 17:26 — Claude Code
+
+- **JA:** プッシュして
+- **EN:** Push it.
+- **Done:** Committed and pushed the romaji switch, the translations import and their tests.

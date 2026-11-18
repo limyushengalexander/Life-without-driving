@@ -115,6 +115,21 @@ copy of the repository.
 
 Newest first. Old entries are not rewritten.
 
+### 2026-11-18 17:26 — Romanized stop names as a switch for the class demo (decided)
+
+- **Question:** the class audience reads English, but the An-bus feed has no English stop names. Can we show them in
+  English?
+- **Found:** the feed's `translations.txt` has English only for the operator and three destination signs, but an
+  official kana reading (ja-Hrkt) for every stop pole. The readings have no word breaks.
+- **Considered:** A, romanize the official readings in code (from the data, but a reading, not a translation, and
+  long names become one word: "Beishiamōruiriguchi"); B, our own English names for the demo stops; C, Japanese on
+  screen and English in the narration.
+- **Decided:** A, as a switch. `--romaji` on `scripts/check_outing.py` and `scripts/serve.py` shows
+  "Minorigaoka 3 bangai (みのりが丘３番街)"; off by default, which is what the ODPT version uses (Japanese only). The
+  midpoint and final videos use it on. The importer now also loads `translations.txt`; the existing zip was
+  re-imported, so the retrieval date is unchanged. Display only: the result JSON and the engine are unchanged.
+- **Body changes:** none (README Run lines).
+
 ### 2026-11-18 17:14 — Midpoint: plan A plus a minimal local web page (decided); search records for the planner (option, later)
 
 - **Question 1:** with an hour left in the meeting, can we show part of what the proposal promised for the midpoint
@@ -302,6 +317,19 @@ Newest first. Old entries are not rewritten.
 ## 経緯
 
 新しい順。過去の項目は書き換えない。
+
+### 2026-11-18 17:26 — 授業のデモ用に、ローマ字のバス停名を切り替えで出す（決定）
+
+- **問い：** 授業の聞き手は英語を読むが、あんバスのデータに英語のバス停名はない。英語で出せるか
+- **分かったこと：** データの `translations.txt` の英語は、事業者名と行き先の表示3つだけ。ただし乗り場すべてに公式のひらがなの読み
+  （ja-Hrkt）がある。読みに単語の区切りはない
+- **考えたこと：** A、公式の読みをコードでローマ字にする（データから作るが、翻訳ではなく読み。長い名前は1語になる：
+  "Beishiamōruiriguchi"）。B、Demo のバス停だけ自分たちで英語名を付ける。C、画面は日本語でナレーションで英語
+- **決めたこと：** A を切り替えにする。`scripts/check_outing.py` と `scripts/serve.py` に `--romaji` を付けると
+  「Minorigaoka 3 bangai (みのりが丘３番街)」と出す。何も付けなければ出さない。ODPT 版はこちら（日本語だけ）。中間と最終の動画では
+  付ける。取り込みで `translations.txt` も読むようにし、すでにある zip から取り込み直したので取得日は変わらない。表示だけの変更で、
+  結果の JSON とエンジンは変えていない
+- **本文の変更：** なし（README の Run）
 
 ### 2026-11-18 17:14 — 中間は、プラン A と最小限の Web ページ（決定）。担当者が住民の検索の記録を見ること（選択肢、後で）
 

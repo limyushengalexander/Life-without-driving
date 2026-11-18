@@ -44,6 +44,11 @@ def app():
     return make_app(REAL_DB, ROOT / "outings")
 
 
+@pytest.fixture
+def app_romaji():
+    return make_app(REAL_DB, ROOT / "outings", romaji=True)
+
+
 HC_001_FORM = {
     "origin": "みのりが丘３番街",
     "destination": "ベイシアモール入口",
@@ -84,3 +89,19 @@ def test_planner_table_lists_every_outing_with_its_result(app):
     assert "works_by_timetable" in row_for("hc-001")
     assert "no_suitable_journey" in row_for("hc-002")
     assert "return_after_last_departure" in row_for("hc-002")
+
+
+# 4 With the switch on (class demo), stop names get their romanized official reading.
+def test_stop_names_are_shown_with_their_romanized_reading(app_romaji):
+    code, page = call(app_romaji, "POST", "/resident", HC_001_FORM)
+    assert "Minorigaoka 3 bangai (みのりが丘３番街)" in page
+    assert "Beishiamōruiriguchi (ベイシアモール入口)" in page
+
+
+# 5 With the switch off (the default, and the ODPT version), stop names are Japanese only.
+def test_stop_names_are_japanese_only_by_default(app):
+    for method, path, form in (("POST", "/resident", HC_001_FORM), ("GET", "/planner", None)):
+        code, page = call(app, method, path, form)
+        assert "みのりが丘３番街" in page
+        assert "Minorigaoka" not in page
+        assert "romanized" not in page

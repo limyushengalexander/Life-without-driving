@@ -1,7 +1,8 @@
 """Minimal local web page: a resident form and a planner table (first version, Nov 18).
 
 A WSGI app using the Python standard library only. It takes form input and shows results. It reads outings and the
-database through the data layer and calls the same engine as the command. No login or roles, and no map, yet.
+database through the data layer and calls the same engine as the command. No login or roles, and no map, yet. With romaji=True (class demo), stop names also get their romanized official
+reading; off by default, as in the ODPT version.
 """
 
 from __future__ import annotations
@@ -12,8 +13,9 @@ from pathlib import Path
 from urllib.parse import parse_qs
 
 from lwd.data.outings import list_outings
-from lwd.data.timetable import feed_ids, load_day, open_database, stop_name_list
+from lwd.data.timetable import feed_ids, load_day, open_database, stop_name_list, stop_readings
 from lwd.engine.journey import check_outing
+from lwd.text.romaji import label, relabel
 
 STYLE = """
 body { font-family: system-ui, sans-serif; max-width: 860px; margin: 24px auto; padding: 0 16px; color: #222; }
@@ -32,23 +34,26 @@ NOTE = (
     "Prototype, first version. Results say whether an outing works by the published timetable; they are not a "
     "guarantee. Direct buses only, no walking. Login, roles and the map are not built yet."
 )
+ROMAJI_NOTE = (
+    " English stop names are romanized from the official kana readings in the data (a reading, not a translation)."
+)
 
 
 def esc(value) -> str:
     return html.escape("" if value is None else str(value))
 
 
-def page(title: str, body: str) -> bytes:
+def page(title: str, body: str, note: str = NOTE) -> bytes:
     return (
         f"<!doctype html><html lang='en'><head><meta charset='utf-8'>"
         f"<meta name='viewport' content='width=device-width, initial-scale=1'>"
         f"<title>{esc(title)}</title><style>{STYLE}</style></head><body>"
         f"<nav><a href='/resident'>Resident: check an outing</a><a href='/planner'>Planner: test outings</a></nav>"
-        f"<h1>{esc(title)}</h1><p class='note'>{esc(NOTE)}</p>{body}</body></html>"
+        f"<h1>{esc(title)}</h1><p class='note'>{esc(note)}</p>{body}</body></html>"
     ).encode("utf-8")
 
 
-def result_card(r: dict) -> str:
+def result_card(r: dict, readings: dict[str, str]) -> str:
     def leg(x):
         return f"{esc(x['depart'])} → {esc(x['arrive'])}" if x else "none"
 
@@ -56,7 +61,7 @@ def result_card(r: dict) -> str:
     a = r["assumptions"]
     rows = [
         ("Status", f"<strong>{esc(r['status'])}</strong> ({esc(r['reason_code'])})"),
-        ("Reason", esc(r["reason"])),
+        ("Reason", esc(relabel(r["reason"], readings))),
         ("Outward", leg(r["outward"])),
         ("Activity", activity),
         ("Return", leg(r["return"])),
@@ -67,13 +72,19 @@ def result_card(r: dict) -> str:
     return f"<div class='card {esc(r['status'])}'><table>{body}</table></div>"
 
 
-def make_app(db_path: Path | str, outings_dir: Path | str):
+def make_app(db_path: Path | str, outings_dir: Path | str, romaji: bool = False):
+    note = NOTE + (ROMAJI_NOTE if romaji else "")
+
+    def readings_for(conn, feed_id):
+        return stop_readings(conn, feed_id) if romaji else {}
+
     def run(conn, feed_id, outing):
         day = load_day(conn, feed_id, date.fromisoformat(outing["date"]))
         return check_outing(outing, day)
 
     def resident(conn, feed_id, form):
         names = stop_name_list(conn, feed_id)
+        readings = readings_for(conn, feed_id)
         f = {k: v[0] for k, v in form.items()}
         values = {
             "origin": f.get("origin", ""),
@@ -86,7 +97,8 @@ def make_app(db_path: Path | str, outings_dir: Path | str):
 
         def select(name):
             opts = "".join(
-                f"<option{' selected' if n == values[name] else ''}>{esc(n)}</option>" for n in names
+                f"<option value='{esc(n)}'{' selected' if n == values[name] else ''}>{esc(label(n, readings))}</option>"
+                for n in names
             )
             return f"<select name='{name}' required><option value=''>—</option>{opts}</select>"
 
@@ -118,19 +130,20 @@ def make_app(db_path: Path | str, outings_dir: Path | str):
             }
         except ValueError:
             return form_html + "<p class='note'>Please check the date and the minutes.</p>"
-        return form_html + result_card(run(conn, feed_id, outing))
+        return form_html + result_card(run(conn, feed_id, outing), readings)
 
     def planner(conn, feed_id):
+        readings = readings_for(conn, feed_id)
         rows = []
         for o in list_outings(outings_dir):
             r = run(conn, feed_id, o)
             d = o["destinations"][0]
             rows.append(
                 f"<tr><td>{esc(o['outing_id'])}</td><td>{esc(o['date'])}</td>"
-                f"<td>{esc(o['origin'])} → {esc(d['stop'])}, {esc(d['activity_min'])} min, "
+                f"<td>{esc(label(o['origin'], readings))} → {esc(label(d['stop'], readings))}, {esc(d['activity_min'])} min, "
                 f"{esc(o['earliest_departure'])}–{esc(o['return_deadline'])}</td>"
                 f"<td class='{esc(r['status'])}'>{esc(r['status'])}<br>{esc(r['reason_code'])}</td>"
-                f"<td>{esc(r['reason'])}</td></tr>"
+                f"<td>{esc(relabel(r['reason'], readings))}</td></tr>"
             )
         return (
             f"<p>{len(rows)} test outings from <code>outings/</code>, run through the same engine.</p>"
@@ -151,7 +164,7 @@ def make_app(db_path: Path | str, outings_dir: Path | str):
             return [body]
 
         if path == "/":
-            return send("200 OK", page("Life Without Driving", "<p>Choose a workspace above.</p>"))
+            return send("200 OK", page("Life Without Driving", "<p>Choose a workspace above.</p>", note))
         if path not in ("/resident", "/planner"):
             return send("404 Not Found", page("Not found", ""))
         try:
@@ -164,7 +177,7 @@ def make_app(db_path: Path | str, outings_dir: Path | str):
                 return send("500 Internal Server Error",
                             page("No data", f"<p>Expected one feed in the database, found {len(feeds)}.</p>"))
             if path == "/resident":
-                return send("200 OK", page("Resident: check an outing", resident(conn, feeds[0], form)))
-            return send("200 OK", page("Planner: test outings", planner(conn, feeds[0])))
+                return send("200 OK", page("Resident: check an outing", resident(conn, feeds[0], form), note))
+            return send("200 OK", page("Planner: test outings", planner(conn, feeds[0]), note))
 
     return app

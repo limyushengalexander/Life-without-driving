@@ -20,7 +20,9 @@ from datetime import date
 from pathlib import Path
 from typing import Optional
 
-GTFS_TABLES = ["agency", "routes", "stops", "trips", "stop_times", "calendar", "calendar_dates", "feed_info"]
+GTFS_TABLES = [
+    "agency", "routes", "stops", "trips", "stop_times", "calendar", "calendar_dates", "feed_info", "translations",
+]
 
 WEEKDAYS = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]
 

@@ -94,3 +94,11 @@ def test_holiday_is_not_a_service_day(db):
     assert active_service_ids(conn, feed_id, date(2026, 11, 23)) == set()  # holiday (Monday)
     assert active_service_ids(conn, feed_id, date(2026, 11, 22)) == set()  # Sunday
     assert active_service_ids(conn, feed_id, date(2026, 12, 1)) == set()  # after the valid dates
+
+
+# 5. The feed's kana readings of stop names are kept, so names can be romanized for display.
+def test_stop_readings_come_from_the_feed(db):
+    from lwd.data.timetable import stop_readings
+
+    conn, feed_id = db
+    assert stop_readings(conn, feed_id) == {"Station": "えき", "Hospital": "びょういん"}

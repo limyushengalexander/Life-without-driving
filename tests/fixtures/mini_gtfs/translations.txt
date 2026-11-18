@@ -1,0 +1,3 @@
+table_name,field_name,language,translation,record_id,record_sub_id,field_value
+stops,stop_name,ja-Hrkt,えき,S1,,
+stops,stop_name,ja-Hrkt,びょういん,S2,,

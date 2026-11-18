@@ -22,6 +22,7 @@ uv run pytest                          # tests
 uv run python scripts/fetch_gtfs.py    # download the An-bus timetable and import it into data/lwd.sqlite
 uv run python scripts/check_outing.py outings/hc-001.json   # check one outing by the published timetable
 uv run python scripts/serve.py                            # local web page: http://localhost:8000/resident and /planner
+# add --romaji to either command to show romanized stop readings (for the English-speaking class demo)
 ```
 
 ## Documents
