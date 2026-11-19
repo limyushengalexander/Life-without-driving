@@ -1375,3 +1375,248 @@ and commit IDs are retained. Interface-generated context and tool messages are n
 - **EN:** &#x20;push my changes to github and upload the video inside
 - **JA:** 私の変更をGitHubにpushし、動画もリポジトリ内にアップロードしてください。
 - **Done:** Prepared the midpoint implementation, tests, documentation, recorded video and risks slide for the authorized push to main; see the [publication decision](plan.md#decision-log).
+
+## 2026-11-19
+
+### 13:25 — Claude Code
+
+- **JA:** pullして、状況を教えて。何がどう変わった？なにか問題ある？
+- **EN:** Pull and tell me where things stand. What changed, and how? Are there any problems?
+- **Done:** Pulled Alex's midpoint commit (b336bb2), ran the tests and reviewed the changes against the project rules.
+
+### 13:30 — Claude Code
+
+- **JA:** 結局ログイン画面作るの？これはODPT用？
+- **EN:** So are we building a login screen after all? Is this for ODPT?
+- **Done:** Explained that Alex already built login for the class version, and that plan.md keeps the ODPT version
+  public without login; the class decision is still Alex's alone.
+
+### 13:33 — Claude Code
+
+- **JA:** 同意する
+- **EN:** I agree.
+- **Done:** Recorded that login stays in the class version as a joint decision in the
+  [build-brief decision log](build-brief.md#decision-log); the ODPT version stays without login.
+
+### 13:33 — Claude Code
+
+- **JA:** ビデオの内容を教えて
+- **EN:** Tell me what is in the video.
+- **Done:** Summarised the video from Alex's recording plan in `docs/midpoint-video.md` (the MP4 itself could not be
+  played here).
+
+### 13:38 — Claude Code
+
+- **JA:** 授業の最終までにプロポーサルを全部満たすとして、ODPT提出に向けたいまのプランをどう修正するか考えて。
+- **EN:** Assuming we meet the whole proposal by the class final, think about how to revise the current plan for the
+  ODPT submission.
+- **Done:** Proposed changes to the "After the class final" part of plan.md in chat, for the team to decide; no plan
+  changes made.
+
+### 13:53 — Claude Code
+
+- **JA:** プランニングをデータで示すだけでなく、ヒヤリングツール、コミュニケーションツールとするという戦略もある？強い？
+- **EN:** Besides showing planning with data, is there also a strategy of making it a hearing (interview) tool or a
+  communication tool? Is it strong?
+- **Done:** Assessed the idea against the four ODPT judging criteria and earlier P2 decisions, in chat; nothing
+  changed.
+
+### 14:07 — Claude Code
+
+- **JA:** 私は12/19-12/25まで旅行に行くので、そこは作業できない。それ以外はできる。昇格試験の面接は12/2。次回のミーティングのアジェンダは？
+- **EN:** I'm travelling Dec 19–25, so I can't work then. I can work the rest of the time. My promotion exam
+  interview is on Dec 2. What is the agenda for the next meeting?
+- **Done:** Drafted the Nov 20 agenda in chat, taking Taka's availability into account; plan.md not changed yet.
+
+### 14:08 — Claude Code
+
+- **JA:** 1/8-10は留学生会議でワシントンに行くのでこれも作業は難しい。
+- **EN:** Jan 8–10 I'll be in Washington for an international students' conference, so working then will be hard too.
+- **Done:** Showed what this means for the ODPT finish (submit by Jan 7) in chat; plan.md not changed yet.
+
+### 14:10 — Claude Code
+
+- **JA:** 今の確かめることはなに？
+- **EN:** What is on the "still to confirm" list now?
+- **Done:** Listed the items under "Still to confirm" in plan.md with their status, in chat.
+
+### 14:14 — Claude Code
+
+- **JA:** １もう提出済みなので消して ２これも提出済みだからいらない ３これも提出済みだからいらない ４冬休み以降の作業予定はそのうち議題に入れたい。１２・２５とか具体的な日付はそのあと。何時間作業しないといけなくてどう分担するか、どう意思決定するかを決めないといけない。 同上 きれいなコピーでいいのでは？ 同４ 同４ Thomasは今学期は忙しい 議題に入れる あなたが確かめて 最後にやる、誰が確かめるかはどっちでもいい
+- **EN:** 1: already submitted, so delete it. 2: also submitted, not needed. 3: also submitted, not needed. 4: I want
+  the work schedule from the winter break on to become a meeting topic at some point; concrete dates such as Dec 25
+  come after that. We need to decide how many hours the work takes, how to divide it, and how we make decisions.
+  Same as above. Isn't a clean copy fine? Same as 4. Same as 4. Thomas is busy this term. Put it on the agenda. You
+  check it. Do it at the end; it doesn't matter who checks.
+- **Done:** Updated "Still to confirm" in [plan.md](plan.md#decision-log) and checked the timetable version labels
+  ([reference-check decision log](units/midpoint-reference-checks.md#decision-log)).
+
+### 14:17 — Claude Code
+
+- **JA:** build brief.mdと現在no ［送信を中断］ ho
+- **EN:** build brief.md and the current … [interrupted] ho (incomplete)
+- **Done:** Asked Taka what the message meant; nothing changed.
+
+### 14:19 — Claude Code
+
+- **JA:** build brief.mdと現在の方針は一致してるの？更新しないといけないのでは？授業でできること、ODPTでやることが判然としない。あとdesign decisionの整理方、記録方がSDMでならった方法よりも全然洗練されていないと思う。
+- **EN:** Does build-brief.md match the current direction? Doesn't it need updating? It's unclear what the class
+  version does and what ODPT does. Also, the way design decisions are organised and recorded is far less refined
+  than the methods we learned in SDM.
+- **Done:** Listed where build-brief.md is out of date and proposed a decision register, a class/ODPT
+  morphological matrix and traceability, for the team to decide; nothing changed.
+
+### 14:23 — Claude Code
+
+- **JA:** ステークホルダーのニーズと機能を結びつけるようなツールなかったっけ？
+- **EN:** Wasn't there a tool that links stakeholder needs to functions?
+- **Done:** Named the House of Quality (QFD) and related methods (axiomatic design, domain mapping matrix), with a
+  sketch for this project, in chat; nothing changed.
+
+### 14:44 — Claude Code
+
+- **JA:** このプロジェクトのドキュメント全体の構成を教えて。
+- **EN:** Show me how this project's documents are organised as a whole.
+- **Done:** Mapped every document, its role and size, and where roles overlap, in chat; nothing changed.
+
+### 14:47 — Claude Code
+
+- **JA:** 問題点は納得。ただ、組み換え案はドキュメントが多すぎない？またバラけていくのでは？
+- **EN:** I accept the problems. But doesn't the reorganisation have too many documents? Won't it scatter again?
+- **Done:** Proposed a smaller version (no new files; one place per question, and one decision index) in chat;
+  nothing changed.
+
+### 14:49 — Claude Code
+
+- **JA:** （前の案から「ステークホルダー → ニーズ → House of Quality（授業の重み／ODPT の重み）」と「要件と、授業／ODPT の形態マトリクス（＋トレーサビリティ R → 単位 → テスト）」を貼って）このあたりはきるの？
+- **EN:** (Pasting "stakeholders → needs → House of Quality (class weights / ODPT weights)" and "requirements and the
+  class / ODPT morphological matrix (+ traceability R → unit → test)" from the earlier proposal) Are these being
+  cut?
+- **Done:** Explained that all three stay, as tables inside build-brief.md rather than separate files; nothing
+  changed.
+
+### 14:50 — Claude Code
+
+- **JA:** 要件のRとニーズはつながってるの？
+- **EN:** Are the requirements (R) connected to the needs?
+- **Done:** Confirmed that build-brief.md has no needs and no link from R1–R9 to them; sketched the links and gaps
+  in chat; nothing changed.
+
+### 14:53 — Claude Code
+
+- **JA:** P2.mdにはリンクしないで、このドキュメントで完結させて。見つけられていないニーズや、ニーズとつながっていない要件があるのであれば足せばいい。それを話し合うべきでは？
+- **EN:** Don't link to P2.md; make this document self-contained. If there are needs we haven't found, or
+  requirements not linked to any need, we can add them. Isn't that what we should discuss?
+- **Done:** Agreed; proposed making needs and requirements the first design item on the Nov 20 agenda, with a
+  draft prepared beforehand; nothing changed.
+
+### 14:54 — Claude Code
+
+- **JA:** 結局ドキュメントの体系はどうすべきなの？
+- **EN:** So in the end, how should the documents be organised?
+- **Done:** Gave one recommended document structure (files, build-brief sections, rules, migration steps) in chat,
+  for the Nov 20 discussion; nothing changed.
+
+### 14:56 — Claude Code
+
+- **JA:** （前の案から「結果の形とデータ」「単位」を貼って）これなに
+- **EN:** (Pasting "Result shape and data" and "Units" from the previous proposal) What are these?
+- **Done:** Explained what the two build-brief sections hold, with examples from the current file; nothing changed.
+
+### 14:59 — Claude Code
+
+- **JA:** Rと単位はどう違うの
+- **EN:** How are the R's different from the units?
+- **Done:** Explained that R's say what the system must do (problem side) and units are the pieces we build
+  (solution side), with the many-to-many mapping; nothing changed.
+
+### 15:01 — Claude Code
+
+- **JA:** 下書きを作って。planto ［送信を中断］ planとreadmeの違いは
+- **EN:** Make the draft. plan and… [interrupted] What's the difference between plan and README?
+- **Done:** Explained the difference between plan.md and README.md, and asked which draft to make; nothing changed.
+
+### 15:03 — Claude Code
+
+- **JA:** 下書きを作ってまずは私に見せて 問題意識と変更案をまとめて提案することを冒頭に書いて ［送信を中断］ 他にすべきことclaude.mdno
+- **EN:** Make the draft and show it to me first. At the top, write a proposal that sums up the problems and the
+  changes. [interrupted] Other things to do, CLAUDE.md… (incomplete)
+- **Done:** Drafted a restructured build-brief.md outside the repository (scratchpad), with the proposal at the top,
+  including the other changes needed (CLAUDE.md, plan, README); the repository is unchanged.
+
+### 15:08 — Claude Code
+
+- **JA:** 日本語で
+- **EN:** In Japanese, please.
+- **Done:** Gave the report on the build-brief draft again in Japanese.
+
+### 15:08 — Claude Code
+
+- **JA:** VSCodeでひらいて
+- **EN:** Open it in VS Code.
+- **Done:** Opened the build-brief draft in VS Code.
+
+### 15:16 — Claude Code
+
+- **JA:** 形態マトリクスって要件じゃない設計の選択のために作るものだったっけ？違う気がするんだけど。
+- **EN:** Isn't a morphological matrix something made for design choices that are not requirements? I don't think
+  that's right.
+- **Done:** Agreed it was wrong: rebuilt the draft's matrix as functions (from the requirements) × ways of carrying
+  them out, with the class and ODPT concepts marked; the repository is unchanged.
+
+### 15:18 — Claude Code
+
+- **JA:** VSCodeで開いて。日本語のセクションも省略せずに表も全部いれて
+- **EN:** Open it in VS Code. Don't abridge the Japanese section either; put all the tables in.
+- **Done:** Wrote out the House of Quality, result example, units table and decision register in Japanese in the
+  draft, and opened it in VS Code.
+
+### 15:20 — Claude Code
+
+- **JA:** ODPTの要件（無償公開）はニーズにも入れておくべきでは？ニーズ欄に応募要件が入るべきではない
+- **EN:** Shouldn't the ODPT requirement (free public release) also be among the needs? The entry condition
+  shouldn't sit in the needs column.
+- **Done:** Added the ODPT entry conditions to the draft as need N17 (organiser, a must), linked R1, R11 and R12 to
+  it instead of writing the condition in the needs column, and recomputed the House of Quality.
+
+### 15:21 — Claude Code
+
+- **JA:** チャットの返信も日本語と英語でお願い。ところで、FとRの関係性は？
+- **EN:** Please reply in chat in both Japanese and English too. By the way, how do the F's relate to the R's?
+- **Done:** Explained how the draft's functions (F) relate to the requirements (R) and proposed using the functional
+  requirements themselves as the matrix rows; nothing changed.
+
+### 15:23 — Claude Code
+
+- **JA:** そうして
+- **EN:** Do that.
+- **Done:** Rewrote §2 of the build-brief draft in both languages: each R typed as function or quality/constraint,
+  R3 split into R3a–R3c, R13 withdrawn into R3b, the matrix rows are now the function R's, and the House of Quality
+  was recomputed; the repository is unchanged.
+
+### 15:31 — Claude Code
+
+- **JA:** やらないことの節って、SDMの方法でも書くことなの？この節の情報は前の節とかにかけない？決定事項はどうやって管理するんだっけ？ 複数の用事って諦めたっけ？ODPTでは入れるんじゃなかった？影響を受ける住民の数はなんで図らないことにしたんだっけ？
+- **EN:** Is a "not doing" section something SDM methods include? Can't its information go in the earlier sections?
+  How do we manage decisions again? Did we give up on several errands? Weren't we adding them in ODPT? Why did we
+  decide not to measure the number of residents affected?
+- **Done:** Answered from the docs and git history (both exclusions date from the Nov 13 skeleton with no reason
+  recorded), proposed folding §3 into the needs, requirements, matrix and register; nothing changed.
+
+### 15:34 — Claude Code
+
+- **JA:** そうして
+- **EN:** Do that.
+- **Done:** Removed the "not doing" section from the draft, moved each item to a struck option, constraint, weight or
+  register row (new D-26 several destinations, D-27 residents affected, D-28 visitors, D-29 best timetable, D-30
+  bookings), renumbered the sections, and opened the draft; the repository is unchanged.
+
+### 15:40 — Claude Code
+
+- **JA:** まずこのドキュメントをプッシュして。（変更案）とか名前つけて、既存のものと区別して。 このドキュメントを踏まえて、金曜日のアジェンダは？まずこのドキュメント変更に同意してデプロイすること。その後、現状の進捗を踏まえて、ドキュメントの中身で（ニーズ、R、単位）で議論し、構築を進めたい。どこまで進めるか提案して。（授業の締め切りに間に合うように）
+- **EN:** First push this document. Name it something like "(proposed revision)" to tell it apart from the existing
+  one. Based on this document, what is Friday's agenda? First, agree to this document change and deploy it. Then,
+  from where we are now, discuss the document's contents (needs, R, units) and move the build forward. Propose how
+  far to go (so we make the class deadline).
+- **Done:** Pushed the proposal as `docs/build-brief-proposal.md`, kept apart from build-brief.md, and drafted the
+  Nov 20 agenda and a Dec 3 scope proposal in chat.
