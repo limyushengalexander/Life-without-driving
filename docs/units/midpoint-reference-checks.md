@@ -65,6 +65,19 @@ an engine result. Passing these tests does not change the three pending human co
 
 ## Decision log
 
+### 2026-11-19 14:16 — Timetable version labels checked (Claude Code, asked by Taka)
+
+- **Question:** the feed is called the March 2, 2026 revision, but the city's KS PDF says June 1, 2026. Which is
+  right?
+- **Checked:** the imported feed's `feed_info` says `feed_version` "2026/03/02改正-見える化ver2.6e", valid
+  2026-05-15 to 2027-03-31 (feed sha256 9977c46c…). The PDF
+  (https://www.city.annaka.lg.jp/uploaded/attachment/21618.pdf, downloaded Nov 19) is one page and says
+  "2026年6月1日現在" ("as of June 1, 2026"); its file was last modified June 2, 2026.
+- **Result:** the two dates are different kinds of label, not a contradiction: March 2 is when the revision took
+  effect (in the feed), June 1 is the date the PDF says it is current as of. Whether anything changed between them is
+  not known. The rows checked so far (hc-001, hc-002, and the hc-003 rows read by Codex) agree with the feed.
+- **Body changes:** none. When citing, say "feed: 2026-03-02 revision; city PDF: as of 2026-06-01".
+
 ### 2026-11-19 — Expand the midpoint references to five
 
 - **Question:** demonstrate five documented outings while keeping review claims accurate.
@@ -133,6 +146,16 @@ an engine result. Passing these tests does not change the three pending human co
 3件の人による確認が未了であることは変わりません。
 
 ## 経緯
+
+### 2026-11-19 14:16 — 時刻表の版の表記を確かめた（Claude Code、Taka の依頼）
+
+- **問い：** データは2026年3月2日改正と呼ばれているが、市の KS 線の PDF には2026年6月1日とある。どちらが正しいか
+- **確かめたこと：** 取り込んだデータの `feed_info` は `feed_version`「2026/03/02改正-見える化ver2.6e」、有効期間 2026-05-15〜
+  2027-03-31（sha256 9977c46c…）。PDF（https://www.city.annaka.lg.jp/uploaded/attachment/21618.pdf、11/19 に取得）は1ページで、
+  「2026年6月1日現在」とある。ファイルの最終更新は2026年6月2日
+- **結果：** 2つの日付は種類が違い、食い違いではない。3/2 は改正が効いた日（データ側）、6/1 は PDF が「現在」とする日。その間に
+  何か変わったかはわからない。これまで照らした行（hc-001、hc-002、Codex が読んだ hc-003 の行）はデータと合っている
+- **本文の変更：** なし。引くときは「データ：2026/3/2 改正、市の PDF：2026/6/1 現在」と書く
 
 ### 2026-11-19 — 中間用の参照ケースを5件に増やす
 

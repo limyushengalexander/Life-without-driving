@@ -127,6 +127,17 @@ check the result, have one other person review it, and show it at the next meeti
 
 Newest first. Old entries are not rewritten.
 
+### 2026-11-19 13:33 — Login stays in the class version (decided together)
+
+- **Question:** the Nov 13 question "does the class version need login?" was replaced in Alex's Nov 19 commit by
+  "accounts are final work" without Taka's agreement. Do we both agree?
+- **Considered:** keep it (already built and tested; roles checked on the server, passwords hashed, so the Nov 18
+  worry about a login that only looks real no longer applies; the proposal promised it), or drop it for Dec 3 to
+  stay closer to the ODPT version.
+- **Decided:** keep login and roles in the class version (Taka agreed at 13:33; Alex had decided it on Nov 19). The
+  ODPT version stays public without login, as in plan.md. The detailed account design is still question 2 above.
+- **Body changes:** none.
+
 ### 2026-11-19 03:57:50.209 — Midpoint workspaces authorized and implemented locally
 
 Alex requested the original proposal's midpoint workflow before recording. The current body now distinguishes
@@ -294,6 +305,16 @@ ODPT の JR 東日本のデータはチャレンジ限定のライセンスで�
 ## 経緯
 
 新しい順。過去の項目は書き換えない。
+
+### 2026-11-19 13:33 — 授業版はログインを残す（ふたりで決定）
+
+- **問い：** 11/13 の「授業版にログインは要るか」は、11/19 の Alex のコミットで、Taka の合意なしに「アカウントは最終の作業」に
+  置き換わっていた。ふたりとも同意か
+- **考えたこと：** 残す（もう作ってテストもある。役割はサーバーで確かめ、パスワードはハッシュで保存するので、11/18 の
+  「見た目だけのログイン」という心配は当たらない。プロポーサルで約束している）か、12/3 では外して ODPT 版に近づけるか
+- **決めたこと：** 授業版にログインと役割を残す（Taka が 13:33 に同意。Alex は 11/19 に決めていた）。ODPT 版は plan.md の
+  とおりログインなしの公開版。アカウントの詳しい設計は、上の問い2のまま
+- **本文の変更：** なし
 
 ### 2026-11-19 03:57:50.209 — 中間の両画面を指示によりローカル実装
 

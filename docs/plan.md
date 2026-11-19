@@ -149,18 +149,32 @@ copy of the repository.
 
 ## Still to confirm
 
-- The submission times on Nov 19 and Dec 3 (the dates are confirmed).
-- The link to the professor's video templates (Alex).
-- How to give the professor access to the private repository.
-- The start time for 3-hour meetings, which must end by 18:00.
-- Whether we can both meet on Dec 25 and Jan 1.
-- ODPT build time will probably be tight. On Dec 4, we can decide whether to add work sessions or narrow the scope.
-- Whether the repository must be public for the class. At the end, we publish a clean copy rather than making this
-  one public, because removed files stay in the git history.
+- **Work plan to the class final and ODPT (a meeting topic):** first decide how many hours the work needs, how we
+  divide it, and how we make decisions. Only then set dates: meeting start times (meetings end by 18:00), Dec 25
+  and Jan 1, extra work sessions or a narrower ODPT scope, and who submits ODPT. Taka cannot work on Dec 2
+  (promotion interview), Dec 19–25 (travel) or Jan 8–10 (conference in Washington), so the ODPT entry should be
+  finished by Jan 7; the deadline is Jan 11, 09:59 Boston time. Thomas is busy this term.
+- **The 68 MB midpoint video in git (a meeting topic):** keep it, or move it out (removing it from the history
+  needs a rewrite both of us agree to).
+- **Human check of hc-003–005:** at the end; either of us can do it.
+- **Publishing:** if the repository has to be public, publish a clean copy rather than this one, because removed
+  files stay in the git history.
 
 ## Decision log
 
 Newest first. Old entries are not rewritten.
+
+### 2026-11-19 14:16 — "Still to confirm" brought up to date (Taka)
+
+- **Question:** which items in "Still to confirm" are still open, and what to add from today.
+- **Decided:** the Nov 19 submission, the video template link and the professor's repository access are done, so
+  they are removed. Meeting start times, Dec 25 / Jan 1 and the ODPT time question become one meeting topic: hours,
+  division and how we decide come first, dates after. Taka's unavailable dates are recorded; ODPT to be finished by
+  Jan 7. The video in git is a meeting topic. hc-003–005 are checked by a person at the end, by either of us.
+  Publishing a clean copy stays. The timetable version labels were checked (see the
+  [reference-check decision log](units/midpoint-reference-checks.md#decision-log)).
+- **Open:** what "ride logs" in the ODPT build stage means.
+- **Body changes:** "Still to confirm".
 
 ### 2026-11-19 08:01:21.652 — Publish the midpoint work and video on main (authorized by Alex)
 
@@ -460,18 +474,27 @@ R1/R4は選択した路線で実演し、R7は結果に出典と前提を表示�
 
 ## まだ確認が要ること
 
-- 11/19 と 12/3 の提出の時刻（日付は確定）。
-- 先生の動画テンプレートのリンク（Alex）。
-- 非公開のリポジトリを先生に見せる方法。
-- 3時間の定例の開始時刻（18時までに終える必要がある）。
-- 12/25 と 1/1 に2人とも集まれるか。
-- ODPT 版は時間が足りない可能性が高い。12/4 に、作業枠を足すか範囲を絞るかを決める。
-- 授業でレポジトリの公開が必要か。最後は、このレポジトリを公開にせず、きれいな写しを公開する
-  （消したファイルも git の履歴に残るため）。
+- **授業の最終と ODPT までの作業計画（会議の議題）：** まず、作業に何時間要るか、どう分担するか、どう意思決定するかを決める。
+  具体的な日付はそのあと：定例の開始時刻（18時までに終える）、12/25 と 1/1、作業枠を足すか ODPT の範囲を絞るか、ODPT を
+  誰が提出するか。Taka は 12/2（昇格試験の面接）、12/19〜25（旅行）、1/8〜10（ワシントンの会議）は作業できないので、ODPT は
+  1/7 までに仕上げる。締切は 1/11 09:59（ボストン時間）。Thomas は今学期は忙しい。
+- **git に入った 68MB の中間の動画（会議の議題）：** 残すか、外に移すか（履歴から消すには、2人が合意した書き換えが要る）。
+- **hc-003〜005 を人が確かめる：** 最後にやる。どちらが確かめてもよい。
+- **公開：** リポジトリの公開が必要なら、このリポジトリではなくきれいな写しを公開する（消したファイルも git の履歴に残るため）。
 
 ## 経緯
 
 新しい順。過去の項目は書き換えない。
+
+### 2026-11-19 14:16 — 「まだ確認が要ること」を今に合わせた（Taka）
+
+- **問い：** 「まだ確認が要ること」のうち何が残っているか。今日わかったことから何を足すか
+- **決めたこと：** 11/19 の提出、動画テンプレートのリンク、先生へのリポジトリの共有は済んだので消した。定例の開始時刻、
+  12/25・1/1、ODPT の時間の問題は1つの議題にまとめる。先に時間・分担・意思決定の方法を決め、日付はそのあと。Taka の作業できない
+  日を記録し、ODPT は 1/7 までに仕上げる。git の動画は議題にする。hc-003〜005 は最後に人が確かめる（どちらでもよい）。
+  きれいな写しの公開はそのまま。時刻表の版の表記は確かめた（[照合記録の経緯](units/midpoint-reference-checks.md#経緯)）
+- **未決：** ODPT の「作る」段階にある「乗車記録」が何を指すか
+- **本文の変更：** 「まだ確認が要ること」
 
 ### 2026-11-19 08:01:21.652 — 中間の実装と動画をmainへpush（Alexが指示）
 
