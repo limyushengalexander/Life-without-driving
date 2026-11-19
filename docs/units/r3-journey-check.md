@@ -126,6 +126,16 @@ Calculated walking (from locations; ODPT version), walking between stops, transf
 
 Newest first. Old entries are not rewritten.
 
+### 2026-11-18 22:06 — Approval point 2b, only the first failing reason, for the midpoint video (decided for now)
+
+- **Question:** the engine checks the outward trip first and stops at the first problem, so a failed outing shows
+  one reason even when there are more (Nov 13 approval point 2b). Do we say so in the video?
+- **Considered:** A, keep it in Risks as one sentence (honest; matters for planners and for counting reasons in R6).
+  B, leave it out and use the 30 seconds for bigger risks.
+- **Decided:** A for now (Taka). Whether the engine should report every reason stays open, for Nov 20.
+- **Body changes:** none here. The Risks row in `docs/midpoint-video.md` now has the sentence; the same row no
+  longer says "no walking time yet" (walking minutes are now given, not calculated).
+
 ### 2026-11-18 21:10 — Walking split into home side and destination side (decided and built)
 
 - **Question:** one `walk_min` was used for all four walks. Going and coming back being equal is fine (same path in
@@ -380,6 +390,15 @@ build-brief と同じ形。状態と理由は英語版の表のとおり。
 ## 経緯
 
 新しい順。過去の項目は書き換えない。
+
+### 2026-11-18 22:06 — 承認点 2b（最初の理由だけを出す）を中間の動画でどう扱うか（ひとまず決定）
+
+- **問い：** エンジンは行きから調べて最初の問題で止まるので、成り立たない外出には理由が複数あっても1つしか出ない（11/13 の承認点 2b）。
+  動画で言うか
+- **考えたこと：** A、Risks に1文で残す（正直。プランナーと R6 の理由の数え方にとって意味がある）。B、外して、30秒を大きいリスクに使う
+- **決めたこと：** ひとまず A（Taka）。エンジンが理由をすべて出すようにするかは未決で、11/20 に決める
+- **本文の変更：** ここではなし。`docs/midpoint-video.md` の Risks の行にこの1文を入れた。同じ行の「歩く時間はまだ入れていない」は
+  外した（徒歩は今、与えた分数で入っている。計算はしない）
 
 ### 2026-11-18 21:10 — 徒歩を家側と目的地側に分けた（決定・完了）
 

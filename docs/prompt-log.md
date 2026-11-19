@@ -802,3 +802,23 @@ Details go in an md file in `docs/`, linked from the entry (from 2026-11-13 17:1
 - **EN:** B.
 - **Done:** Split walking into two given values, home side and destination side (each used both ways), test first,
   before pushing W1; see the [R3 decision log](units/r3-journey-check.md#decision-log) (21:10).
+
+### 22:04 — Claude Code
+
+- **JA:** 残り残ってる観点なんだっけ？今日中に仕上げるやつ
+- **EN:** What items are still left? The ones we have to finish today.
+- **Done:** Listed what is left for the Nov 19 midpoint from plan.md, the video outline and the R3 approval points.
+
+### 22:05 — Claude Code
+
+- **JA:** （前の回答から 2b の段落を貼って）これなに
+- **EN:** (Pasting the 2b paragraph from the previous answer) What is this?
+- **Done:** Explained approval point 2b (only the first failing reason is reported) with an example, and the two
+  choices for the video.
+
+### 22:06 — Claude Code
+
+- **JA:** いったんAで、実行してPUSHして
+- **EN:** Go with A for now; do it and push.
+- **Done:** Kept the first-reason-only sentence in the video's Risks row and recorded it in the
+  [R3 decision log](units/r3-journey-check.md#decision-log) (22:06).
