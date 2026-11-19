@@ -1,39 +1,231 @@
 # Life Without Driving
 
-A web app that checks whether someone without a car can complete an outing and get back the same day. It covers the
-outward journey, the time at the destination and the return journey, using published timetables.
+A local web prototype that checks whether someone without a car can make an outing and return the same day:
+outward journey, time at the destination, and return journey. The first study area is Annaka, Japan.
+**Code calculates. AI may explain later. A result means “works by the published timetable,” not a guarantee.**
 
-The first study area is Annaka, Japan. The project starts as a class project and will later be extended for the
-ODPT Open Data Challenge.
+English first; Japanese below. The class final is December 3. The current implementation and the final target
+are separate: see the [build brief](docs/build-brief.md) and [plan](docs/plan.md).
 
-## Status
+**Midpoint recording (November 19):** [Watch or download the video](<1.125 Midpoint Video.mp4>)
+(MP4, 4:21, approximately 65 MiB). The [risks slide](<Midpoint risks and limitations.pptx>) and
+[recording script](docs/midpoint-video.md) are also included.
 
-R1 (timetable import) works. R3 first version: checks one outing with direct buses and given walking minutes, from the command
-line (`scripts/check_outing.py`, outings in `outings/`) and from a minimal local web page (`scripts/serve.py`): a
-resident form and a planner table. No login, roles or map yet.
+## Current midpoint prototype
 
-## Run
+- Import the selected An-bus GTFS feed into SQLite, retaining source, retrieval time, SHA256, version and validity.
+- Fictional local resident/planner accounts, server-side roles, eight-hour sessions, and resident-owned saved
+  fictional outings. The planner does not see residents' private saved outings.
+- Resident flow: choose stops and outing conditions → review and confirm → calculate → inspect the result,
+  assumptions and source dates → optionally save the result to that resident's account.
+- Planner flow: open the stored, versioned baseline of five reference outings, with a map and results table.
+  It works without resident submissions. Refresh it deliberately with the preparation command below.
+- One destination, direct buses, and separately supplied home-side/destination-side walking minutes. All travel
+  times are Japan local time. Walking durations are assumptions, not calculated or independently measured routes.
+- Five documented references cover success, failure and unknown. **Two have recorded human checks; three were
+  independently checked against source material by Codex and still await human confirmation.** They are development
+  references, not held-out cases. See the [reference audit](docs/units/midpoint-reference-checks.md).
 
-Needs [uv](https://docs.astral.sh/uv/).
+Transfers, fares/budgets, AI explanations, timetable-scenario comparison and R9 resident aggregation are not
+implemented yet. The December 3 target retains those agreed class features. On-demand integration remains a
+class stretch goal / ODPT feature; the app never books transport. Only the first failing reason is shown.
 
+## Install and run locally (PowerShell)
+
+Run from the repository root. Python is required. On a fresh checkout, create the environment and install the
+project and test dependency; skip these first three lines if that environment is already prepared.
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install --upgrade pip
+.\.venv\Scripts\python.exe -m pip install -e . pytest
+
+.\.venv\Scripts\python.exe scripts/fetch_gtfs.py
+.\.venv\Scripts\python.exe scripts/setup_demo.py
+.\.venv\Scripts\python.exe scripts/prepare_demo.py --db data/lwd.sqlite --store data/app.sqlite
+.\.venv\Scripts\python.exe scripts/serve.py --romaji --store data/app.sqlite
 ```
-uv sync
-uv run pytest                          # tests
-uv run python scripts/fetch_gtfs.py    # download the An-bus timetable and import it into data/lwd.sqlite
-uv run python scripts/fetch_gtfs.py --from-disk   # re-import the downloaded file (keeps its retrieval date)
-uv run python scripts/check_outing.py outings/hc-001.json   # check one outing by the published timetable
-uv run python scripts/serve.py                            # local web page: http://localhost:8000/resident and /planner
-# add --romaji to either command to show romanized stop readings (for the English-speaking class demo)
+
+Open **http://localhost:8000/**. The server listens on `127.0.0.1`; stop it with **Ctrl+C**. This is a local
+fictional-data demo, not a public deployment. The timetable database is `data/lwd.sqlite`; accounts, saved
+fictional outings and the stored baseline use `data/app.sqlite`. Both databases are ignored by Git.
+
+`setup_demo.py` creates `resident-a`, `resident-b` and `planner`. Generated passwords are written only to the
+ignored local file `secrets/demo-accounts.txt`, not to terminal output. Open that file privately when signing in;
+keep it out of screen recordings, screenshots, logs and Git. Run setup once: it refuses to replace existing
+accounts or credentials. The passwords and account data are fictional and local.
+
+`--romaji` adds romanized official kana readings for the class demonstration; it does not translate stop names.
+Leave it off for Japanese names only. The command-line checker remains available:
+
+```powershell
+.\.venv\Scripts\python.exe scripts/check_outing.py outings/hc-001.json --romaji
+.\.venv\Scripts\python.exe -m pytest -q
 ```
 
-## Documents
+If using an existing `uv` workflow, `uv sync` and `uv run python ...` / `uv run pytest` are alternatives to the
+environment commands above. Do not run the account-setup step again simply to switch launchers.
 
-- [Build brief](docs/build-brief.md): what we build — requirements, scope, the shape of a result, data, units
-- [Plan](docs/plan.md): when and who — meetings, requirements per meeting, homework and hours
-- [Prompt log](docs/prompt-log.md): every prompt given to an AI tool, in Japanese and English
-- [CLAUDE.md](CLAUDE.md): instructions for AI coding tools
+### Windows: pytest temporary-folder permissions
 
-## Data
+If many tests report setup errors with `PermissionError` or `Access is denied` under a `pytest-of-...`
+temporary folder, another Windows account (including a coding sandbox) may own that folder. From `Project`,
+run the same tests with a new temporary directory created by your own terminal:
 
-- Annaka City route bus (An-bus) GTFS, from the GTFS Data Repository (gtfs-data.jp), published by Annaka City under
-  CC BY 4.0.
+```powershell
+$testTemp = Join-Path $env:TEMP ('lwd-pytest-' + [guid]::NewGuid().ToString('N'))
+.\.venv\Scripts\python.exe -m pytest -q --basetemp "$testTemp" -p no:cacheprovider
+```
+
+Run both lines together each time to generate a fresh path. `--basetemp` clears an existing target before
+use, so keep this unique temporary path; never substitute the project, `data`, or your whole Temp folder.
+This uses fresh fixture storage and disables pytest's result cache for this run, since `.pytest_cache` may
+also belong to the other account. All tests still run. Keep the app server running in its separate terminal.
+If errors remain, inspect the first traceback rather than treating the summary count as separate defects.
+
+## Data snapshot and repeatability
+
+The audited midpoint snapshot was retrieved **November 19, 2026, 09:01:05 UTC** (04:01:05 Boston), 85,000 bytes.
+Its version is `2026/03/02改正-見える化ver2.6e`, valid **May 15, 2026–March 31, 2027**. SHA256:
+
+```text
+9977c46c8d03c473f584535df103977f6c2ee25daa6abfe84307a45eb6b171a5
+```
+
+The download and its provenance manifest live in `data/raw/annaka/`. A new download may have different content.
+To reuse the retained audited ZIP and manifest without downloading again, then prepare its baseline:
+
+```powershell
+.\.venv\Scripts\python.exe scripts/fetch_gtfs.py --from-disk
+.\.venv\Scripts\python.exe scripts/prepare_demo.py --db data/lwd.sqlite --store data/app.sqlite
+```
+
+The re-import checks the ZIP against its manifest and preserves the original retrieval timestamp. Reference tests
+use the reviewed feed hash; changed data require a new source review, not silently changed expected answers.
+Tests needing real data skip when that database is absent. Human confirmation and software tests are separate
+evidence. The test count is not the number of hand-checked outings.
+
+## Architecture, map and permissions
+
+```text
+GTFS + manifest → data layer / timetable SQLite → daily timetable → journey engine
+Outing files ────────────────────────────────────────────────────────┘
+                                                     ↓
+Resident confirmation → result / own saved outing     Stored planner baseline → map + table
+```
+
+Only the data layer reads or writes storage. The resident, command-line checker and baseline preparation call
+the same journey engine. The UI displays its structured result and Python-written reasons; no LLM runs today.
+
+The planner map is SVG rendered locally from GTFS stop coordinates and published `shapes.txt` geometry. It uses
+no external map tiles or routing service and needs no network after data import. Published shapes appear as solid
+lines. If a usable shape is absent, dashed lines connect the known stops in published sequence and are explicitly
+labelled **schematic stop connections, not road geometry**. A missing coordinate breaks the line; the map does not
+bridge that gap or assign a zero location. Unplaced results remain reviewable in the table. Lines show feed
+coverage across service days, not the particular journey selected for a case. This is a geographic overview,
+not a street map or a calculated walking route, and does not independently validate an outing.
+
+The server uses the signed-in account to enforce resident/planner access and ownership for UI/API operations;
+changing a URL or a submitted owner/role must not grant access. Sessions expire after eight hours. Tests cover
+role and ownership boundaries, not just hidden navigation links. AI-tool permission tests and scenario-change
+permissions remain final work because those features do not yet exist. Do not use real personal data.
+
+## Sources and project documents
+
+- [Annaka City route bus GTFS](https://api.gtfs-data.jp/v2/organizations/annakacity/feeds/annakashi-rosenbus/files/feed.zip),
+  published by Annaka City through the GTFS Data Repository, **CC BY 4.0**. Includes the stop/route geometry used by
+  the local map. Retain attribution when showing or deriving the map. Downloaded data are not committed here.
+- [Annaka City's KS timetable](https://www.city.annaka.lg.jp/uploaded/attachment/21618.pdf), dated June 1, 2026,
+  is the independent source for selected reference times. Its printed date differs from the GTFS version label;
+  the [audit](docs/units/midpoint-reference-checks.md) records that distinction.
+- The selected feed has four routes; it excludes the Annaka Station–City Hall line and Usui line. A failed check
+  is about this selected fixed-route service, not every possible car-free option in Annaka.
+- Runtime: Python standard library and SQLite; development: pytest and Hatchling packaging. Claude Code and Codex
+  have assisted development; the [prompt log](docs/prompt-log.md) records the collaboration history.
+- [Build brief](docs/build-brief.md): requirements and final scope. [Plan](docs/plan.md): schedule and decisions.
+  [Midpoint video](docs/midpoint-video.md): recording sequence. [CLAUDE.md](CLAUDE.md): repository working rules.
+
+---
+
+# Life Without Driving（日本語）
+
+車を使わない外出について、行き・目的地での用事・同日中の帰りまでを判定するローカルの Web 試作です。
+最初の対象は群馬県安中市です。**計算はコードが行います。「時刻表の上で行ける」という結果であり、保証ではありません。**
+12月3日の最終目標と現在の実装は区別します。[開発の方針](docs/build-brief.md)と[計画](docs/plan.md)を参照してください。
+
+**中間の録画（11月19日）：** [動画を再生・ダウンロード](<1.125 Midpoint Video.mp4>)
+（MP4、4分21秒、約65 MiB）。[リスクのスライド](<Midpoint risks and limitations.pptx>)と
+[録画用原稿](docs/midpoint-video.md)も含みます。
+
+## 現在の中間版
+
+- あんバスの GTFS を、出典・取得日時・SHA256・版・有効期間とともに SQLite に取り込みます。
+- 架空の住民と担当者のローカルアカウント、サーバー側の権限確認、8時間のセッションがあります。
+  架空の外出を本人用に保存でき、担当者は住民一人ひとりの保存した外出を見られません。
+- 住民は停留所と条件を入力し、内容を確認してから計算します。結果・前提・出典の日付を読み、自分の外出として保存できます。
+- 担当者は、前もって計算し版を保存した参照外出5件を、地図と表で見ます。住民の入力は必要ありません。
+- 目的地1か所、直通の便、家側と目的地側で別々に与える徒歩時間を扱います。交通の時刻はすべて日本時間です。
+  徒歩は入力した仮定であり、位置から計算した経路や実測値ではありません。
+- **人の確認記録がある外出は2件です。追加3件は Codex が出典と独立に照合し、人の確認は未了です。**
+  未見の評価用セットではありません。[確認記録](docs/units/midpoint-reference-checks.md)に根拠があります。
+
+乗り換え、運賃・予算、AI の説明、時刻表の変更比較、R9 の住民の架空データの集計はまだありません。
+合意した授業版の機能は12月3日の目標に残ります。オンデマンドは授業では余裕があれば、ODPT では対象です。
+予約はしません。失敗した外出は最初の理由だけを示します。
+
+## インストールと起動
+
+リポジトリのルートで、英語版「Install and run locally」の PowerShell コマンドを実行します。
+初回だけ `.venv` を作り、プロジェクトと pytest を入れます。次に、データ取得、`setup_demo.py`、
+`prepare_demo.py --db data/lwd.sqlite --store data/app.sqlite`、`serve.py --romaji --store data/app.sqlite`
+の順に実行し、**http://localhost:8000/** を開きます。終了は **Ctrl+C** です。
+
+`setup_demo.py` は架空の `resident-a`、`resident-b`、`planner` を作ります。パスワードは Git の対象外の
+`secrets/demo-accounts.txt` にだけ書き、ターミナルには出しません。サインイン時だけ手元で確認し、動画・画像・ログ・Git に
+入れないでください。既存のアカウントや認証情報を上書きしないため、セットアップを繰り返す必要はありません。
+
+時刻表は `data/lwd.sqlite`、アカウント・本人の架空の外出・保存した基準結果は `data/app.sqlite` です。
+どちらも Git の対象外です。サーバーは `127.0.0.1` だけで受け付けます。一般公開用の配備ではありません。
+`--romaji` は公式の読みをローマ字にする授業デモ用の表示で、翻訳ではありません。省略すると日本語名だけです。
+
+コマンドから1件を判定するには `scripts/check_outing.py outings/hc-001.json --romaji`、テストには `python -m pytest -q`
+を、準備した環境の Python で実行します。既存の uv 環境では `uv sync` と `uv run` でも実行できます。
+
+Windowsで多数の準備エラーが出て、最初の例外が`pytest-of-...`配下の`PermissionError`やアクセス拒否なら、
+別のWindowsアカウント（開発用サンドボックスを含む）が一時フォルダを所有している可能性があります。
+上の「Windows: pytest temporary-folder permissions」のPowerShell 2行を`Project`から実行し、
+毎回新しい一時パスを作ってください。`--basetemp`は指定先が既存なら消去するため、プロジェクト・`data`・
+Temp全体を指定してはいけません。一時保存先を新しくし、別アカウントが所有し得る`.pytest_cache`も避けるため、
+その実行ではpytestの結果キャッシュを無効にします。すべてのテストは引き続き実行されます。アプリのサーバーは
+別ターミナルで動かしたままにし、続く場合は件数だけでなく最初の例外を確認します。
+
+## 再現と出典
+
+確認した GTFS は **2026/11/19 09:01:05 UTC（ボストン04:01:05）取得**、85,000バイト、
+版は `2026/03/02改正-見える化ver2.6e`、有効期間は **2026/5/15〜2027/3/31** です。
+完全な SHA256 は上の英語版に記載しています。取得した ZIP と取得記録は `data/raw/annaka/` にあります。
+新規ダウンロードでは内容が変わることがあります。保存した版を再現するには `fetch_gtfs.py --from-disk` で
+ハッシュを検証して再取り込みし、その後 `prepare_demo.py` を実行します。元の取得日時は維持されます。
+
+参照テストは確認した版のハッシュを使います。データが変わった場合、答えを都合よく変えるのではなく出典を再確認します。
+実データが必要なテストは、そのデータベースがなければスキップします。人の確認とテスト通過は別の証拠であり、
+ソフトウェアのテスト数は手で確認した外出数ではありません。
+
+データ層だけが保存領域を扱い、住民・コマンド・基準結果の作成は同じ判定エンジンを使います。
+説明文は現在 Python が作り、LLM は呼びません。地図は GTFS の停留所座標と `shapes.txt` をローカルで SVG にしたもので、
+外部の地図タイルや経路検索は使いません。公開された形状は実線で描き、使える形状がない場合は、座標のある停留所を
+掲載順に結ぶ破線を「停留所の模式的な接続であり、道路形状ではない」と明記します。座標が欠けたところは線を切り、
+その間をつないだり位置0にしたりしません。地図に置けない結果も表で確認できます。線は運行日をまたいだ収録路線の範囲であり、
+その外出で選んだ経路ではありません。道路地図や計算した徒歩経路ではなく、地図だけで外出の正しさを確認したことにはなりません。
+
+権限と本人確認は、サインインしたアカウントに基づきサーバーで行います。URLや送信した役割・所有者を変えても、
+他人の記録を取得できないことを UI/API のテストで調べます。AI ツールやシナリオ変更はまだないため、その権限テストは今後です。
+実在の個人情報は使いません。
+
+あんバス GTFS と地図の元データは安中市公開、GTFS データリポジトリ経由、**CC BY 4.0** です。
+地図を表示・加工する際も出典を残します。取得したデータはこのリポジトリにコミットしません。
+市の KS 時刻表 PDF は2026/6/1現在で、GTFS の版名とは日付が違います。対象4路線には安中駅−市役所線と碓氷線は
+含まれず、判定できない他の交通手段まで否定する結果ではありません。
+
+実行は Python 標準機能と SQLite、開発は pytest と Hatchling を使います。Claude Code と Codex の開発支援は
+[プロンプト記録](docs/prompt-log.md)に残しています。資料と出典のリンクは上の英語版にあります。

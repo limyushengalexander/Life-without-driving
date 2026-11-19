@@ -1,0 +1,59 @@
+{
+  "outing_id": "hc-004",
+  "date": "2026-11-22",
+  "origin": "安中駅",
+  "destinations": [
+    {
+      "stop": "ベイシアモール入口",
+      "activity_min": 60
+    }
+  ],
+  "earliest_departure": "09:00",
+  "return_deadline": "13:00",
+  "walk_home_min": 0,
+  "walk_dest_min": 0,
+  "max_transfers": 0,
+  "about": {
+    "who": "A fictional non-driving resident considering Sunday shopping from Annaka Station.",
+    "why_values": "Same basic morning shopping duration and deadline, on a Sunday within the feed validity period, to distinguish an explicitly published non-service day from missing data."
+  },
+  "expected": {
+    "status": "no_suitable_journey",
+    "reason_code": "no_service_on_date",
+    "outward": null,
+    "activity": null,
+    "return": null
+  },
+  "reference_check": {
+    "method": "source_reviewed_by_ai",
+    "human_confirmation": "pending",
+    "reviewed_by": "Codex",
+    "reviewed_on": "2026-11-19",
+    "sources": [
+      {
+        "url": "https://www.city.annaka.lg.jp/uploaded/attachment/21618.pdf",
+        "title": "Annaka City KS North Shuttle timetable",
+        "page": 1,
+        "as_of": "2026-06-01"
+      },
+      {
+        "url": "https://api.gtfs-data.jp/v2/organizations/annakacity/feeds/annakashi-rosenbus/files/feed.zip",
+        "entries": [
+          "calendar.txt",
+          "calendar_dates.txt",
+          "feed_info.txt"
+        ]
+      }
+    ],
+    "reasoning": "November 22, 2026 is Sunday. The city KS PDF states no service on Sundays. Every service in this An-bus snapshot has sunday=0, and calendar_dates.txt has no addition on 20261122. The date is inside feed_info validity, so this is a published no-service result for the selected feed, not an unknown result or a claim about all transport in Annaka.",
+    "feed_snapshot": {
+      "source_url": "https://api.gtfs-data.jp/v2/organizations/annakacity/feeds/annakashi-rosenbus/files/feed.zip",
+      "licence": "CC BY 4.0",
+      "retrieved_at": "2026-11-19T09:01:05+00:00",
+      "sha256": "9977c46c8d03c473f584535df103977f6c2ee25daa6abfe84307a45eb6b171a5",
+      "feed_version": "2026/03/02改正-見える化ver2.6e",
+      "valid_from": "2026-05-15",
+      "valid_to": "2027-03-31"
+    }
+  }
+}

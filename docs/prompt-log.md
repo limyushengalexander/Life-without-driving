@@ -822,3 +822,556 @@ Details go in an md file in `docs/`, linked from the entry (from 2026-11-13 17:1
 - **EN:** Go with A for now; do it and push.
 - **Done:** Kept the first-reason-only sentence in the video's Risks row and recorded it in the
   [R3 decision log](units/r3-journey-check.md#decision-log) (22:06).
+
+## Codex conversation backfill — recorded 2026-11-19
+
+Added at the user's request. This backfill covers the user-authored prompts in this conversation on Nov 13,
+Nov 18 and Nov 19. Earlier Claude Code entries are unchanged; the Codex entries below are ordered by their
+recorded timestamps. The repeated date headings are intentional.
+
+Times are the exact user-message timestamps in the Codex session record, converted to America/New_York
+(Boston, EST / UTC−05:00 on these dates), including milliseconds. No times were estimated.
+Session reference: `rollout-2026-11-13T15-57-13-01a1d6b3-3d3c-7252-afff-1d842366531e.jsonl`.
+
+Original English text is preserved in text blocks, apart from removal of surrounding blank lines and the
+required redaction of the local account name and pasted Git author identity. Project filenames, repository URL
+and commit IDs are retained. Interface-generated context and tool messages are not user prompts and are excluded.
+
+利用者の依頼で、この会話の11/13・11/18・11/19 のプロンプトを追記しました。以前の Claude Code の項目は変更せず、
+下の Codex の項目は記録された時刻の順に並べています。日付の見出しが繰り返されるのは意図的です。
+時刻はセッション記録から取得してボストン時間へ変換したもので、推測ではありません。
+英語は前後の空行と必要な個人情報の伏せ字以外は原文のままです。画面が自動で付けた文脈やツールのメッセージは含めません。
+
+## 2026-11-13 — Codex backfill
+
+### 15:57:16.315 — Codex (backfilled)
+
+- **EN:**
+
+  ```text
+  I am trying to pull from here
+
+  [https://github.com/limyushengalexander/Life-without-driving](https://github.com/limyushengalexander/Life-without-driving)
+  ```
+
+- **JA:** ここから pull しようとしています。
+
+  [https://github.com/limyushengalexander/Life-without-driving](https://github.com/limyushengalexander/Life-without-driving)
+
+- **Done:** Cloned the GitHub repository into the empty Project folder and verified main had a clean working tree.
+
+## 2026-11-18 — Codex backfill
+
+### 16:56:43.068 — Codex (backfilled)
+
+- **EN:**
+
+  ```text
+  explore and understand the folders in C:\Users\[local user]\OneDrive\Desktop\MIT SDM and CEE =)\Info\Course Selection\Fall Term 26_27\1.125\Term Project\Project
+  ```
+
+- **JA:** C:\Users\[local user]\OneDrive\Desktop\MIT SDM and CEE =)\Info\Course Selection\Fall Term 26_27\1.125\Term Project\Project のフォルダーを調べて理解してください。
+
+- **Done:** Explored the repository and explained its structure, adding a prompt-log entry that was subsequently removed at the user's request.
+
+### 16:59:12.778 — Codex (backfilled)
+
+- **EN:**
+
+  ```text
+  undo any edits. i am working on this with a friend on github. I do not want to create a separate branch
+  ```
+
+- **JA:** 編集をすべて元に戻して。友人と GitHub で共同作業しています。別のブランチは作りたくありません。
+
+- **Done:** Removed only the added prompt-log entry and verified a clean working tree on main without creating a branch.
+
+### 22:21:11.809 — Codex (backfilled)
+
+- **EN:**
+
+  ```text
+  check if I am on the mainbranch
+  ```
+
+- **JA:** main ブランチにいるか確認して。
+
+- **Done:** Checked Git and confirmed that the Project repository was on main.
+
+### 22:23:05.043 — Codex (backfilled)
+
+- **EN:**
+
+  ```text
+  read and absorb build-brief.md, midpoint-video.md, plan.md, prompt-log.md
+  ```
+
+- **JA:** build-brief.md、midpoint-video.md、plan.md、prompt-log.md を読んで内容を理解して。
+
+- **Done:** Read the four documents, including the bilingual text and later decisions, without changing files.
+
+### 22:25:06.261 — Codex (backfilled)
+
+- **EN:**
+
+  ```text
+  I may want to work on more stuff beyond what we planned to do today before the video, so I can add into the video. I will confirm
+  ```
+
+- **JA:** 動画に追加できるよう、動画を撮る前に今日の計画以上の作業をしたいかもしれません。確認してから伝えます。
+
+- **Done:** Agreed to wait for confirmation before expanding the work or making changes.
+
+## 2026-11-19 — Codex backfill
+
+### 02:46:25.946 — Codex (backfilled)
+
+- **EN:**
+
+  ```text
+  can you read files on my computer?
+  ```
+
+- **JA:** 私のコンピューターにあるファイルを読めますか？
+
+- **Done:** Explained that accessible local files can be read without modifying them.
+
+### 02:52:25.601 — Codex (backfilled)
+
+- **EN:**
+
+  ```text
+  ok so right now I want to know my progress with respect to the 9Rs. By nov 19, based on the plan, I am supposed to have done these R1, R4; R2, R3 (first version); R5, R7 (in part). This plan was made before nov 18.
+  ```
+
+- **JA:** 今、9つの R に対する進捗を知りたいです。計画では11/19 までに R1・R4、R2・R3 の最初の版、R5・R7 の一部を終えることになっています。この計画は11/18 より前に作られたものです。
+
+- **Done:** Compared the current code and recorded tests with the original midpoint targets for R1–R9; see the [midpoint review](plan.md#decision-log).
+
+### 03:06:18.888 — Codex (backfilled)
+
+- **EN:**
+
+  ```text
+  If I make changes to the code and the MDs, like midpoint video, buildbrief plan, prompt log, um, for the next few hours, but these changes are local, and if I decide not to push them onto the GitHub, will I still be able to revert to, like, the current version of the files?
+  ```
+
+- **JA:** これから数時間、コードと midpoint video、buildbrief、plan、prompt log などの Markdown を変更しても、変更がローカルだけで GitHub に push しないと決めた場合、今のファイルの版に戻せますか？
+
+- **Done:** Explained the difference between saving, committing and pushing, and the options for restoring or preserving local experiments.
+
+### 03:11:12.216 — Codex (backfilled)
+
+- **EN:**
+
+  ```text
+  So even if I decide not to push to GitHub, but I've saved the changes in my local copy, like my laptop, is it still possible to revert to, like the current local versions, like as of 3:10 a.m.?
+  ```
+
+- **JA:** GitHub に push しなくても、ノートパソコンのローカルのコピーには変更を保存している場合、午前3:10 時点のローカルの版に戻せますか？
+
+- **Done:** Explained that the exact 03:10 state is recoverable if committed or separately preserved, and that ordinary saves do not create Git checkpoints.
+
+### 03:12:34.331 — Codex (backfilled)
+
+- **EN:**
+
+  ```text
+  My files at 3:10 a.m match the latest commit
+  ```
+
+- **JA:** 午前3:10 時点のファイルは最新のコミットと一致しています。
+
+- **Done:** Confirmed that the matching committed version remains recoverable locally without a push or separate branch.
+
+### 03:13:35.304 — Codex (backfilled)
+
+- **EN:**
+
+  ```text
+  how do I check the latest committ
+  ```
+
+- **JA:** 最新のコミットを確認するにはどうすればいい？
+
+- **Done:** Read the latest commit, identified f1ed823 as the baseline, and confirmed main and a clean working tree.
+
+### 03:15:51.180 — Codex (backfilled)
+
+- **EN:**
+
+  ```text
+  I am currently here C:\Users\[local user]\OneDrive\Desktop\MIT SDM and CEE =)\Info\Course Selection\Fall Term 26_27\1.125>
+  ```
+
+- **JA:** 今いる場所は C:\Users\[local user]\OneDrive\Desktop\MIT SDM and CEE =)\Info\Course Selection\Fall Term 26_27\1.125> です。
+
+- **Done:** Provided the PowerShell commands to enter Term Project/Project and inspect the latest commit and working-tree status.
+
+### 03:16:14.188 — Codex (backfilled)
+
+- **EN:**
+
+  ```text
+  base) PS C:\Users\[local user]\OneDrive\Desktop\MIT SDM and CEE =)\Info\Course Selection\Fall Term 26_27\1.125> cd ".\Term Project\Project"\
+  \>> git log -1\
+  \>> git status\
+  commit f1ed8232487aebfc3c4ebf2a6be2a3b776ec5a02 (HEAD -> main, origin/main, origin/HEAD)\
+  Author: [name and email redacted]\
+  Date:   Wed Nov 18 22:06:59 2026 -0500\
+  ```
+
+- **JA:** （ターミナルの出力を貼り付け。）1.125 フォルダーから .\Term Project\Project に移動し、git log -1 と git status を入力した。表示されたコミットは f1ed8232487aebfc3c4ebf2a6be2a3b776ec5a02（HEAD → main、origin/main、origin/HEAD）、日時は2026年11月18日22:06:59、UTC−05:00。著者の氏名とメールアドレスは伏せた。
+
+- **Done:** Interpreted the pasted Git output and explained how to exit the log display and check the working tree.
+
+### 03:17:42.573 — Codex (backfilled)
+
+- **EN:**
+
+  ```text
+  so locally if I want to revert to this commit **`f1ed82`3, even if I made changes  over the next 2 hours and saved them, I can revert?**
+  ```
+
+- **JA:** つまり、これから2時間変更して保存しても、ローカルでこのコミット f1ed823 に戻せるということ？
+
+- **Done:** Confirmed that tracked files can be restored to f1ed823 after further local edits and that experiments can be saved before restoration.
+
+### 03:17:57.700 — Codex (backfilled)
+
+- **EN:**
+
+  ```text
+  ok
+  ```
+
+- **JA:** わかりました。
+
+- **Done:** Acknowledged f1ed823 as the baseline and waited for further instructions.
+
+### 03:20:37.094 — Codex (backfilled)
+
+- **EN:**
+
+  ```text
+  in the plan.md, I am reading that "2026-11-18 16:50 — The proposal's scope does not fit the hours left (open, to think about later)". The latest update is to work towards that plan  in proposal.pdf, proposal.pptx, Life_Without_Driving_Flows.pptx, P2 - Solution Flow\.docx, P2 - Solution Flow Q&A.docx. I want to be able to do these by dec 3 (demo day/ final presentation/video). We will get them done\
+  ```
+
+- **JA:** plan.md の「2026-11-18 16:50 — 提案の範囲が、残りの時間に収まらない（未決、後で考える）」を読んでいる。最新の方針は、proposal.pdf、proposal.pptx、Life_Without_Driving_Flows.pptx、P2 - Solution Flow.docx、P2 - Solution Flow Q&A.docx の計画に向けて進めること。12/3（デモの日・最終発表・動画）までにこれらをできるようにしたい。やり遂げる。
+
+- **Done:** Read the five proposal documents and aligned the local plan and build brief with the full Dec 3 class target, preserving earlier decisions and recording remaining allocation questions in the [plan's decision log](plan.md#decision-log).
+
+### 03:33:14.190 — Codex (backfilled)
+
+- **EN:**
+
+  ```text
+  Correct me if im wrong: \
+  For the class project, for the planner side: the intent is to show how the planner can use fictional aggregated data for transportation planning or changing of bus frequency or timing \
+  \
+  whenever fictional residents input into the app. the fictional aggregated data  is updated and transportation planners can see failed planned trips  and make changes to see how the failed data becomes successful and how many successful trips turn unsuccessful\
+  ```
+
+- **JA:** 間違っていたら直して。授業プロジェクトの担当者側の意図は、架空の集計データを交通計画やバスの本数・時刻の変更にどう使えるかを示すこと。架空の住民がアプリに入力するたびに集計が更新され、担当者は成り立たなかった予定の移動を見て変更を試し、それが成り立つようになる様子と、逆に成り立っていた移動が何件成り立たなくなるかを見られる、ということです。
+
+- **Done:** Clarified the planner workflow, separating grouped fictional checks from the fixed test-outing baseline and hypothetical timetable comparisons; see the [planner discussion](plan.md#decision-log).
+
+### 03:37:20.952 — Codex (backfilled)
+
+- **EN:**
+
+  ```text
+  ok cool
+  ```
+
+- **JA:** 了解、いいね。
+
+- **Done:** Acknowledged the intended planner workflow for the Dec 3 demonstration without changing code.
+
+### 03:40:58.919 — Codex (backfilled)
+
+- **EN:**
+
+  ```text
+  "**Updating the aggregates whenever a fictional submission is made fits your intent**, but that update behavior is not implemented yet. The current planner page only displays the predefined test outings." -&#x20;
+  for the december 3 demo, I am considering creating "phantom entries" so that the **predefined test-outing baseline**  can be updated with aggregate data and show how the journey engine can test whether a timetable change helps
+  ```
+
+- **JA:** 「架空の申し込みがあるたびに集計を更新することは意図に合っていますが、まだ実装していません。今の担当者ページは事前に定めたテスト用の外出だけを表示しています。」—12/3 のデモでは「架空の入力」を作り、事前に定めたテスト用の外出の基準を集計データで更新して、時刻表の変更が役立つかを判定エンジンで試せることを示そうかと考えています。
+
+- **Done:** Proposed reproducible fictional demo fixtures and comparisons of the same outings under both timetables, leaving the phantom-entry design open in the [plan decision log](plan.md#decision-log).
+
+### 03:42:47.504 — Codex (backfilled)
+
+- **EN:**
+
+  ```text
+  can we add my prompts from this session into the prompt log
+  ```
+
+- **JA:** このセッションでの私のプロンプトをプロンプトログに追加できますか？
+
+- **Done:** Backfilled this conversation's missing prompts with Japanese translations and exact session timestamps, preserving prior entries and recording the planner proposal as open.
+
+## 2026-11-19 — Codex (ongoing)
+
+### 03:49:34.512 — Codex
+
+- **EN:** for future prompts I add, make sure you update the prompt log too
+- **JA:** 今後私が送るプロンプトについても、必ずプロンプトログを更新してください。
+- **Done:** Confirmed that future prompts will be logged with Japanese translations, exact Boston session timestamps and brief outcomes, with changes kept local unless a commit or push is requested.
+
+### 03:55:31.994 — Codex
+
+- **EN:** for the 1 prompt that was anot part of the 20, can we place it in chronologial order in the prompt log? like the rest show the time stamp as well
+- **JA:** 20件に含まれなかった1件も、ほかと同じように時刻を表示して、プロンプトログの時系列に沿った位置に置けますか？
+- **Done:** Moved the existing scope prompt to its chronological position at 03:20:37.094 Boston time, preserved its wording, translation and outcome, and removed the obsolete timestamp addendum.
+
+### 03:57:50.209 — Codex
+
+- **EN:**
+
+  ```text
+  if we look at the proposal.pdf, we are supposed to have done these by the midpoint:\
+  \
+  BY 8 NOV\
+  Audit feed + five outings.\
+  Freeze input fields and sources.\
+  \~19 NOV · MIDPOINT\
+  Working engine + both workspaces.\
+  Role checks + baseline map.\
+  Midpoint (\~Nov 19): working engine + both workspaces (resident and planner), role checks, baseline map. The Solution Flow: "demonstrate the complete form → calculation → planner workflow" at the midpoint
+
+  lets do so now, before I make the video\
+  ```
+
+- **JA:** proposal.pdf を見ると、中間までに次を終える予定です：11/8 までにフィードの監査と5件の外出、入力項目と出典の固定。11/19 ごろの中間までに動くエンジンと住民・担当者の両画面、役割チェックと基準地図。Solution Flow でも中間に「フォーム→計算→担当者の完全な流れを実演する」とあります。動画を作る前に、今これをやりましょう。
+
+- **Done:** Built and checked the local midpoint workflow and updated the recording plan, retaining the three new reference cases as awaiting human confirmation; see the [workspace decision and verification](units/midpoint-workspaces.md#decision-log).
+
+### 04:55:58.226 — Codex
+
+- **EN:**
+
+  ```text
+  edit the suggested narration a little bit. in the introduction, talk about the Japan ODPT Challenge 2026: A competition to build services using public transport open data to address local mobility problems and how the 1.125 class project leads up to the ODPT deliverable
+
+  In Pitch, talk a little about how Existing tools cover onlyparts of the task refer to slide 2 of 7 of proposal.pdf\
+  video is  (approximately 4 minutes, maximum 5 minutes) so we can go over a bit.
+  ```
+
+- **JA:** ナレーション案を少し編集してください。Introductionでは、地域の移動課題に公共交通オープンデータを使うサービスを作るJapan ODPT Challenge 2026と、1.125の授業プロジェクトがODPTの成果物につながることを話してください。Pitchではproposal.pdfの2/7枚目を参照し、既存ツールが作業の一部分しか扱わないことを少し説明してください。動画は約4分、最大5分なので、少し長くても構いません。
+
+- **Done:** Revised the bilingual Introduction and Pitch using proposal slide 2, retimed the recording plan to 4:35, and recorded the rationale in the [video decision log](midpoint-video.md#decision-log).
+
+### 04:59:25.693 — Codex
+
+- **EN:** [Image-only prompt: screenshot of Chrome at localhost:8000 showing “This site can’t be reached”, “localhost refused to connect”, and ERR_CONNECTION_REFUSED; no typed prompt.]
+- **JA:** ［画像のみのプロンプト：Chromeでlocalhost:8000を開き、「このサイトにアクセスできません」「localhostで接続が拒否されました」、ERR_CONNECTION_REFUSEDが表示されているスクリーンショット。入力された文章はありません。］
+- **Done:** Confirmed that port 8000 was closed, started the local demo server and left it running, and verified that localhost:8000 redirects to the sign-in page with HTTP 200.
+
+### 05:09:48.338 — Codex
+
+- **EN:** [Image-only prompt: screenshot of the local demo showing “Sign-in failed. Check your credentials; after repeated attempts, wait five minutes.”; no typed prompt.]
+- **JA:** ［画像のみのプロンプト：ローカルデモで「サインインに失敗しました。認証情報を確認してください。繰り返し試した場合は5分間待ってください。」と表示されているスクリーンショット。入力された文章はありません。］
+- **Done:** Verified that the saved demo credentials match the database and resident-a can sign in without a lockout, logged out the diagnostic session, and explained how to use the matching username and password without changing code or passwords.
+
+### 05:13:19.587 — Codex
+
+- **EN:** do I have to follow these steps first?
+- **Image:** Screenshot of the README's local PowerShell installation and startup instructions.
+- **JA:** 先にこれらの手順を実行する必要がありますか？（添付画像：READMEのPowerShellによるローカル導入・起動手順。）
+- **Done:** Confirmed that setup is already complete and the server is running, and explained that only the serve command is needed when restarting the app.
+
+### 05:14:40.387 — Codex
+
+- **EN:** ok so I can try signing in as resident-a?
+- **JA:** では、resident-aとしてサインインを試してよいですか？
+- **Done:** Confirmed that Alex can sign in as resident-a using the password from the matching local demo-account block.
+
+### 05:18:52.685 — Codex
+
+- **EN:**
+
+  ```text
+  **2:55–3:05 — Role boundary.** While still a resident, request `/planner` directly and show the denial. A hidden menu alone is not the proof. The current tests additionally check API access and other residents' saved-record ownership; do not claim this one shot demonstrates every permission boundary.
+
+
+  how do you request `/planner` directly  ?
+  ```
+
+- **JA:** 「2:55〜3:05：役割の制限。住民のまま /planner を直接開いて拒否されることを示す。メニューを隠すだけでは証明にならず、APIや他の住民の保存記録は別のテストで確認しているので、この場面だけですべての権限制限を示したとは言わない。」この /planner を直接開くには、どうすればよいですか？
+- **Done:** Explained how to navigate to http://localhost:8000/planner in the same signed-in resident browser session and identify the expected Forbidden response.
+
+### 05:41:27.762 — Codex
+
+- **EN:**
+
+  ```text
+  Can we redo this part
+
+  Technology (30 sec): What technologies, models, and tools are you using? (Reference from lessons folder in 1.125)
+
+  Before anyone uses the app, we import schedules and operating rules into SQLite and calculate the planner’s baseline results from predefined test outings.
+  The top row shows user actions; the bottom row shows the matching work inside the app.
+  The web form sends a confirmed request to FastAPI, which validates inputs and checks permissions.
+  Python then checks the outward journey, activity duration and return. Planner scenarios use a copy of the timetable, preserving the published baseline.
+  RAG retrieves relevant official guidance, and the AI explains the calculated result with citations. The core result remains available if the AI fails.
+  Users can revise their inputs and run again. Data and result versions make comparisons reproducible.
+  The blue links connect each stage to topics learned in the lectures, including web development, databases, retrieval and access control. \
+  ```
+
+- **JA:** このTechnology（30秒：どの技術・モデル・ツールを使うか。1.125の教材を参照）をやり直せますか？ 提示案：使用前に時刻表と運行規則をSQLiteへ取り込み、参照外出から担当者の基準結果を計算する。上段は利用者の操作、下段は対応する内部処理。確認済みフォームをFastAPIへ送り入力と権限を確認し、Pythonが行き・滞在・帰りを判定する。シナリオは時刻表のコピーで基準を保つ。RAGが公式案内を検索し、AIが引用付きで計算結果を説明する。AIが失敗しても基本結果は残り、入力修正で再実行でき、データと結果の版で比較を再現する。青いリンクがWeb開発・DB・検索・権限などの授業内容と結びつける。
+- **Done:** Rewrote the bilingual 30-second Technology narration with verified lesson references, corrected the current server description and marked scenario/RAG/AI work as planned, and updated the [recording plan](midpoint-video.md#decision-log) to 4:40.
+
+### 05:53:51.906 — Codex
+
+- **EN:** so based on my tests, the script is 3:10 long. Can we add another 1 m in worth of narration?
+- **JA:** 試してみたところ、原稿は3分10秒でした。ナレーションをさらに約1分追加できますか？
+- **Done:** Added 142 words across Code, Demo and Next steps, estimating about 4:10 of narration from Alex’s measured pace, and updated the bilingual [video plan](midpoint-video.md#decision-log).
+
+### 06:35:19.067 — Codex
+
+- **EN:**
+
+  ```text
+  for code, what should I show in the video? how can I show the below?
+
+  "Short views of `load_day`, `check_outing`, and server access checks. Show the current test run, without confusing test count with reference-outing count.  "
+  ```
+
+- **JA:** 動画のCode部分では、何を映せばよいですか？「load_day、check_outing、サーバー側のアクセス確認を短く映す。テスト件数と参照外出件数を混同せず、現在のテスト実行結果を示す」をどう見せればよいですか？
+- **Done:** Added exact code locations, a five-shot recording sequence and instructions for showing a fresh pytest summary in the bilingual [video guide](midpoint-video.md#decision-log).
+
+
+### 06:46:04.448 — Codex
+
+- **EN:**
+
+  ````text
+  For the test shot, open a **new terminal**, leaving your app server running. From `Project`, run:
+  ```
+  .\.venv\Scripts\python.exe -m pytest -q
+  ```
+
+
+
+  C:\Users\limyu\OneDrive\Desktop\MIT SDM and CEE =)\Info\Course Selection\Fall Term 26_27\1.125> 
+  ````
+
+- **JA:** テスト画面の録画では、アプリのサーバーを動かしたまま新しいターミナルを開き、Projectからpytestコマンドを実行するとのことですが、現在のPowerShellは1.125フォルダにいます。
+- **Done:** Provided the PowerShell commands to enter Term Project\Project from 1.125 and run pytest in the new terminal.
+
+### 06:55:31.894 — Codex
+
+- **EN:**
+
+  ```text
+  66 passed, 2 warnings, 79 errors in 87.28s (0:01:27)
+
+  why so many errors?
+  ```
+
+- **JA:** 87.28秒（1分27秒）で66件通過、警告2件、エラー79件でした。なぜこんなにエラーが多いのですか？
+- **Done:** Investigated the differing test results, identified a likely Windows temporary-folder permission issue and documented an isolated rerun command with confirmation still pending in the [workspace decision log](units/midpoint-workspaces.md#decision-log).
+
+
+### 06:58:55.076 — Codex
+
+- **EN:**
+
+  ```text
+  result = call_fixture_func(fixturefunc, request, kwargs)
+
+  root = WindowsPath('C:/Users/limyu/AppData/Local/Temp/pytest-of-limyu'), prefix = 'pytest-'
+
+      def find_prefixed(root: Path, prefix: str) -> Iterator[os.DirEntry[str]]:
+          """Find all elements in root that begin with the prefix, case-insensitive."""
+          l_prefix = prefix.lower()
+  >       for x in os.scandir(root):
+                   ^^^^^^^^^^^^^^^^
+  E       PermissionError: [WinError 5] Access is denied: 'C:\\Users\\limyu\\AppData\\Local\\Temp\\pytest-of-limyu'
+
+  .venv\Lib\site-packages\_pytest\pathlib.py:219: PermissionError
+  ___________ ERROR at setup of test_invalid_unicode_and_excessively_nested_json_are_client_errors[{"origin":"\xff"}] ____________
+
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  .venv\Lib\site-packages\_pytest\fixtures.py:1067: in call_fixture_func
+      fixture_result = next(generator)
+  ```
+
+- **JA:** pytestの準備処理がpytest-of-limyuフォルダを一覧しようとした際に、PermissionError（WinError 5：アクセス拒否）が発生したという例外情報です。
+- **Done:** Confirmed the shared temporary-folder permission failure and supplied a fresh-directory command that also bypasses the result cache; see the [workspace decision log](units/midpoint-workspaces.md#decision-log).
+
+
+### 07:01:22.300 — Codex
+
+- **EN:**
+
+  ```text
+  \
+  &#x20;            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\
+  .venv\Lib\site-packages\\\_pytest\fixtures.py:1067: in call_fixture_func\
+  &#x20;   fixture_result = next(generator)\
+  &#x20;                    ^^^^^^^^^^^^^^^
+  ```
+
+- **JA:** pytestのfixtures.pyのcall_fixture_func内でfixture_result = next(generator)を実行している箇所の例外スタックの続きです。例外の種類とメッセージはこの抜粋には含まれていません。
+- **Done:** Explained that this fragment shows fixture setup rather than a new exception, repeated the isolated rerun command, and requested the final exception only if that rerun also fails.
+
+
+### 07:20:40.317 — Codex
+
+- **EN:** For the spart of the video talking about risks. ARe these the risks for the class project as a whole or just tup to what we did for the midpoint
+- **Image:** Screenshot of the midpoint risks and limitations slide listing selected coverage, direct buses and one destination, supplied walking, first failure reason, feed validity and the timetable-only caveat.
+- **JA:** 動画のリスクの部分について、これは授業プロジェクト全体のリスクですか、それとも中間までに実装した内容のリスクですか？（添付：中間のリスクと限界を示すスライド。）
+- **Done:** Clarified current implementation limits, deliberate class scope and ongoing data risks, and suggested one sentence on integration and validation risks before December 3.
+
+
+### 07:22:55.321 — Codex
+
+- **EN:**
+
+  ```text
+  this is from the video narration:&#x20;
+
+  | Risks | 3:40–4:05 | “This version checks direct buses and one destination. Walking is supplied, not calculated. The selected feed omits two local lines, and results depend on its validity dates. When an outing fails, only the first reason is shown, so another problem can be hidden. These results describe a timetable, not a guarantee.” | Limits: selected coverage; direct buses; given walking; first reason only; date-bound results. |
+  | ----- | --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+
+
+
+
+
+
+
+
+
+  also see screenshot
+  ```
+
+- **Image:** PowerShell screenshot showing the isolated pytest command and final result: 145 passed in 58.24s.
+- **JA:** これは動画のナレーションです：Risks、3:40〜4:05。直通便・1目的地、入力した徒歩、2路線を含まないフィードと有効期間、最初の失敗理由だけを表示するため別の問題が隠れること、時刻表上の結果で実際の移動の保証ではないことを説明する段落を引用。スクリーンショットも見てください。
+- **Done:** Clarified the Risks paragraph in the [recording notes](midpoint-video.md#decision-log) and recorded the successful normal-terminal rerun in the [verification log](units/midpoint-workspaces.md#decision-log).
+
+
+### 07:25:19.562 — Codex
+
+- **EN:**
+
+  ```text
+  Risks part of video
+
+  “This midpoint version checks direct buses and one destination. Walking is supplied, not calculated. The selected feed omits two local lines, and results depend on its validity dates. When an outing fails, only the first reason is shown, so another problem can be hidden. These results describe a timetable, not a guarantee.”
+
+  “Looking ahead to December 3, the main delivery risk is integrating the remaining features while leaving enough time for independent journey checks, permission testing and user feedback.”
+  ```
+
+- **JA:** 動画のRisks部分：「この中間版は直通便と目的地1つを判定します。徒歩時間は入力された値で、アプリが算出するものではありません。選択したフィードには地元の2路線が含まれず、結果は有効期間に依存します。外出が成立しないときは最初の理由だけを示すため、別の問題が隠れることがあります。結果は時刻表上の判定であり、移動の保証ではありません。」「12月3日に向けた主な完成リスクは、残る機能を統合しながら、独立した外出の照合、権限テスト、利用者からの意見を得る時間を十分に確保することです。」
+- **Done:** Integrated the supplied Risks narration verbatim, updated the Japanese version and retimed the [video plan](midpoint-video.md#decision-log) to a 4:50 editing guide.
+
+
+### 08:01:21.652 — Codex
+
+- **EN:** &#x20;push my changes to github and upload the video inside
+- **JA:** 私の変更をGitHubにpushし、動画もリポジトリ内にアップロードしてください。
+- **Done:** Prepared the midpoint implementation, tests, documentation, recorded video and risks slide for the authorized push to main; see the [publication decision](plan.md#decision-log).

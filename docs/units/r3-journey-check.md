@@ -1,11 +1,11 @@
 # Unit: journey check (R2, R3, R4)
 
-**Status:** first version written in the Nov 13 meeting (direct buses, no walking). On Nov 18 a command was added
-to check one outing from a file (see Run). 21 tests pass, including the two hand-checked outings on the real data,
-run through the engine and through the command. **The plan was not approved before the code was written. Review it together
-and change anything that doesn't fit.** Choices still to approve: direct buses and no walking;
-the result codes below; the earliest departure and return deadline in the two hand-checked outings (09:00 / 13:00
-and 15:30 / 20:00). The points to approve are in the [Decision log](#decision-log) (Nov 13, 16:59).
+**Status (Nov 19):** direct-bus whole-outing engine, with separate supplied walking durations at home and
+destination. The two original human-checked cases are retained and the [reference audit](midpoint-reference-checks.md)
+adds three source-checked cases awaiting human confirmation. CLI, confirmed resident requests and the stored
+planner baseline use the same engine. The [workspace unit](midpoint-workspaces.md) defines version 1 validation,
+source provenance, roles and the map. Earlier approval discussions below remain historical; this body describes
+the current midpoint slice. Transfers, appointment windows and fares remain final-delivery work.
 
 ## Goal
 
@@ -315,9 +315,11 @@ result as "works"), and rewording to "no direct bus" (it overstates the failure)
 
 # 単位: 外出の判定（R2、R3、R4）
 
-**状態：** 11/13 の会議で最初の版を作成（乗り換えなし・歩きなし）。11/18 に、外出1件をファイルから判定するコマンドを足した
-（動かし方を参照）。テスト21件すべて通過。本物のデータで手で確かめた2件を、エンジンとコマンドの両方で流している。**案を承認する前にコードを書いた。2人で見直し、合わないところは直す。** 承認が要る点：乗り換えなし・歩きなし、下の結果の理由、手で確かめた2件の出発できる時刻と帰りの期限（9:00／13:00、
-15:30／20:00）。承認するポイントは末尾の[経緯](#経緯)（11/13 16:59）。
+**状態（11/19）：** 直通の往復と用事を、家側・目的地側それぞれの入力された徒歩時間を含めて判定します。
+人が照合済みの元の2件に、[照合記録](midpoint-reference-checks.md)の出典照合済み・人の確認待ち3件を追加。
+コマンド・確認済み住民入力・保存した担当者基準は同じエンジンを使用します。[画面の単位](midpoint-workspaces.md)に
+版1の検証・出典・権限・地図を記録。以前の承認議論は経緯として残し、本文は現在の中間を示します。
+乗り換え・予約時間帯・運賃は最終までの作業です。
 
 ## 目的
 

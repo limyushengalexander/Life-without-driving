@@ -5,6 +5,7 @@ runs the engine and prints the result. Any result exits 0; only a command that c
 """
 
 import json
+import os
 import subprocess
 import sys
 import zipfile
@@ -52,8 +53,9 @@ def write_outing(tmp_path, **overrides):
     return path
 
 
-def run_command(*args):
-    return subprocess.run([sys.executable, str(SCRIPT), *map(str, args)], capture_output=True, text=True)
+def run_command(*args, env=None):
+    return subprocess.run([sys.executable, str(SCRIPT), *map(str, args)], capture_output=True, text=True,
+                          encoding="utf-8", env=env)
 
 
 def result_of(stdout):
@@ -135,3 +137,17 @@ def test_plain_lines_are_japanese_only_by_default():
     p = run_command(ROOT / "outings" / "hc-001.json", "--db", REAL_DB)
     assert "みのりが丘３番街" in p.stdout
     assert "Minorigaoka" not in p.stdout
+
+
+def test_japanese_output_works_when_the_process_starts_with_windows_legacy_encoding(tmp_path, mini_db_path):
+    path = write_outing(tmp_path)
+    outing = json.loads(path.read_text(encoding="utf-8"))
+    outing["origin"] = "未登録の停留所"
+    path.write_text(json.dumps(outing, ensure_ascii=False), encoding="utf-8")
+    env = os.environ.copy()
+    env.update(PYTHONUTF8="0", PYTHONIOENCODING="cp1252")
+    run = run_command(path, "--db", mini_db_path, env=env)
+    assert run.returncode == 0, run.stderr
+    assert result_of(run.stdout)["status"] == "unable_to_determine"
+    assert "未登録の停留所" in result_of(run.stdout)["reason"]
+    assert "未登録の停留所" in run.stdout.split("\n\n", 1)[1]

@@ -8,6 +8,45 @@
   "walk_home_min": 0,
   "walk_dest_min": 0,
   "max_transfers": 0,
+  "expected": {
+    "status": "no_suitable_journey",
+    "reason_code": "return_after_last_departure",
+    "outward": {
+      "leave_home": "15:58",
+      "depart": "15:58",
+      "arrive": "16:27"
+    },
+    "activity": {
+      "start": "16:27",
+      "end": "17:27"
+    },
+    "return": null
+  },
+  "reference_check": {
+    "method": "existing_human_check_with_snapshot_review",
+    "human_confirmation": "recorded",
+    "human_check_date": "2026-11-13",
+    "snapshot_reviewed_by": "Codex",
+    "snapshot_reviewed_on": "2026-11-19",
+    "sources": [
+      {
+        "url": "https://www.city.annaka.lg.jp/uploaded/attachment/21618.pdf",
+        "title": "Annaka City KS North Shuttle timetable",
+        "page": 1,
+        "as_of": "2026-06-01"
+      }
+    ],
+    "reasoning": "Existing human check: on Saturday the 15:58 bus arrives at the mall at 16:27; a 60-minute activity ends at 17:27. No later Saturday trip serves the mall; the later 18:37 mall call is weekday-only. Original about fields are retained unchanged.",
+    "feed_snapshot": {
+      "source_url": "https://api.gtfs-data.jp/v2/organizations/annakacity/feeds/annakashi-rosenbus/files/feed.zip",
+      "licence": "CC BY 4.0",
+      "retrieved_at": "2026-11-19T09:01:05+00:00",
+      "sha256": "9977c46c8d03c473f584535df103977f6c2ee25daa6abfe84307a45eb6b171a5",
+      "feed_version": "2026/03/02改正-見える化ver2.6e",
+      "valid_from": "2026-05-15",
+      "valid_to": "2027-03-31"
+    }
+  },
   "about": {
     "who": "An older resident who has stopped driving, going shopping (decided Nov 18).",
     "why_values": "An afternoon shop, home by evening: leave after 15:30, home by 20:00. Values proposed by the AI on Nov 13, approved on Nov 18.",

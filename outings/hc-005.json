@@ -1,0 +1,52 @@
+{
+  "outing_id": "hc-005",
+  "date": "2027-04-01",
+  "origin": "安中駅",
+  "destinations": [
+    {
+      "stop": "ベイシアモール入口",
+      "activity_min": 60
+    }
+  ],
+  "earliest_departure": "09:00",
+  "return_deadline": "13:00",
+  "walk_home_min": 0,
+  "walk_dest_min": 0,
+  "max_transfers": 0,
+  "about": {
+    "who": "A fictional resident checking a future shopping outing after the available timetable expires.",
+    "why_values": "April 1, 2027 is the first day after this snapshot's March 31 validity end. Known stops and ordinary shopping inputs isolate unavailable timetable coverage."
+  },
+  "expected": {
+    "status": "unable_to_determine",
+    "reason_code": "date_outside_timetable",
+    "outward": null,
+    "activity": null,
+    "return": null
+  },
+  "reference_check": {
+    "method": "source_reviewed_by_ai",
+    "human_confirmation": "pending",
+    "reviewed_by": "Codex",
+    "reviewed_on": "2026-11-19",
+    "sources": [
+      {
+        "url": "https://api.gtfs-data.jp/v2/organizations/annakacity/feeds/annakashi-rosenbus/files/feed.zip",
+        "entries": [
+          "feed_info.txt",
+          "calendar.txt"
+        ]
+      }
+    ],
+    "reasoning": "Raw feed_info.txt gives feed_start_date=20260515 and feed_end_date=20270331; every calendar record has the same bounds. No published timetable covering April 1 is present in this snapshot. The expected result is unknown, never a claim that no buses will run that day.",
+    "feed_snapshot": {
+      "source_url": "https://api.gtfs-data.jp/v2/organizations/annakacity/feeds/annakashi-rosenbus/files/feed.zip",
+      "licence": "CC BY 4.0",
+      "retrieved_at": "2026-11-19T09:01:05+00:00",
+      "sha256": "9977c46c8d03c473f584535df103977f6c2ee25daa6abfe84307a45eb6b171a5",
+      "feed_version": "2026/03/02改正-見える化ver2.6e",
+      "valid_from": "2026-05-15",
+      "valid_to": "2027-03-31"
+    }
+  }
+}

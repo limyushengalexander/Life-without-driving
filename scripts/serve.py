@@ -1,28 +1,33 @@
-"""Serve the minimal local web page (resident form and planner table) at http://localhost:8000.
+"""Serve the local resident and planner demo at http://localhost:8000.
 
-Usage: uv run python scripts/serve.py [--db data/lwd.sqlite] [--port 8000] [--romaji]
+Usage: python scripts/serve.py [--db data/lwd.sqlite] [--store data/app.sqlite] [--feed-id ID] [--port 8000] [--romaji]
 Local use only: it listens on 127.0.0.1. Stop it with Ctrl+C.
 """
 
 from __future__ import annotations
 
 import argparse
+import sys
 from pathlib import Path
 from wsgiref.simple_server import make_server
 
-from lwd.web.app import make_app
-
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "src"))
+
+from lwd.web.app import make_app
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--db", default=str(ROOT / "data" / "lwd.sqlite"))
+    parser.add_argument("--store", default=str(ROOT / "data" / "app.sqlite"), help="local accounts and prepared baseline store")
+    parser.add_argument("--feed-id", help="select a timetable feed when the database holds more than one")
     parser.add_argument("--port", type=int, default=8000)
     parser.add_argument("--romaji", action="store_true", help="show romanized stop readings (class demo)")
     args = parser.parse_args()
 
-    app = make_app(Path(args.db), ROOT / "outings", romaji=args.romaji)
+    app = make_app(Path(args.db), ROOT / "outings", romaji=args.romaji,
+                   store_path=Path(args.store), feed_id=args.feed_id)
     with make_server("127.0.0.1", args.port, app) as server:
         print(f"Open http://localhost:{args.port}/resident or /planner  (Ctrl+C to stop)")
         server.serve_forever()

@@ -21,7 +21,7 @@ from pathlib import Path
 from typing import Optional
 
 GTFS_TABLES = [
-    "agency", "routes", "stops", "trips", "stop_times", "calendar", "calendar_dates", "feed_info", "translations",
+    "agency", "routes", "stops", "trips", "stop_times", "calendar", "calendar_dates", "feed_info", "translations", "shapes",
 ]
 
 WEEKDAYS = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]

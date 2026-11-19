@@ -1,11 +1,15 @@
-"""Tests for the minimal local web page (plan.md decision log, 2026-11-18): a resident form and a planner table.
+"""Real-feed regressions through the authenticated, confirmed midpoint workflow.
 
 The page is a WSGI app (Python standard library), so the tests call it directly without starting a server.
 These tests use the real An-bus data and the outing files in outings/.
 """
 
+import html
 import io
 import re
+from contextlib import closing
+from datetime import date
+from http.cookies import SimpleCookie
 from pathlib import Path
 from urllib.parse import urlencode
 from wsgiref.util import setup_testing_defaults
@@ -13,13 +17,18 @@ from wsgiref.util import setup_testing_defaults
 import pytest
 
 from lwd.web.app import make_app
+from lwd.data import access
+from lwd.data.baseline import feed_metadata, write_baseline
+from lwd.data.outings import list_outings
+from lwd.data.timetable import open_database, feed_ids, load_day
+from lwd.engine.journey import check_outing
 
 ROOT = Path(__file__).resolve().parent.parent
 REAL_DB = ROOT / "data" / "lwd.sqlite"
 pytestmark = pytest.mark.skipif(not REAL_DB.exists(), reason="run scripts/fetch_gtfs.py first")
 
 
-def call(app, method, path, form=None):
+def request(client, method, path, form=None):
     body = urlencode(form or {}).encode()
     environ = {}
     setup_testing_defaults(environ)
@@ -30,23 +39,62 @@ def call(app, method, path, form=None):
         CONTENT_LENGTH=str(len(body)),
     )
     environ["wsgi.input"] = io.BytesIO(body)
+    environ["HTTP_COOKIE"] = "; ".join(f"{k}={v}" for k, v in client[1].items())
     status = {}
 
     def start_response(s, headers):
         status["code"] = s
+        for key, value in headers:
+            if key.lower() == "set-cookie":
+                for name, morsel in SimpleCookie(value).items():
+                    client[1][name] = morsel.value
 
-    out = b"".join(app(environ, start_response)).decode("utf-8")
+    out = b"".join(client[0](environ, start_response)).decode("utf-8")
     return status["code"], out
 
 
-@pytest.fixture
-def app():
-    return make_app(REAL_DB, ROOT / "outings")
+def hidden(page, name):
+    return html.unescape(re.search(rf"name='{name}' value='([^']*)'", page).group(1))
+
+
+def call(client, method, path, form=None):
+    _, login = request(client, "GET", "/login")
+    code, _ = request(client, "POST", "/login", {
+        "username": "planner" if path == "/planner" else "resident-a",
+        "password": "fictional-test-password", "csrf": hidden(login, "csrf"),
+    })
+    assert code.startswith("303")
+    if method != "POST":
+        return request(client, method, path, form)
+    _, resident = request(client, "GET", "/resident")
+    values = {**form, "csrf": hidden(resident, "csrf"), "action": "review"}
+    code, review = request(client, "POST", path, values)
+    assert code.startswith("200") and "Confirm your outing" in review
+    return request(client, "POST", path, {**values, "action": "calculate",
+                                          "confirmation": hidden(review, "confirmation")})
+
+
+def prepared_app(tmp_path, romaji=False):
+    store = tmp_path / "app.sqlite"
+    access.init_store(store)
+    for username, role in (("resident-a", "resident"), ("planner", "planner")):
+        access.create_user(store, username, "fictional-test-password", role)
+    with closing(open_database(REAL_DB)) as conn:
+        feed = feed_ids(conn)[0]
+        rows = [{"outing": outing, "result": check_outing(outing, load_day(conn, feed, date.fromisoformat(outing["date"])))}
+                for outing in list_outings(ROOT / "outings")]
+        write_baseline(store, feed_metadata(conn, feed), rows)
+    return make_app(REAL_DB, ROOT / "outings", romaji=romaji, store_path=store), {}
 
 
 @pytest.fixture
-def app_romaji():
-    return make_app(REAL_DB, ROOT / "outings", romaji=True)
+def app(tmp_path):
+    return prepared_app(tmp_path)
+
+
+@pytest.fixture
+def app_romaji(tmp_path):
+    return prepared_app(tmp_path, romaji=True)
 
 
 HC_001_FORM = {

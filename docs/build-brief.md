@@ -8,17 +8,52 @@ English first, Japanese below. If the two differ, fix both.
 | # | Requirement |
 |---|---|
 | R1 | Import the selected fixed-route services, keeping source, retrieval date and valid service dates. |
-| R2 | Accept one outing: start, destination, date, activity time, return deadline, walking and transfer limits. |
-| R3 | Check the whole outing in code: outward journey, time at the destination, return journey. |
+| R2 | Accept and confirm one outing: start, destination, date, activity window or fixed appointment and duration, return deadline, walking and transfer limits, and budget. |
+| R3 | Check the whole outing in code: outward journey, time at the destination, return journey; include checked walking connections, at most one transfer each way, and known fares without treating unknown fares as zero. |
 | R4 | Return one result with its reason: works by the published timetable, no suitable journey, or unable to determine. |
-| R5 | Run a documented set of test outings through the same engine. |
-| R6 | Apply a hypothetical timetable change and show which outings improve, worsen, stay the same or stay unresolved. |
-| R7 | Show the assumptions and data date with every result. |
-| R8 | Explain a result in plain language. The result itself still comes from code, and still appears if the AI fails. |
+| R5 | Run a documented set of test outings through the same engine; keep a held-out subset and store a versioned planner baseline. Working target: 20–30 hand-checked outings (source difference below). |
+| R6 | Apply 2–3 predefined hypothetical timetable changes to copies of the baseline and show which outings improve, worsen, stay the same or stay unresolved. |
+| R7 | Show the assumptions, source/retrieval date and service-validity dates with results, with data-version references retained. |
+| R8 | Provide grounded AI explanations and limited follow-up questions, with citations or explicit uncertainty. The code result and basic explanation still appear if the AI fails. Evaluate with 20 prompts. |
 | R9 | Show the planner grouped checks from **fictional** resident submissions: coarse groups only (area, time band, activity type), small groups withheld or merged, counts labelled as checks, not residents or demand, and kept separate from the test-outing results. No real resident data. |
 
 For R2, the engine's input should be a list of destinations, even though the class version uses only one. This
 lets the ODPT version add more destinations without rebuilding the engine.
+
+### Full proposal target for Dec 3 (confirmed Nov 19)
+
+The requirements above describe the **target**, not what is all implemented today. Alex confirmed the full
+class-final scope of `proposal.pdf`, `proposal.pptx`, `Life_Without_Driving_Flows.pptx`,
+`P2 - Solution Flow.docx`, and `P2 - Solution Flow Q&A.docx`, plus R9. The detailed delivery checklist is in
+[plan.md](plan.md#current-class-final-target-confirmed-nov-19).
+
+The class final also includes both resident and planner workspaces, fictional role accounts with server-enforced
+permissions, private saved fictional outings, and a planner map, filters, sortable results and evidence/report
+export. Cover selected origins and 3–5 destinations, with a batch-computed stored baseline and a labelled test
+data refresh. These are cross-cutting commitments, not additional requirement numbers.
+
+Final evidence includes a held-out subset of hand-checked outings; repeatable scenario gains and losses;
+20 AI prompts with zero invented travel-critical facts in that test set; UI, API and AI-tool permission tests;
+three proxy testers; and another student reproducing the demo from the documented data snapshot.
+
+The source documents disagree on case count: the proposal slides say 10–15; the PDF, flow deck and Word documents
+say 20–30. The working target is 20–30 to cover the fuller scope. Five cases are an intermediate milestone.
+Given walking minutes remain the current implementation; checked connections and walking/transfer limits are
+final work. Automatic walking from arbitrary locations remains ODPT work. Features explicitly optional in the
+originals remain optional unless separately adopted, as R9 was.
+
+Timetable and appointment times use Japan local time. Results must identify the selected-service coverage;
+a fixed-route failure excludes unassessed Anna-car options, rather than ruling out every car-free outing.
+
+### Current midpoint slice (Nov 19)
+
+The resident form now has validation, confirmation, a source-labelled result and private saves. Fictional
+resident/planner roles are enforced on the server. The planner reads a stored five-case baseline with counts,
+status filtering and a geographic map. See the [workspace unit](units/midpoint-workspaces.md) for the frozen
+contract, access model and verification. Two cases have human checks; three new source checks await human
+confirmation. This is the direct-bus, one-destination, supplied-walking midpoint slice, not completion of all
+R1–R9. The Dec 3 target above remains unchanged. On November 19 Alex authorized pushing these changes
+to this GitHub repository's `main` branch; the application continues to run locally.
 
 ## 2. What it will not do
 
@@ -68,28 +103,45 @@ class version.
 |---|---|---|---|
 | Repository, README, project instructions for the AI tools | — | Everyone can run it locally | Alex |
 | Fixed-route data import | R1 | Timetables load, and missing values stay missing rather than becoming 0 | Taka |
-| Journey engine | R2, R3, R4 | Results match the five outings checked by hand | Taka |
+| Journey engine | R2, R3, R4 | Results match the documented hand-checked outings, including the held-out subset; five is an intermediate milestone | Taka |
 | Result card | R4, R7 | It displays the sample results above | Alex |
 | Test outing set | R5 | It covers works, fails and unable to determine, with some cases kept unseen | Both |
 | Scenario comparison | R6 | It shows which test outings improve, worsen, stay the same or stay unresolved | Both |
-| Plain-language explanation | R8 | It explains a result, and the result still appears if the AI fails | To decide |
+| Grounded AI explanation and evaluation | R8 | Cited/uncertain explanations pass the 20-prompt evaluation; the code result and basic explanation still appear if AI fails | To assign |
 | Resident checks for the planner (fictional) | R9 | The planner sees grouped checks from fictional submissions, labelled as checks, separate from test outings; a resident's own outing is never shown | To decide |
+| Accounts, private saved outings and permission tests | Across R2–R9 | Server-side checks protect each account's data and planner actions through UI, API and AI tools | To assign |
+| Planner map, stored baseline, evidence export and data-refresh demonstration | R1, R4–R7 | The planner can inspect and reproduce baseline/scenario results and a labelled update | To assign |
 
 Each unit follows the same steps: write down the expected input and output, write the test, approve the AI's plan,
 check the result, have one other person review it, and show it at the next meeting.
 
 ## 6. Questions to decide together
 
-1. **Login:** the term project doesn't require it. Do we still need it for the class version, or could we skip it
-   and keep the class and ODPT versions closer?
-2. **Screens:** two workspaces, or one simpler screen for now? Either way, we should keep the comparison of
-   journeys helped and harmed.
-3. **Test cases:** start with five and grow toward 20–30?
-4. **AI explanation (R8):** build it after the core works, or leave it as a stretch goal?
+1. **Owners and hours:** allocate the added work needed for the full Dec 3 target, especially accounts, AI and R9.
+2. **Detailed design:** agree the account/permission model, final result format, planner map and evidence export.
+3. **Test cases:** select the 20–30 working set, its held-out subset and the 2–3 scenarios; preserve independent checks.
+4. **AI explanation (R8):** choose the implementation, approved source material and evaluation rubric. R8 is required
+   for the class final; it is no longer a stretch-goal decision.
 
 ## Decision log
 
 Newest first. Old entries are not rewritten.
+
+### 2026-11-19 03:57:50.209 — Midpoint workspaces authorized and implemented locally
+
+Alex requested the original proposal's midpoint workflow before recording. The current body now distinguishes
+its direct-bus slice from the full Dec 3 target; detailed decisions and evidence are in the
+[workspace unit](units/midpoint-workspaces.md). Earlier scope decisions are retained.
+
+### 2026-11-19 — Full proposal class scope confirmed for Dec 3 (decided by Alex)
+
+- **Question:** should the earlier open scope questions still allow omitting proposal commitments?
+- **Considered:** all five source documents, their class/ODPT distinctions, the case-count disagreement, and R9.
+- **Decided:** work towards the full class-final proposal scope by Dec 3, as Alex directed. Keep all R1–R9
+  identifiers and add the cross-cutting acceptance checks explicitly. Use 20–30 cases as the working target to
+  cover the stricter sources. This does not claim completion or assume additional hours from either collaborator.
+- **Body changes:** expanded R2, R3 and R5–R8; added the full-target section and missing units; replaced the old
+  scope-reduction questions with implementation and allocation questions. The earlier decisions remain unchanged.
 
 ### 2026-11-18 17:36 — R9: the planner sees grouped checks from fictional resident submissions (decided, for Dec 3)
 
@@ -145,17 +197,47 @@ Newest first. Old entries are not rewritten.
 | # | 要件 |
 |---|---|
 | R1 | 対象の路線データを、出典・取得日・有効な運行日と一緒に読み込む。 |
-| R2 | 外出1回の条件を受け取る（出発地、目的地、日付、用事の時間、帰りの期限、徒歩と乗り換えの上限）。 |
-| R3 | 行き、目的地での時間、帰りまでを、コードで通して判定する。 |
+| R2 | 外出1回の条件を受け取り確認する（出発地、目的地、日付、到着時間帯または固定の予約時刻と滞在時間、帰宅期限、徒歩・乗り換えの上限、予算）。 |
+| R3 | 行き、用事、帰りをコードで通して判定する。確認済みの徒歩接続、片道1回までの乗り換え、分かる運賃を含み、不明な運賃を0にしない。 |
 | R4 | 結果を理由と一緒に1つ返す（時刻表の上で行ける／行ける便がない／判定できない）。 |
-| R5 | 記録された一連のテスト用の外出を、同じエンジンで判定する。 |
-| R6 | 仮の時刻表変更を当てて、改善・悪化・変わらない・未解決の外出を示す。 |
-| R7 | どの結果にも、前提とデータの日付を表示する。 |
-| R8 | 結果を平易な言葉で説明する。結果そのものはコードが出し、AI が止まっても表示される。 |
+| R5 | 記録された外出を同じエンジンで判定し、一部を未見で残し、担当者の基準を保存・版管理する。作業上の目標は手で確認した20〜30件（文書間の差は下記）。 |
+| R6 | 基準のコピーに事前に決めた2〜3通りの仮の時刻表変更を当て、改善・悪化・変化なし・未解決の外出を示す。 |
+| R7 | 結果に前提、出典・取得日、有効な運行日を示し、データの版への参照を残す。 |
+| R8 | 根拠に基づく AI の説明と限定した追加質問に、引用または不明の明示を付ける。AI が失敗してもコードの結果と基本の説明を出す。20問で評価する。 |
 | R9 | **架空の**住民の申し込みをまとめて、担当者に見せる。粗いまとまり（地域、時間帯、用事の種類）だけにし、少人数のまとまりは出さないか合わせる。数は「判定の回数」と書き、住民の数や需要とは書かない。テスト用の外出の結果とは分ける。実在の住民のデータは使わない。 |
 
 R2 について、授業版で使う目的地は1件でも、エンジンの入力は目的地のリストにする。こうしておくと、ODPT 版で
 エンジンを作り直さずに目的地を増やせる。
+
+### 12/3 に向けた提案の全範囲（11/19 に確認）
+
+上の要件は**目標**であり、すべてが今実装済みという意味ではありません。Alex は、`proposal.pdf`、`proposal.pptx`、
+`Life_Without_Driving_Flows.pptx`、`P2 - Solution Flow.docx`、`P2 - Solution Flow Q&A.docx` の授業最終の全範囲と
+R9 を目標として確認しました。詳しい項目は [plan.md](plan.md#current-class-final-target-confirmed-nov-19) にあります。
+
+授業の最終には、住民・担当者の両画面、サーバーで権限を守る架空の役割別アカウント、自分だけが見られる架空の保存済み外出、
+担当者の地図・絞り込み・並べ替え可能な結果・根拠やレポートの出力も含めます。選定した出発地と3〜5か所の目的地を対象にし、
+バッチ計算して保存した基準と、テストと明記したデータ更新を示します。これらは横断的な約束で、新しい要件番号は付けません。
+
+最終の証拠は、手で確認した外出の未見の一部、再現可能なシナリオの改善と悪化、移動に重要な事実の捏造が0件の AI 評価20問、
+UI・API・AI ツールの権限テスト、代理利用者3人のテスト、別の学生による記録済みのデータの写しからの再現です。
+
+ケース数は文書間で違い、提案のスライドは10〜15件、PDF・フローのスライド・Word 文書は20〜30件です。広い方の範囲を満たす
+ため、作業上の目標を20〜30件とします。5件は途中の目標です。現在は入力された徒歩時間を使い、接続の確認と徒歩・乗り換えの
+上限は最終に向けて仕上げます。任意の地点からの自動徒歩計算は ODPT 向けです。元の文書で任意の機能は、R9 のように別途
+採用したもの以外は任意のままです。
+
+時刻表と予約には日本の現地時刻を使います。結果には対象のサービスを示します。固定路線で成り立たなくても未評価のあんなカーは
+含まれず、車なしの外出すべてが不可能という意味ではありません。
+
+### 現在の中間の範囲（11/19）
+
+住民フォームは検証・確認・出典付きの結果・本人だけの保存を備え、住民／担当者の役割をサーバーで確認します。
+担当者は保存した5件の基準の件数・結果の絞り込み・地理座標の地図を見ます。固定した契約・権限・検証は
+[画面の単位](units/midpoint-workspaces.md)を参照。人が照合済み2件、出典照合後の人の確認待ち3件です。
+直通・目的地1件・入力された徒歩の中間の範囲であり、R1〜R9すべての完了ではありません。
+上の12/3 の目標を維持します。11月19日にAlexがこのGitHubリポジトリの`main`へのpushを指示しました。
+アプリは引き続きローカルで実行します。
 
 ## 2. やらないこと
 
@@ -190,26 +272,43 @@ ODPT の JR 東日本のデータはチャレンジ限定のライセンスで�
 |---|---|---|---|
 | レポジトリ、README、AI ツール向けの指示 | — | 全員が手元で動かせる | Alex |
 | 路線データの読み込み | R1 | 時刻表を読み込め、欠けた値を 0 にせず欠けたまま扱う | Taka |
-| 判定エンジン | R2、R3、R4 | 手で確認した5件と結果が一致する | Taka |
+| 判定エンジン | R2、R3、R4 | 未見の一部を含む、記録して手で確認した外出と結果が一致する。5件は途中の目標 | Taka |
 | 結果カード | R4、R7 | 上の見本の結果を表示できる | Alex |
 | テスト用の外出セット | R5 | 行ける・行けない・判定できないを含み、一部を未見のまま残す | 2人 |
 | シナリオ比較 | R6 | テスト用の外出が、改善・悪化・変わらない・未解決のどれかを示せる | 2人 |
-| 平易な説明 | R8 | 結果を説明でき、AI が止まっても結果は表示される | 未定 |
+| 根拠に基づく AI の説明と評価 | R8 | 引用・不明の明示を含む説明が20問の評価を通り、AI が失敗してもコードの結果と基本の説明が出る | 担当を決める |
 | 担当者向けの住民の判定（架空） | R9 | 担当者が、架空の申し込みのまとめを、判定の回数として、テスト用の外出と分けて見られる。住民一人ひとりの外出は見えない | 未定 |
+| アカウント、非公開の保存済み外出、権限テスト | R2〜R9 を横断 | サーバー側の確認で、UI・API・AI ツールを通じた各アカウントのデータと担当者の操作を守る | 担当を決める |
+| 担当者の地図、保存した基準、根拠の出力、データ更新の実演 | R1、R4〜R7 | 基準・シナリオの結果と、明示したテスト更新を確認・再現できる | 担当を決める |
 
 どの単位も同じ手順で進めます。入力と出力を書く、テストを書く、AI の計画を承認する、結果を確かめる、
 もう1人が確認する、次の定例で見せる、の順です。
 
 ## 6. 一緒に決めること
 
-1. **ログイン：** 授業プロジェクトの必須要件ではありません。授業版にそれでも要るか、なくして ODPT 版に近づけるか。
-2. **画面：** 2つの作業画面にするか、当面は1つの簡単な画面にするか。どちらでも、助かる移動と困る移動の比較は残したい。
-3. **テストケース：** 5件から始めて、20〜30件へ増やすか。
-4. **AI の説明（R8）：** 中核が動いてから作るか、余裕があれば扱いにするか。
+1. **担当と時間：** 12/3 の全範囲に必要な追加作業を割り当てる。特にアカウント、AI、R9。
+2. **詳しい設計：** アカウントと権限、最終の結果の形、担当者の地図、根拠の出力を決める。
+3. **テストケース：** 作業上の20〜30件と未見の一部、2〜3通りのシナリオを選び、独立した確認を保つ。
+4. **AI の説明（R8）：** 実装、使える出典、評価基準を決める。R8 は授業の最終で必須であり、任意にするかの問いではない。
 
 ## 経緯
 
 新しい順。過去の項目は書き換えない。
+
+### 2026-11-19 03:57:50.209 — 中間の両画面を指示によりローカル実装
+
+Alex が録画前に元の提案の中間の流れを作るよう指示しました。本文では直通の中間と12/3 の全体目標を区別し、
+詳細な判断と証拠を[画面の単位](units/midpoint-workspaces.md)に記録しました。以前の範囲の経緯は維持します。
+
+### 2026-11-19 — 提案の授業版の全範囲を12/3 に向けて確認（Alex が決定）
+
+- **問い：** 以前の未決の範囲の問いは、まだ提案の約束を省く選択肢を残すのか。
+- **考えたこと：** 5つの元文書、授業と ODPT の違い、ケース数の食い違い、R9。
+- **決めたこと：** Alex の指示どおり、12/3 までに提案の授業最終の全範囲を実現する目標で進める。R1〜R9 の番号は維持し、
+  横断的な確認項目を明記する。広い方の出典を満たすため、作業上のケース数は20〜30件とする。完成済みと主張するものではなく、
+  どちらの共同作業者についても追加の空き時間を仮定しない。
+- **本文の変更：** R2・R3・R5〜R8 を具体化。全範囲の節と不足していた単位を追加。範囲を縮めるかの問いを実装・配分の問いに
+  置き換えた。以前の経緯は変更していない。
 
 ### 2026-11-18 17:36 — R9：担当者が、架空の住民の申し込みのまとめを見る（決定、12/3 向け）
 
