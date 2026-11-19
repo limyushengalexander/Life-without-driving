@@ -696,3 +696,95 @@ Details go in an md file in `docs/`, linked from the entry (from 2026-11-13 17:1
 - **EN:** push it
 - **JA:** push して
 - **Done:** Committed and pushed R9 in the build brief and the plan note.
+
+### 17:38 — Claude Code
+
+- **JA:** 今日のミーティング中にやらないといけないこと他にあったっけ？
+- **EN:** Is there anything else we had to do during today's meeting?
+- **Done:** Checked today's agenda against what was done and listed what is left.
+
+### 17:40 — Claude Code
+
+- **JA:** No.3を仕上げたい。
+- **EN:** I want to finish No. 3.
+- **Done:** Took it as the remaining R3 approval points, and listed each with a recommendation for decision.
+
+### 17:44 — Claude Code
+
+- **JA:** 歩く時間は入れたいが、今のままだとバス停が発着だからできないよね？ODPTのときにはできる？
+- **EN:** I want to include walking time, but we can't as long as outings start and end at bus stops, right? Can we do it
+  for ODPT?
+- **Done:** Explained two ways: fixed walking minutes at each end (possible now, with stops), and walking computed from
+  locations (needs destination locations and walking data; ODPT stage).
+
+### 17:47 — Claude Code
+
+- **JA:** いまはAで。最終的にはBもやりたい。
+- **EN:** A for now. In the end we also want B.
+- **Done:** Recorded the decision in the [R3 decision log](units/r3-journey-check.md#decision-log) and proposed the
+  plan for A, waiting for approval.
+
+### 17:50 — Claude Code
+
+- **JA:** ユーザーは4つの時間を入力するってこと？
+- **EN:** So the user enters four times?
+- **Done:** Explained the inputs (two clock times, three durations) and ways to make the form simpler.
+
+### 17:51 — Claude Code
+
+- **JA:** その案でいい
+- **EN:** That proposal is fine.
+- **Done:** Recorded the walking input (one field, 0/5/10/15 min, both ends, no separate limit) in the
+  [R3 decision log](units/r3-journey-check.md#decision-log).
+
+### 17:52 — Claude Code
+
+- **JA:** 2の意味がわからない
+- **EN:** I don't understand number 2.
+- **Done:** Explained why the expected answer for a test must be worked out by hand from the city's timetable, with
+  hc-001 plus walking as an example.
+
+### 17:53 — Claude Code
+
+- **JA:** OK。残りの点の提案を一気に見せて、我々が決める。
+- **EN:** OK. Show all the remaining proposals at once; we will decide.
+- **Done:** Listed the remaining R3 points and today's open items in one table, with a recommendation for each.
+
+### 17:54 — Claude Code
+
+- **EN:** Explain what HC-001 is.
+- **JA:** HC-001 が何か説明して。
+- **Done:** Explained hc-001: the first hand-checked test outing, its values, its expected result and where it is used.
+
+### 17:56 — Claude Code
+
+- **JA:** テストを今やるから時刻表頂戴。なにを確かめないといけないか教えて
+- **EN:** We'll do the check now, so give me the timetable. Tell me what we need to check.
+- **Done:** Gave the city's KS timetable PDF and the steps to hand-check hc-001 with 5 minutes of walking.
+
+### 17:59 — Claude Code
+
+- **JA:** 確かめた。W2はOKだね？W1も今作れる？あとの決定事項は今日中に決めないといけないもの？
+- **EN:** We checked it. So W2 is OK? Can we build W1 now too? Do the other decisions have to be made today?
+- **Done:** Asked for the hand-checked times to put in the test; advised building walking after the meeting or on
+  Nov 20; sorted the open decisions into today and later.
+
+### 18:01 — Claude Code
+
+- **JA:** ダウンロードフォルダの写真見て、これで W1 閉じれる。
+- **EN:** Look at the photo in the Downloads folder; this closes W1.
+- **Done:** Read the handwritten times in the photo (9:47, 9:52, 10:52, 10:57, 12:07, 12:28, 12:33) and asked who
+  checked and about the missing outward departure before recording it.
+
+### 18:23 — Claude Code
+
+- **JA:** ふたり。てかその情報いる？たしかめた
+- **EN:** Both of us. Do we even need that information? We checked.
+- **Done:** Explained why who checked is kept, and recorded the hand-check in `outings/hc-001.json` and the
+  [R3 decision log](units/r3-journey-check.md#decision-log).
+
+### 19:13 — Claude Code
+
+- **EN:** Push it. build W1 now.
+- **JA:** push して。W1 を今作って。
+- **Done:** Pushed the records, then built walking time (W1) test first, as decided at 17:48 and 17:51.

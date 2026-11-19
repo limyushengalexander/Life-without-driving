@@ -111,6 +111,39 @@ Walking between stops, transfers, more than one destination in a day, on-demand,
 
 Newest first. Old entries are not rewritten.
 
+### 2026-11-18 18:23 — hc-001 with 5 minutes of walking, hand-checked (done)
+
+- **What:** Taka and Alex checked hc-001 with 5 minutes of walking at each end against the city's KS timetable PDF:
+  09:18 → 09:47, in the shop 09:52–10:52, back at the stop 10:57, no bus home until 12:07, 12:07 → 12:28, home 12:33,
+  before 13:00: works by the timetable. Recorded in `outings/hc-001.json` as the expected answer for the walking test.
+- **Note:** the times had been shown as an example before the check; the PDF confirmed them, including that no bus
+  leaves between 10:57 and 12:07.
+- **Body changes:** none (the walking test comes with the walking code).
+
+### 2026-11-18 17:51 — Walking input for the class version (decided)
+
+- **Question:** with walking minutes added (17:48, option A), the resident would enter two clock times and three or
+  four durations. Too many for an older resident on a phone?
+- **Decided:** one walking field, chosen from 0 / 5 / 10 / 15 minutes, used at both ends (home → start stop, and
+  destination stop → destination). No separate "manageable walking" limit in the class version; it comes back with
+  calculated walking (B) in the ODPT version. The resident enters: leave after, home by, time at the destination,
+  walking minutes. Test outings write the walking minutes in their files.
+- **Proposed for the input format (to confirm when building):** `walk_min` on the outing replaces `max_walk_min`, so no
+  field is silently ignored. When to build it is still open.
+- **Body changes:** none yet.
+
+### 2026-11-18 17:48 — Walking time: given minutes now, calculated later (decided)
+
+- **Question:** walking time is zero (Nov 13 approval point 1). Can we add it while outings start and end at stops?
+- **Considered:** A, given walking minutes at each end (home → start stop, destination stop → destination), shifting
+  the times; no map data needed, shown as an assumption. B, walking calculated from locations: needs home and
+  destination locations and pedestrian data (HokoNavi is listed in the ODPT plan, but its Annaka coverage is not
+  checked; OpenStreetMap plus a routing tool would be outside material); also allows walking between stops for
+  transfers.
+- **Decided:** A for the class version. B later, for the ODPT version, after checking whether the walking data covers
+  Annaka. When to build A, and its exact input fields, are still to approve.
+- **Body changes:** none yet.
+
 ### 2026-11-18 16:57 — Why the times in the two hand-checked outings (decided)
 
 - **Question:** why 09:00 / 13:00 and 15:30 / 20:00 (Nov 13 approval point 3, open since 16:55)?
@@ -298,6 +331,31 @@ build-brief と同じ形。状態と理由は英語版の表のとおり。
 ## 経緯
 
 新しい順。過去の項目は書き換えない。
+
+### 2026-11-18 18:23 — 両端5分の徒歩を足した hc-001 を手で確かめた（完了）
+
+- **やったこと：** Taka と Alex が、市の KS 線の時刻表 PDF で確かめた。9:18 → 9:47、店に 9:52〜10:52、バス停に 10:57、12:07 まで帰りの便
+  なし、12:07 → 12:28、家に 12:33 で 13:00 より前。時刻表の上で成立。徒歩のテストの期待する答えとして `outings/hc-001.json` に記録
+- **メモ：** 確かめる前に、例として同じ時刻を見せていた。PDF で、10:57 から 12:07 の間に便がないことも含めて確かめた
+- **本文の変更：** なし（徒歩のテストは、徒歩のコードと一緒に作る）
+
+### 2026-11-18 17:51 — 授業版の徒歩の入力（決定）
+
+- **問い：** 徒歩の分数を足すと（17:48、案 A）、住民が入れるのは時刻2つと分数3〜4つになる。スマホで入れる高齢の住民には多すぎないか
+- **決めたこと：** 徒歩は1つの項目にし、0／5／10／15分から選ばせる。両端（家 → 最初のバス停、着いたバス停 → 目的地）に同じ値を使う。
+  授業版では「歩ける上限」の項目は置かない。上限は ODPT 版で、歩く時間の計算（B）と一緒に戻す。住民が入れるのは、出発できる時刻、帰りの
+  期限、目的地での時間、徒歩の分数。テスト用の外出は、徒歩の分数をファイルに書く
+- **入力の形の案（作るときに確認）：** 外出の `walk_min` を `max_walk_min` の代わりにする。黙って無視される項目をなくすため。いつ作るかは未決
+- **本文の変更：** まだなし
+
+### 2026-11-18 17:48 — 歩く時間：今は与えた分数、後で計算（決定）
+
+- **問い：** 歩く時間が0分（11/13 の承認ポイント1）。外出がバス停から出てバス停に戻る形のままで、入れられるか
+- **考えたこと：** A、両端（家 → 最初のバス停、着いたバス停 → 目的地）に与えた分数の徒歩を足し、時刻をずらす。地図のデータは要らず、
+  前提として表示する。B、場所から歩く時間を計算する。家と目的地の場所と、歩行のデータが要る（ODPT の計画にほこナビがあるが、安中市を含むかは
+  未確認。OpenStreetMap と経路探索の道具なら外部の材料になる）。乗り換えのときのバス停の間の歩きも扱える
+- **決めたこと：** 授業版は A。B は後で ODPT 版で、歩行のデータが安中市を含むか確かめてから。A をいつ作るか、入力の項目は、まだ承認が要る
+- **本文の変更：** まだなし
 
 ### 2026-11-18 16:57 — 手で確かめた2件の時刻の理由（決定）
 
