@@ -8,7 +8,7 @@ ODPT Open Data Challenge.
 
 ## Status
 
-R1 (timetable import) works. R3 first version: checks one outing with direct buses, no walking, from the command
+R1 (timetable import) works. R3 first version: checks one outing with direct buses and given walking minutes, from the command
 line (`scripts/check_outing.py`, outings in `outings/`) and from a minimal local web page (`scripts/serve.py`): a
 resident form and a planner table. No login, roles or map yet.
 

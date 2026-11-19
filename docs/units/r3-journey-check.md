@@ -22,7 +22,8 @@ destination, return journey (R3). Return one result with its reason (R4).
   "destinations": [{ "stop": "ベイシアモール入口", "activity_min": 60 }],
   "earliest_departure": "09:00",
   "return_deadline": "13:00",
-  "max_walk_min": 0,
+  "walk_home_min": 0,
+  "walk_dest_min": 0,
   "max_transfers": 0
 }
 ```
@@ -34,8 +35,14 @@ destination, return journey (R3). Return one result with its reason (R4).
 - Outings are kept as JSON files in `outings/`, one file per outing. A file may add `about`: who the outing is for,
   why each value was chosen, and the hand-checked result. The engine ignores it. This is the start of the test
   outing set (R5).
-- First version: direct buses only (`max_transfers: 0`) and no walking (`max_walk_min: 0`). Walking and transfers
-  come later.
+- Direct buses only (`max_transfers: 0`; any other value gives `unable_to_determine`). Transfers come later.
+- Walking is two numbers of minutes, given by the person or the outing file, not calculated. Default 0 each. In the
+  class version the screen offers 0 / 5 / 10 / 15 for each.
+  - `walk_home_min`: home ↔ start stop.
+  - `walk_dest_min`: destination stop ↔ destination.
+
+  Each is used going and coming back, since it is the same path in reverse. The old `max_walk_min` and `walk_min` are
+  no longer used; a value other than 0 gives `unable_to_determine` so it is never silently ignored.
 
 ## Output (R4)
 
@@ -47,10 +54,10 @@ Same shape as the build brief:
   "status": "works_by_timetable",
   "reason_code": "ok",
   "reason": "...",
-  "outward": { "trip_id": "...", "depart": "09:18", "arrive": "09:47" },
+  "outward": { "trip_id": "...", "leave_home": "09:18", "depart": "09:18", "arrive": "09:47" },
   "activity": { "start": "09:47", "end": "10:47" },
-  "return": { "trip_id": "...", "depart": "12:07", "arrive": "12:28" },
-  "assumptions": { "max_walk_min": 0, "max_transfers": 0 },
+  "return": { "trip_id": "...", "depart": "12:07", "arrive": "12:28", "home": "12:28" },
+  "assumptions": { "walk_home_min": 0, "walk_dest_min": 0, "max_transfers": 0 },
   "data_version": "<feed_id> <feed_version>"
 }
 ```
@@ -66,15 +73,18 @@ Same shape as the build brief:
 | `unable_to_determine` | `unknown_stop` | A stop name is not in the timetable |
 | `unable_to_determine` | `date_outside_timetable` | The date is outside the timetable's valid dates |
 | `unable_to_determine` | `missing_time` | A needed stop time is missing in the data |
+| `unable_to_determine` | `unsupported_input` | The input asks for something this version cannot do (transfers, `max_walk_min` or `walk_min`, negative walking) |
 
 ## How it works
 
 1. The data layer loads the trips that run on the date, each with its stops in order (`src/lwd/data/timetable.py`).
 2. The engine (`src/lwd/engine/journey.py`) uses only that list, never the database.
-3. Outward: the earliest arrival at the destination, boarding at the origin no earlier than `earliest_departure`
-   and getting off later on the same trip. A trip may pass the same stop twice (loop routes).
-4. Activity: arrival time plus `activity_min`.
-5. Return: the earliest arrival back at the origin, boarding at the destination no earlier than the activity end.
+3. Outward: the earliest arrival at the destination, boarding at the origin no earlier than `earliest_departure` +
+   `walk_home_min` and getting off later on the same trip. A trip may pass the same stop twice (loop routes).
+   `leave_home` = departure − `walk_home_min`.
+4. Activity: starts at arrival + `walk_dest_min`, ends `activity_min` later.
+5. Return: the earliest arrival back at the origin, boarding at the destination no earlier than the activity end +
+   `walk_dest_min`, with `home` = arrival + `walk_home_min` by the deadline.
 6. The command (`scripts/check_outing.py`) reads the outing file and opens the database through the data layer
    (`src/lwd/data/outings.py`, `open_database` and `feed_ids` in `timetable.py`), then calls the engine. It uses the
    only feed in the database, or `--feed-id` when there is more than one.
@@ -99,17 +109,45 @@ outing file, unclear feed).
      (the 10:25 trip skips the mall). **works_by_timetable**.
   2. Sat Nov 14: 15:58 → 16:27, 60 min, no later trip to the mall on Saturdays.
      **no_suitable_journey / return_after_last_departure**.
+- Walking (`tests/test_journey.py`): home-side walking shifts leaving and getting home; destination-side walking
+  shifts the activity only; the walk to the stop can miss the bus; the walk home can miss the deadline; the walk back
+  to the stop can miss the last bus; transfers, `max_walk_min`, `walk_min` and negative walking are refused. On the real data, hc-001 with
+  5 minutes each way (hand-checked by Taka and Alex on Nov 18): 09:18 → 09:47, shop 09:52–10:52, 12:07 → 12:28,
+  home 12:33. **works_by_timetable**.
 - The command (`tests/test_check_outing.py`): a working outing exits 0; an unknown stop is a result, not an error;
   a missing database exits non-zero with a message; the files in `outings/` match the hand-checked tests; the two
   hand-checked outings run through the command on the real data.
 
 ## Not in this unit
 
-Walking between stops, transfers, more than one destination in a day, on-demand, screens.
+Calculated walking (from locations; ODPT version), walking between stops, transfers, more than one destination in a day, on-demand, screens.
 
 ## Decision log
 
 Newest first. Old entries are not rewritten.
+
+### 2026-11-18 21:10 — Walking split into home side and destination side (decided and built)
+
+- **Question:** one `walk_min` was used for all four walks. Going and coming back being equal is fine (same path in
+  reverse), but the home side and the destination side were forced to be equal: someone may live 10 minutes from
+  the stop while the mall entrance is next to its stop.
+- **Considered:** A, keep one field (simplest; cannot show that case). B, two fields, `walk_home_min` and
+  `walk_dest_min`, each used both ways. Different times going and coming back (a slope) were left for calculated
+  walking in the ODPT version.
+- **Decided:** B (Taka, 21:08), before pushing W1. This replaces "one walking field" in the 17:51 entry. The old
+  `walk_min` (never pushed) is refused like `max_walk_min`. The resident page has two selects, 0 / 5 / 10 / 15 each.
+  The hand-check (5 and 5) still holds. 51 tests pass, including a web test with 10 at home and 0 at the mall
+  (leave 09:08, 09:18 → 09:47, shop 09:47–10:47, 12:07 → 12:28, home 12:38; worked out from the hand-checked
+  times, not separately checked against the PDF).
+- **Body changes:** Input, Output (example), the reason table, How it works (3–5), Tests.
+
+### 2026-11-18 19:15 — Walking time built (done)
+
+- **What:** as decided at 17:48 and 17:51. `walk_min` (given minutes, both ends) replaces `max_walk_min`; transfers,
+  `max_walk_min` and negative walking give `unable_to_determine` / `unsupported_input` (closes gap 1b). The result
+  adds `outward.leave_home` and `return.home`. The resident page offers 0 / 5 / 10 / 15. 48 tests pass, including
+  hc-001 with 5 minutes each way against the hand-checked times.
+- **Body changes:** Input, Output (example and the new reason), How it works (3–5), Tests, Not in this unit.
 
 ### 2026-11-18 18:23 — hc-001 with 5 minutes of walking, hand-checked (done)
 
@@ -285,23 +323,30 @@ result as "works"), and rewording to "no direct bus" (it overstates the failure)
 - `destinations` はリスト。授業版では目的地は1件
 - 外出は `outings/` に1件1ファイルの JSON で置く。ファイルには `about`（誰の外出か、値ごとの理由、手で確かめた結果）を
   足してよい。エンジンは使わない。テスト用の外出セット（R5）の始まり
-- 最初の版は、乗り換えなし（`max_transfers: 0`）・歩きなし（`max_walk_min: 0`）。歩きと乗り換えは後で足す
+- 直通の便だけ（`max_transfers: 0`。ほかの値は `unable_to_determine`）。乗り換えは後で足す
+- 徒歩は2つの分数で、本人か外出のファイルが与える。計算はしない。省略するとそれぞれ0。授業版の画面では、それぞれ 0／5／10／15 から選ぶ
+  - `walk_home_min`：家 ↔ 最初のバス停
+  - `walk_dest_min`：着いたバス停 ↔ 目的地
+
+  どちらも行きと帰りの両方に使う（同じ道を逆にたどるため）。古い `max_walk_min` と `walk_min` は使わない。0 以外が来たら
+  `unable_to_determine` にし、黙って無視しない
 
 ## 出力（R4）
 
 build-brief と同じ形。状態と理由は英語版の表のとおり。
 - 時刻表上は成立／その日はバスがない／行きの直通の便がない／用事が終わる前に最終便が出る／帰りが期限に間に合わない／
   その日は帰る方向の直通の便がない
-- 判定できない：バス停の名前が時刻表にない／日付が時刻表の有効期間の外／必要な時刻がデータにない
+- 判定できない：バス停の名前が時刻表にない／日付が時刻表の有効期間の外／必要な時刻がデータにない／
+  この版ではできないことを入力が求めている（乗り換え、`max_walk_min` や `walk_min`、負の徒歩）
 
 ## しくみ
 
 1. データの層が、その日に走る便を、停まる順のバス停と一緒に読み込む（`src/lwd/data/timetable.py`）
 2. 判定エンジン（`src/lwd/engine/journey.py`）はその一覧だけを使い、データベースには触らない
-3. 行き：`earliest_departure` 以降に出発地で乗り、同じ便のあとのほうで目的地に一番早く着く便
-   （ループの路線では、同じバス停を2回通ることがある）
-4. 用事：着いた時刻に `activity_min` を足す
-5. 帰り：用事が終わってから目的地で乗り、出発地に一番早く着く便
+3. 行き：`earliest_departure` ＋ `walk_home_min` 以降に出発地で乗り、同じ便のあとのほうで目的地に一番早く着く便
+   （ループの路線では、同じバス停を2回通ることがある）。`leave_home` は発時刻 − `walk_home_min`
+4. 用事：着いた時刻 ＋ `walk_dest_min` から始まり、`activity_min` 後に終わる
+5. 帰り：用事の終わり ＋ `walk_dest_min` 以降に目的地で乗り、出発地に一番早く着く便。`home` ＝ 着いた時刻 ＋ `walk_home_min` が期限まで
 6. コマンド（`scripts/check_outing.py`）は、データの層（`src/lwd/data/outings.py`、`timetable.py` の `open_database` と
    `feed_ids`）を通して外出のファイルを読み、データベースを開き、エンジンを呼ぶ。データベースにある時刻表データが1つならそれを
    使い、複数あれば `--feed-id` で指定する
@@ -321,16 +366,39 @@ build-brief と同じ形。状態と理由は英語版の表のとおり。
      （10:25 の便はベイシアに寄らない）。**時刻表上は成立**
   2. 11/14（土）：15:58 → 16:27、用事60分、土曜はそのあとベイシアに寄る便がない。
      **適した便なし（用事が終わる前に最終便が出る）**
+- 徒歩（`tests/test_journey.py`）：家側の徒歩で出る時刻と帰る時刻がずれる。目的地側の徒歩では用事の時刻だけがずれる。バス停までの
+  徒歩で便に乗り遅れる。家までの徒歩で期限に遅れる。バス停に戻る徒歩で最終便に乗り遅れる。乗り換え・`max_walk_min`・`walk_min`・
+  負の徒歩は受け付けない。本物のデータで、両端5分の hc-001（11/18 に Taka と Alex が手で確かめた）：9:18 → 9:47、
+  店 9:52〜10:52、12:07 → 12:28、家 12:33。**時刻表上は成立**
 - コマンド（`tests/test_check_outing.py`）：成り立つ外出は終了コード 0。ないバス停は結果であってエラーではない。データベースが
   ないときはメッセージを出して 0 以外。`outings/` のファイルが手で確かめたテストと同じ。手で確かめた2件を本物のデータでコマンドから流す
 
 ## この単位でやらないこと
 
-バス停の間の歩き、乗り換え、1日に複数の目的地、オンデマンド、画面。
+場所から計算する徒歩（ODPT 版）、バス停の間の歩き、乗り換え、1日に複数の目的地、オンデマンド、画面。
 
 ## 経緯
 
 新しい順。過去の項目は書き換えない。
+
+### 2026-11-18 21:10 — 徒歩を家側と目的地側に分けた（決定・完了）
+
+- **問い：** 1つの `walk_min` を4つの徒歩すべてに使っていた。行きと帰りが同じなのは自然（同じ道を逆にたどる）だが、家側と目的地側が
+  同じに縛られていた。家からバス停は10分でも、モールの入口はバス停の目の前、ということがある
+- **考えたこと：** A、1つのまま（一番簡単。その場合を表せない）。B、`walk_home_min` と `walk_dest_min` の2つにし、それぞれ行きと帰りの
+  両方に使う。行きと帰りで時間が違う場合（坂道など）は、ODPT 版の計算した徒歩に回した
+- **決めたこと：** B（Taka、21:08）。W1 を push する前に変えた。17:51 の「徒歩は1つの項目」をこれで置き換える。古い `walk_min`
+  （push していない）は `max_walk_min` と同じく受け付けない。住民のページは選択が2つ、それぞれ 0／5／10／15。手で確かめた結果
+  （5分と5分）はそのまま使える。テスト51件通過。家側10分・モール側0分の Web のテストを含む（9:08 に出る、9:18 → 9:47、店 9:47〜10:47、
+  12:07 → 12:28、家 12:38。手で確かめた時刻から出したもので、PDF とは別に照らしていない）
+- **本文の変更：** 入力、出力（例）、理由、しくみ（3〜5）、テスト
+
+### 2026-11-18 19:15 — 徒歩の時間を作った（完了）
+
+- **やったこと：** 17:48 と 17:51 の決定のとおり。`walk_min`（与えた分数、両端）を `max_walk_min` の代わりにした。乗り換え、
+  `max_walk_min`、負の徒歩は `unable_to_determine` / `unsupported_input`（穴 1b をふさいだ）。結果に `outward.leave_home` と
+  `return.home` を足した。住民のページでは 0／5／10／15 から選ぶ。テスト48件通過。両端5分の hc-001 を、手で確かめた時刻と照らすテストも含む
+- **本文の変更：** 入力、出力（例と新しい理由）、しくみ（3〜5）、テスト、この単位でやらないこと
 
 ### 2026-11-18 18:23 — 両端5分の徒歩を足した hc-001 を手で確かめた（完了）
 

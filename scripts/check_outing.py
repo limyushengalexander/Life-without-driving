@@ -34,15 +34,21 @@ def plain_lines(r: dict, readings: dict[str, str]) -> list[str]:
     def leg(x):
         return f"{x['depart']} -> {x['arrive']} (trip {x['trip_id']})" if x else "none"
 
+    out = r["outward"]
+    back = r["return"]
+
     activity = f"{r['activity']['start']} -> {r['activity']['end']}" if r["activity"] else "none"
     a = r["assumptions"]
     return [
         f"Status:      {r['status']} ({r['reason_code']})",
         f"Reason:      {relabel(r['reason'], readings)}",
-        f"Outward:     {leg(r['outward'])}",
+        f"Leave home:  {out['leave_home'] if out else 'none'}",
+        f"Outward:     {leg(out)}",
         f"Activity:    {activity}",
-        f"Return:      {leg(r['return'])}",
-        f"Assumptions: walking up to {a['max_walk_min']} min, up to {a['max_transfers']} transfers",
+        f"Return:      {leg(back)}",
+        f"Home:        {back['home'] if back else 'none'}",
+        f"Assumptions: walking {a['walk_home_min']} min at home, {a['walk_dest_min']} min at the destination "
+        "(each way; given, not calculated), direct buses only",
         f"Data:        {r['data_version']}",
     ]
 

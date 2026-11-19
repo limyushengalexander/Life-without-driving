@@ -788,3 +788,17 @@ Details go in an md file in `docs/`, linked from the entry (from 2026-11-13 17:1
 - **EN:** Push it. build W1 now.
 - **JA:** push して。W1 を今作って。
 - **Done:** Pushed the records, then built walking time (W1) test first, as decided at 17:48 and 17:51.
+
+### 21:08 — Claude Code
+
+- **JA:** 歩く時間行きと帰りで同じなのおかしくない？
+- **EN:** Isn't it odd that the walking time is the same going and coming back?
+- **Done:** Explained that one value is used at both ends (home side and destination side), and proposed two fields
+  (home side, destination side) for the team to decide; nothing changed in the code.
+
+### 21:08 — Claude Code
+
+- **JA:** B
+- **EN:** B.
+- **Done:** Split walking into two given values, home side and destination side (each used both ways), test first,
+  before pushing W1; see the [R3 decision log](units/r3-journey-check.md#decision-log) (21:10).

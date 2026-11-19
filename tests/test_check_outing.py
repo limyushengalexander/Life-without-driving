@@ -42,7 +42,8 @@ def write_outing(tmp_path, **overrides):
         "destinations": [{"stop": "Hospital", "activity_min": 60}],
         "earliest_departure": "07:30",
         "return_deadline": "13:00",
-        "max_walk_min": 0,
+        "walk_home_min": 0,
+        "walk_dest_min": 0,
         "max_transfers": 0,
     }
     o.update(overrides)
@@ -88,7 +89,8 @@ def test_outing_files_match_the_hand_checked_outings():
     common = {
         "origin": "みのりが丘３番街",
         "destinations": [{"stop": "ベイシアモール入口", "activity_min": 60}],
-        "max_walk_min": 0,
+        "walk_home_min": 0,
+        "walk_dest_min": 0,
         "max_transfers": 0,
     }
     expected = {

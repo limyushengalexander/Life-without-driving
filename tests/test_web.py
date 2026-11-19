@@ -105,3 +105,19 @@ def test_stop_names_are_japanese_only_by_default(app):
         assert "みのりが丘３番街" in page
         assert "Minorigaoka" not in page
         assert "romanized" not in page
+
+
+# 6 The walking choice reaches the engine: hc-001 with 5 minutes each way (hand-checked on Nov 18).
+def test_walking_choice_from_the_form(app):
+    code, page = call(app, "POST", "/resident", {**HC_001_FORM, "walk_home_min": "5", "walk_dest_min": "5"})
+    assert "works_by_timetable" in page
+    for t in ("09:13", "09:18", "09:47", "09:52", "10:52", "12:07", "12:28", "12:33"):
+        assert t in page
+
+
+# 7 The two walking choices are separate: 10 min at home, 0 at the mall.
+def test_home_and_destination_walking_are_separate(app):
+    code, page = call(app, "POST", "/resident", {**HC_001_FORM, "walk_home_min": "10", "walk_dest_min": "0"})
+    assert "works_by_timetable" in page
+    for t in ("09:08", "09:18", "09:47", "10:47", "12:07", "12:28", "12:38"):
+        assert t in page

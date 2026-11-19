@@ -44,7 +44,8 @@ def outing(**overrides):
         "destinations": [{"stop": "Hospital", "activity_min": 60}],
         "earliest_departure": "07:30",
         "return_deadline": "13:00",
-        "max_walk_min": 0,
+        "walk_home_min": 0,
+        "walk_dest_min": 0,
         "max_transfers": 0,
     }
     base.update(overrides)
@@ -64,10 +65,10 @@ def test_works(mini_db):
     r = run(mini_db, outing())
     assert r["status"] == "works_by_timetable"
     assert r["reason_code"] == "ok"
-    assert r["outward"] == {"trip_id": "T1", "depart": "08:00", "arrive": "08:15"}
+    assert r["outward"] == {"trip_id": "T1", "leave_home": "08:00", "depart": "08:00", "arrive": "08:15"}
     assert r["activity"] == {"start": "08:15", "end": "09:15"}
-    assert r["return"] == {"trip_id": "T2", "depart": "12:00", "arrive": "12:15"}
-    assert r["assumptions"] == {"max_walk_min": 0, "max_transfers": 0}
+    assert r["return"] == {"trip_id": "T2", "depart": "12:00", "arrive": "12:15", "home": "12:15"}
+    assert r["assumptions"] == {"walk_home_min": 0, "walk_dest_min": 0, "max_transfers": 0}
     assert r["data_version"]
 
 
@@ -141,7 +142,8 @@ def test_hand_checked_1_weekday_morning_shopping(real_db):
             "destinations": [{"stop": "ベイシアモール入口", "activity_min": 60}],
             "earliest_departure": "09:00",
             "return_deadline": "13:00",
-            "max_walk_min": 0,
+            "walk_home_min": 0,
+            "walk_dest_min": 0,
             "max_transfers": 0,
         },
     )
@@ -162,9 +164,92 @@ def test_hand_checked_2_saturday_evening_shopping(real_db):
             "destinations": [{"stop": "ベイシアモール入口", "activity_min": 60}],
             "earliest_departure": "15:30",
             "return_deadline": "20:00",
-            "max_walk_min": 0,
+            "walk_home_min": 0,
+            "walk_dest_min": 0,
             "max_transfers": 0,
         },
     )
     assert (r["outward"]["depart"], r["outward"]["arrive"]) == ("15:58", "16:27")
     assert (r["status"], r["reason_code"]) == ("no_suitable_journey", "return_after_last_departure")
+
+
+# --- Walking time (R3 decision log, 2026-11-18 17:48, 17:51 and 21:08) -----------
+# Two given walking times: walk_home_min (home <-> start stop) and walk_dest_min (destination stop <-> destination).
+# Each is used going and coming back, since it is the same path in reverse.
+# Small feed: T1 Station 08:00 -> Hospital 08:15; T2 Hospital 12:00 -> Station 12:15.
+
+
+def test_home_side_walking_shifts_leaving_and_getting_home(mini_db):
+    r = run(mini_db, outing(walk_home_min=10))
+    assert r["status"] == "works_by_timetable"
+    assert r["outward"]["leave_home"] == "07:50"  # 08:00 bus, 10 min walk to the stop
+    assert r["activity"] == {"start": "08:15", "end": "09:15"}  # no walk at the destination side
+    assert (r["return"]["depart"], r["return"]["arrive"], r["return"]["home"]) == ("12:00", "12:15", "12:25")
+    assert r["assumptions"] == {"walk_home_min": 10, "walk_dest_min": 0, "max_transfers": 0}
+
+
+def test_destination_side_walking_shifts_the_activity_only(mini_db):
+    r = run(mini_db, outing(walk_dest_min=10))
+    assert r["status"] == "works_by_timetable"
+    assert r["outward"]["leave_home"] == "08:00"
+    assert r["activity"] == {"start": "08:25", "end": "09:25"}  # bus 08:15 + 10 min walk; 60 min there
+    assert r["return"]["home"] == "12:15"
+    assert r["assumptions"] == {"walk_home_min": 0, "walk_dest_min": 10, "max_transfers": 0}
+
+
+def test_walk_to_the_stop_can_miss_the_bus(mini_db):
+    # Leave home at 07:55, 10 min walk: at the stop 08:05, after the only bus (08:00).
+    r = run(mini_db, outing(walk_home_min=10, earliest_departure="07:55"))
+    assert (r["status"], r["reason_code"]) == ("no_suitable_journey", "no_outward_trip")
+
+
+def test_walk_home_can_miss_the_deadline(mini_db):
+    # The bus is back at 12:15; with 10 min walk home, home at 12:25, after a 12:20 deadline.
+    r = run(mini_db, outing(walk_home_min=10, return_deadline="12:20"))
+    assert (r["status"], r["reason_code"]) == ("no_suitable_journey", "return_after_deadline")
+
+
+def test_walk_back_to_the_stop_can_miss_the_last_bus(mini_db):
+    # Activity 08:25-11:55; with 10 min walk back to the stop, at the stop 12:05, after the 12:00 bus.
+    r = run(mini_db, outing(walk_dest_min=10, destinations=[{"stop": "Hospital", "activity_min": 210}]))
+    assert (r["status"], r["reason_code"]) == ("no_suitable_journey", "return_after_last_departure")
+
+
+def test_transfers_are_not_supported_yet(mini_db):
+    r = run(mini_db, outing(max_transfers=1))
+    assert (r["status"], r["reason_code"]) == ("unable_to_determine", "unsupported_input")
+
+
+def test_old_walking_fields_are_not_silently_ignored(mini_db):
+    for old in ({"max_walk_min": 10}, {"walk_min": 10}):
+        r = run(mini_db, outing(**old))
+        assert (r["status"], r["reason_code"]) == ("unable_to_determine", "unsupported_input"), old
+
+
+def test_negative_walking_is_refused(mini_db):
+    for field in ("walk_home_min", "walk_dest_min"):
+        r = run(mini_db, outing(**{field: -5}))
+        assert (r["status"], r["reason_code"]) == ("unable_to_determine", "unsupported_input"), field
+
+
+@needs_real_data
+def test_hand_checked_1_with_5_minutes_walking(real_db):
+    """Hand-checked by Taka and Alex on Nov 18 against the city's KS timetable PDF (outings/hc-001.json)."""
+    r = run(
+        real_db,
+        {
+            "outing_id": "hc-001-walk-5",
+            "date": "2026-11-17",
+            "origin": "みのりが丘３番街",
+            "destinations": [{"stop": "ベイシアモール入口", "activity_min": 60}],
+            "earliest_departure": "09:00",
+            "return_deadline": "13:00",
+            "walk_home_min": 5,
+            "walk_dest_min": 5,
+            "max_transfers": 0,
+        },
+    )
+    assert r["status"] == "works_by_timetable"
+    assert (r["outward"]["depart"], r["outward"]["arrive"]) == ("09:18", "09:47")
+    assert r["activity"] == {"start": "09:52", "end": "10:52"}
+    assert (r["return"]["depart"], r["return"]["arrive"], r["return"]["home"]) == ("12:07", "12:28", "12:33")

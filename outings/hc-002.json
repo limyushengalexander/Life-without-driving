@@ -5,7 +5,8 @@
   "destinations": [{ "stop": "ベイシアモール入口", "activity_min": 60 }],
   "earliest_departure": "15:30",
   "return_deadline": "20:00",
-  "max_walk_min": 0,
+  "walk_home_min": 0,
+  "walk_dest_min": 0,
   "max_transfers": 0,
   "about": {
     "who": "An older resident who has stopped driving, going shopping (decided Nov 18).",

@@ -30,9 +30,12 @@ table { border-collapse: collapse; width: 100%; margin-top: 12px; }
 th, td { border: 1px solid #ccc; padding: 6px 8px; text-align: left; vertical-align: top; }
 """
 
+WALK_CHOICES = (0, 5, 10, 15)
+
 NOTE = (
     "Prototype, first version. Results say whether an outing works by the published timetable; they are not a "
-    "guarantee. Direct buses only, no walking. Login, roles and the map are not built yet."
+    "guarantee. Direct buses only. Walking is the minutes you give, not calculated. Login, roles and the map are not "
+    "built yet."
 )
 ROMAJI_NOTE = (
     " English stop names are romanized from the official kana readings in the data (a reading, not a translation)."
@@ -62,10 +65,13 @@ def result_card(r: dict, readings: dict[str, str]) -> str:
     rows = [
         ("Status", f"<strong>{esc(r['status'])}</strong> ({esc(r['reason_code'])})"),
         ("Reason", esc(relabel(r["reason"], readings))),
+        ("Leave home", esc(r["outward"]["leave_home"]) if r["outward"] else "none"),
         ("Outward", leg(r["outward"])),
         ("Activity", activity),
         ("Return", leg(r["return"])),
-        ("Assumptions", f"walking up to {esc(a['max_walk_min'])} min, up to {esc(a['max_transfers'])} transfers"),
+        ("Home", esc(r["return"]["home"]) if r["return"] else "none"),
+        ("Assumptions", f"Walking {esc(a['walk_home_min'])} min at home, {esc(a['walk_dest_min'])} min at the destination "
+                        "(each way; given, not calculated), direct buses only"),
         ("Data", esc(r["data_version"])),
     ]
     body = "".join(f"<tr><th>{k}</th><td>{v}</td></tr>" for k, v in rows)
@@ -93,6 +99,8 @@ def make_app(db_path: Path | str, outings_dir: Path | str, romaji: bool = False)
             "activity_min": f.get("activity_min", "60"),
             "earliest_departure": f.get("earliest_departure", "09:00"),
             "return_deadline": f.get("return_deadline", "13:00"),
+            "walk_home_min": f.get("walk_home_min", "0"),
+            "walk_dest_min": f.get("walk_dest_min", "0"),
         }
 
         def select(name):
@@ -101,6 +109,10 @@ def make_app(db_path: Path | str, outings_dir: Path | str, romaji: bool = False)
                 for n in names
             )
             return f"<select name='{name}' required><option value=''>—</option>{opts}</select>"
+
+        def walk_select(name, text):
+            opts = "".join(f"<option{' selected' if str(m) == values[name] else ''}>{m}</option>" for m in WALK_CHOICES)
+            return f"<label>{text} <select name='{name}'>{opts}</select></label>"
 
         form_html = (
             "<form method='post' action='/resident'>"
@@ -113,7 +125,9 @@ def make_app(db_path: Path | str, outings_dir: Path | str, romaji: bool = False)
             f"value='{esc(values['earliest_departure'])}' required></label>"
             f"<label>Home by <input type='time' name='return_deadline' "
             f"value='{esc(values['return_deadline'])}' required></label>"
-            "<p><button type='submit'>Check this outing</button></p></form>"
+            + walk_select("walk_home_min", "Walking between home and the start stop (minutes, each way)")
+            + walk_select("walk_dest_min", "Walking between the destination stop and the destination (minutes, each way)")
+            +             "<p><button type='submit'>Check this outing</button></p></form>"
         )
         if not form:
             return form_html
@@ -125,7 +139,8 @@ def make_app(db_path: Path | str, outings_dir: Path | str, romaji: bool = False)
                 "destinations": [{"stop": values["destination"], "activity_min": int(values["activity_min"])}],
                 "earliest_departure": values["earliest_departure"],
                 "return_deadline": values["return_deadline"],
-                "max_walk_min": 0,
+                "walk_home_min": int(values["walk_home_min"]),
+                "walk_dest_min": int(values["walk_dest_min"]),
                 "max_transfers": 0,
             }
         except ValueError:
