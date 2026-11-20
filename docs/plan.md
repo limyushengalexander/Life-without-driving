@@ -153,7 +153,8 @@ copy of the repository.
   divide it, and how we make decisions. Only then set dates: meeting start times (meetings end by 18:00), Dec 25
   and Jan 1, extra work sessions or a narrower ODPT scope, and who submits ODPT. Taka cannot work on Dec 2
   (promotion interview), Dec 19–25 (travel) or Jan 8–10 (conference in Washington), so the ODPT entry should be
-  finished by Jan 7; the deadline is Jan 11, 09:59 Boston time. Thomas is busy this term.
+  finished by Jan 7; the deadline is Jan 11, 09:59 Boston time. Alex is away Dec 14–21 (Canada) and works remotely
+  from Singapore Dec 23–Jan 15 (13 hours ahead of Boston). Thomas is busy this term.
 - **The 68 MB midpoint video in git (a meeting topic):** keep it, or move it out (removing it from the history
   needs a rewrite both of us agree to).
 - **Human check of hc-003–005:** at the end; either of us can do it.
