@@ -123,6 +123,21 @@ Calculated walking (from locations; ODPT version), walking between stops, transf
 
 Newest first. Old entries are not rewritten.
 
+### 2026-11-20 18:04 — Minimum transfer time revised: walking between poles + 2 minutes (D-38)
+
+- **Question:** is 0 minutes (decided at 17:55) usual? How do journey planners set it?
+- **Considered:** GTFS (`transfers.txt` optional; `min_transfer_time` in seconds); Google, which estimates per stop
+  pair when the feed gives none (method not published); OpenTripPlanner, whose `transferSlack` defaults to 120 s;
+  Japanese route apps, where the user picks a transfer pace (Jorudan's "余裕を持つ"). The feed: same-name pole pairs
+  are 13 m apart at the median and about 110 m at most; Annaka Station is one pole. No historical or real-time
+  delay data are published for An-bus.
+- **Decided:** minimum transfer time = walking between the two poles + 2 minutes; a connection counts when
+  arrival + minimum ≤ departure. The result shows the waiting time, the next option if the connection is missed,
+  and that no delay data exist. Walking speed and its source are still open (Taka; Alex not recorded). Supersedes
+  the 17:55 entry. For the Tomaru Danchi case: 0 m + 2 minutes, so 08:18 → the 08:20 LL connects; the backup is the
+  08:25 MS (arrive 08:39).
+- **Body changes:** none yet; the R3a input and output will include this when built.
+
 ### 2026-11-20 17:55 — Minimum transfer time: 0 minutes, gap shown (D-38)
 
 - **Question:** how many minutes must a transfer allow? A fixed 3 minutes was suggested without a source.
@@ -426,6 +441,18 @@ build-brief と同じ形。状態と理由は英語版の表のとおり。
 ## 経緯
 
 新しい順。過去の項目は書き換えない。
+
+### 2026-11-20 18:04 — 乗り換えの最低時間を見直し：乗り場の間の徒歩＋2分（D-38）
+
+- **問い：** 0分（17:55 に決定）は一般的か。経路検索ではどう決めているか。
+- **考えたこと：** GTFS（`transfers.txt` は任意、`min_transfer_time` は秒）。Google はデータに時間がなければ乗り場の組ごとに見積もる
+  （計算の中身は非公開）。OpenTripPlanner は `transferSlack` の既定が120秒。日本の乗換案内は利用者が乗り換えの速さを選ぶ（ジョルダンの
+  「余裕を持つ」）。データ：同じ名前の乗り場の間は中央値13m、最大約110m。安中駅は1つの乗り場。あんバスの過去・リアルタイムの遅れの
+  データは公開されていない。
+- **決めたこと：** 最低乗り換え時間 ＝ 2つの乗り場の間の徒歩 ＋ 2分。着く時刻 ＋ 最低時間 ≦ 出る時刻 なら乗り継げる。結果に待ち時間、
+  乗り遅れたときの次の便、遅れのデータがないことを示す。歩く速さとその出典は未決（Taka。Alex は記録なし）。17:55 の項目を置き換える。
+  遠丸団地のケース：0m ＋ 2分なので、08:18 着 → 08:20 の LL に乗り継げる。予備は 08:25 の MS（08:39 着）。
+- **本文の変更：** まだない。R3a を作るときに入力と出力に入れる。
 
 ### 2026-11-20 17:55 — 乗り換えの最低時間：0分、待ち時間を示す（D-38）
 

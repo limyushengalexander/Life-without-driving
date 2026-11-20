@@ -366,7 +366,7 @@ the record does not show the other person's agreement. Detail is in the linked D
 | D-35 | Adopt the revised build brief, the one-place-per-question structure and the CLAUDE.md rules? | Yes; the proposal replaced this file, status moved to README, plan.md keeps schedule, owners and hours | accepted | Taka (drafted by Claude Code) / Taka and Alex | Nov 20 | Decision log below, 2026-11-20 |
 | D-36 | Whose need is N18? | The town transport planner's: know, between plan reviews, which outings residents cannot make; residents are the ones who report | accepted | Taka / Taka and Alex | Nov 20 | Decision log below, 2026-11-20 17:18 |
 | D-37 | What do we build by Dec 3, and in what order? | All of Tiers 1–3 (§4), as the build order; the resident AI is in Tier 1; planner AI: explain a comparison (Tier 2), questions on the baseline (Tier 3) | accepted | Alex / Taka and Alex | Nov 20 | Decision log below, 2026-11-20 17:35 |
-| D-38 | Which outing is the first transfer case for R3a? | Tomaru Danchi → Annaka Station (transfer) → Usui Hospital, weekday, 9:00 appointment; times to be hand-checked. Minimum transfer time 0 minutes (the feed's transfers.txt is empty and all routes share one Annaka Station pole); the result shows the connection gap | accepted | Claude Code / Taka and Alex | Nov 20 | r3, 2026-11-20 17:47 and 17:55 |
+| D-38 | Which outing is the first transfer case for R3a? | Tomaru Danchi → Annaka Station (transfer) → Usui Hospital, weekday, 9:00 appointment; times to be hand-checked. Minimum transfer time = walking between the two poles + a 2-minute margin (OpenTripPlanner's default), counted as arrival + minimum ≤ departure; the result shows the waiting time, the next option if the connection is missed, and that no delay data are published. Walking speed and its source: **open** | accepted (walking speed open) | Claude Code / Taka and Alex | Nov 20 | r3, 2026-11-20 17:47, 17:55 and 18:04 |
 
 *(D-11 and D-12 are unused.)*
 
@@ -847,7 +847,7 @@ plan.md にある。
 | D-35 | 改訂した build brief、1つの問いに1つの置き場の構成、CLAUDE.md の決まりを採るか | 採る。変更案がこのファイルに置き換わり、状態は README へ、plan.md は日程・担当・時間だけ | 採用 | Taka（下書きは Claude Code）／Taka と Alex | 11/20 | 下の経緯、2026-11-20 |
 | D-36 | N18 は誰のニーズか | 町の交通担当者のもの：計画の見直しの間にも、住民がどの外出をできずにいるかを知りたい。住民は知らせる側 | 採用 | Taka／Taka と Alex | 11/20 | 下の経緯、2026-11-20 17:18 |
 | D-37 | 12/3 までに何を、どの順で作るか | Tier 1〜3 をすべて（4節）、作る順番として。住民の AI は Tier 1。担当者の AI：比較の説明（Tier 2）、基準への質問（Tier 3） | 採用 | Alex／Taka と Alex | 11/20 | 下の経緯、2026-11-20 17:35 |
-| D-38 | R3a の最初の乗り換えのケースはどれか | 遠丸団地 → 安中駅（乗り換え）→ 碓氷病院前、平日、9時の通院。時刻は手で確かめる。乗り換えの最低時間は0分（データの transfers.txt は空で、4路線が安中駅の同じ乗り場を使う）。結果に乗り換えの待ち時間を示す | 採用 | Claude Code／Taka と Alex | 11/20 | r3、2026-11-20 17:47 と 17:55 |
+| D-38 | R3a の最初の乗り換えのケースはどれか | 遠丸団地 → 安中駅（乗り換え）→ 碓氷病院前、平日、9時の通院。時刻は手で確かめる。乗り換えの最低時間 ＝ 2つの乗り場の間の徒歩 ＋ ゆとり2分（OpenTripPlanner の既定値）。着く時刻 ＋ 最低時間 ≦ 出る時刻 なら乗り継げる。結果に待ち時間、乗り遅れたときの次の便、遅れのデータが公開されていないことを示す。歩く速さとその出典は**未決** | 採用（歩く速さは未決） | Claude Code／Taka と Alex | 11/20 | r3、2026-11-20 17:47、17:55、18:04 |
 
 *（D-11 と D-12 は使っていない）*
 
