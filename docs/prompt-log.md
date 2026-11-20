@@ -1620,3 +1620,61 @@ and commit IDs are retained. Interface-generated context and tool messages are n
   far to go (so we make the class deadline).
 - **Done:** Pushed the proposal as `docs/build-brief-proposal.md`, kept apart from build-brief.md, and drafted the
   Nov 20 agenda and a Dec 3 scope proposal in chat.
+
+### 15:49 — Claude Code
+
+- **JA:** アジェンダをｍｄに作ってドライブに上げて。これってodptフォルダだよね？このセッションはどのフォルダにいるの？
+- **EN:** Make the agenda as an md file and upload it to Drive. This is the odpt folder, right? Which folder is this
+  session in?
+- **Done:** Wrote the Nov 20 agenda as `odpt/share/20261120/ODPT_Agenda_20261120.md`, uploaded it to Drive
+  `15_ODPT/ODPT/01_meeting/20261120/`, and explained the session's folders.
+
+### 15:51 — Claude Code
+
+- **JA:** ところでデモはどうやったら見えるの
+- **EN:** By the way, how can I see the demo?
+- **Done:** Created the fictional demo accounts and the planner baseline on Taka's Mac (both ignored by git), started
+  the server with `--romaji`, and explained how to sign in.
+
+## 2026-11-20
+
+### 15:20 — Claude Code
+
+- **JA:** Unitsのドキュメントはこれからもいるの？
+- **EN:** Do we still need the units docs from now on?
+- **Done:** Answered in chat: keep `docs/units/` for how each part is built and its detailed history, with the
+  register and status moving out under the proposal; no files changed.
+
+### 15:30 — Claude Code
+
+- **EN:** So right now, what we've done so far, R1 to R9, these are kind of project level requirements for the class
+  project. They are not stakeholder requirements that should be linked to stakeholder needs. We did not do any
+  stakeholder requirements. If we were to link stakeholder needs with generated stakeholder requirements, how would
+  the deliverables for the class project change? R1 to R9. And separately, what deliverables would we need for the
+  Oｄｐｔ？
+- **JA:** 今の R1〜R9 は、授業プロジェクトのプロジェクトレベルの要件のようなもので、ステークホルダーのニーズに結びつくべきステークホルダー要件ではない。ステークホルダー要件は作っていない。ステークホルダーのニーズと、そこから作ったステークホルダー要件を結びつけるとしたら、授業プロジェクトの成果物（R1〜R9）はどう変わる？また別に、ODPT にはどんな成果物が要る？
+- **Done:** Answered in chat with a draft needs → stakeholder requirements → R trace and the resulting class and ODPT
+  deliverables; no files changed.
+
+### 15:50 — Claude Code
+
+- **JA:** downloadフォルダに昨年のSDMコアの資料をダウンロードした。requirementno ／ の定義に照らしていま適切に進んでいるか確かめて
+  (sent as two messages, 15:50:42 and 15:50:54)
+- **EN:** I downloaded last year's SDM core material to the Downloads folder. Check, against its definition of a
+  requirement, whether we are proceeding properly now.
+- **Done:** Read the EM.411 Recitation 13 slides (Requirements, Oct 21, 2025) and checked the needs, R1–R9 and the
+  proposal against them in chat; no files changed.
+
+### 15:53 — Claude Code
+
+- **JA:** おｋ
+- **EN:** OK.
+- **Done:** Revised `docs/build-brief-proposal.md` against EM.411 Recitation 13: system context, use cases and how
+  well needs are met today, an operational objective, ten operational requirements in "shall" form, three
+  operational scenarios, measures of effectiveness, and R's rewritten one function each with a verification method.
+
+### 15:59 — Claude Code
+
+- **EN:** push it
+- **JA:** プッシュして
+- **Done:** Committed the revised proposal and the prompt log, and pushed to main.
