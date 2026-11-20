@@ -11,6 +11,17 @@ We do most of the work together in the meetings. Meetings end by 18:00. Dec 11 i
 What we build for Dec 3 is in [build-brief.md](build-brief.md) §2 and §4; what works now is in
 [README.md](../README.md). The scope is open to the Dec 3 cut line (D-16 in the build brief's register).
 
+**Checkpoints for the build order (D-37):**
+
+| By | Done | If late |
+|---|---|---|
+| Nov 24 | Tier 1 engine (transfers, fares) and a first resident AI | Move the Nov 25 freeze by a day |
+| Nov 25 | Reference outings and scenarios frozen (the Tier 3 case count fixed here) | — |
+| Nov 27 meeting | All of Tier 1 works; Tier 2 started | If Tier 1 is not done, Tier 3 goes back to "present as limits" |
+| Nov 30 | Tier 2 done; Tier 3 (R9, AI evaluation, proxy users) | Anything unfinished is "next stage" in the video |
+| Dec 1–2 | Video and README finished (Alex); Taka has the interview on Dec 2 | — |
+| Dec 3 | Submit | — |
+
 **Scheduling:** the meeting table and hours below are the earlier allocation, not a sufficient revised budget for
 this full target. Re-estimate the remaining work after the Nov 18 additions, assign owners and individual work
 between meetings, and arrange review by the other person. Keep the proposal's Nov 25 case/scenario freeze and AI
@@ -98,6 +109,11 @@ copy of the repository.
 ## Decision log
 
 Newest first. Old entries are not rewritten.
+
+### 2026-11-20 17:35 — Checkpoints for the build order (D-37)
+
+- **Decided:** Tiers 1–3 by Dec 3 in order (build brief D-37); checkpoints Nov 24, 25, 27, 30 and Dec 1–3.
+- **Body changes:** "Class-final target" adds the checkpoint table.
 
 ### 2026-11-20 17:09 — Plan trimmed to schedule, owners and hours (D-35)
 
@@ -291,6 +307,17 @@ Newest first. Old entries are not rewritten.
 12/3 に向けて何を作るかは [build-brief.md](build-brief.md) の2節と4節、今何が動くかは [README.md](../README.md)
 にあります。範囲は12/3 の線引き（build brief の台帳の D-16）で見直し中です。
 
+**作る順番の区切り（D-37）：**
+
+| いつまでに | 終えること | 遅れたら |
+|---|---|---|
+| 11/24 | Tier 1 のエンジン（乗り換え、運賃）と、住民の AI の最初の版 | 11/25 の固めを1日ずらす |
+| 11/25 | 参照の外出とシナリオを固める（Tier 3 の件数はここで決める） | — |
+| 11/27 定例 | Tier 1 がすべて動く。Tier 2 に着手 | Tier 1 が終わっていなければ、Tier 3 は「限界として示す」に戻す |
+| 11/30 | Tier 2 が終わる。Tier 3（R9、AI の評価、代理の利用者） | 終わらないものは動画で「次の段階」とする |
+| 12/1〜2 | 動画と README を仕上げる（Alex）。Taka は 12/2 が面接 | — |
+| 12/3 | 提出 | — |
+
 **日程：** 下の定例と時間は以前の配分で、この全範囲に十分な改訂予算ではありません。11/18 の追加実装を踏まえて残る
 作業を見積もり直し、担当と定例の間の個別作業、もう1人による確認を割り当てます。次の目標は、提案にある11/25 の
 ケース・シナリオの固定と AI の確認です。その後12/3 までは統合、未見ケース、代理利用者のテスト、再現性、録画に充てます。
@@ -368,6 +395,11 @@ R6 は引き続きデモの中心です。変更によって助かる移動と�
 ## 経緯
 
 新しい順。過去の項目は書き換えない。
+
+### 2026-11-20 17:35 — 作る順番の区切り（D-37）
+
+- **決めたこと：** 12/3 までに Tier 1〜3 を順に（build brief の D-37）。区切りは 11/24、25、27、30 と 12/1〜3。
+- **本文の変更：** 「授業の最終の目標」に区切りの表を足した。
 
 ### 2026-11-20 17:09 — 計画を日程・担当・時間だけにした（D-35）
 

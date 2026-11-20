@@ -123,6 +123,20 @@ Calculated walking (from locations; ODPT version), walking between stops, transf
 
 Newest first. Old entries are not rewritten.
 
+### 2026-11-20 17:47 — First transfer case chosen (D-38)
+
+- **Question:** which outing should be the first hand-checked case for transfers (R3a)?
+- **Considered:** Itahana Kominkan → Annaka Station → Matsuida Hospital (rejected: few people set out from a
+  community hall at 8:22); Shimo-Isobe Sazanka Town → Annaka Smile Park → Taguchi Clinic (return not checked);
+  Tomaru Danchi → Annaka Station → Usui Hospital.
+- **Decided:** Tomaru Danchi → Usui Hospital entrance on a weekday, 9:00 appointment of 60 minutes (Taka). No direct
+  bus either way. Candidate times computed from the GTFS by Claude Code, **not a hand check**: KS 08:13 → Annaka
+  Station 08:18; LL 08:20 → Usui Hospital entrance 08:33 (2-minute transfer) or MS 08:25 → 08:39; back RL 10:04 or
+  MS 10:05 → Annaka Station 10:23–10:25; KS 10:48 → Tomaru Danchi 10:51. To check against the KS, LL, MS and RL PDFs,
+  including whether "Annaka Station" is the same pole for each route. Open: the minimum transfer time (for example
+  3 minutes). Not a held-out case.
+- **Body changes:** none yet (the outing file is written after the hand check).
+
 ### 2026-11-20 17:13 — Status moved out of the body (D-35)
 
 - **Question:** under the new rule, current status is written only in README.md. What happens to the status in
@@ -401,6 +415,17 @@ build-brief と同じ形。状態と理由は英語版の表のとおり。
 ## 経緯
 
 新しい順。過去の項目は書き換えない。
+
+### 2026-11-20 17:47 — 最初の乗り換えのケースを決めた（D-38）
+
+- **問い：** 乗り換え（R3a）の最初の手で確かめるケースをどの外出にするか。
+- **考えたこと：** 板鼻公民館 → 安中駅 → 松井田病院（公民館から 8:22 に出かける人は少ないので外した）。下磯部さざんかタウン →
+  あんなかスマイルパーク → 田口医院（帰りを確かめていない）。遠丸団地 → 安中駅 → 碓氷病院。
+- **決めたこと：** 平日、遠丸団地 → 碓氷病院前、9時から60分の通院（Taka）。行きも帰りも直通の便はない。Claude Code が GTFS から
+  計算した候補の時刻で、**手での確認ではない**：KS 08:13 → 安中駅 08:18。LL 08:20 → 碓氷病院前 08:33（乗り換え2分）か MS 08:25
+  → 08:39。帰りは RL 10:04 か MS 10:05 → 安中駅 10:23〜10:25。KS 10:48 → 遠丸団地 10:51。KS・LL・MS・RL の PDF で確かめる。
+  「安中駅」の乗り場が路線ごとに同じかも見る。未決：乗り換えの最低時間（例：3分）。未見のケースではない。
+- **本文の変更：** まだない（外出のファイルは手で確かめてから書く）。
 
 ### 2026-11-20 17:13 — 本文から状態の記述を移した（D-35）
 

@@ -1811,3 +1811,111 @@ and commit IDs are retained. Interface-generated context and tool messages are n
 - **Done:** Rewrote N18 as the planner's need with Annaka's plan, survey, workshops and public comment as evidence,
   added Annaka context to §1 and register row D-36 (approved by Taka; Alex not recorded), then committed the unit-doc
   cleanup and this change and pushed.
+
+### 17:19 — Claude Code
+
+- **JA:** この後何すべき？あと４０分のミーティングで、ここまでは同意できている。今後どうすべき？
+- **EN:** What should we do next? There are 40 minutes left in the meeting, and we agree on everything so far. What
+  should we do from here?
+- **Done:** Proposed in chat a 40-minute plan (decisions that need both of us first, then choosing the transfer
+  test case) and the steps up to Dec 3; no files changed.
+
+### 17:22 — Claude Code
+
+- **JA:** Tier1とは？
+- **EN:** What is Tier 1?
+- **Done:** Explained in chat the three tiers of the Dec 3 cut line proposed in the Nov 20 agenda; no files changed.
+
+### 17:24 — Claude Code
+
+- **JA:** 細かい中身ではなく、完成形で案を出して。Tier1/2/3までやれば何を見せられるようになるの？
+- **EN:** Not the detailed contents: propose it as finished outcomes. If we do Tier 1, 2 or 3, what will we be able to
+  show?
+- **Done:** Described in chat what the class demo can show at the end of each tier; no files changed.
+
+### 17:28 — Claude Code
+
+- **EN:** So I think in our original discussion and the proposal, we said that the resident would also have an AI
+  agent, like would be able to speak with an or type to an AI agent to understand the results of the output of the
+  app. That's in tier 1. Sorry, I'm looking through tier 2 now, and I see that you mentioned if the AI fails, the
+  results still appears. In either tier 1 or tier 2, what will the AI be doing for the planner? Because we already
+  know what the AI is doing for the resident. And what is the AI doing in tier 3? And why can't we do tier 1, 2, 3
+  by December the 3rd?
+- **JA:** 最初の話し合いとプロポーサルでは、住民も AI エージェントを使い、話したり打ち込んだりしてアプリの結果を理解できる、と
+  していた。それは Tier 1 にある。今 Tier 2 を見ていて、「AI が止まっても結果は出る」とある。Tier 1 か 2 で、AI は担当者のために
+  何をするのか。住民向けに何をするかはわかっている。Tier 3 で AI は何をするのか。なぜ 12/3 までに Tier 1〜3 を全部できないのか。
+- **Done:** Answered in chat: where AI sits in the tiers, candidate planner uses grounded in computed results, AI in
+  Tier 3, and the hours arithmetic behind the cut line; no files changed.
+
+### 17:31 — Claude Code
+
+- **EN:** Yes, Taka and I will both be working outside the meeting, so we'll be clocking in hours outside the
+  meeting. I have full confidence that three of us, Taka, I, and you, Claude, will be able to do tier 1, 2, and 3
+  before December the 3rd.
+- **JA:** はい、Taka も私も会議の外で作業するので、会議の外で時間を使う。Taka、私、そして Claude の3人なら、12/3 より前に
+  Tier 1・2・3 をやれると確信している。
+- **Done:** Proposed in chat how to record this (D-16: Tiers 1–3 by Dec 3, tiers as build order) with checkpoints,
+  and asked Taka to confirm before writing it; no files changed.
+
+### 17:34 — Claude Code
+
+- **JA:** Takaです。これでいいよ。 ところで作業時間の見積もりいつも過大だと思うんだけど、過去の実績とあなたの見積もりを比較してみ？
+- **EN:** This is Taka. That's fine. By the way, I think your time estimates are always too high: compare your
+  estimates with past actuals.
+- **Done:** Recorded D-37 (Tiers 1–3 by Dec 3 as the build order; supersedes D-16) in the build brief and the
+  checkpoints in plan.md, and compared the Nov 18 estimates with commit times in chat.
+
+### 17:36 — Claude Code
+
+- **JA:** 残り時間で何をすべき？
+- **EN:** What should we do with the remaining time?
+- **Done:** Proposed in chat a plan for the last ~20 minutes of the meeting; no files changed.
+
+### 17:38 — Claude Code
+
+- **EN:** What is this 68 MB video? Is this the midpoint check-in video that Alex created?
+- **JA:** この 68MB の動画は何？Alex が作った中間のチェックインの動画？
+- **Done:** Confirmed in chat that it is Alex's midpoint video committed on Nov 19, and explained the D-18 options;
+  no files changed.
+
+### 17:39 — Claude Code
+
+- **JA:** D-08: confirm no walking limit in the class version? これなに
+- **EN:** "D-08: confirm no walking limit in the class version?" What is this?
+- **Done:** Explained D-08 (given walking minutes, no separate limit, conflicting with R2's "walking limit") in chat;
+  no files changed.
+
+### 17:41 — Claude Code
+
+- **JA:** おすすめで
+- **EN:** Go with your recommendation.
+- **Done:** Confirmed D-08 in the build brief (no walking limit in the class version; a limit comes with calculated
+  walking in ODPT), removed the walking limit from R2's class column, and logged the decision.
+
+### 17:42 — Claude Code
+
+- **JA:** これなに（引用：Split the hand-checking of the 15 outings. … Deadline: the Nov 25 freeze）
+- **EN:** What is this? (quoting the suggestion to split the hand-checking of the 15 outings)
+- **Done:** Explained in chat what hand-checked reference outings are, why 15 with 5 held out, and why the person
+  writing the held-out cases should not be the engine builder; no files changed.
+
+### 17:42 — Claude Code
+
+- **JA:** Pick one transfer outing together.これのおすすめは？
+- **EN:** "Pick one transfer outing together": what do you recommend?
+- **Done:** Searched the An-bus GTFS for outings that need one transfer and recommended Itahana Kominkan → Annaka
+  Station → Matsuida Hospital (KS then MS) as a candidate for the two of them to hand-check; no files changed.
+
+### 17:45 — Claude Code
+
+- **JA:** 公民館から８時半に外出することある？なんか団地とかのほうがいいんじゃない？
+- **EN:** Would anyone set out from a community hall at 8:30? Wouldn't a housing estate or similar be better?
+- **Done:** Searched housing-estate stops for one-transfer clinic trips and recommended Tomaru Danchi → Annaka Station
+  → Usui Hospital (KS then LL or MS) as the candidate to hand-check; no files changed.
+
+### 17:47 — Claude Code
+
+- **JA:** 遠丸団地のケースにして、コミットしてプッシュして
+- **EN:** Make it the Tomaru Danchi case, then commit and push.
+- **Done:** Recorded the Tomaru Danchi → Usui Hospital transfer case as D-38 (times from GTFS, still to hand-check;
+  minimum transfer time open) in the build brief and the R3 unit doc, then committed and pushed.
