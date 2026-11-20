@@ -6,37 +6,10 @@ we go. Hours are estimates. English first, Japanese below. If the two differ, fi
 The overall order is: class midpoint (Nov 19), class final (Dec 3), ODPT submission (Jan 11, 09:59 Boston time).
 We do most of the work together in the meetings. Meetings end by 18:00. Dec 11 is off.
 
-## Current class-final target (confirmed Nov 19)
+## Class-final target
 
-Alex confirmed that we are working towards the **full class-final scope in the five proposal documents by
-Dec 3**, for the demo, final presentation and video: `proposal.pdf`, `proposal.pptx`,
-`Life_Without_Driving_Flows.pptx`, `P2 - Solution Flow.docx`, and `P2 - Solution Flow Q&A.docx`.
-The Nov 18 16:50 discussion below remains a historical record. Reducing the proposal scope is no longer the
-current direction. Allocating enough work time and assigning the remaining tasks still need to be done.
-
-The target is the class scope in those documents, plus the later R9 decision. Features explicitly left for ODPT
-or marked optional in the originals do not all become class requirements. In particular, on-demand integration
-remains a class stretch goal; bookings and actual service approval stay outside the app.
-
-| Work to finish | Requirements / final evidence |
-|---|---|
-| Selected An-bus services, official rules, source dates and versions; a clearly labelled test data refresh | R1, R7. Recompute the baseline after the update and retain references to the previous version. |
-| Resident form, validation and confirmation; activity windows or fixed appointments, duration, return deadline, walking, transfers and budget | R2, R3. Selected origins and 3–5 destinations; checked walking connections and at most one transfer each way. Preserve appointment timing. Known fares are calculated; missing fares remain unknown. |
-| Result cards with reasons, journey details, assumptions and data dates; revising a request reruns the engine | R4, R7. Code supplies the result, even when AI is unavailable. |
-| Documented reference outings and a stored, versioned planner baseline computed in a batch | R5. Working target: 20–30 hand-checked cases, including a held-out subset. Five cases are an intermediate milestone. |
-| Planner map, filters, sortable results, failure/unknown summaries and evidence/report export | R4–R7. The planner works from the test outings without depending on resident submissions. |
-| 2–3 predefined timetable scenarios, applied to copies of the baseline | R6. Keep outing conditions fixed; shift affected stop times consistently; compare improved, worsened, unchanged and unresolved outcomes reproducibly. |
-| Grounded AI explanation and limited follow-up questions, with citations or explicit uncertainty | R8. 20 evaluation prompts with zero invented travel-critical facts in that test set; the basic result and explanation survive AI failure. |
-| Coarsely grouped fictional resident checks, kept separate from the test-outing results | R9. Withhold or merge small groups; label counts as checks, not residents or demand. |
-| Fictional resident/planner accounts and private saved fictional outings | Across the workspaces. Enforce permissions on the server; UI, API and AI-tool tests must block other users' private data and unauthorized scenario changes. |
-| Usability and a repeatable final demonstration | Three proxy testers complete the core tasks; another student can run the documented demo from the same data snapshot. Finish the README, final video and stated limitations. |
-
-**Source difference:** `proposal.pptx` says 10–15 hand-checked cases; `proposal.pdf`, the flow deck and the Word
-documents say 20–30. Use 20–30 as the working planning target to cover the fuller commitment; this is an explicit
-reconciliation of the sources, not a claim that they agree. These are outing cases, not the software test count.
-
-Interpret timetable and appointment times in Japan local time. Show the service coverage with results: a failed
-fixed-route check excludes unassessed Anna-car options and does not establish that no car-free outing is possible.
+What we build for Dec 3 is in [build-brief.md](build-brief.md) §2 and §4; what works now is in
+[README.md](../README.md). The scope is open to the Dec 3 cut line (D-16 in the build brief's register).
 
 **Scheduling:** the meeting table and hours below are the earlier allocation, not a sufficient revised budget for
 this full target. Re-estimate the remaining work after the Nov 18 additions, assign owners and individual work
@@ -86,49 +59,10 @@ next small tasks.
 **Main areas:** Taka takes data, the engine, comparison, fixes, and the ODPT features and public release. Alex takes
 the screen foundation, design decisions, presentations and documents.
 
-## Ready for the midpoint (Nov 19)
+## The midpoint (Nov 19)
 
-**What to submit** (from the professor): a link to the GitHub repository, and a video of about 4 minutes. Slides,
-screen recordings, a live demonstration or a mix are all fine. Alex records and submits it.
-
-| Part         | Time  | What it covers                                 |
-| ------------ | ----- | ---------------------------------------------- |
-| Introduction | 10 s  | The team and the project                       |
-| Pitch        | 30 s  | The problem and why it matters                 |
-| Technology   | 30 s  | Technologies, models and tools                 |
-| Code         | 1 min | The most important parts of the implementation |
-| Demo         | 1 min | What works now. A partial prototype is fine    |
-| Risks        | 30 s  | Challenges and uncertainties that remain       |
-| Next steps   | 30 s  | What we will finish before the final           |
-
-The professor does not expect a finished product. They want to see meaningful implementation progress, evidence
-that the technical approach works, and a credible path to completion.
-
-**What we show (updated Nov 19 before recording):**
-
-- Audited four-route An-bus snapshot and a frozen midpoint input contract; see the [workspace unit](units/midpoint-workspaces.md).
-- Resident login → validated form → confirmation → whole-outing calculation → result with assumptions and source dates → private save.
-- Planner login → stored, versioned five-case baseline → outcome counts, status filter, geographic map and case table.
-- Server-enforced role checks and saved-record ownership, including API tests; the same engine serves both workspaces.
-- Five documented reference outings spanning success, failure and unknown: two human-checked; three independently source-checked by Codex and **awaiting Alex/Taka confirmation**. See the [audit](units/midpoint-reference-checks.md).
-
-The midpoint slice uses direct buses, one destination and supplied walking durations. It does not complete the
-full R2/R3 or R5 requirements. R1/R4 are demonstrated for the selected services; R7 now shows provenance and
-assumptions in the result. R5 has a stored five-case baseline, with additional human review and held-out cases
-still needed. Account and map foundations are present; the final interaction/evidence work remains.
-
-**Still ahead:** independent human confirmation of the three new cases; checked walking connections, one
-transfer, appointment windows and fares/budget; 20–30 cases with a held-out subset; timetable scenarios (R6),
-grounded AI and its evaluation (R8), fictional grouped checks (R9), richer planner controls/export, proxy tests
-and reproduction by another student. The full Dec 3 target above remains unchanged.
-
-**Recording:** follow [midpoint-video.md](midpoint-video.md). This replaces the earlier command-only midpoint
-plan. The five-case baseline is separate from private resident history and does not update on a resident save.
-On November 19 Alex authorized committing and pushing the current changes and recorded video to this
-repository's `main` branch. The [recorded midpoint video](<../1.125 Midpoint Video.mp4>) is 4:21 long;
-the [risks slide](<../Midpoint risks and limitations.pptx>) accompanies it. The app still runs locally.
-
-**Repository access:** the repository is private. Before submitting, decide how the professor can see it.
+Submitted on Nov 19 (repository link and a 4:21 video, by Alex). What it showed is in README.md and
+[midpoint-video.md](midpoint-video.md).
 
 ## Ready for the final (Dec 3)
 
@@ -164,6 +98,14 @@ copy of the repository.
 ## Decision log
 
 Newest first. Old entries are not rewritten.
+
+### 2026-11-20 17:09 — Plan trimmed to schedule, owners and hours (D-35)
+
+- **Question:** where do scope and status go now that the revised build brief is adopted?
+- **Decided:** scope and the Dec 3 target list moved to build-brief.md §2 and §4; status and what the midpoint
+  showed are in README.md; this file keeps schedule, owners, hours and "still to confirm" (D-35, Taka and Alex).
+- **Body changes:** "Current class-final target" became "Class-final target" (a pointer plus the scheduling
+  paragraph); "Ready for the midpoint" became a short "The midpoint (Nov 19)". The old text is in git history.
 
 ### 2026-11-19 14:16 — "Still to confirm" brought up to date (Taka)
 
@@ -344,35 +286,10 @@ Newest first. Old entries are not rewritten.
 全体は、授業の中間（11/19）、授業の最終（12/3）、ODPT の応募（1/11 09:59 ボストン）の順です。作業の大半は
 定例で一緒に進めます。定例は18時までに終えます。12/11 は休みです。
 
-## 現在の授業最終の目標（11/19 に確認）
+## 授業の最終の目標
 
-Alex は、**5つの提案文書にある授業最終の範囲を、12/3 のデモ・最終発表・動画までに実現する**方針を確認しました。
-対象は `proposal.pdf`、`proposal.pptx`、`Life_Without_Driving_Flows.pptx`、`P2 - Solution Flow.docx`、
-`P2 - Solution Flow Q&A.docx` です。下の11/18 16:50 の議論は過去の記録として残します。提案の範囲を縮めることは、
-現在の方針ではありません。必要な作業時間の確保と、残る作業の担当決めは引き続き必要です。
-
-目標は、文書の授業版の範囲と、後で決めた R9 です。もともと ODPT 向け、または任意とされた機能をすべて授業の必須には
-しません。特にオンデマンドの統合は授業では余裕があればの機能で、予約や実際の運行変更の承認はアプリの外です。
-
-| 仕上げる作業 | 要件・最終で示す証拠 |
-|---|---|
-| 選定したあんバスの路線、公式の規則、出典の日付と版。テストと明記したデータ更新 | R1、R7。更新後に基準を再計算し、以前の版への参照も残す。 |
-| 住民の入力・検証・確認。到着時間帯または固定の予約時刻、滞在時間、帰宅期限、徒歩、乗り換え、予算 | R2、R3。選定した出発地と3〜5か所の目的地。確認済みの徒歩接続と片道1回までの乗り換え。予約時刻を守り、分かる運賃は計算し、不明な運賃は不明のままにする。 |
-| 理由、経路、前提、データの日付を示す結果カード。条件を直したら再計算 | R4、R7。AI が使えなくてもコードの結果を出す。 |
-| 記録された参照用の外出と、バッチ計算して保存・版管理した担当者用の基準 | R5。作業上の目標は、未見の一部を含む手で確認した20〜30件。5件は途中の目標。 |
-| 担当者の地図、絞り込み、並べ替え可能な結果、失敗・不明の集計、根拠やレポートの出力 | R4〜R7。担当者は住民の申し込みに頼らずテスト用の外出で使える。 |
-| 基準のコピーに適用する、事前に決めた2〜3通りの時刻表変更 | R6。外出の条件は固定。影響する停留所の時刻を整合させ、改善・悪化・変化なし・未解決を再現可能な形で比べる。 |
-| 根拠に基づく AI の説明と限定した追加質問。引用または不明の明示 | R8。評価用20問で移動に重要な事実の捏造が0件。AI が失敗しても基本の結果と説明が出る。 |
-| テスト用の外出とは分けた、架空の住民の判定の粗い集計 | R9。少人数のまとまりは出さないか合わせ、数は住民数や需要ではなく判定の回数と書く。 |
-| 架空の住民・担当者アカウントと、自分だけが見られる架空の保存済み外出 | 両画面にまたがる要件。サーバーで権限を守り、UI・API・AI ツールのテストで、他人の非公開データや無権限のシナリオ変更を防ぐ。 |
-| 使いやすさと、再現可能な最終デモ | 代理の利用者3人が主要な操作を完了。別の学生が同じデータの写しから手順通りに動かせる。README、最終動画、限界の説明を仕上げる。 |
-
-**文書間の差：** `proposal.pptx` は手で確認するケースを10〜15件、`proposal.pdf`・フローのスライド・Word 文書は
-20〜30件としています。広い方の約束を満たすため、作業上の目標は20〜30件とします。文書の差を明示して整理したもので、
-全部が一致しているという意味ではありません。これは外出の件数であり、ソフトウェアのテスト件数ではありません。
-
-時刻表と予約の時刻は日本の現地時刻として扱います。結果には対象の交通サービスを示します。固定路線で成り立たなくても、
-未評価のあんなカーは含まれないため、車なしでは外出できないと断定するものではありません。
+12/3 に向けて何を作るかは [build-brief.md](build-brief.md) の2節と4節、今何が動くかは [README.md](../README.md)
+にあります。範囲は12/3 の線引き（build brief の台帳の D-16）で見直し中です。
 
 **日程：** 下の定例と時間は以前の配分で、この全範囲に十分な改訂予算ではありません。11/18 の追加実装を踏まえて残る
 作業を見積もり直し、担当と定例の間の個別作業、もう1人による確認を割り当てます。次の目標は、提案にある11/25 の
@@ -419,46 +336,10 @@ R6 は引き続きデモの中心です。変更によって助かる移動と�
 **主な範囲：** Taka はデータ、エンジン、比較、修正、ODPT の機能追加と公開を持ちます。Alex は画面の土台、設計判断、
 発表、資料を持ちます。
 
-## 中間（11/19）に向けて
+## 中間（11/19）
 
-**提出するもの**（先生から）：GitHub リポジトリのリンクと、約4分の動画。スライド・画面録画・実演、どれでも、組み合わせても
-よい。録画と提出は Alex。
-
-| 部分         | 時間 | 中身                             |
-| ------------ | ---- | -------------------------------- |
-| Introduction | 10秒 | チームとプロジェクトの紹介       |
-| Pitch        | 30秒 | 何の問題を解くか、なぜ大事か     |
-| Technology   | 30秒 | 使っている技術・モデル・ツール   |
-| Code         | 1分  | 実装の一番大事なところ           |
-| Demo         | 1分  | 今動くもの。途中段階の試作でよい |
-| Risks        | 30秒 | 残っている課題と不確かなこと     |
-| Next steps   | 30秒 | 最終までに仕上げること           |
-
-先生は完成品を求めていない。見たいのは、意味のある実装の進み、技術のやり方が通用する証拠、完成までの確かな道筋。
-
-**見せるもの（11/19、録画前に更新）：**
-
-- 4路線のあんバスの出典監査と、中間の入力契約の固定。[画面の単位](units/midpoint-workspaces.md)を参照。
-- 住民ログイン→入力・検証→確認→往復と用事の計算→前提・出典日時つきの結果→本人だけの保存。
-- 担当者ログイン→保存・版管理した5件の基準→件数・結果の絞り込み・地理座標の地図・表。
-- サーバーでの役割・所有者チェック（APIを含む）。両画面で同じエンジンを使用。
-- 成立・不成立・不明の5件：人が照合済み2件、Codexが独立に出典照合し **Alex／Taka の確認待ち3件**。
-  [照合記録](units/midpoint-reference-checks.md)を参照。
-
-中間は直通バス・目的地1件・入力された徒歩時間であり、R2/R3・R5の最終要件の完了ではありません。
-R1/R4は選択した路線で実演し、R7は結果に出典と前提を表示します。R5は5件の基準を保存しましたが、
-追加の人による照合と未見評価が残ります。アカウントと地図の基礎はあり、最終の操作・証拠機能は残ります。
-
-**今後：** 追加3件の人による照合、確認済み徒歩・1回の乗り換え・予約時間帯・運賃と予算、未見の一部を含む
-20〜30件、シナリオR6、根拠に基づくAIと評価R8、架空の集計R9、担当者の操作・出力、代理利用者テスト、
-別の学生による再現。上の12/3 の全体目標は維持します。
-
-**録画：** [midpoint-video.md](midpoint-video.md)に従います。以前のコマンドだけの計画を更新しました。
-5件の基準は個人の保存履歴とは別で、住民の保存では変わりません。11月19日にAlexが現在の変更と録画を
-このリポジトリの`main`にコミット・pushするよう指示しました。[中間の動画](<../1.125 Midpoint Video.mp4>)は
-4分21秒で、[リスクのスライド](<../Midpoint risks and limitations.pptx>)も含みます。アプリはローカルで実行します。
-
-**リポジトリの見せ方：** リポジトリは非公開です。提出の前に、先生がどう見られるようにするかを決めます。
+11/19 に提出済み（リポジトリのリンクと4分21秒の動画、Alex が提出）。見せたものは README.md と
+[midpoint-video.md](midpoint-video.md) にあります。
 
 ## 最終（12/3）に向けて
 
@@ -478,7 +359,8 @@ R1/R4は選択した路線で実演し、R7は結果に出典と前提を表示�
 - **授業の最終と ODPT までの作業計画（会議の議題）：** まず、作業に何時間要るか、どう分担するか、どう意思決定するかを決める。
   具体的な日付はそのあと：定例の開始時刻（18時までに終える）、12/25 と 1/1、作業枠を足すか ODPT の範囲を絞るか、ODPT を
   誰が提出するか。Taka は 12/2（昇格試験の面接）、12/19〜25（旅行）、1/8〜10（ワシントンの会議）は作業できないので、ODPT は
-  1/7 までに仕上げる。締切は 1/11 09:59（ボストン時間）。Thomas は今学期は忙しい。
+  1/7 までに仕上げる。締切は 1/11 09:59（ボストン時間）。Alex は 12/14〜21（カナダ）は不在、12/23〜1/15 はシンガポールから
+  リモートで作業する（ボストンより13時間進んでいる）。Thomas は今学期は忙しい。
 - **git に入った 68MB の中間の動画（会議の議題）：** 残すか、外に移すか（履歴から消すには、2人が合意した書き換えが要る）。
 - **hc-003〜005 を人が確かめる：** 最後にやる。どちらが確かめてもよい。
 - **公開：** リポジトリの公開が必要なら、このリポジトリではなくきれいな写しを公開する（消したファイルも git の履歴に残るため）。
@@ -486,6 +368,14 @@ R1/R4は選択した路線で実演し、R7は結果に出典と前提を表示�
 ## 経緯
 
 新しい順。過去の項目は書き換えない。
+
+### 2026-11-20 17:09 — 計画を日程・担当・時間だけにした（D-35）
+
+- **問い：** 改訂した build brief を採ったので、範囲と状態をどこに置くか。
+- **決めたこと：** 範囲と12/3 の目標の一覧は build-brief.md の2節と4節へ。状態と中間で見せたものは README.md に。このファイルは
+  日程・担当・時間・「まだ確認が要ること」だけを持つ（D-35、Taka と Alex）。
+- **本文の変更：** 「現在の授業最終の目標」を「授業の最終の目標」（参照先と日程の段落）に、「中間（11/19）に向けて」を短い
+  「中間（11/19）」にした。古い本文は git の履歴にある。
 
 ### 2026-11-19 14:16 — 「まだ確認が要ること」を今に合わせた（Taka）
 

@@ -30,6 +30,25 @@ Transfers, fares/budgets, AI explanations, timetable-scenario comparison and R9 
 implemented yet. The December 3 target retains those agreed class features. On-demand integration remains a
 class stretch goal / ODPT feature; the app never books transport. Only the first failing reason is shown.
 
+## Status by unit (Nov 20)
+
+This README is the only place for current status ([build brief](docs/build-brief.md) §0). The units and their
+requirements are in the build brief §4.
+
+| Unit | Status | Owner |
+|---|---|---|
+| Repository, README, AI tool instructions | In progress | Alex |
+| Timetable import | Done for An-bus (4 routes) | Taka |
+| Journey engine | Direct buses and given walking done; transfers, fares and appointment times not started | Taka |
+| Reference outing set and baseline | 5 cases: 2 hand-checked, 3 source-checked by Codex and awaiting a human check; the Dec 3 count is open (D-16) | Both |
+| Resident and planner workspaces, result card | Midpoint version done; export not started | Alex |
+| Accounts and permissions | Done (fictional, local) | Alex |
+| Scenario comparison (R6) | Not started | To assign |
+| Explanation and evaluation (R8) | Not started | To assign |
+| Grouped fictional resident checks (R9) | Not started | To assign |
+| ODPT public version | Not started | To assign |
+| Report and change search (ODPT) | Not started (open: D-31–D-34) | To assign |
+
 ## Install and run locally (PowerShell)
 
 Run from the repository root. Python is required. On a fresh checkout, create the environment and install the
@@ -142,7 +161,8 @@ permissions remain final work because those features do not yet exist. Do not us
   is about this selected fixed-route service, not every possible car-free option in Annaka.
 - Runtime: Python standard library and SQLite; development: pytest and Hatchling packaging. Claude Code and Codex
   have assisted development; the [prompt log](docs/prompt-log.md) records the collaboration history.
-- [Build brief](docs/build-brief.md): requirements and final scope. [Plan](docs/plan.md): schedule and decisions.
+- [Build brief](docs/build-brief.md): needs, requirements, class and ODPT scope, and the decision register.
+  [Plan](docs/plan.md): schedule, owners and hours.
   [Midpoint video](docs/midpoint-video.md): recording sequence. [CLAUDE.md](CLAUDE.md): repository working rules.
 
 ---
@@ -172,6 +192,24 @@ permissions remain final work because those features do not yet exist. Do not us
 乗り換え、運賃・予算、AI の説明、時刻表の変更比較、R9 の住民の架空データの集計はまだありません。
 合意した授業版の機能は12月3日の目標に残ります。オンデマンドは授業では余裕があれば、ODPT では対象です。
 予約はしません。失敗した外出は最初の理由だけを示します。
+
+## 単位ごとの状態（11/20）
+
+今の状態を書くのはこの README だけです（[開発の方針](docs/build-brief.md) 0節）。単位とその要件は開発の方針の4節にあります。
+
+| 単位 | 状態 | 担当 |
+|---|---|---|
+| リポジトリ、README、AI ツールへの指示 | 作業中 | Alex |
+| 時刻表の取り込み | あんバス（4路線）は完了 | Taka |
+| 判定エンジン | 直通の便と与えた徒歩は完了。乗り換え・運賃・予約の時刻は未着手 | Taka |
+| 参照の外出セットと基準 | 5件：2件は手で確認済み、3件は Codex が出典と照合し人の確認待ち。12/3 の件数は未決（D-16） | ふたり |
+| 住民と担当者の画面、結果カード | 中間版は完了。出力は未着手 | Alex |
+| アカウントと権限 | 完了（架空、手元） | Alex |
+| シナリオ比較（R6） | 未着手 | 未定 |
+| 説明と評価（R8） | 未着手 | 未定 |
+| 架空の住民の判定のまとめ（R9） | 未着手 | 未定 |
+| ODPT の公開版 | 未着手 | 未定 |
+| 知らせる機能と変更の探索（ODPT） | 未着手（未決：D-31〜D-34） | 未定 |
 
 ## インストールと起動
 

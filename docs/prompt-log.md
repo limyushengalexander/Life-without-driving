@@ -1772,3 +1772,18 @@ and commit IDs are retained. Interface-generated context and tool messages are n
 - **JA:** コミットしてプッシュして
 - **EN:** Commit and push.
 - **Done:** Committed the proposal additions and the prompt log, and pushed to main.
+
+### 17:06 — Claude Code
+
+- **JA:** （貼り付け）変更案で build-brief.md を置き換える／CLAUDE.md に決まりを足す／今の状態を README に移す／plan.md を日程・担当・時間だけにする／変更案のファイルを外す　これもやって
+- **EN:** (pasted) Replace build-brief.md with the proposal / add the rules to CLAUDE.md / move current status to the
+  README / trim plan.md to schedule, owners and hours / remove the proposal file. Do these too.
+- **Done:** Asked first; Taka answered that Alex agreed, and chose `git rm` for the proposal file (git history keeps
+  it). Deployed: build-brief.md replaced by the proposal (old Decision log kept; D-35), CLAUDE.md rules added, unit
+  status moved to README, plan.md trimmed, proposal removed. See the 2026-11-20 entries in build-brief.md and plan.md.
+
+### 17:10 — Claude Code
+
+- **JA:** コミットしてプッシュして
+- **EN:** Commit and push.
+- **Done:** Committed the adoption of the revised build brief (D-35) and pushed to main.
