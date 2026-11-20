@@ -338,7 +338,7 @@ the record does not show the other person's agreement. Detail is in the linked D
 | D-05 | Midpoint content | Plan A plus a minimal web page | superseded by D-15 | Claude Code / Taka | Nov 18 | plan, 17:14 |
 | D-06 | Planner sees residents' search records? | Not now; option for later | open (option); for ODPT, reopened as D-31 | Taka / — | Nov 18 | plan, 17:14 |
 | D-07 | Walking: given or calculated? | Given minutes now; calculated (HokoNavi) for ODPT | accepted | Claude Code / Taka | Nov 18 | r3, 17:48 |
-| D-08 | Walking input in the class version | One field 0/5/10/15; **no walking limit** | accepted, confirmed Nov 20: no walking limit in the class version; a limit comes with calculated walking in ODPT (R3b option C). One field → two by D-09 | Claude Code / Taka (Nov 18); confirmed by Taka, Nov 20 (Alex not recorded) | Nov 18, Nov 20 | r3, 17:51; Decision log below, 2026-11-20 17:42 |
+| D-08 | Walking input in the class version | One field 0/5/10/15; **no walking limit** | accepted, confirmed Nov 20: no walking limit in the class version; a limit comes with calculated walking in ODPT (R3b option C). One field → two by D-09 | Claude Code / Taka (Nov 18); confirmed by Taka and Alex, Nov 20 | Nov 18, Nov 20 | r3, 17:51; Decision log below, 2026-11-20 17:42 |
 | D-09 | One walking value for both ends? | Two values, home side and destination side, each used both ways | accepted | Claude Code / Taka | Nov 18 | r3, 21:10 |
 | D-10 | Show only the first failing reason in the video? | Yes, in Risks; whether the engine should report all reasons stays open | accepted for now | Claude Code / Taka | Nov 18 | r3, 22:06 |
 | D-13 | Romanized stop names | A switch for the class demo; off by default and in ODPT | accepted | Taka / Taka | Nov 18 | plan, 17:26 |
@@ -346,10 +346,10 @@ the record does not show the other person's agreement. Detail is in the linked D
 | D-15 | Build the proposal's midpoint workspaces before the video | Yes: login, roles, map, stored baseline | accepted | Alex / Alex (Taka not recorded) | Nov 19 | plan, 03:57 |
 | D-16 | Full proposal scope by Dec 3? | Yes; 20–30 cases as the working target | superseded by D-37 | Alex / Alex | Nov 19 | plan and build-brief, Nov 19 |
 | D-17 | Login in the class version? ODPT? | Class: yes (fictional, server-checked). ODPT: no login | accepted | Alex / Taka and Alex | Nov 19 | build-brief, 13:33 |
-| D-18 | Put the midpoint video and slide in the repository? | Committed to main | accepted by Alex; **open** (meeting topic) | Alex / Alex | Nov 19 | plan, 08:01 |
+| D-18 | Put the midpoint video and slide in the repository? | Keep the midpoint video and slide in git; do not commit the Dec 3 video for now | accepted (Nov 20) | Alex / Taka and Alex | Nov 19, Nov 20 | plan, 08:01; Decision log below, 2026-11-20 17:50 |
 | D-19 | "Phantom" fictional submissions for the planner demo | Proposal only | open | Alex / — | Nov 19 | plan, 03:40 |
 | D-20 | Scope vs hours | Merged into the work-plan topic: hours, division, how we decide | open | Taka / — | Nov 18, Nov 19 | plan, 16:50 and 14:16 |
-| D-21 | Reference outings | 5 cases; hc-003–005 checked by a person at the end, by either of us | accepted | Alex / Taka | Nov 19 | reference checks; plan 14:16 |
+| D-21 | Reference outings | 5 cases; hc-003–005 checked by a person at the Nov 27 meeting, by either of us; the 5 held-out cases are prepared by Alex separately (with Claude or Codex) | accepted | Alex / Taka (Nov 19); Taka and Alex (Nov 20) | Nov 19, Nov 20 | reference checks; plan 14:16; Decision log below, 2026-11-20 17:50 |
 | D-22 | Making the repository public | Publish a clean copy, not this repository | accepted | Claude Code / Taka | Nov 17, Nov 19 | plan |
 | D-23 | Which timetable data | An-bus GTFS from the GTFS Data Repository; not JR East on ODPT | accepted | Claude Code / Taka | Nov 13 | build-brief §3 |
 | D-24 | Feed "Mar 2" vs PDF "Jun 1" | Different kinds of date, not a conflict; cite both | accepted (checked) | Claude Code / Taka | Nov 19 | reference checks, 14:16 |
@@ -364,15 +364,23 @@ the record does not show the other person's agreement. Detail is in the linked D
 | D-33 | ODPT build order | Stage 1: public version, Japanese screens, report demo, grouped planner view → Stage 2: change search → Stage 3: on-demand (R12) if data exist on Dec 4 | **open** | Claude Code / — | Nov 20 | prompt log 16:38 |
 | D-34 | Ask for age and purpose? | Optional coarse age band; purpose from a fixed list; ODPT only; nothing stored | **open** | Taka (age band: Claude Code) / — | Nov 20 | prompt log 16:34 |
 | D-35 | Adopt the revised build brief, the one-place-per-question structure and the CLAUDE.md rules? | Yes; the proposal replaced this file, status moved to README, plan.md keeps schedule, owners and hours | accepted | Taka (drafted by Claude Code) / Taka and Alex | Nov 20 | Decision log below, 2026-11-20 |
-| D-36 | Whose need is N18? | The town transport planner's: know, between plan reviews, which outings residents cannot make; residents are the ones who report | accepted | Taka / Taka (Alex not recorded) | Nov 20 | Decision log below, 2026-11-20 17:18 |
+| D-36 | Whose need is N18? | The town transport planner's: know, between plan reviews, which outings residents cannot make; residents are the ones who report | accepted | Taka / Taka and Alex | Nov 20 | Decision log below, 2026-11-20 17:18 |
 | D-37 | What do we build by Dec 3, and in what order? | All of Tiers 1–3 (§4), as the build order; the resident AI is in Tier 1; planner AI: explain a comparison (Tier 2), questions on the baseline (Tier 3) | accepted | Alex / Taka and Alex | Nov 20 | Decision log below, 2026-11-20 17:35 |
-| D-38 | Which outing is the first transfer case for R3a? | Tomaru Danchi → Annaka Station (transfer) → Usui Hospital, weekday, 9:00 appointment; times to be hand-checked; the minimum transfer time is **open** | accepted (case); open (transfer time) | Claude Code / Taka | Nov 20 | r3, 2026-11-20 17:47 |
+| D-38 | Which outing is the first transfer case for R3a? | Tomaru Danchi → Annaka Station (transfer) → Usui Hospital, weekday, 9:00 appointment; times to be hand-checked. Minimum transfer time 0 minutes (the feed's transfers.txt is empty and all routes share one Annaka Station pole); the result shows the connection gap | accepted | Claude Code / Taka and Alex | Nov 20 | r3, 2026-11-20 17:47 and 17:55 |
 
 *(D-11 and D-12 are unused.)*
 
 ## Decision log
 
 Newest first. Old entries are not rewritten.
+
+### 2026-11-20 17:50 — Video in git, Alex's approvals, held-out cases (Taka and Alex)
+
+- **Decided in the meeting:** (1) keep the midpoint video and slide in git; do not commit the Dec 3 video for now
+  (D-18). (2) Alex agrees with D-08 (no walking limit in the class version) and D-36 (N18 is the planner's need).
+  (3) Alex prepares the 5 held-out cases separately with Claude or Codex; hc-003–005 get their human check at the
+  Nov 27 meeting, by either of us (D-21). The minimum transfer time in D-38 is still open.
+- **Body changes:** register rows D-08, D-18, D-21 and D-36.
 
 ### 2026-11-20 17:42 — No walking limit in the class version, confirmed (Taka)
 
@@ -811,7 +819,7 @@ plan.md にある。
 | D-05 | 中間で何を見せるか | 案 A ＋ 最小の Web ページ | D-15 で置き換え | Claude Code／Taka | 11/18 | plan、17:14 |
 | D-06 | 担当者が住民の検索記録を見るか | 今はしない。後の選択肢 | 未決（選択肢）。ODPT は D-31 で見直し | Taka／— | 11/18 | plan、17:14 |
 | D-07 | 徒歩は与えるか計算するか | 今は与えた分数。ODPT で計算（ほこナビ） | 採用 | Claude Code／Taka | 11/18 | r3、17:48 |
-| D-08 | 授業版の徒歩の入力 | 1項目、0／5／10／15。**徒歩の上限なし** | 採用、11/20 に確定：授業版は徒歩の上限なし。上限は ODPT で徒歩を計算するときに入れる（R3b の C）。1項目 → 2項目は D-09 | Claude Code／Taka（11/18）。11/20 に Taka が確定（Alex は記録なし） | 11/18、11/20 | r3、17:51。下の経緯、2026-11-20 17:42 |
+| D-08 | 授業版の徒歩の入力 | 1項目、0／5／10／15。**徒歩の上限なし** | 採用、11/20 に確定：授業版は徒歩の上限なし。上限は ODPT で徒歩を計算するときに入れる（R3b の C）。1項目 → 2項目は D-09 | Claude Code／Taka（11/18）。11/20 に Taka と Alex が確定 | 11/18、11/20 | r3、17:51。下の経緯、2026-11-20 17:42 |
 | D-09 | 両端で同じ徒歩の値を使うか | 家側と目的地側の2つの値。それぞれ行きと帰りに使う | 採用 | Claude Code／Taka | 11/18 | r3、21:10 |
 | D-10 | 動画で「最初の理由だけ」を言うか | Risks に残す。エンジンがすべての理由を出すかは未決 | ひとまず採用 | Claude Code／Taka | 11/18 | r3、22:06 |
 | D-13 | バス停名のローマ字 | 授業のデモ用の切り替え。既定と ODPT ではなし | 採用 | Taka／Taka | 11/18 | plan、17:26 |
@@ -819,10 +827,10 @@ plan.md にある。
 | D-15 | 動画の前に、プロポーサルの中間の画面を作るか | 作る：ログイン、役割、地図、保存した基準 | 採用 | Alex／Alex（Taka は記録なし） | 11/19 | plan、03:57 |
 | D-16 | 12/3 までにプロポーサルの全範囲か | する。作業上の目標は20〜30件 | D-37 で置き換え | Alex／Alex | 11/19 | plan と build-brief、11/19 |
 | D-17 | 授業版にログインを入れるか。ODPT は | 授業：入れる（架空、サーバーで確かめる）。ODPT：ログインなし | 採用 | Alex／Taka と Alex | 11/19 | build-brief、13:33 |
-| D-18 | 中間の動画とスライドをリポジトリに入れるか | main にコミット済み | Alex が採用。**未決**（議題） | Alex／Alex | 11/19 | plan、08:01 |
+| D-18 | 中間の動画とスライドをリポジトリに入れるか | 中間の動画とスライドは git に残す。12/3 の動画は当面コミットしない | 採用（11/20） | Alex／Taka と Alex | 11/19、11/20 | plan、08:01。下の経緯、2026-11-20 17:50 |
 | D-19 | 担当者のデモ用の「phantom」な架空の入力 | 案のみ | 未決 | Alex／— | 11/19 | plan、03:40 |
 | D-20 | 範囲と作業時間 | 作業計画の議題にまとめる：時間、分担、意思決定の方法 | 未決 | Taka／— | 11/18、11/19 | plan、16:50 と 14:16 |
-| D-21 | 参照の外出 | 5件。hc-003〜005 は最後に人が確かめる（どちらでもよい） | 採用 | Alex／Taka | 11/19 | 照合記録、plan 14:16 |
+| D-21 | 参照の外出 | 5件。hc-003〜005 は 11/27 の定例で人が確かめる（どちらでもよい）。未見の5件は Alex が別に用意する（Claude か Codex と） | 採用 | Alex／Taka（11/19）。Taka と Alex（11/20） | 11/19、11/20 | 照合記録、plan 14:16。下の経緯、2026-11-20 17:50 |
 | D-22 | リポジトリの公開 | このリポジトリではなく、きれいな写しを公開する | 採用 | Claude Code／Taka | 11/17、11/19 | plan |
 | D-23 | どの時刻表データを使うか | GTFS データリポジトリのあんバスの GTFS。ODPT の JR 東日本は使わない | 採用 | Claude Code／Taka | 11/13 | build-brief 3節 |
 | D-24 | データの「3/2」と PDF の「6/1」 | 種類の違う日付で、食い違いではない。両方を書く | 採用（確認済み） | Claude Code／Taka | 11/19 | 照合記録、14:16 |
@@ -837,15 +845,22 @@ plan.md にある。
 | D-33 | ODPT を作る順番 | 段階1：公開版、日本語の画面、知らせるデモ、担当者のまとまりの表示 → 段階2：変更の探索 → 段階3：12/4 にデータがあればオンデマンド（R12） | **未決** | Claude Code／— | 11/20 | プロンプトのログ 16:38 |
 | D-34 | 年齢と目的を聞くか | 任意の粗い年代。目的は決まった一覧から。ODPT だけ。何も保存しない | **未決** | Taka（年代は Claude Code）／— | 11/20 | プロンプトのログ 16:34 |
 | D-35 | 改訂した build brief、1つの問いに1つの置き場の構成、CLAUDE.md の決まりを採るか | 採る。変更案がこのファイルに置き換わり、状態は README へ、plan.md は日程・担当・時間だけ | 採用 | Taka（下書きは Claude Code）／Taka と Alex | 11/20 | 下の経緯、2026-11-20 |
-| D-36 | N18 は誰のニーズか | 町の交通担当者のもの：計画の見直しの間にも、住民がどの外出をできずにいるかを知りたい。住民は知らせる側 | 採用 | Taka／Taka（Alex は記録なし） | 11/20 | 下の経緯、2026-11-20 17:18 |
+| D-36 | N18 は誰のニーズか | 町の交通担当者のもの：計画の見直しの間にも、住民がどの外出をできずにいるかを知りたい。住民は知らせる側 | 採用 | Taka／Taka と Alex | 11/20 | 下の経緯、2026-11-20 17:18 |
 | D-37 | 12/3 までに何を、どの順で作るか | Tier 1〜3 をすべて（4節）、作る順番として。住民の AI は Tier 1。担当者の AI：比較の説明（Tier 2）、基準への質問（Tier 3） | 採用 | Alex／Taka と Alex | 11/20 | 下の経緯、2026-11-20 17:35 |
-| D-38 | R3a の最初の乗り換えのケースはどれか | 遠丸団地 → 安中駅（乗り換え）→ 碓氷病院前、平日、9時の通院。時刻は手で確かめる。乗り換えの最低時間は**未決** | 採用（ケース）。未決（乗り換えの時間） | Claude Code／Taka | 11/20 | r3、2026-11-20 17:47 |
+| D-38 | R3a の最初の乗り換えのケースはどれか | 遠丸団地 → 安中駅（乗り換え）→ 碓氷病院前、平日、9時の通院。時刻は手で確かめる。乗り換えの最低時間は0分（データの transfers.txt は空で、4路線が安中駅の同じ乗り場を使う）。結果に乗り換えの待ち時間を示す | 採用 | Claude Code／Taka と Alex | 11/20 | r3、2026-11-20 17:47 と 17:55 |
 
 *（D-11 と D-12 は使っていない）*
 
 ## 経緯
 
 新しい順。過去の項目は書き換えない。
+
+### 2026-11-20 17:50 — git の動画、Alex の承認、未見のケース（Taka と Alex）
+
+- **会議で決めたこと：** (1) 中間の動画とスライドは git に残し、12/3 の動画は当面コミットしない（D-18）。(2) Alex は D-08（授業版は
+  徒歩の上限なし）と D-36（N18 は担当者のニーズ）に同意。(3) 未見の5件は Alex が Claude か Codex と別に用意する。hc-003〜005 の
+  人の確認は 11/27 の定例で、どちらかが行う（D-21）。D-38 の乗り換えの最低時間はまだ未決。
+- **本文の変更：** 台帳の D-08、D-18、D-21、D-36。
 
 ### 2026-11-20 17:42 — 授業版は徒歩の上限なしで確定（Taka）
 

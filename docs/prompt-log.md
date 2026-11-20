@@ -1919,3 +1919,40 @@ and commit IDs are retained. Interface-generated context and tool messages are n
 - **EN:** Make it the Tomaru Danchi case, then commit and push.
 - **Done:** Recorded the Tomaru Danchi → Usui Hospital transfer case as D-38 (times from GTFS, still to hand-check;
   minimum transfer time open) in the build brief and the R3 unit doc, then committed and pushed.
+
+### 17:47 — Claude Code
+
+- **JA:** あとやることは？
+- **EN:** What's left to do?
+- **Done:** Listed in chat what remains for the last minutes of the meeting and the homework to Nov 24; no files
+  changed.
+
+### 17:50 — Claude Code
+
+- **EN:** So on point number one, keep the current video. And don't commit the December 3rd video yet. So point number
+  two, Alex agrees. Please record it. So point number three, Alex will discuss with Claude or Codex on the 5 held out
+  cases separately. The human check of HC, (003), (005) can be done by either Taka or Alex at the next meeting. That
+  should be very quick. So point number four, explain what this minima transfer time is. What is D38?
+- **JA:** 1点目、今の動画は残し、12/3 の動画はまだコミットしない。2点目、Alex は同意する。記録して。3点目、未見の5件は Alex が
+  Claude か Codex と別に話す。hc-003〜005 の人の確認は次の定例で Taka か Alex がやればよい。すぐ終わるはず。4点目、乗り換えの
+  最低時間とは何か説明して。D-38 とは何か。
+- **Done:** Recorded D-18, Alex's approval of D-08 and D-36, and the held-out and hc-003–005 arrangements (D-21) in the
+  build brief and plan.md, and explained the minimum transfer time and D-38 in chat.
+
+### 17:53 — Claude Code
+
+- **EN:** Yes. A person will work out the expected answers from the timetable PDFs, but I will work with Claude Codex to
+  decide what the 5 held out cases are. As for the 3 minutes, this fixed 3 minutes, how did you come to this decide
+  this value of 3 minutes for transfer times?
+- **JA:** はい。期待する答えは人が時刻表 PDF で出すが、未見の5件をどれにするかは Claude・Codex と決める。固定の3分について、
+  乗り換え時間を3分とした値はどうやって決めたのか。
+- **Done:** Said in chat that 3 minutes had no source; checked the feed (transfers.txt is empty, all four routes use
+  one Annaka Station pole, flat ¥300 fare with no free transfer) and suggested 0 minutes with the connection gap
+  shown; no files changed.
+
+### 17:55 — Claude Code
+
+- **EN:** Why is the file empty? Does the operator publish transfer times? Yeah. Okay.
+- **JA:** なぜファイルが空なのか。事業者は乗り換え時間を公開しているのか。うん、わかった。
+- **Done:** Answered that the reason is not known and that no transfer time is published in the feed; confirmed D-38
+  (0-minute minimum transfer, gap shown) and committed and pushed the meeting decisions.

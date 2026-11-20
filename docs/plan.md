@@ -100,15 +100,19 @@ copy of the repository.
   (promotion interview), Dec 19–25 (travel) or Jan 8–10 (conference in Washington), so the ODPT entry should be
   finished by Jan 7; the deadline is Jan 11, 09:59 Boston time. Alex is away Dec 14–21 (Canada) and works remotely
   from Singapore Dec 23–Jan 15 (13 hours ahead of Boston). Thomas is busy this term.
-- **The 68 MB midpoint video in git (a meeting topic):** keep it, or move it out (removing it from the history
-  needs a rewrite both of us agree to).
-- **Human check of hc-003–005:** at the end; either of us can do it.
+- **Human check of hc-003–005:** at the Nov 27 meeting; either of us can do it (D-21).
 - **Publishing:** if the repository has to be public, publish a clean copy rather than this one, because removed
   files stay in the git history.
 
 ## Decision log
 
 Newest first. Old entries are not rewritten.
+
+### 2026-11-20 17:50 — Video decided; hc-003–005 at the Nov 27 meeting
+
+- **Decided:** the video stays in git and the Dec 3 video is not committed for now (build brief D-18); hc-003–005
+  are checked at the Nov 27 meeting (D-21).
+- **Body changes:** "Still to confirm" drops the video item and updates the hc-003–005 item.
 
 ### 2026-11-20 17:35 — Checkpoints for the build order (D-37)
 
@@ -388,13 +392,17 @@ R6 は引き続きデモの中心です。変更によって助かる移動と�
   誰が提出するか。Taka は 12/2（昇格試験の面接）、12/19〜25（旅行）、1/8〜10（ワシントンの会議）は作業できないので、ODPT は
   1/7 までに仕上げる。締切は 1/11 09:59（ボストン時間）。Alex は 12/14〜21（カナダ）は不在、12/23〜1/15 はシンガポールから
   リモートで作業する（ボストンより13時間進んでいる）。Thomas は今学期は忙しい。
-- **git に入った 68MB の中間の動画（会議の議題）：** 残すか、外に移すか（履歴から消すには、2人が合意した書き換えが要る）。
-- **hc-003〜005 を人が確かめる：** 最後にやる。どちらが確かめてもよい。
+- **hc-003〜005 を人が確かめる：** 11/27 の定例で。どちらが確かめてもよい（D-21）。
 - **公開：** リポジトリの公開が必要なら、このリポジトリではなくきれいな写しを公開する（消したファイルも git の履歴に残るため）。
 
 ## 経緯
 
 新しい順。過去の項目は書き換えない。
+
+### 2026-11-20 17:50 — 動画は決定。hc-003〜005 は 11/27 の定例で
+
+- **決めたこと：** 動画は git に残し、12/3 の動画は当面コミットしない（build brief の D-18）。hc-003〜005 は 11/27 の定例で確かめる（D-21）。
+- **本文の変更：** 「まだ確認が要ること」から動画の項目を外し、hc-003〜005 の項目を直した。
 
 ### 2026-11-20 17:35 — 作る順番の区切り（D-37）
 

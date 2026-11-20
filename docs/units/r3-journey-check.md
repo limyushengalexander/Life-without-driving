@@ -123,6 +123,17 @@ Calculated walking (from locations; ODPT version), walking between stops, transf
 
 Newest first. Old entries are not rewritten.
 
+### 2026-11-20 17:55 — Minimum transfer time: 0 minutes, gap shown (D-38)
+
+- **Question:** how many minutes must a transfer allow? A fixed 3 minutes was suggested without a source.
+- **Considered:** the feed: `transfers.txt` exists but is empty (header only), so no minimum transfer time is
+  published in it; all four routes use the same Annaka Station pole (`8_01`). Why the file is empty is not known.
+  Whether the city publishes transfer guidance elsewhere (for example in the timetable PDFs) is not checked.
+- **Decided:** 0 minutes: a connection counts when the arrival is no later than the departure by the timetable. The
+  result shows the waiting time at each transfer. Revisit with a source if delays or separate poles matter (Taka and
+  Alex).
+- **Body changes:** none yet; the R3a input and output will include this when built.
+
 ### 2026-11-20 17:47 — First transfer case chosen (D-38)
 
 - **Question:** which outing should be the first hand-checked case for transfers (R3a)?
@@ -415,6 +426,15 @@ build-brief と同じ形。状態と理由は英語版の表のとおり。
 ## 経緯
 
 新しい順。過去の項目は書き換えない。
+
+### 2026-11-20 17:55 — 乗り換えの最低時間：0分、待ち時間を示す（D-38）
+
+- **問い：** 乗り換えに最低何分みるか。固定の3分を出典なしで提案していた。
+- **考えたこと：** データ：`transfers.txt` はあるが中身が空（見出しの行だけ）で、最低乗り換え時間は公開されていない。4路線とも安中駅の
+  同じ乗り場（`8_01`）を使う。なぜ空かはわからない。市がほかの場所（時刻表の PDF など）で乗り換えの案内を出しているかは確かめていない。
+- **決めたこと：** 0分。時刻表の上で着く時刻が出る時刻以前なら乗り継げるとみなす。結果に乗り換えごとの待ち時間を示す。遅れや離れた
+  乗り場が問題になれば、出典をつけて見直す（Taka と Alex）。
+- **本文の変更：** まだない。R3a を作るときに入力と出力に入れる。
 
 ### 2026-11-20 17:47 — 最初の乗り換えのケースを決めた（D-38）
 
