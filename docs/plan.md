@@ -11,22 +11,22 @@ We do most of the work together in the meetings. Meetings end by 18:00. Dec 11 i
 What we build for Dec 3 is in [build-brief.md](build-brief.md) §2 and §4; what works now is in
 [README.md](../README.md). The scope is open to the Dec 3 cut line (D-16 in the build brief's register).
 
-**Checkpoints for the build order (D-37):**
+**Checkpoints for the build order (D-37), brought forward on Nov 20:** everything that was planned for Nov 30 and
+Dec 1–2 is now due by the Nov 27 meeting. Nov 28–Dec 2 is kept as a buffer.
 
-| By | Done | If late |
-|---|---|---|
-| Nov 24 | Tier 1 engine (transfers, fares) and a first resident AI | Move the Nov 25 freeze by a day |
-| Nov 25 | Reference outings and scenarios frozen (the Tier 3 case count fixed here) | — |
-| Nov 27 meeting | All of Tier 1 works; Tier 2 started | If Tier 1 is not done, Tier 3 goes back to "present as limits" |
-| Nov 30 | Tier 2 done; Tier 3 (R9, AI evaluation, proxy users) | Anything unfinished is "next stage" in the video |
-| Dec 1–2 | Video and README finished (Alex); Taka has the interview on Dec 2 | — |
-| Dec 3 | Submit | — |
+| By | Done | Who | If late |
+|---|---|---|---|
+| Nov 22 | Tier 1 engine: transfers (R3a, D-38) and fares (R3c); the Tomaru Danchi case hand-checked | Taka | — |
+| Nov 23 | First resident AI (R8a–R8c); R6 engine with 2 timetable changes; R6 screens ready | Taka; Alex | — |
+| Nov 24 | **Freeze** the reference outings (15, including Alex's 5 held out) and the scenarios; all of Tier 1 works | Both | If Tier 1 is not done, Tier 3 goes back to "present as limits" |
+| Nov 25 | Tier 2: planner AI explains a comparison, export, appointment times, 10-prompt evaluation; held-out check | Both | Unfinished items are "next stage" in the video |
+| Nov 26 (Thanksgiving) | Tier 3: grouped checks (R9), more cases, planner questions, 20-prompt evaluation; 3 proxy users booked | Both | Same |
+| Nov 27 meeting | hc-003–005 human check; everything integrated; someone else reproduces from the README; proxy tests; record the video | Both (video Alex) | — |
+| Nov 28–Dec 2 | Buffer: fixes and re-recording only. Taka has the interview on Dec 2 | — | — |
+| Dec 3 | Submit (Alex) | Alex | — |
 
-**Scheduling:** the meeting table and hours below are the earlier allocation, not a sufficient revised budget for
-this full target. Re-estimate the remaining work after the Nov 18 additions, assign owners and individual work
-between meetings, and arrange review by the other person. Keep the proposal's Nov 25 case/scenario freeze and AI
-checks as the next target; use the remaining time before Dec 3 for integration, held-out checks, proxy testing,
-reproducibility and recording. Detailed assignments and added hours are still open; the scope target is decided.
+**Scheduling:** the meeting table and hours below are the earlier allocation. Work between meetings follows the
+checkpoints above; review by the other person still applies.
 
 ## Existing meetings until the class final (Dec 3; additional work to schedule)
 
@@ -107,6 +107,13 @@ copy of the repository.
 ## Decision log
 
 Newest first. Old entries are not rewritten.
+
+### 2026-11-20 18:10 — Checkpoints brought forward to Nov 27 (Taka)
+
+- **Decided:** what was planned for Nov 30 and Dec 1–2 is now due by the Nov 27 meeting; the freeze moves from Nov
+  25 to Nov 24; Nov 28–Dec 2 becomes a buffer.
+- **Body changes:** the checkpoint table (now with owners) and the scheduling paragraph. Supersedes the 17:35 entry's
+  dates.
 
 ### 2026-11-20 17:50 — Video decided; hc-003–005 at the Nov 27 meeting
 
@@ -311,21 +318,21 @@ Newest first. Old entries are not rewritten.
 12/3 に向けて何を作るかは [build-brief.md](build-brief.md) の2節と4節、今何が動くかは [README.md](../README.md)
 にあります。範囲は12/3 の線引き（build brief の台帳の D-16）で見直し中です。
 
-**作る順番の区切り（D-37）：**
+**作る順番の区切り（D-37）。11/20 に前倒し：** 11/30 と 12/1〜2 に予定していたものは、すべて 11/27 の定例までに終える。
+11/28〜12/2 は予備にする。
 
-| いつまでに | 終えること | 遅れたら |
-|---|---|---|
-| 11/24 | Tier 1 のエンジン（乗り換え、運賃）と、住民の AI の最初の版 | 11/25 の固めを1日ずらす |
-| 11/25 | 参照の外出とシナリオを固める（Tier 3 の件数はここで決める） | — |
-| 11/27 定例 | Tier 1 がすべて動く。Tier 2 に着手 | Tier 1 が終わっていなければ、Tier 3 は「限界として示す」に戻す |
-| 11/30 | Tier 2 が終わる。Tier 3（R9、AI の評価、代理の利用者） | 終わらないものは動画で「次の段階」とする |
-| 12/1〜2 | 動画と README を仕上げる（Alex）。Taka は 12/2 が面接 | — |
-| 12/3 | 提出 | — |
+| いつまでに | 終えること | 誰が | 遅れたら |
+|---|---|---|---|
+| 11/22 | Tier 1 のエンジン：乗り換え（R3a、D-38）と運賃（R3c）。遠丸団地のケースを手で確かめる | Taka | — |
+| 11/23 | 住民の AI の最初の版（R8a〜R8c）。変更2通りの R6 のエンジン。R6 の画面の準備 | Taka、Alex | — |
+| 11/24 | 参照の外出（15件、Alex の未見5件を含む）とシナリオを**固める**。Tier 1 がすべて動く | ふたり | Tier 1 が終わっていなければ、Tier 3 は「限界として示す」に戻す |
+| 11/25 | Tier 2：担当者の AI が比較を説明、出力、予約の時刻、10問の評価。未見のケースで確かめる | ふたり | 終わらないものは動画で「次の段階」とする |
+| 11/26（Thanksgiving） | Tier 3：判定のまとめ（R9）、ケースの追加、担当者の質問、20問の評価。代理の利用者3人の予約 | ふたり | 同上 |
+| 11/27 定例 | hc-003〜005 の人の確認。すべてを統合。別の人が README から再現。代理の利用者のテスト。動画の録画 | ふたり（動画は Alex） | — |
+| 11/28〜12/2 | 予備：直しと撮り直しだけ。Taka は 12/2 が面接 | — | — |
+| 12/3 | 提出（Alex） | Alex | — |
 
-**日程：** 下の定例と時間は以前の配分で、この全範囲に十分な改訂予算ではありません。11/18 の追加実装を踏まえて残る
-作業を見積もり直し、担当と定例の間の個別作業、もう1人による確認を割り当てます。次の目標は、提案にある11/25 の
-ケース・シナリオの固定と AI の確認です。その後12/3 までは統合、未見ケース、代理利用者のテスト、再現性、録画に充てます。
-詳しい担当と追加時間は未決ですが、範囲の目標は決定しています。
+**日程：** 下の定例と時間は以前の配分です。定例の間の作業は上の区切りに従います。もう1人による確認は変わりません。
 
 ## 授業の最終（12/3）までの既存の定例（追加作業の配分が必要）
 
@@ -398,6 +405,11 @@ R6 は引き続きデモの中心です。変更によって助かる移動と�
 ## 経緯
 
 新しい順。過去の項目は書き換えない。
+
+### 2026-11-20 18:10 — 区切りを 11/27 までに前倒し（Taka）
+
+- **決めたこと：** 11/30 と 12/1〜2 に予定していたものを 11/27 の定例までに終える。固めは 11/25 から 11/24 へ。11/28〜12/2 は予備。
+- **本文の変更：** 区切りの表（担当を足した）と日程の段落。17:35 の項目の日付を置き換える。
 
 ### 2026-11-20 17:50 — 動画は決定。hc-003〜005 は 11/27 の定例で
 

@@ -2002,3 +2002,16 @@ and commit IDs are retained. Interface-generated context and tool messages are n
 - **JA:** さっきのコミットプッシュして AlexはD-38に合意済み
 - **EN:** Commit and push the earlier changes. Alex has agreed to D-38.
 - **Done:** Recorded Alex's approval on register row D-38, then committed and pushed.
+
+### 18:09 — Claude Code
+
+- **JA:** 11月30と12月1、2にやる予定のやつを11月27日までに終わらせる予定で組んで、
+- **EN:** Plan it so that what was due on Nov 30 and Dec 1–2 is finished by Nov 27.
+- **Done:** Rewrote the checkpoint table in plan.md (EN and JA) so everything is due by the Nov 27 meeting, with
+  owners, a Nov 24 freeze and Nov 28–Dec 2 as a buffer; logged the change.
+
+### 18:11 — Claude Code
+
+- **JA:** コミットしてプッシュして
+- **EN:** Commit and push.
+- **Done:** Committed the brought-forward checkpoints and the prompt log, and pushed to main.
