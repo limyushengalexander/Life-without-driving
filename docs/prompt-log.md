@@ -1752,3 +1752,23 @@ and commit IDs are retained. Interface-generated context and tool messages are n
 - **JA:** コミットしてプッシュして
 - **EN:** Commit and push.
 - **Done:** Committed plan.md (Alex's winter dates) and the prompt log, and pushed to main.
+
+### 16:49 — Claude Code
+
+- **JA:** 今加えようとしている変更は？
+- **EN:** What changes are we about to make now?
+- **Done:** Listed in chat the changes proposed but not yet approved or made; no files changed.
+
+### 16:51 — Claude Code
+
+- **JA:** 1を進めて
+- **EN:** Go ahead with item 1.
+- **Done:** Added the communication tool and change search for ODPT to `docs/build-brief-proposal.md`, all open: N18,
+  OR11–OR12, scenario S4, M8–M9, R11c and R16–R20, matrix rows, units and data rows, and register rows D-31–D-34
+  that reopen D-06 and D-29 for ODPT.
+
+### 17:06 — Claude Code
+
+- **JA:** コミットしてプッシュして
+- **EN:** Commit and push.
+- **Done:** Committed the proposal additions and the prompt log, and pushed to main.

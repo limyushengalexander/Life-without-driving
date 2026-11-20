@@ -9,6 +9,9 @@
 > the need is met today; §2 adds an operational objective, operational requirements (OR), operational scenarios and
 > measures of effectiveness (MOE), and the R's are rewritten in "shall" form, one function each, with a verification
 > method.
+>
+> **Added later on Nov 20 (all open):** the communication tool and the change search for ODPT: N18, OR11–OR12,
+> S4, M8–M9, R11c, R16–R20 and D-31–D-34, which reopen D-06 and D-29 for ODPT.
 
 English first, Japanese below.
 
@@ -97,6 +100,8 @@ that narrow the options; §4 is the traceability from need to evidence.
 5. D-26–D-28: several destinations in ODPT; estimating residents affected in ODPT; whether to serve visitors.
 6. §2: the operational objective, OR1–OR10 and their priorities, the three scenarios, the MOEs, and the open numbers
    in the R's ([N], [M], [k], [P]).
+7. The communication tool and change search for ODPT (added Nov 20): N18, OR11–OR12, S4, M8–M9, R11c, R16–R20 and
+   D-31–D-34, and the open numbers [k] and [s].
 
 ---
 
@@ -137,6 +142,7 @@ differ. A need marked **must** is pass or fail: it is never traded off against t
 | N15 | ODPT judges | Score the entry | Criterion ④: UI/UX completeness | Not applicable | same | 1 | 5 |
 | N16 | Visitor (including from abroad) | Wants to reach a sight in Annaka from the station | Reach places without a car | Not assessed | Japan Tourism Agency R7 survey: using transport is among visitors' top problems ([PDF](https://www.mlit.go.jp/kankocho/content/001998584.pdf)) | 0 | 2 |
 | N17 | ODPT organiser (challenge office) | Checks the entry against the rules | The entry conditions: use the target datasets (Public Transportation Open Data Center or GTFS Data Repository); keep the app free and public during the contest period (to Mar 12, 2027); submit through the developer site within the period; follow the API terms | Not applicable | [challenge2026.odpt.org](https://challenge2026.odpt.org/) entry rules | 0 | 5 (**must**) |
+| N18 | Resident | The return bus was moved and a clinic visit no longer works; the resident wants the town to know | Let the town know about outings that do not work | Low: views are gathered through surveys and councils (how often in Annaka: not checked); in Gotsu City the timetable was fixed only after residents asked (evidence) | MIC R4 survey, Gotsu City, as N8 ([PDF](https://www.soumu.go.jp/main_content/000789182.pdf)). Whether residents would use an app for this: no evidence (assumption) | 1 | 4 |
 
 N12–N15 and N17 are not user needs: they are how the evaluators judge. They are served through the OR's and the
 MOEs, and N17 becomes constraints (R1, R11a, R11b).
@@ -172,6 +178,11 @@ N11 (weight 5 or 4); N5 and N6 weigh 4–5 only for ODPT.
 | OR8 | The system shall show, with every answer, the data and assumptions the answer was derived from. | N9 | must | Trust; project rule; weight 5 in both |
 | OR9 | The system shall not reveal one resident's outings to any other person. | N10 | must | Privacy; a constraint, never traded off |
 | OR10 | The system shall be reproducible by a third person from its published instructions. | N11, N14 | must | The professor's requirement; ODPT criterion ③ |
+| OR11 | When an outing cannot be completed, the system shall let the resident tell the planner about it. | N18, N7 | ODPT | Gives the planner failing outings as they happen; a demo only in the public version (R11c) |
+| OR12 | The system shall show the planner which timetable changes, within stated operating limits, would make the most failing outings work. | N8, N12, N14 | ODPT | Moves from "check" to "how to fix"; ODPT criteria ① and ③ |
+
+OR11–OR12 were added on Nov 20 for ODPT. The course assignment's limit of ten operational requirements was a limit
+for the assignment, not a rule.
 
 N12 (social impact) and N13 (open-data impact) are served by OR1, OR2 and OR7 together and judged through the
 MOEs. N16 (visitors) has no OR: D-28 is open.
@@ -183,9 +194,10 @@ MOEs. N16 (visitors) has no OR: D-28 is open.
 | S1 | Clinic visit | A resident who no longer drives, the evening before a 10:00 appointment | Enters start stop, clinic stop, date, appointment and duration, return deadline, walking minutes at each end → the system finds the outward and return journeys → shows the status, the times, the fare or "unknown", and the data and assumptions | The resident knows whether to go by bus, and if not, why | OR1–OR4, OR8 | hc-001, hc-002 (shopping, D-04); clinic cases to add |
 | S2 | Helper checks for a parent | A family member living elsewhere, on the phone with the resident | Enters the outing for the resident → gets the same result in plain language → if no bus fits, sees whether another time or on-demand could work | The helper can tell the resident what to do | OR5, OR6, OR1, OR8 | ODPT; none yet |
 | S3 | Planner checks a proposed cut | The town's transport officer, before a council meeting | Chooses a predefined timetable change (for example, the return trip moves from 14:00 to 13:00, as in Gotsu City) → the system rechecks the reference outings against the stored baseline → shows improved, worsened, unchanged and unresolved, with the failing condition | The officer can show the council which outings the cut breaks | OR7, OR2, OR8 | R6 scenarios; none yet |
+| S4 | Report and fix (demo) | A resident whose outing fails; then the planner | The resident presses "Tell the town" → the system shows the report it would send (outing, failing condition, data version, optional age band and purpose) and states that it is a demo: nothing is sent or saved → the planner opens the bundled fictional reports, grouped by area, time band, purpose and age band → asks for the best [k] trip shifts → sees which reports they resolve, which working outings they break, and the operating assumptions → applies them as an R6 change | The planner can show which changes would resolve the most reported outings, by the published timetable and the stated assumptions | OR11, OR12, OR7, OR8 | ODPT; none yet |
 
-The three differ by user (resident, helper, planner), by mode (one outing vs a set of outings) and by version (S1
-and S3 class, S2 ODPT).
+The four differ by user (resident, helper, planner), by mode (one outing, a set of outings, or a search for changes)
+and by version (S1 and S3 class, S2 and S4 ODPT).
 
 ### 2.4 Measures of effectiveness (MOE)
 
@@ -198,6 +210,8 @@ and S3 class, S2 ODPT).
 | M5 | Share of fares reported as unknown | % of journeys | Reported, not targeted | OR3 | Count over the reference set | If R3c is built | Yes |
 | M6 | Time for a first-time user, or a helper, to get a result for one outing | minutes | [open] | OR1, OR5 | Timed with proxy testers | Not measured (stated as a limit) | Yes |
 | M7 | A third person reproduces the results from the README | pass / fail, and minutes | pass | OR10 | Someone outside the team follows the README | Yes | Yes |
+| M8 | Share of the fictional failing reports that the selected changes resolve, and the number of working outings they break | % of reports; count | Reported; compared with the best set found by exhaustive search for small [k] | OR12 | Run the selection on the fictional set and compare with exhaustive search | No | Yes |
+| M9 | Share of report screens that state they are a demo and that nothing is sent or saved | % of screens | 100 | OR11 (R11c) | Test | No | Yes |
 
 **Using the MOEs to compare concepts.** M1–M4 are measured on the same reference set for each concept from the
 morphological matrix. For example, R3a option A (direct buses only) against option B (one transfer each way):
@@ -205,7 +219,8 @@ compare how many reference outings work, and M2. M6 is the measure that separate
 Japanese screens) from the class concept.
 
 **What the MOEs do not capture.** Whether residents actually go out more, and how many residents a change affects
-(D-27). Both need data we do not have.
+(D-27). Both need data we do not have. M8 is measured on fictional reports, so it shows that the method works, not
+what Annaka needs.
 
 ### 2.5 System requirements
 
@@ -233,20 +248,26 @@ demonstration, I = inspection, A = analysis.
 | R8a | Function | The system shall explain each result in plain language, citing the data it used or stating what is uncertain. | OR2, OR8; N1, N5, N9 | A ([P] prompts) | Yes | Open |
 | R8b | Quality | When the explanation is unavailable, the system shall still show the result and its reason. | OR1; N9 | T | Yes | Yes |
 | R8c | Function | The system shall answer follow-up questions about a result using only that result and its cited data. | OR8; N5, N9 | A ([P] prompts) | Yes | Open |
-| R9a | Function | The system shall show the planner counts of checks from fictional resident submissions, grouped by area, time band and activity type, labelled as checks and not as residents. | OR7; N7, N8 | D | Yes | Open |
+| R9a | Function | The system shall show the planner counts of checks from fictional resident submissions, grouped by area, time band and activity type, labelled as checks and not as residents. | OR7; N7, N8 | D | Yes | Yes, on the bundled fictional reports, adding an age band (D-34) |
 | R9b | Constraint | The system shall not show the planner a group of fewer than [k] checks. | OR9; N10 | T | Yes | Open |
 | R10 | Quality | *(candidate)* The system shall let a helper complete an outing check on the resident's behalf. | OR5; N5, N15 | D (proxy testers) | Optional | Yes |
 | R11a | Constraint | *(candidate)* The system shall be available to anyone, free of charge and without login, until Mar 12, 2027. | N17 (must) | I | No | **Required** |
 | R11b | Constraint | *(candidate)* The public system shall not store users' outings. | OR9; N10, N17 | I | No | **Required** |
+| R11c | Constraint | *(candidate)* The public system shall neither send nor store what is entered in the report action, and shall state on that screen that it is a demo that does not reach the town. | OR11, OR9; N10, N17 | T | No | **Required** if R16 is built |
 | R12 | Function | *(candidate)* Where on-demand (GTFS-Flex) data for Annaka exist, the system shall report whether an outing could be completed with on-demand service, without stating that a booking is available. | OR6; N6, N13, N17, N12 | T | No | If the data exist (check Dec 4) |
 | R13 | — | *Withdrawn: calculated walking is option C of R3b* | — | — | — | — |
 | R14 | Constraint | *(candidate)* The system shall show a resident's saved outings only to that resident. | OR9; N10, N11 | T | Yes | Yes (met by R11b) |
 | R15a | Function | *(candidate)* The system shall show the planner the reference outings and their statuses on a map. | OR7; N7, N8, N15 | D | Yes | Yes |
 | R15b | Function | *(candidate)* The system shall let the planner export results together with their data version. | OR8; N8, N13 | T | Should | Yes |
+| R16 | Function | *(candidate)* When a resident chooses to report an outing that cannot be completed, the system shall produce a report with the outing, the failing condition, the data version, and an optional age band and purpose. | OR11; N18, N7 | T | No (next stage) | Yes, as a demo (R11c) |
+| R17 | Function | *(candidate)* Given a set of failing outings and a limit of [k] trip shifts of at most [s] minutes each, the system shall select the shifts that make the largest number of those outings work by the published timetable. | OR12; N8, N12, N14 | T (against exhaustive search for small [k]) | No | Yes (D-32) |
+| R18 | Function | *(candidate)* With each selected set of changes, the system shall show the outings it resolves, the working outings it breaks, and the operating assumptions used. | OR12, OR8; N8, N9 | T | No | Yes |
+| R19 | Process | *(candidate)* The project shall generate the fictional reports by a documented procedure based on public sources. | OR12; N9, N13 | I | No | Yes |
+| R20 | Constraint | *(candidate)* The system shall label every screen that shows fictional reports as a demonstration on fictional data. | OR8; N9 | T | Yes (R9a) | Yes |
 
 **Trace check.** Every OR has at least one R (OR1: R2, R3a, R4a, R8b · OR2: R4b, R8a · OR3: R2, R3c · OR4: R2, R3b ·
 OR5: R10 · OR6: R12 · OR7: R5b, R6, R9a, R15a · OR8: R1, R7, R8a, R8c, R15b · OR9: R9b, R11b, R14 · OR10: R5a and the
-README unit). Every R traces to an OR, except R11a, which comes straight from N17 (a constraint). A test in code
+README unit · OR11: R16, R11c · OR12: R17, R18, R19). Every R traces to an OR, except R11a, which comes straight from N17 (a constraint). A test in code
 should check this once agreed.
 
 ### 2.6 Morphological matrix, qualities and constraints, House of Quality
@@ -265,12 +286,15 @@ were considered. Why an option was chosen goes in the decision register (§5).
 | R3b Account for walking | None | Given minutes, home side and destination side | Calculated from locations (HokoNavi) | B (D-09) | C if HokoNavi covers Annaka, else B |
 | R3c Work out the fare | ~~Not shown~~ | Published flat fare (An-bus ¥300) | Fare table in the data | open | open |
 | R4 Give the result | First failing reason only | Every failing reason | — | A (D-10) | open |
-| R6 Compare timetable changes | Predefined changes on copies of the baseline | Changes the planner enters | ~~Search for the best timetable~~ (D-29) | A | A or B |
+| R6 Compare timetable changes | Predefined changes on copies of the baseline | Changes the planner enters | Search for the changes that fix the most failing outings (R17; D-32 open) | A | A or B; C if D-32 is accepted |
 | R6 Report the effect of a change | Change in the number of test outings and checks that work | + Estimated change in residents who could make the trip (needs a population model) | — | A | open (D-27) |
 | R8 Explain the result | Fixed sentence from the reason code | Fixed sentence + grounded AI with citations | ~~Free AI answer~~ (R7) | B | A or B (open) |
 | R9 Group resident checks | Counts by coarse group | Counts by group on the map | ~~Individual records~~ (R14) | open | open |
 | R12 Cover on-demand | None | Say whether on-demand could work | ~~Book a ride~~ (D-30) | A | B if the data exists |
 | R15 Show the planner | Table | Map and table | Map, table and evidence export | C | C |
+| R16 Report an outing | None | A report the resident copies or prints and sends through the town's own channels | "Tell the town" in the app, as a demo that sends and stores nothing (R11c) | A | C (B open) |
+| R17 Choose changes | Greedy: add the shift that fixes the most, repeat | Exhaustive search over all sets of up to [k] shifts | Integer programming (needs a solver library) | — | A, checked against B for small [k] |
+| R17 What may change | Shift existing trips by up to [s] minutes | + Add one trip | + Change a route | — | A (B later) |
 
 **Qualities and constraints, and how each version meets them:**
 
@@ -281,10 +305,13 @@ were considered. Why an option was chosen goes in the decision register (§5).
 | R10 Easy or assisted use | Forces the helper form (R2-C) and plain, large text | English screens with a romaji switch (D-13) | Japanese screens |
 | R11 Free and public | Rules out a local-only demo and accounts | — (local demo) | Public website; no login (D-17); nothing stored |
 | R14 Private outings | Rules out showing individual records (R9 option C) | Fictional accounts, checked on the server (D-17) | Met by storing nothing (R11) |
+| R11c Report is a demo | Rules out sending or storing reports in the public version (R16 option C becomes a demo) | — | Demo screen; nothing sent or saved |
+| R20 Fictional data labelled | Forces a label on every screen that shows fictional reports | R9a screen | R9a, R16 and R17 screens |
 
 **House of Quality** *(draft)*. ◎ = 9, ○ = 3, △ = 1. Score = sum of weight × strength. Computed, not hand-added.
 The columns were computed before the split in 2.5: R4 stands for R4a–R4b, R5 for R5a–R5b, R8 for R8a–R8c, R9 for
 R9a–R9b, R11 for R11a–R11b and R15 for R15a–R15b. To be recomputed per sub-requirement once 2.5 is agreed.
+N18, R11c and R16–R20 (added Nov 20) are not scored yet.
 
 | Need | Class wt | ODPT wt | R1 | R2 | R3a | R3b | R3c | R4 | R5 | R6 | R7 | R8 | R9 | R10 | R11 | R12 | R14 | R15 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -346,6 +373,7 @@ R9a–R9b, R11 for R11a–R11b and R15 for R15a–R15b. To be recomputed per sub
 | Annaka City route bus (An-bus) GTFS | GTFS Data Repository, `annakacity/annakashi-rosenbus` | CC BY 4.0 | 4 routes (KS, LL, RL, MS). Feed: "2026/03/02 revision", valid 2026-05-15 to 2027-03-31; city PDF timetable "as of 2026-06-01" (D-24). No service on Sundays, public holidays or Dec 30–Jan 3. The Annaka Station–City Hall and Usui lines are not included. |
 | *(ODPT, if R12)* Anna-car GTFS-Flex | to check | to check | Does it exist for Annaka? |
 | *(ODPT, if R3b option C)* HokoNavi | to check | to check | Does it cover Annaka? |
+| *(ODPT, R16–R19)* Fictional resident reports | Generated by us (R19) | Ours; fictional | Labelled on every screen (R20); no real personal data |
 
 Not used: JR East data on ODPT (Challenge-only licence; may not cover the Shinetsu Line).
 
@@ -365,6 +393,7 @@ A unit is a piece we build and check on its own. An R says what the system must 
 | Grounded AI explanation and evaluation | R8 | 20-prompt evaluation | Not started | To assign | — |
 | Grouped fictional resident checks | R9 | — | Not started | To assign | — |
 | ODPT public version | R11 (R10, R12, R3b option C) | — | Not started | To assign | — |
+| Report and change search (ODPT) | R11c, R16–R20 | — | Not started | To assign | — |
 
 ## §5. Decision register
 
@@ -378,7 +407,7 @@ the record does not show the other person's agreement. Detail is in the linked D
 | D-03 | How to run one outing before screens | Command `check_outing.py` on files in `outings/`; plain lines in English; "No direct bus" wording | accepted | Claude Code / Taka | Nov 18 | r3, 16:24 |
 | D-04 | Who the hand-checked outings are for, and why those times | An older resident who stopped driving, shopping; 09:00–13:00 and 15:30–20:00 | accepted | Claude Code / Taka | Nov 18 | r3, 16:55, 16:57 |
 | D-05 | Midpoint content | Plan A plus a minimal web page | superseded by D-15 | Claude Code / Taka | Nov 18 | plan, 17:14 |
-| D-06 | Planner sees residents' search records? | Not now; option for later | open (option) | Taka / — | Nov 18 | plan, 17:14 |
+| D-06 | Planner sees residents' search records? | Not now; option for later | open (option); for ODPT, reopened as D-31 | Taka / — | Nov 18 | plan, 17:14 |
 | D-07 | Walking: given or calculated? | Given minutes now; calculated (HokoNavi) for ODPT | accepted | Claude Code / Taka | Nov 18 | r3, 17:48 |
 | D-08 | Walking input in the class version | One field 0/5/10/15; **no walking limit** | partly superseded by D-09 (one field → two); "no limit" **conflicts with the Dec 3 target** | Claude Code / Taka | Nov 18 | r3, 17:51 |
 | D-09 | One walking value for both ends? | Two values, home side and destination side, each used both ways | accepted | Claude Code / Taka | Nov 18 | r3, 21:10 |
@@ -399,8 +428,12 @@ the record does not show the other person's agreement. Detail is in the linked D
 | D-26 | Several destinations in one outing? | Class: one. ODPT: several, as the input is already a list | class accepted (no reason recorded); ODPT **open** | Nov 13 skeleton / not recorded | Nov 13 | build-brief (old §1–2) |
 | D-27 | Measure or estimate the residents affected? | Class: no; counts are checks, not people (no demand data, no real personal data). ODPT: estimate from a population model or not | class accepted (no reason recorded at the time); ODPT **open** | Nov 13 skeleton / not recorded | Nov 13 | build-brief (old §2) |
 | D-28 | Serve visitors (N16)? | Not decided | **open** | Claude Code / — | Nov 19 | this draft |
-| D-29 | Search for the best timetable automatically? | No; the planner compares given changes | accepted (no reason recorded) | Nov 13 skeleton / not recorded | Nov 13 | build-brief (old §2) |
+| D-29 | Search for the best timetable automatically? | No; the planner compares given changes | accepted for the class version (no reason recorded); for ODPT, reopened as D-32 | Nov 13 skeleton / not recorded | Nov 13 | build-brief (old §2) |
 | D-30 | Make bookings, or say a booking is available? | No; on-demand eligibility is not a booking | accepted | Nov 13 skeleton / project rule | Nov 13 | build-brief (old §2), CLAUDE.md |
+| D-31 | Planner sees residents' reports in ODPT? | Yes, but only fictional reports bundled with the app; the public report action is a demo that sends and stores nothing (R11c) | **open** | Taka / — | Nov 20 | prompt log 16:34–16:38 |
+| D-32 | Search for the timetable changes that fix the most failing outings in ODPT? | Yes, over fictional reports; shifts of existing trips first (R17) | **open** | Taka / — | Nov 20 | prompt log 16:18, 16:38 |
+| D-33 | ODPT build order | Stage 1: public version, Japanese screens, report demo, grouped planner view → Stage 2: change search → Stage 3: on-demand (R12) if data exist on Dec 4 | **open** | Claude Code / — | Nov 20 | prompt log 16:38 |
+| D-34 | Ask for age and purpose? | Optional coarse age band; purpose from a fixed list; ODPT only; nothing stored | **open** | Taka (age band: Claude Code) / — | Nov 20 | prompt log 16:34 |
 
 *(D-11 and D-12 are left unused in this draft for numbering adjustments.)*
 
@@ -416,6 +449,9 @@ the record does not show the other person's agreement. Detail is in the linked D
 > **2026-11-20 改訂。** SDM のコア科目の要件の定義（EM.411 Recitation 13「Requirements」、2025/10/21）と照らして直した。1節に
 > システムの文脈、ニーズごとの use case、今どこまで満たされているかを足した。2節に運用の目的、運用要件（OR）、運用シナリオ、
 > 有効性の尺度（MOE）を足し、R を「shall」の形・1文1機能に書き直して、検証の方法を付けた。
+>
+> **11/20 のさらに後で追加（すべて未決）：** ODPT 向けのコミュニケーションの道具と変更の探索。N18、OR11〜OR12、S4、M8〜M9、R11c、
+> R16〜R20、D-31〜D-34。ODPT について D-06 と D-29 を見直す。
 
 ---
 
@@ -488,6 +524,8 @@ the record does not show the other person's agreement. Detail is in the linked D
 4. D-08 と 12/3 の目標の食い違い：授業版に徒歩の上限を入れるか。
 5. D-26〜D-28：ODPT で目的地を複数にするか。ODPT で影響を受ける住民を推定するか。来訪者に応えるか。
 6. 2節：運用の目的、OR1〜OR10 とその優先、3つのシナリオ、MOE、R の中の未決の数（[N]、[M]、[k]、[P]）。
+7. ODPT 向けのコミュニケーションの道具と変更の探索（11/20 に追加）：N18、OR11〜OR12、S4、M8〜M9、R11c、R16〜R20、D-31〜D-34、
+   未決の数 [k] と [s]。
 
 ---
 
@@ -526,6 +564,7 @@ the record does not show the other person's agreement. Detail is in the linked D
 | N15 | ODPT 審査員 | 応募作を採点する | 基準④：UI/UX の完成度 | 対象外 | 同上 | 1 | 5 |
 | N16 | 来訪者（海外からを含む） | 駅から安中市の名所に行きたい | 車なしで目的地に行ける | 未評価 | 観光庁 R7 受入環境アンケート：交通機関の利用が困りごとの上位（[PDF](https://www.mlit.go.jp/kankocho/content/001998584.pdf)） | 0 | 2 |
 | N17 | ODPT の主催者（事務局） | 応募作を規定と照らす | 応募条件：対象のデータセット（公共交通オープンデータセンターか GTFS データリポジトリ）を使う。コンテスト期間中（2027/3/12 まで）無償で公開する。期間中に開発者サイトから提出する。API の規約を守る | 対象外 | [challenge2026.odpt.org](https://challenge2026.odpt.org/) の応募規定 | 0 | 5（**必須**） |
+| N18 | 住民 | 帰りの便の時刻が変わり、通院ができなくなった。そのことを町に知ってほしい | 成り立たない外出を町に伝えたい | 低い：声はアンケートや協議会で集めている（安中市での頻度は確かめていない）。江津市では、住民が声を上げてから時刻が直った（根拠） | 総務省 R4 実態調査、江津市（N8 と同じ）（[PDF](https://www.soumu.go.jp/main_content/000789182.pdf)）。住民がそのためにアプリを使うか：根拠なし（仮定） | 1 | 4 |
 
 N12〜N15 と N17 は利用者のニーズではなく、評価する側がどう判断するか。OR と MOE を通して満たし、N17 は制約（R1、R11a、R11b）になる。
 
@@ -558,6 +597,10 @@ N12〜N15 と N17 は利用者のニーズではなく、評価する側がど�
 | OR8 | システムはどの答えにも、その答えのもとになったデータと前提を示さなければならない。 | N9 | 必須 | 信頼。プロジェクトの決まり。両方で重み5 |
 | OR9 | システムは、ある住民の外出をほかの誰にも見せてはならない。 | N10 | 必須 | プライバシー。制約であり、引き換えにしない |
 | OR10 | システムは、公開した手順から第三者が再現できなければならない。 | N11、N14 | 必須 | 先生の要件。ODPT の基準③ |
+| OR11 | 外出が成り立たないとき、システムは住民がそれを担当者に知らせられるようにしなければならない。 | N18、N7 | ODPT | 成り立たない外出が起きたときに担当者に届く。公開版ではデモだけ（R11c） |
+| OR12 | システムは担当者に、示した運行の制約の範囲で、成り立たない外出を最も多く成り立たせる時刻表の変更を示さなければならない。 | N8、N12、N14 | ODPT | 「確かめる」から「どう直すか」へ進む。ODPT の基準①と③ |
+
+OR11〜OR12 は 11/20 に ODPT 向けに足した。授業の課題の「運用要件は10個まで」は課題の上限で、決まりではない。
 
 N12（社会への効果）と N13（オープンデータの効果）は、OR1・OR2・OR7 を合わせて満たし、MOE で判断する。N16（来訪者）には OR がない：
 D-28 が未決。
@@ -569,8 +612,9 @@ D-28 が未決。
 | S1 | 通院 | 運転をやめた住民が、10時の予約の前の晩に | 出発のバス停、診療所のバス停、日付、予約と所要時間、帰りの期限、両端の徒歩の分数を入れる → システムが行きと帰りの便を探す → 状態、時刻、運賃か「不明」、データと前提を示す | 住民がバスで行くかどうか、行けないならなぜかがわかる | OR1〜OR4、OR8 | hc-001、hc-002（買い物、D-04）。通院のケースを足す |
 | S2 | 支援者が親のために確かめる | 離れて住む家族が、住民と電話しながら | 住民の代わりに外出を入れる → 同じ結果を平易な言葉で受け取る → 合うバスがなければ、別の時間かオンデマンドならいけるかを見る | 支援者が住民にどうすればよいか伝えられる | OR5、OR6、OR1、OR8 | ODPT。まだない |
 | S3 | 担当者が減便案を確かめる | 町の交通担当者が、協議会の前に | 決めておいた時刻表の変更を選ぶ（例：江津市のように帰りの便が 14時から 13時になる）→ システムが保存した基準に対して参照の外出を判定し直す → 改善・悪化・不変・未解決を、妨げている条件つきで示す | 担当者が、その減便でどの外出ができなくなるかを協議会に示せる | OR7、OR2、OR8 | R6 のシナリオ。まだない |
+| S4 | 知らせて直す（デモ） | 外出が成り立たない住民、次に担当者 | 住民が「町に知らせる」を押す → システムは送るはずの報告（外出、妨げている条件、データの版、任意の年代と目的）を見せ、デモで何も送らず保存もしないと示す → 担当者が同梱の架空の報告を、地域・時間帯・目的・年代ごとにまとめて開く → 最善の [k] 本の便のずらし方を求める → それで解決する報告、壊れる成り立っていた外出、運行の前提を見る → R6 の変更として当てる | 担当者が、公表された時刻表と示した前提の上で、最も多くの報告を解決する変更を示せる | OR11、OR12、OR7、OR8 | ODPT。まだない |
 
-3つは、利用者（住民、支援者、担当者）、使い方（外出1件か、外出のまとまりか）、版（S1 と S3 は授業、S2 は ODPT）で違う。
+4つは、利用者（住民、支援者、担当者）、使い方（外出1件、外出のまとまり、変更の探索）、版（S1 と S3 は授業、S2 と S4 は ODPT）で違う。
 
 ### 2.4 有効性の尺度（MOE）
 
@@ -583,12 +627,15 @@ D-28 が未決。
 | M5 | 運賃が不明と出る割合 | 便の % | 報告する（目標は置かない） | OR3 | 参照のセットで数える | R3c を作れば | する |
 | M6 | 初めての利用者、または支援者が、外出1件の結果を得るまでの時間 | 分 | [未決] | OR1、OR5 | 代理のテスターで時間を測る | 測らない（限界として書く） | する |
 | M7 | 第三者が README から結果を再現できる | 合否と、かかった分 | 合格 | OR10 | チームの外の人が README に従う | する | する |
+| M8 | 選んだ変更で解決する架空の報告の割合と、壊れる成り立っていた外出の数 | 報告の %、件数 | 報告する。小さい [k] では全探索で見つけた最善と比べる | OR12 | 架空のセットで選び、全探索と比べる | しない | する |
+| M9 | 報告の画面のうち、デモであり何も送らず保存しないと示すものの割合 | 画面の % | 100 | OR11（R11c） | テスト | しない | する |
 
 **MOE で案を比べる。** M1〜M4 は、形態マトリクスのどの案でも同じ参照のセットで測る。たとえば R3a の選択肢 A（直通の便だけ）と
 選択肢 B（片道1回まで乗り換え）を、成り立つ参照の外出の数と M2 で比べる。M6 は、ODPT の案（支援者のフォーム、日本語の画面）を
 授業の案と分ける尺度。
 
 **MOE がとらえないもの。** 住民が実際に外出を増やすか。変更で影響を受ける住民が何人か（D-27）。どちらも、持っていないデータが要る。
+M8 は架空の報告で測るので、示せるのはやり方が動くことで、安中市に何が要るかではない。
 
 ### 2.5 システム要件
 
@@ -614,19 +661,25 @@ R9 を R9a〜R9b、R11 を R11a〜R11b、R15 を R15a〜R15b に分けた。R13�
 | R8a | 機能 | システムは、各結果を平易な言葉で説明し、使ったデータを示すか、不確かな点を述べなければならない。 | OR2、OR8。N1、N5、N9 | A（[P] 問） | する | 未決 |
 | R8b | 品質 | 説明が出せないときも、システムは結果とその理由を示さなければならない。 | OR1。N9 | T | する | する |
 | R8c | 機能 | システムは、結果についての追加の質問に、その結果と示したデータだけを使って答えなければならない。 | OR8。N5、N9 | A（[P] 問） | する | 未決 |
-| R9a | 機能 | システムは担当者に、架空の住民の入力からの判定の件数を、地域・時間帯・用事の種類ごとにまとめ、住民の数ではなく判定の数と書いて示さなければならない。 | OR7。N7、N8 | D | する | 未決 |
+| R9a | 機能 | システムは担当者に、架空の住民の入力からの判定の件数を、地域・時間帯・用事の種類ごとにまとめ、住民の数ではなく判定の数と書いて示さなければならない。 | OR7。N7、N8 | D | する | する。同梱の架空の報告で、年代を足す（D-34） |
 | R9b | 制約 | システムは担当者に、[k] 件より少ない判定のまとまりを示してはならない。 | OR9。N10 | T | する | 未決 |
 | R10 | 品質 | *（候補）* システムは、支援者が住民の代わりに外出の判定を終えられるようにしなければならない。 | OR5。N5、N15 | D（代理のテスター） | 任意 | する |
 | R11a | 制約 | *（候補）* システムは 2027/3/12 まで、誰でも無償で、ログインなしで使えなければならない。 | N17（必須） | I | しない | **必須** |
 | R11b | 制約 | *（候補）* 公開するシステムは、利用者の外出を保存してはならない。 | OR9。N10、N17 | I | しない | **必須** |
+| R11c | 制約 | *（候補）* 公開するシステムは、知らせる操作で入力されたものを送っても保存してもならず、その画面で、町には届かないデモであることを示さなければならない。 | OR11、OR9。N10、N17 | T | しない | R16 を作るなら**必須** |
 | R12 | 機能 | *（候補）* 安中市のオンデマンド（GTFS-Flex）のデータがあるなら、システムは、オンデマンドなら外出が成り立つかを示さなければならない。予約できるとは言わない。 | OR6。N6、N13、N17、N12 | T | しない | データがあれば（12/4 に確認） |
 | R13 | — | *取り下げ：計算する徒歩は R3b の選択肢 C* | — | — | — | — |
 | R14 | 制約 | *（候補）* システムは、住民が保存した外出をその住民にだけ示さなければならない。 | OR9。N10、N11 | T | する | する（R11b で満たす） |
 | R15a | 機能 | *（候補）* システムは担当者に、参照の外出とその状態を地図の上に示さなければならない。 | OR7。N7、N8、N15 | D | する | する |
 | R15b | 機能 | *（候補）* システムは担当者が、結果をデータの版と一緒に出力できるようにしなければならない。 | OR8。N8、N13 | T | 望ましい | する |
+| R16 | 機能 | *（候補）* 住民が成り立たない外出を知らせることを選んだとき、システムは、外出、妨げている条件、データの版、任意の年代と目的を含む報告を作らなければならない。 | OR11。N18、N7 | T | しない（次の段階） | する。デモとして（R11c） |
+| R17 | 機能 | *（候補）* 成り立たない外出の集まりと、1本あたり [s] 分以内のずらしを [k] 本までという上限が与えられたとき、システムは、公表された時刻表の上で最も多くの外出を成り立たせるずらし方を選ばなければならない。 | OR12。N8、N12、N14 | T（小さい [k] では全探索と照らす） | しない | する（D-32） |
+| R18 | 機能 | *（候補）* 選んだ変更の組ごとに、システムは、解決する外出、壊れる成り立っていた外出、使った運行の前提を示さなければならない。 | OR12、OR8。N8、N9 | T | しない | する |
+| R19 | プロセス | *（候補）* プロジェクトは、架空の報告を、公開資料にもとづく記録した手順で作らなければならない。 | OR12。N9、N13 | I | しない | する |
+| R20 | 制約 | *（候補）* システムは、架空の報告を示すすべての画面に、架空のデータによる実演であると表示しなければならない。 | OR8。N9 | T | する（R9a） | する |
 
 **トレースの確認。** どの OR にも R が1つ以上ある（OR1：R2、R3a、R4a、R8b・OR2：R4b、R8a・OR3：R2、R3c・OR4：R2、R3b・
-OR5：R10・OR6：R12・OR7：R5b、R6、R9a、R15a・OR8：R1、R7、R8a、R8c、R15b・OR9：R9b、R11b、R14・OR10：R5a と README の単位）。
+OR5：R10・OR6：R12・OR7：R5b、R6、R9a、R15a・OR8：R1、R7、R8a、R8c、R15b・OR9：R9b、R11b、R14・OR10：R5a と README の単位・OR11：R16、R11c・OR12：R17、R18、R19）。
 どの R も OR にトレースする。例外は R11a で、N17 から直接来る（制約）。合意したら、これをコードのテストで確かめるとよい。
 
 ### 2.6 形態マトリクス、品質と制約、House of Quality
@@ -644,12 +697,15 @@ OR5：R10・OR6：R12・OR7：R5b、R6、R9a、R15a・OR8：R1、R7、R8a、R8c�
 | R3b 徒歩を扱う | なし | 与えた分数（家側と目的地側） | 場所から計算（ほこナビ） | B（D-09） | ほこナビが安中市を覆っていれば C、でなければ B |
 | R3c 運賃を出す | ~~出さない~~ | 公表された均一運賃（あんバス 300円） | データの運賃表 | 未決 | 未決 |
 | R4 結果を返す | 最初の理由だけ | すべての理由 | — | A（D-10） | 未決 |
-| R6 時刻表の変更を比べる | 基準の写しに決めた変更を当てる | 担当者が入れた変更 | ~~最適な時刻表を探す~~（D-29） | A | A か B |
+| R6 時刻表の変更を比べる | 基準の写しに決めた変更を当てる | 担当者が入れた変更 | 成り立たない外出を最も多く直す変更を探す（R17。D-32 は未決） | A | A か B。D-32 を採れば C |
 | R6 変更の効果を示す | 成り立つテスト用の外出と判定の件数の変化 | ＋ 行けるようになる住民の推定の変化（人口のモデルが要る） | — | A | 未決（D-27） |
 | R8 結果を説明する | 理由コードからの定型文 | 定型文 ＋ 出典つきの AI | ~~自由な AI の回答~~（R7） | B | A か B（未決） |
 | R9 住民の判定をまとめる | 粗い集団ごとの件数 | 地図の上で集団ごとの件数 | ~~1件ずつの記録~~（R14） | 未決 | 未決 |
 | R12 オンデマンドを扱う | しない | オンデマンドなら成り立つかを示す | ~~予約する~~（D-30） | A | データがあれば B |
 | R15 担当者に見せる | 表 | 地図と表 | 地図・表・根拠の出力 | C | C |
+| R16 外出を知らせる | しない | 住民が写すか印刷して、町の既存の窓口に自分で出す報告 | アプリの「町に知らせる」。何も送らず保存しないデモ（R11c） | A | C（B は未決） |
+| R17 変更を選ぶ | 貪欲法：最も多く直すずらしを足すことを繰り返す | [k] 本までのずらしの組をすべて調べる | 整数計画（ソルバーのライブラリが要る） | — | A。小さい [k] では B と照らす |
+| R17 何を変えてよいか | 既存の便を [s] 分以内でずらす | ＋ 1便足す | ＋ 路線を変える | — | A（B は後で） |
 
 **品質と制約、それぞれの版での満たし方：**
 
@@ -660,10 +716,13 @@ OR5：R10・OR6：R12・OR7：R5b、R6、R9a、R15a・OR8：R1、R7、R8a、R8c�
 | R10 やさしい・代理の利用 | 支援者のフォーム（R2 の C）と、平易で大きな文字を求める | 英語の画面とローマ字の切り替え（D-13） | 日本語の画面 |
 | R11 無償で公開 | 手元だけのデモとアカウントを外す | —（手元のデモ） | 公開のウェブサイト。ログインなし（D-17）。何も保存しない |
 | R14 外出は本人だけ | 1件ずつの記録を見せること（R9 の C）を外す | 架空のアカウント、サーバーで確かめる（D-17） | 何も保存しないので満たす（R11） |
+| R11c 知らせるのはデモ | 公開版で報告を送ること・保存することを外す（R16 の C はデモになる） | — | デモの画面。何も送らず保存しない |
+| R20 架空のデータの表示 | 架空の報告を示すすべての画面に表示を求める | R9a の画面 | R9a、R16、R17 の画面 |
 
 **House of Quality** *（下書き）*。◎＝9、○＝3、△＝1。点＝重み × 強さの合計。手計算ではなくコードで出した。
 列は 2.5 で分ける前に計算した：R4 は R4a〜R4b、R5 は R5a〜R5b、R8 は R8a〜R8c、R9 は R9a〜R9b、R11 は R11a〜R11b、R15 は
 R15a〜R15b を表す。2.5 に合意したら、分けた要件ごとに計算し直す。
+N18、R11c、R16〜R20（11/20 に追加）はまだ採点していない。
 
 | ニーズ | 授業の重み | ODPT の重み | R1 | R2 | R3a | R3b | R3c | R4 | R5 | R6 | R7 | R8 | R9 | R10 | R11 | R12 | R14 | R15 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -724,6 +783,7 @@ R15a〜R15b を表す。2.5 に合意したら、分けた要件ごとに計算�
 | 安中市の路線バス（あんバス）GTFS | GTFS データリポジトリ `annakacity/annakashi-rosenbus` | CC BY 4.0 | 4路線（KS、LL、RL、MS）。データは「2026/03/02改正」、有効 2026-05-15〜2027-03-31。市の PDF の時刻表は「2026年6月1日現在」（D-24）。日曜・祝日・12/30〜1/3 は運休。安中駅−市役所線と碓氷線は入っていない |
 | *（ODPT、R12 なら）* あんなカーの GTFS-Flex | 要確認 | 要確認 | 安中市の分はあるか |
 | *（ODPT、R3b の C なら）* ほこナビ | 要確認 | 要確認 | 安中市を覆っているか |
+| *（ODPT、R16〜R19）* 架空の住民の報告 | 私たちが作る（R19） | 私たちのもの。架空 | すべての画面で表示する（R20）。本物の個人データはない |
 
 使わないもの：ODPT の JR 東日本のデータ（チャレンジ限定のライセンス。信越本線が入っているかもわからない）。
 
@@ -743,6 +803,7 @@ R15a〜R15b を表す。2.5 に合意したら、分けた要件ごとに計算�
 | 出典つきの AI の説明と評価 | R8 | 20問の評価 | 未着手 | 未定 | — |
 | 架空の住民の判定のまとめ | R9 | — | 未着手 | 未定 | — |
 | ODPT の公開版 | R11（R10、R12、R3b の C） | — | 未着手 | 未定 | — |
+| 知らせる機能と変更の探索（ODPT） | R11c、R16〜R20 | — | 未着手 | 未定 | — |
 
 ## 5節 決定の台帳
 
@@ -755,7 +816,7 @@ R15a〜R15b を表す。2.5 に合意したら、分けた要件ごとに計算�
 | D-03 | 画面の前に外出1件をどう動かすか | `outings/` のファイルに `check_outing.py` を流す。読める数行は英語。「No direct bus」の言い回し | 採用 | Claude Code／Taka | 11/18 | r3、16:24 |
 | D-04 | 手で確かめた外出は誰のものか、なぜその時刻か | 運転をやめた高齢者の買い物。9:00〜13:00 と 15:30〜20:00 | 採用 | Claude Code／Taka | 11/18 | r3、16:55、16:57 |
 | D-05 | 中間で何を見せるか | 案 A ＋ 最小の Web ページ | D-15 で置き換え | Claude Code／Taka | 11/18 | plan、17:14 |
-| D-06 | 担当者が住民の検索記録を見るか | 今はしない。後の選択肢 | 未決（選択肢） | Taka／— | 11/18 | plan、17:14 |
+| D-06 | 担当者が住民の検索記録を見るか | 今はしない。後の選択肢 | 未決（選択肢）。ODPT は D-31 で見直し | Taka／— | 11/18 | plan、17:14 |
 | D-07 | 徒歩は与えるか計算するか | 今は与えた分数。ODPT で計算（ほこナビ） | 採用 | Claude Code／Taka | 11/18 | r3、17:48 |
 | D-08 | 授業版の徒歩の入力 | 1項目、0／5／10／15。**徒歩の上限なし** | D-09 で一部置き換え（1項目 → 2項目）。「上限なし」は **12/3 の目標と食い違う** | Claude Code／Taka | 11/18 | r3、17:51 |
 | D-09 | 両端で同じ徒歩の値を使うか | 家側と目的地側の2つの値。それぞれ行きと帰りに使う | 採用 | Claude Code／Taka | 11/18 | r3、21:10 |
@@ -776,7 +837,11 @@ R15a〜R15b を表す。2.5 に合意したら、分けた要件ごとに計算�
 | D-26 | 1回の外出で目的地を複数にするか | 授業：1件。ODPT：複数（入力はすでにリスト） | 授業は採用（理由の記録なし）。ODPT は**未決** | 11/13 の骨組み／記録なし | 11/13 | build-brief（旧1〜2節） |
 | D-27 | 影響を受ける住民の数を測る・推定するか | 授業：しない。件数は判定の数で人数ではない（需要のデータがない、本物の個人データを置かない）。ODPT：人口のモデルで推定するか | 授業は採用（当時の理由の記録なし）。ODPT は**未決** | 11/13 の骨組み／記録なし | 11/13 | build-brief（旧2節） |
 | D-28 | 来訪者（N16）に応えるか | 未定 | **未決** | Claude Code／— | 11/19 | この下書き |
-| D-29 | 最適な時刻表を自動で探すか | しない。担当者は与えた変更を比べる | 採用（理由の記録なし） | 11/13 の骨組み／記録なし | 11/13 | build-brief（旧2節） |
+| D-29 | 最適な時刻表を自動で探すか | しない。担当者は与えた変更を比べる | 授業版は採用（理由の記録なし）。ODPT は D-32 で見直し | 11/13 の骨組み／記録なし | 11/13 | build-brief（旧2節） |
 | D-30 | 予約する、または予約できると言うか | しない。オンデマンドの対象であることは予約ではない | 採用 | 11/13 の骨組み／プロジェクトの決まり | 11/13 | build-brief（旧2節）、CLAUDE.md |
+| D-31 | ODPT で担当者が住民の報告を見るか | 見る。ただし同梱の架空の報告だけ。公開版の知らせる操作は、何も送らず保存しないデモ（R11c） | **未決** | Taka／— | 11/20 | プロンプトのログ 16:34〜16:38 |
+| D-32 | ODPT で、成り立たない外出を最も多く直す時刻表の変更を探すか | 探す。架空の報告の上で、まず既存の便のずらし（R17） | **未決** | Taka／— | 11/20 | プロンプトのログ 16:18、16:38 |
+| D-33 | ODPT を作る順番 | 段階1：公開版、日本語の画面、知らせるデモ、担当者のまとまりの表示 → 段階2：変更の探索 → 段階3：12/4 にデータがあればオンデマンド（R12） | **未決** | Claude Code／— | 11/20 | プロンプトのログ 16:38 |
+| D-34 | 年齢と目的を聞くか | 任意の粗い年代。目的は決まった一覧から。ODPT だけ。何も保存しない | **未決** | Taka（年代は Claude Code）／— | 11/20 | プロンプトのログ 16:34 |
 
 *（この下書きでは、番号の調整のため D-11 と D-12 は使っていない）*
