@@ -1,8 +1,5 @@
 # Unit: fixed-route data import (R1)
 
-**Status:** done (2026-11-13). Plan approved in the meeting. All 4 tests pass. Real feed imported: 4 routes, 60 trips,
-2,419 stop times, 167 stop poles (89 stop names), no missing times; Nov 15 (Sunday) and Nov 23 (holiday) have no service.
-
 ## Goal
 
 Import the An-bus GTFS feed into SQLite, keeping its source, retrieval date and valid service dates (R1).
@@ -49,12 +46,24 @@ uv run python scripts/fetch_gtfs.py --from-disk   # re-imports the downloaded zi
 - Fetching on a schedule or updating automatically
 - Other feeds (JR, on-demand)
 
+## Decision log
+
+Newest first. Old entries are not rewritten.
+
+### 2026-11-20 17:13 — Status moved out of the body (D-35)
+
+- **Question:** under the new rule, current status is written only in README.md. What happens to the status in
+  this body?
+- **Decided:** moved to README.md ("Status by unit"); the body keeps the design. The removed text, kept here
+  word for word:
+
+  > **Status:** done (2026-11-13). Plan approved in the meeting. All 4 tests pass. Real feed imported: 4 routes, 60 trips,
+  > 2,419 stop times, 167 stop poles (89 stop names), no missing times; Nov 15 (Sunday) and Nov 23 (holiday) have no service.
+- **Body changes:** status sentences removed or replaced by pointers to README.md and the files' own records.
+
 ---
 
 # 単位: 路線データの読み込み（R1）
-
-**状態：** 完了（2026-11-13）。会議で案を承認。テスト4つすべて通過。本物のデータを読み込み済み：4路線、60便、
-2,419行、乗り場167（バス停名89）、欠けた時刻なし。11/15（日曜）と 11/23（祝日）は運行なし。
 
 ## 目的
 
@@ -96,3 +105,16 @@ git に入れない（`data/raw/` と `*.sqlite` は `.gitignore` で除外済�
 - 経路の判定（R3）
 - 定期的な取得や自動更新
 - ほかのデータ（JR、オンデマンド）
+
+## 経緯
+
+新しい順。過去の項目は書き換えない。
+
+### 2026-11-20 17:13 — 本文から状態の記述を移した（D-35）
+
+- **問い：** 新しい決まりでは、今の状態は README.md にだけ書く。この本文の状態の記述をどうするか。
+- **決めたこと：** README.md（「単位ごとの状態」）に移し、本文は設計だけにする。外した文は、ここにそのまま残す：
+
+  > **状態：** 完了（2026-11-13）。会議で案を承認。テスト4つすべて通過。本物のデータを読み込み済み：4路線、60便、
+  > 2,419行、乗り場167（バス停名89）、欠けた時刻なし。11/15（日曜）と 11/23（祝日）は運行なし。
+- **本文の変更：** 状態の文を外すか、README.md とファイル自身の記録を指す文にした。

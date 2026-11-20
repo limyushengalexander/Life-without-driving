@@ -20,7 +20,10 @@ the two differ, fix both. Adopted on 2026-11-20 (D-35); values marked *(draft)* 
 the published timetable of the city's fixed-route buses (An-bus; 4 routes are in the GTFS feed, §3). Inside the
 boundary: the timetable data, the check, the result and its explanation, and the planner's comparison of timetable
 changes. Outside: running buses, bookings, rail, and taxis. The ODPT version adds on-demand service if its data
-exist. Population, trends and a typical day in Annaka are **not yet written** (open; public statistics only).
+exist. Annaka reorganised its route buses and shared taxis from March 2026 and started the AI on-demand service
+Anna-car citywide at the same time, under a public transport plan for FY2026–2030 ([plan summary](https://www.city.annaka.lg.jp/uploaded/attachment/20228.pdf)). About 30% of
+residents live outside the public transport catchment; 78% of trips are by car and 0.1% by bus (plan summary, citing
+the 2015 Gunma person-trip survey). Population trends and a typical day are **not yet written** (open).
 
 Evidence comes from public documents only; we have not interviewed residents or officials. "Assumption" means
 we have no evidence yet. The use cases are illustrative and fictional. "Met today" is our assessment of existing
@@ -47,7 +50,7 @@ differ. A need marked **must** is pass or fail: it is never traded off against t
 | N15 | ODPT judges | Score the entry | Criterion ④: UI/UX completeness | Not applicable | same | 1 | 5 |
 | N16 | Visitor (including from abroad) | Wants to reach a sight in Annaka from the station | Reach places without a car | Not assessed | Japan Tourism Agency R7 survey: using transport is among visitors' top problems ([PDF](https://www.mlit.go.jp/kankocho/content/001998584.pdf)) | 0 | 2 |
 | N17 | ODPT organiser (challenge office) | Checks the entry against the rules | The entry conditions: use the target datasets (Public Transportation Open Data Center or GTFS Data Repository); keep the app free and public during the contest period (to Mar 12, 2027); submit through the developer site within the period; follow the API terms | Not applicable | [challenge2026.odpt.org](https://challenge2026.odpt.org/) entry rules | 0 | 5 (**must**) |
-| N18 | Resident | The return bus was moved and a clinic visit no longer works; the resident wants the town to know | Let the town know about outings that do not work | Low: views are gathered through surveys and councils (how often in Annaka: not checked); in Gotsu City the timetable was fixed only after residents asked (evidence) | MIC R4 survey, Gotsu City, as N8 ([PDF](https://www.soumu.go.jp/main_content/000789182.pdf)). Whether residents would use an app for this: no evidence (assumption) | 1 | 4 |
+| N18 | Town transport planner | After the March 2026 reorganisation, the officer wants to know which outings residents now cannot make, before the plan's next review; residents report them | Know, between plan reviews, which outings residents cannot make, and why | Low: one resident survey per plan (Nov 2023, 2,002 sampled, 918 replies, asks "places you want to go but cannot"); workshops in May 2024 with 85 people in total (none in Matsuida); public comment on the plan (Nov–Dec 2025) received no comments; the plan's indicators are aggregates (ridership, satisfaction, coverage), none counts outings that cannot be made | Annaka City public transport plan, adopted Feb 26, 2026, FY2026–2030, final evaluation in FY2030 ([plan summary](https://www.city.annaka.lg.jp/uploaded/attachment/20228.pdf)); [2023 survey](https://www.city.annaka.lg.jp/uploaded/attachment/18105.pdf); [2024 workshops](https://www.city.annaka.lg.jp/uploaded/attachment/14094.pdf); [public comment](https://www.city.annaka.lg.jp/uploaded/attachment/20227.pdf). Gotsu City (as N8). Whether residents would report through an app: no evidence (assumption) | 3 | 5 |
 
 N12–N15 and N17 are not user needs: they are how the evaluators judge. They are served through the OR's and the
 MOEs, and N17 becomes constraints (R1, R11a, R11b).
@@ -83,7 +86,7 @@ N11 (weight 5 or 4); N5 and N6 weigh 4–5 only for ODPT.
 | OR8 | The system shall show, with every answer, the data and assumptions the answer was derived from. | N9 | must | Trust; project rule; weight 5 in both |
 | OR9 | The system shall not reveal one resident's outings to any other person. | N10 | must | Privacy; a constraint, never traded off |
 | OR10 | The system shall be reproducible by a third person from its published instructions. | N11, N14 | must | The professor's requirement; ODPT criterion ③ |
-| OR11 | When an outing cannot be completed, the system shall let the resident tell the planner about it. | N18, N7 | ODPT | Gives the planner failing outings as they happen; a demo only in the public version (R11c) |
+| OR11 | When an outing cannot be completed, the system shall let the resident tell the planner about it. | N18, N7 | ODPT | The planner learns which outings fail between plan reviews (N18); a demo only in the public version (R11c) |
 | OR12 | The system shall show the planner which timetable changes, within stated operating limits, would make the most failing outings work. | N8, N12, N14 | ODPT | Moves from "check" to "how to fix"; ODPT criteria ① and ③ |
 
 OR11–OR12 were added on Nov 20 for ODPT. The course assignment's limit of ten operational requirements was a limit
@@ -99,7 +102,7 @@ MOEs. N16 (visitors) has no OR: D-28 is open.
 | S1 | Clinic visit | A resident who no longer drives, the evening before a 10:00 appointment | Enters start stop, clinic stop, date, appointment and duration, return deadline, walking minutes at each end → the system finds the outward and return journeys → shows the status, the times, the fare or "unknown", and the data and assumptions | The resident knows whether to go by bus, and if not, why | OR1–OR4, OR8 | hc-001, hc-002 (shopping, D-04); clinic cases to add |
 | S2 | Helper checks for a parent | A family member living elsewhere, on the phone with the resident | Enters the outing for the resident → gets the same result in plain language → if no bus fits, sees whether another time or on-demand could work | The helper can tell the resident what to do | OR5, OR6, OR1, OR8 | ODPT; none yet |
 | S3 | Planner checks a proposed cut | The town's transport officer, before a council meeting | Chooses a predefined timetable change (for example, the return trip moves from 14:00 to 13:00, as in Gotsu City) → the system rechecks the reference outings against the stored baseline → shows improved, worsened, unchanged and unresolved, with the failing condition | The officer can show the council which outings the cut breaks | OR7, OR2, OR8 | R6 scenarios; none yet |
-| S4 | Report and fix (demo) | A resident whose outing fails; then the planner | The resident presses "Tell the town" → the system shows the report it would send (outing, failing condition, data version, optional age band and purpose) and states that it is a demo: nothing is sent or saved → the planner opens the bundled fictional reports, grouped by area, time band, purpose and age band → asks for the best [k] trip shifts → sees which reports they resolve, which working outings they break, and the operating assumptions → applies them as an R6 change | The planner can show which changes would resolve the most reported outings, by the published timetable and the stated assumptions | OR11, OR12, OR7, OR8 | ODPT; none yet |
+| S4 | Report and fix (demo) | The town's transport planner, after a timetable reorganisation; reports come from residents whose outings fail | The resident presses "Tell the town" → the system shows the report it would send (outing, failing condition, data version, optional age band and purpose) and states that it is a demo: nothing is sent or saved → the planner opens the bundled fictional reports, grouped by area, time band, purpose and age band → asks for the best [k] trip shifts → sees which reports they resolve, which working outings they break, and the operating assumptions → applies them as an R6 change | The planner can show which changes would resolve the most reported outings, by the published timetable and the stated assumptions | OR11, OR12, OR7, OR8 | ODPT; none yet |
 
 The four differ by user (resident, helper, planner), by mode (one outing, a set of outings, or a search for changes)
 and by version (S1 and S3 class, S2 and S4 ODPT).
@@ -352,12 +355,26 @@ the record does not show the other person's agreement. Detail is in the linked D
 | D-33 | ODPT build order | Stage 1: public version, Japanese screens, report demo, grouped planner view → Stage 2: change search → Stage 3: on-demand (R12) if data exist on Dec 4 | **open** | Claude Code / — | Nov 20 | prompt log 16:38 |
 | D-34 | Ask for age and purpose? | Optional coarse age band; purpose from a fixed list; ODPT only; nothing stored | **open** | Taka (age band: Claude Code) / — | Nov 20 | prompt log 16:34 |
 | D-35 | Adopt the revised build brief, the one-place-per-question structure and the CLAUDE.md rules? | Yes; the proposal replaced this file, status moved to README, plan.md keeps schedule, owners and hours | accepted | Taka (drafted by Claude Code) / Taka and Alex | Nov 20 | Decision log below, 2026-11-20 |
+| D-36 | Whose need is N18? | The town transport planner's: know, between plan reviews, which outings residents cannot make; residents are the ones who report | accepted | Taka / Taka (Alex not recorded) | Nov 20 | Decision log below, 2026-11-20 17:18 |
 
 *(D-11 and D-12 are unused.)*
 
 ## Decision log
 
 Newest first. Old entries are not rewritten.
+
+### 2026-11-20 17:18 — N18 is the planner's need (Taka)
+
+- **Question:** N18 was written as the resident's wish to tell the town. Is the planner's wish to know the bigger
+  need? What does Annaka actually do?
+- **Considered:** Annaka's public transport plan (adopted Feb 26, 2026), the Nov 2023 resident survey, the May 2024
+  workshops and the plan's public comment. The city asks residents where they cannot go, but only once per plan;
+  the workshops drew 85 people, the public comment none, and the plan's indicators do not count failing outings.
+  Routes were reorganised and Anna-car started citywide in March 2026.
+- **Decided:** N18 becomes the planner's need (D-36, approved by Taka; Alex's approval not recorded). The
+  resident's wish to tell stays in the use case, without evidence that residents would use an app.
+- **Body changes:** §1 context adds Annaka's plan and the March 2026 reorganisation; N18 rewritten (stakeholder,
+  use case, need, met today, evidence, weights 3 / 5); OR11 rationale and S4 actor reworded; register row D-36.
 
 ### 2026-11-20 17:08 — The revised build brief adopted (Taka and Alex)
 
@@ -461,8 +478,10 @@ its direct-bus slice from the full Dec 3 target; detailed decisions and evidence
 
 **システムの文脈。** 対象のシステムは、群馬県安中市で、予定した日帰りの外出が市の路線バス（あんバス。GTFS に入っているのは4路線、
 3節）の公表された時刻表の上で成り立つかを確かめるもの。境界の内側：時刻表のデータ、判定、結果とその説明、担当者による時刻表の変更の
-比較。外側：バスの運行、予約、鉄道、タクシー。ODPT 版は、データがあればオンデマンドを加える。安中市の人口、動向、典型的な1日は
-**まだ書いていない**（未決。公開の統計だけで書く）。
+比較。外側：バスの運行、予約、鉄道、タクシー。ODPT 版は、データがあればオンデマンドを加える。安中市は、令和8〜12年度の地域公共交通計画のもとで、
+2026年3月から路線バスと乗合タクシーを再編し、同時に AI 新交通「あんなカー」を市内全域で始めた（[計画の概要版](https://www.city.annaka.lg.jp/uploaded/attachment/20228.pdf)）。公共交通の
+圏域の外に住む人は約3割。移動の78%が自動車、バスは0.1%（概要版。出典は平成27年度群馬県パーソントリップ調査）。人口の動向と
+典型的な1日は**まだ書いていない**（未決）。
 
 根拠は公開資料だけで、住民や担当者には聞き取りをしていない。「仮定」は根拠がまだないもの。use case は説明のための架空の例。
 「今の充足」は、今ある手段（市の時刻表、経路検索のサービス）についての私たちの評価で、「未評価」は確かめていないもの。重みは 0〜5
@@ -488,7 +507,7 @@ its direct-bus slice from the full Dec 3 target; detailed decisions and evidence
 | N15 | ODPT 審査員 | 応募作を採点する | 基準④：UI/UX の完成度 | 対象外 | 同上 | 1 | 5 |
 | N16 | 来訪者（海外からを含む） | 駅から安中市の名所に行きたい | 車なしで目的地に行ける | 未評価 | 観光庁 R7 受入環境アンケート：交通機関の利用が困りごとの上位（[PDF](https://www.mlit.go.jp/kankocho/content/001998584.pdf)） | 0 | 2 |
 | N17 | ODPT の主催者（事務局） | 応募作を規定と照らす | 応募条件：対象のデータセット（公共交通オープンデータセンターか GTFS データリポジトリ）を使う。コンテスト期間中（2027/3/12 まで）無償で公開する。期間中に開発者サイトから提出する。API の規約を守る | 対象外 | [challenge2026.odpt.org](https://challenge2026.odpt.org/) の応募規定 | 0 | 5（**必須**） |
-| N18 | 住民 | 帰りの便の時刻が変わり、通院ができなくなった。そのことを町に知ってほしい | 成り立たない外出を町に伝えたい | 低い：声はアンケートや協議会で集めている（安中市での頻度は確かめていない）。江津市では、住民が声を上げてから時刻が直った（根拠） | 総務省 R4 実態調査、江津市（N8 と同じ）（[PDF](https://www.soumu.go.jp/main_content/000789182.pdf)）。住民がそのためにアプリを使うか：根拠なし（仮定） | 1 | 4 |
+| N18 | 町の交通担当者 | 2026年3月の再編のあと、計画の次の見直しより前に、住民がどの外出をできなくなったかを知りたい。住民がそれを知らせる | 計画の見直しの間にも、住民がどの外出をできずにいるか、なぜかを知りたい | 低い：市民意向調査は計画ごとに1回（2023年11月、2,002人を抽出、918票、「行きたいけど行けない場所」を質問）。ワークショップは2024年5月に計85人（松井田は0人）。計画のパブリックコメント（2025年11〜12月）は意見0件。計画の指標はまとめた数（利用者数、満足度、カバー率）で、できない外出を数えるものはない | 安中市地域公共交通計画、2026/2/26 策定、令和8〜12年度、最終評価は R12 年度（[計画の概要版](https://www.city.annaka.lg.jp/uploaded/attachment/20228.pdf)）。[2023年の市民意向調査](https://www.city.annaka.lg.jp/uploaded/attachment/18105.pdf)。[2024年のワークショップ](https://www.city.annaka.lg.jp/uploaded/attachment/14094.pdf)。[パブリックコメント](https://www.city.annaka.lg.jp/uploaded/attachment/20227.pdf)。江津市（N8 と同じ）。住民がアプリで知らせるか：根拠なし（仮定） | 3 | 5 |
 
 N12〜N15 と N17 は利用者のニーズではなく、評価する側がどう判断するか。OR と MOE を通して満たし、N17 は制約（R1、R11a、R11b）になる。
 
@@ -521,7 +540,7 @@ N12〜N15 と N17 は利用者のニーズではなく、評価する側がど�
 | OR8 | システムはどの答えにも、その答えのもとになったデータと前提を示さなければならない。 | N9 | 必須 | 信頼。プロジェクトの決まり。両方で重み5 |
 | OR9 | システムは、ある住民の外出をほかの誰にも見せてはならない。 | N10 | 必須 | プライバシー。制約であり、引き換えにしない |
 | OR10 | システムは、公開した手順から第三者が再現できなければならない。 | N11、N14 | 必須 | 先生の要件。ODPT の基準③ |
-| OR11 | 外出が成り立たないとき、システムは住民がそれを担当者に知らせられるようにしなければならない。 | N18、N7 | ODPT | 成り立たない外出が起きたときに担当者に届く。公開版ではデモだけ（R11c） |
+| OR11 | 外出が成り立たないとき、システムは住民がそれを担当者に知らせられるようにしなければならない。 | N18、N7 | ODPT | 計画の見直しの間にも、どの外出が成り立たないかを担当者が知れる（N18）。公開版ではデモだけ（R11c） |
 | OR12 | システムは担当者に、示した運行の制約の範囲で、成り立たない外出を最も多く成り立たせる時刻表の変更を示さなければならない。 | N8、N12、N14 | ODPT | 「確かめる」から「どう直すか」へ進む。ODPT の基準①と③ |
 
 OR11〜OR12 は 11/20 に ODPT 向けに足した。授業の課題の「運用要件は10個まで」は課題の上限で、決まりではない。
@@ -536,7 +555,7 @@ D-28 が未決。
 | S1 | 通院 | 運転をやめた住民が、10時の予約の前の晩に | 出発のバス停、診療所のバス停、日付、予約と所要時間、帰りの期限、両端の徒歩の分数を入れる → システムが行きと帰りの便を探す → 状態、時刻、運賃か「不明」、データと前提を示す | 住民がバスで行くかどうか、行けないならなぜかがわかる | OR1〜OR4、OR8 | hc-001、hc-002（買い物、D-04）。通院のケースを足す |
 | S2 | 支援者が親のために確かめる | 離れて住む家族が、住民と電話しながら | 住民の代わりに外出を入れる → 同じ結果を平易な言葉で受け取る → 合うバスがなければ、別の時間かオンデマンドならいけるかを見る | 支援者が住民にどうすればよいか伝えられる | OR5、OR6、OR1、OR8 | ODPT。まだない |
 | S3 | 担当者が減便案を確かめる | 町の交通担当者が、協議会の前に | 決めておいた時刻表の変更を選ぶ（例：江津市のように帰りの便が 14時から 13時になる）→ システムが保存した基準に対して参照の外出を判定し直す → 改善・悪化・不変・未解決を、妨げている条件つきで示す | 担当者が、その減便でどの外出ができなくなるかを協議会に示せる | OR7、OR2、OR8 | R6 のシナリオ。まだない |
-| S4 | 知らせて直す（デモ） | 外出が成り立たない住民、次に担当者 | 住民が「町に知らせる」を押す → システムは送るはずの報告（外出、妨げている条件、データの版、任意の年代と目的）を見せ、デモで何も送らず保存もしないと示す → 担当者が同梱の架空の報告を、地域・時間帯・目的・年代ごとにまとめて開く → 最善の [k] 本の便のずらし方を求める → それで解決する報告、壊れる成り立っていた外出、運行の前提を見る → R6 の変更として当てる | 担当者が、公表された時刻表と示した前提の上で、最も多くの報告を解決する変更を示せる | OR11、OR12、OR7、OR8 | ODPT。まだない |
+| S4 | 知らせて直す（デモ） | 時刻表の再編のあとの町の交通担当者。報告は外出が成り立たない住民から届く | 住民が「町に知らせる」を押す → システムは送るはずの報告（外出、妨げている条件、データの版、任意の年代と目的）を見せ、デモで何も送らず保存もしないと示す → 担当者が同梱の架空の報告を、地域・時間帯・目的・年代ごとにまとめて開く → 最善の [k] 本の便のずらし方を求める → それで解決する報告、壊れる成り立っていた外出、運行の前提を見る → R6 の変更として当てる | 担当者が、公表された時刻表と示した前提の上で、最も多くの報告を解決する変更を示せる | OR11、OR12、OR7、OR8 | ODPT。まだない |
 
 4つは、利用者（住民、支援者、担当者）、使い方（外出1件、外出のまとまり、変更の探索）、版（S1 と S3 は授業、S2 と S4 は ODPT）で違う。
 
@@ -779,12 +798,24 @@ N18、R11c、R16〜R20（11/20 に追加）はまだ採点していない。
 | D-33 | ODPT を作る順番 | 段階1：公開版、日本語の画面、知らせるデモ、担当者のまとまりの表示 → 段階2：変更の探索 → 段階3：12/4 にデータがあればオンデマンド（R12） | **未決** | Claude Code／— | 11/20 | プロンプトのログ 16:38 |
 | D-34 | 年齢と目的を聞くか | 任意の粗い年代。目的は決まった一覧から。ODPT だけ。何も保存しない | **未決** | Taka（年代は Claude Code）／— | 11/20 | プロンプトのログ 16:34 |
 | D-35 | 改訂した build brief、1つの問いに1つの置き場の構成、CLAUDE.md の決まりを採るか | 採る。変更案がこのファイルに置き換わり、状態は README へ、plan.md は日程・担当・時間だけ | 採用 | Taka（下書きは Claude Code）／Taka と Alex | 11/20 | 下の経緯、2026-11-20 |
+| D-36 | N18 は誰のニーズか | 町の交通担当者のもの：計画の見直しの間にも、住民がどの外出をできずにいるかを知りたい。住民は知らせる側 | 採用 | Taka／Taka（Alex は記録なし） | 11/20 | 下の経緯、2026-11-20 17:18 |
 
 *（D-11 と D-12 は使っていない）*
 
 ## 経緯
 
 新しい順。過去の項目は書き換えない。
+
+### 2026-11-20 17:18 — N18 は担当者のニーズ（Taka）
+
+- **問い：** N18 は「住民が町に伝えたい」と書いていた。担当者が知りたいほうが大きいのではないか。安中市は実際にどうしているか。
+- **考えたこと：** 安中市地域公共交通計画（2026/2/26 策定）、2023年11月の市民意向調査、2024年5月のワークショップ、計画の
+  パブリックコメント。市は「行けない場所」を住民に聞いているが、計画ごとに1回だけ。ワークショップは85人、パブリックコメントは
+  0件で、計画の指標は成り立たない外出を数えない。2026年3月に路線を再編し、あんなカーを市内全域で始めた。
+- **決めたこと：** N18 を担当者のニーズにする（D-36、Taka が承認。Alex の承認は記録なし）。住民が伝えたいことは use case に
+  残すが、住民がアプリを使う根拠はない。
+- **本文の変更：** 1節の文脈に安中市の計画と2026年3月の再編を足した。N18 を書き直した（ステークホルダー、use case、ニーズ、
+  今の充足、根拠、重み 3／5）。OR11 の理由と S4 の利用者を直した。台帳に D-36。
 
 ### 2026-11-20 17:08 — 改訂した build brief を採用（Taka と Alex）
 

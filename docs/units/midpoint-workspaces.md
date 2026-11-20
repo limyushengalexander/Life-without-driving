@@ -15,7 +15,7 @@ and return `unable_to_determine`. Invalid structure, dates or negative durations
 
 Walking durations are assumptions, used in both directions, not calculated distances or verified paths.
 This contract freezes the midpoint slice; appointment windows, checked walking connections, transfers and
-fares/budget remain in the full Dec 3 target. Unrecognized condition fields (including appointment windows and budgets) are rejected rather than ignored.
+fares/budget are not in it (see build brief §2.5). Unrecognized condition fields (including appointment windows and budgets) are rejected rather than ignored.
 Explicit reference metadata containers are retained alongside fixture inputs and never used as calculated answers.
 
 The engine returns one of the three existing outcomes with a reason, outward/activity/return details and
@@ -35,8 +35,7 @@ service validity, feed ID/version and SHA-256. The core engine remains independe
 stores a snapshot identified by a content hash of contract version, full feed provenance, inputs and results.
 Reading a planner page never recomputes or changes it. An identical preparation returns the same snapshot;
 changed content creates another snapshot and preserves previous versions. A resident save never changes
-this baseline. This completes the shared form → calculation → planner demonstration using the same engine;
-live grouped resident submissions (R9) and timetable scenarios (R6) are separate final-delivery work.
+this baseline. Grouped resident submissions (R9) and timetable scenarios (R6) are separate units.
 
 ## Access and local operation
 
@@ -48,7 +47,7 @@ requests require CSRF tokens; logout invalidates the server session.
 
 Roles come from the server session, never a client field. The server restricts resident/planner routes and
 APIs. Saved-record queries include the current owner. Wrong-role requests return 403; another resident's
-saved record returns 404. Anonymous API calls return 401. There is no AI tool surface yet to test.
+saved record returns 404. Anonymous API calls return 401. AI tool permissions belong to the R8 unit.
 This is a localhost class demo with fictional data, not an externally deployed account service.
 
 ## Map and source contract
@@ -68,32 +67,51 @@ Annaka Station–City Hall and Usui lines, and does not assess Anna-car. No stre
 
 Tests cover validation; source metadata and missing coordinates; immutable snapshots; shape/schematic
 map output; sessions, expiry, forged tokens, CSRF, role restrictions and saved-record ownership; and the
-full confirm → calculate → save → planner read path. Real-feed reference checks cover five documented
-outings: two previously human-checked and three newly source-checked, awaiting Alex/Taka confirmation.
-None of these five is claimed as held out. See README for the reproducible run commands.
-
-Verified locally on November 19: `.venv/Scripts/python.exe -m pytest -q` completed with **145 passed**
-(including the real downloaded feed, no skipped cases). A separate live HTTP rehearsal passed resident login,
-review, calculation with 5+5 minutes walking (home 12:33), private save, resident/planner role denial, logout,
-planner SVG/map response, the five-row baseline API and the unknown-outcome filter. The owned test server
-was stopped. Baseline ID: `7f9c3e50ee142fcad76b50fdbb1db40d9a0f9e003a23bfc6d32ba71333d89a5d`.
-
-Visual browser rehearsal remains unverified: Computer Use stopped because it could not confidently identify
-the active browser URL on Windows. This is separate from the successful HTTP and automated checks; rehearse
-the screen layout before recording. Three new reference cases still require human confirmation.
-
-On November 19 at 06:55 Boston, Alex reported **66 passed, 2 warnings, 79 errors** from the normal terminal.
-A diagnostic sandbox run subsequently completed with **145 passed in 66.62s**. The default pytest temporary
-root was owned by `CodexSandboxOffline`, with access granted only to its owner, SYSTEM and Administrators;
-Alex's 06:58 traceback confirms `PermissionError: [WinError 5]` while listing that folder. Exactly 79 test
-cases depend on temporary fixtures, matching the error count. `.pytest_cache` has the same ownership and
-permissions; it may explain the two warnings, whose text was not supplied. The README gives a unique
-`--basetemp` command with the result-cache plugin disabled, avoiding both locations without changing app
-code or access rights. Alex's screenshot shared at 07:22 Boston confirms the isolated normal-terminal run:
-**145 passed in 58.24s**, with no warnings or errors listed in its final summary. The workaround succeeded;
-the existing folder permissions were not changed. The original warning messages remain unverified.
+full confirm → calculate → save → planner read path. Real-feed reference checks cover the five documented
+outings in the [reference unit](midpoint-reference-checks.md). None of these five is claimed as held out. See README for the reproducible run commands.
 
 ## Decision log
+
+### 2026-11-20 17:13 — Status moved out of the body (D-35)
+
+- **Question:** under the new rule, current status is written only in README.md. What happens to the status in
+  this body?
+- **Decided:** moved to README.md ("Status by unit"); the body keeps the design. The removed text, kept here
+  word for word:
+
+  > This contract freezes the midpoint slice; appointment windows, checked walking connections, transfers and
+  > fares/budget remain in the full Dec 3 target.
+  >
+  > This completes the shared form → calculation → planner demonstration using the same engine;
+  > live grouped resident submissions (R9) and timetable scenarios (R6) are separate final-delivery work.
+  >
+  > There is no AI tool surface yet to test.
+  >
+  > Real-feed reference checks cover five documented
+  > outings: two previously human-checked and three newly source-checked, awaiting Alex/Taka confirmation.
+  > None of these five is claimed as held out.
+  >
+  > Verified locally on November 19: `.venv/Scripts/python.exe -m pytest -q` completed with **145 passed**
+  > (including the real downloaded feed, no skipped cases). A separate live HTTP rehearsal passed resident login,
+  > review, calculation with 5+5 minutes walking (home 12:33), private save, resident/planner role denial, logout,
+  > planner SVG/map response, the five-row baseline API and the unknown-outcome filter. The owned test server
+  > was stopped. Baseline ID: `7f9c3e50ee142fcad76b50fdbb1db40d9a0f9e003a23bfc6d32ba71333d89a5d`.
+  >
+  > Visual browser rehearsal remains unverified: Computer Use stopped because it could not confidently identify
+  > the active browser URL on Windows. This is separate from the successful HTTP and automated checks; rehearse
+  > the screen layout before recording. Three new reference cases still require human confirmation.
+  >
+  > On November 19 at 06:55 Boston, Alex reported **66 passed, 2 warnings, 79 errors** from the normal terminal.
+  > A diagnostic sandbox run subsequently completed with **145 passed in 66.62s**. The default pytest temporary
+  > root was owned by `CodexSandboxOffline`, with access granted only to its owner, SYSTEM and Administrators;
+  > Alex's 06:58 traceback confirms `PermissionError: [WinError 5]` while listing that folder. Exactly 79 test
+  > cases depend on temporary fixtures, matching the error count. `.pytest_cache` has the same ownership and
+  > permissions; it may explain the two warnings, whose text was not supplied. The README gives a unique
+  > `--basetemp` command with the result-cache plugin disabled, avoiding both locations without changing app
+  > code or access rights. Alex's screenshot shared at 07:22 Boston confirms the isolated normal-terminal run:
+  > **145 passed in 58.24s**, with no warnings or errors listed in its final summary. The workaround succeeded;
+  > the existing folder permissions were not changed. The original warning messages remain unverified.
+- **Body changes:** status sentences removed or replaced by pointers to README.md and the files' own records.
 
 ### 2026-11-19 07:22:55.321 — Confirm the successful normal-terminal rerun
 
@@ -144,7 +162,7 @@ the existing folder permissions were not changed. The original warning messages 
 未知の停留所や有効期間外はエンジンが「判定できない」を返します。不正な日付や負の分数は入力エラーです。
 
 徒歩は往復に使う仮定であり、計算した距離や確認済み経路ではありません。これは中間の契約です。
-予約時間帯、確認済み徒歩接続、乗り換え、運賃・予算は12/3 の全体目標に残します。
+予約時間帯、確認済み徒歩接続、乗り換え、運賃・予算はこの契約に入っていません（build brief の 2.5）。
 未対応や不明な条件項目は無視せず拒否し、明示した照合用メタデータだけを保持します。期待結果を計算には使いません。
 エンジンの3種類の結果・理由・行き／用事／帰り・前提に、画面と基準の結果では `data` として
 出典・利用条件・取得日時・有効期間・フィードID／版・SHA-256 を付けます。エンジンは保存領域を読みません。
@@ -157,8 +175,8 @@ the existing folder permissions were not changed. The original warning messages 
 
 `scripts/prepare_demo.py` は同じエンジンで外出ファイルを一括計算し、入力契約・出典・入力・結果の
 ハッシュで版を識別して保存します。担当者ページを開いても再計算しません。同じ内容は同じ版を返し、
-変更時は以前の版を残します。住民の保存は基準を変更しません。これが同じエンジンを使う
-フォーム→計算→担当者の中間実演です。住民の集計R9 と時刻表変更R6 は最終に向けた別の作業です。
+変更時は以前の版を残します。住民の保存は基準を変更しません。住民の集計R9 と時刻表変更R6 は
+別の単位です。
 
 ## 権限とローカル実行
 
@@ -167,7 +185,7 @@ the existing folder permissions were not changed. The original warning messages 
 8時間有効でトークンのハッシュだけを保存します。5分間に5回の失敗でそのユーザーのログインを制限します。
 Cookie はHttpOnly・SameSite=Strict（HTTPSならSecure）。状態を変えるフォーム／API はCSRFを確認し、
 ログアウトでセッションを無効化します。権限はサーバー側のセッションから決め、保存データは所有者で絞ります。
-権限違いは403、他の住民の保存データは404、未認証API は401です。AIツールはまだありません。
+権限違いは403、他の住民の保存データは404、未認証API は401です。AIツールの権限は R8 の単位で扱います。
 架空データを使うlocalhost の授業用実演であり、外部公開サービスではありません。
 
 ## 地図と出典
@@ -182,29 +200,45 @@ Cookie はHttpOnly・SameSite=Strict（HTTPSならSecure）。状態を変える
 ## 検証
 
 入力、出典、欠損座標、基準の不変性、地図、セッション失効・偽造・CSRF・役割・所有者制限と、
-確認→計算→保存→担当者の通しのテストを用意します。実データの5件は人が確認済み2件と、出典照合済みで
-Alex／Taka の確認待ち3件です。未見評価とは呼びません。実行手順はREADMEを参照してください。
-
-11/19 のローカル検証：`.venv/Scripts/python.exe -m pytest -q` は **145件通過**（実フィードを含み、
-スキップなし）。別の実HTTP確認で、住民ログイン・確認・徒歩5+5分の計算（12:33帰宅）・本人の保存・
-役割違いの拒否・ログアウト・担当者SVG地図・5件の基準API・不明の絞り込みを確認しました。
-検証用サーバーは停止。基準IDは上の英語欄を参照してください。
-
-Windowsの現在URLを十分な確信で判定できずComputer Useが停止したため、ブラウザーの見た目の通し確認は
-未完了です。HTTPと自動テストとは区別し、録画前に画面を確認してください。追加3件の人による照合も残ります。
-
-11/19 06:55（ボストン）に、Alexの通常ターミナルでは**66件通過・警告2件・エラー79件**と報告されました。
-その後のサンドボックスでの診断実行は**145件通過、66.62秒**でした。pytestの既定一時フォルダは
-`CodexSandboxOffline`が所有し、所有者・SYSTEM・Administratorsだけに権限があり、アカウント間の
-一時フォルダ権限の問題がありました。06:58に本人が示した例外は、このフォルダを一覧する際の
-`PermissionError: [WinError 5]`でした。一時領域を必要とするケースが79件でエラー数と一致します。
-`.pytest_cache`も同じ所有者・権限であり、警告2件の原因の可能性がありますが警告本文は未確認です。
-READMEでは固有の`--basetemp`と結果キャッシュだけの無効化で両方を避け、アプリや権限は変更しません。
-07:22（ボストン）に共有された本人のスクリーンショットで、通常ターミナルの再実行は**145件通過、58.24秒**と
-確認しました。最後の集計には警告・エラーはありません。回避手順は成功し、既存フォルダの権限は変更していません。
-元の警告本文は未確認のままです。
+確認→計算→保存→担当者の通しのテストを用意します。実データの5件は[参照の単位](midpoint-reference-checks.md)の
+記録つきの外出です。未見評価とは呼びません。実行手順はREADMEを参照してください。
 
 ## 経緯
+
+### 2026-11-20 17:13 — 本文から状態の記述を移した（D-35）
+
+- **問い：** 新しい決まりでは、今の状態は README.md にだけ書く。この本文の状態の記述をどうするか。
+- **決めたこと：** README.md（「単位ごとの状態」）に移し、本文は設計だけにする。外した文は、ここにそのまま残す：
+
+  > 予約時間帯、確認済み徒歩接続、乗り換え、運賃・予算は12/3 の全体目標に残します。
+  >
+  > これが同じエンジンを使う
+  > フォーム→計算→担当者の中間実演です。住民の集計R9 と時刻表変更R6 は最終に向けた別の作業です。
+  >
+  > AIツールはまだありません。
+  >
+  > 実データの5件は人が確認済み2件と、出典照合済みで
+  > Alex／Taka の確認待ち3件です。未見評価とは呼びません。
+  >
+  > 11/19 のローカル検証：`.venv/Scripts/python.exe -m pytest -q` は **145件通過**（実フィードを含み、
+  > スキップなし）。別の実HTTP確認で、住民ログイン・確認・徒歩5+5分の計算（12:33帰宅）・本人の保存・
+  > 役割違いの拒否・ログアウト・担当者SVG地図・5件の基準API・不明の絞り込みを確認しました。
+  > 検証用サーバーは停止。基準IDは上の英語欄を参照してください。
+  >
+  > Windowsの現在URLを十分な確信で判定できずComputer Useが停止したため、ブラウザーの見た目の通し確認は
+  > 未完了です。HTTPと自動テストとは区別し、録画前に画面を確認してください。追加3件の人による照合も残ります。
+  >
+  > 11/19 06:55（ボストン）に、Alexの通常ターミナルでは**66件通過・警告2件・エラー79件**と報告されました。
+  > その後のサンドボックスでの診断実行は**145件通過、66.62秒**でした。pytestの既定一時フォルダは
+  > `CodexSandboxOffline`が所有し、所有者・SYSTEM・Administratorsだけに権限があり、アカウント間の
+  > 一時フォルダ権限の問題がありました。06:58に本人が示した例外は、このフォルダを一覧する際の
+  > `PermissionError: [WinError 5]`でした。一時領域を必要とするケースが79件でエラー数と一致します。
+  > `.pytest_cache`も同じ所有者・権限であり、警告2件の原因の可能性がありますが警告本文は未確認です。
+  > READMEでは固有の`--basetemp`と結果キャッシュだけの無効化で両方を避け、アプリや権限は変更しません。
+  > 07:22（ボストン）に共有された本人のスクリーンショットで、通常ターミナルの再実行は**145件通過、58.24秒**と
+  > 確認しました。最後の集計には警告・エラーはありません。回避手順は成功し、既存フォルダの権限は変更していません。
+  > 元の警告本文は未確認のままです。
+- **本文の変更：** 状態の文を外すか、README.md とファイル自身の記録を指す文にした。
 
 ### 2026-11-19 07:22:55.321 — 通常ターミナルでの再実行成功を確認
 

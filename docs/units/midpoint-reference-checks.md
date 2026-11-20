@@ -1,8 +1,8 @@
 # Midpoint reference outings (R5)
 
-Five documented reference outings for the November 19 prototype. **Only hc-001 and hc-002 have recorded human
-checks.** Codex reviewed the sources for hc-003–005; those three still need human confirmation. These five cases
-are development references, not a held-out evaluation set, and do not complete the final R5 validation target.
+Five documented reference outings for the November 19 prototype. They are development references, not a
+held-out evaluation set. Each file's `reference_check` records how it was checked and whether a person has
+confirmed it; the current state is in the README.
 
 ## Inputs and expected results
 
@@ -13,13 +13,13 @@ review method, human-confirmation status and exact GTFS snapshot. The engine ign
 All clock times are Japan local time. Walking minutes are fictional input assumptions, not measured walking
 links. An activity is a modelled visit: neither venue opening hours nor appointment availability is verified.
 
-| Case | Conditions | Independently expected result | Review |
+| Case | Conditions | Independently expected result | How it is checked |
 |---|---|---|---|
-| hc-001 | Nov 17 weekday; Minorigaoka 3-bangai → Beisia Mall entrance; 60 minutes; leave after 09:00, home by 13:00; no walking | `works_by_timetable / ok`: 09:18 → 09:47; activity 09:47–10:47; return 12:07 → 12:28 | Existing human check retained |
-| hc-002 | Nov 14 Saturday; same stops; 60 minutes; leave after 15:30, home by 20:00; no walking | `no_suitable_journey / return_after_last_departure`: 15:58 → 16:27; activity ends 17:27; no later Saturday bus from the mall | Existing human check retained |
-| hc-003 | Nov 17 weekday; Annaka-Haruna Station → Akima community hall; 30 minutes; leave after 08:50, home by 11:00; 5 minutes walking at each end | `works_by_timetable / ok`: leave home 09:10; 09:15 → 09:22; activity 09:27–09:57; return 10:04 → 10:11; home 10:16 | Source reviewed by Codex; human confirmation pending |
-| hc-004 | Nov 22 Sunday; Annaka Station → Beisia Mall entrance; 60 minutes; 09:00–13:00 | `no_suitable_journey / no_service_on_date`; no journey times | Source reviewed by Codex; human confirmation pending |
-| hc-005 | Apr 1, 2027; Annaka Station → Beisia Mall entrance; 60 minutes; 09:00–13:00 | `unable_to_determine / date_outside_timetable` for the audited feed ending Mar 31, 2027; no journey times | Source reviewed by Codex; human confirmation pending |
+| hc-001 | Nov 17 weekday; Minorigaoka 3-bangai → Beisia Mall entrance; 60 minutes; leave after 09:00, home by 13:00; no walking | `works_by_timetable / ok`: 09:18 → 09:47; activity 09:47–10:47; return 12:07 → 12:28 | Human check (`about.hand_checked`) |
+| hc-002 | Nov 14 Saturday; same stops; 60 minutes; leave after 15:30, home by 20:00; no walking | `no_suitable_journey / return_after_last_departure`: 15:58 → 16:27; activity ends 17:27; no later Saturday bus from the mall | Human check (`about.hand_checked`) |
+| hc-003 | Nov 17 weekday; Annaka-Haruna Station → Akima community hall; 30 minutes; leave after 08:50, home by 11:00; 5 minutes walking at each end | `works_by_timetable / ok`: leave home 09:10; 09:15 → 09:22; activity 09:27–09:57; return 10:04 → 10:11; home 10:16 | Codex source review; human confirmation recorded in `reference_check` |
+| hc-004 | Nov 22 Sunday; Annaka Station → Beisia Mall entrance; 60 minutes; 09:00–13:00 | `no_suitable_journey / no_service_on_date`; no journey times | Codex source review; human confirmation recorded in `reference_check` |
+| hc-005 | Apr 1, 2027; Annaka Station → Beisia Mall entrance; 60 minutes; 09:00–13:00 | `unable_to_determine / date_outside_timetable` for the audited feed ending Mar 31, 2027; no journey times | Codex source review; human confirmation recorded in `reference_check` |
 
 ## Sources and independent reasoning
 
@@ -58,12 +58,24 @@ result with its source-derived expected fields. It allows additional result meta
 answers from the engine. Real-data checks skip when the local database is absent. The human checks and the
 software test result are separate evidence.
 
-**Verification on Nov 19:** all six tests in `tests/test_reference_outings.py` passed against the audited local
-database (five engine comparisons and one dataset/review-label check). The test file was written before the
-dataset changes; initial execution was blocked by missing test dependencies. No expected value was copied from
-an engine result. Passing these tests does not change the three pending human confirmations.
-
 ## Decision log
+
+### 2026-11-20 17:13 — Status moved out of the body (D-35)
+
+- **Question:** under the new rule, current status is written only in README.md. What happens to the status in
+  this body?
+- **Decided:** moved to README.md ("Status by unit"); the body keeps the design. The removed text, kept here
+  word for word:
+
+  > Five documented reference outings for the November 19 prototype. **Only hc-001 and hc-002 have recorded human
+  > checks.** Codex reviewed the sources for hc-003–005; those three still need human confirmation. These five cases
+  > are development references, not a held-out evaluation set, and do not complete the final R5 validation target.
+  >
+  > **Verification on Nov 19:** all six tests in `tests/test_reference_outings.py` passed against the audited local
+  > database (five engine comparisons and one dataset/review-label check). The test file was written before the
+  > dataset changes; initial execution was blocked by missing test dependencies. No expected value was copied from
+  > an engine result. Passing these tests does not change the three pending human confirmations.
+- **Body changes:** status sentences removed or replaced by pointers to README.md and the files' own records.
 
 ### 2026-11-19 14:16 — Timetable version labels checked (Claude Code, asked by Taka)
 
@@ -92,9 +104,8 @@ an engine result. Passing these tests does not change the three pending human co
 
 # 中間用の参照外出（R5）
 
-11月19日の試作を確かめるための、記録つきの外出5件です。**人が確認した記録があるのは hc-001 と hc-002
-だけです。** hc-003〜005 は Codex が出典を確認し、人による確認は未了です。5件とも開発中の参照用であり、
-未見の評価用セットではありません。最終の R5 の検証目標はまだ完了していません。
+11月19日の試作を確かめるための、記録つきの外出5件です。開発中の参照用であり、未見の評価用セットではありません。
+各ファイルの `reference_check` に、どう確かめたか、人が確認したかを記録します。今の状態は README にあります。
 
 ## 入力と期待する結果
 
@@ -105,13 +116,13 @@ an engine result. Passing these tests does not change the three pending human co
 時刻はすべて日本時間です。徒歩の分数は架空の入力条件で、実測した歩行経路ではありません。用事も仮定した訪問であり、
 施設の開館時間や予約の有無は確認していません。
 
-| ケース | 条件 | 出典から求めた期待する結果 | 確認 |
+| ケース | 条件 | 出典から求めた期待する結果 | 確かめ方 |
 |---|---|---|---|
-| hc-001 | 11/17平日、みのりが丘３番街→ベイシアモール入口、用事60分、09:00以降発・13:00までに帰宅、徒歩なし | 時刻表の上で行ける。09:18→09:47、用事09:47〜10:47、帰り12:07→12:28 | 既存の人による確認を保持 |
-| hc-002 | 11/14土曜、同じ停留所、用事60分、15:30以降発・20:00までに帰宅、徒歩なし | 最終の帰り便に間に合わない。15:58→16:27、用事終了17:27、その後の土曜の帰り便なし | 既存の人による確認を保持 |
-| hc-003 | 11/17平日、安中榛名駅→秋間公民館前、用事30分、08:50以降発・11:00までに帰宅、両端で徒歩5分ずつ | 時刻表の上で行ける。09:10に家を出て09:15→09:22、用事09:27〜09:57、帰り10:04→10:11、帰宅10:16 | Codex が出典確認、人の確認は未了 |
-| hc-004 | 11/22日曜、安中駅→ベイシアモール入口、用事60分、09:00〜13:00 | 運休日のため適した便なし。経路時刻なし | Codex が出典確認、人の確認は未了 |
-| hc-005 | 2027/4/1、安中駅→ベイシアモール入口、用事60分、09:00〜13:00 | 確認したデータの有効期限（2027/3/31）外のため判定不能。経路時刻なし | Codex が出典確認、人の確認は未了 |
+| hc-001 | 11/17平日、みのりが丘３番街→ベイシアモール入口、用事60分、09:00以降発・13:00までに帰宅、徒歩なし | 時刻表の上で行ける。09:18→09:47、用事09:47〜10:47、帰り12:07→12:28 | 人の確認（`about.hand_checked`） |
+| hc-002 | 11/14土曜、同じ停留所、用事60分、15:30以降発・20:00までに帰宅、徒歩なし | 最終の帰り便に間に合わない。15:58→16:27、用事終了17:27、その後の土曜の帰り便なし | 人の確認（`about.hand_checked`） |
+| hc-003 | 11/17平日、安中榛名駅→秋間公民館前、用事30分、08:50以降発・11:00までに帰宅、両端で徒歩5分ずつ | 時刻表の上で行ける。09:10に家を出て09:15→09:22、用事09:27〜09:57、帰り10:04→10:11、帰宅10:16 | Codex が出典を確認。人の確認は `reference_check` に記録 |
+| hc-004 | 11/22日曜、安中駅→ベイシアモール入口、用事60分、09:00〜13:00 | 運休日のため適した便なし。経路時刻なし | Codex が出典を確認。人の確認は `reference_check` に記録 |
+| hc-005 | 2027/4/1、安中駅→ベイシアモール入口、用事60分、09:00〜13:00 | 確認したデータの有効期限（2027/3/31）外のため判定不能。経路時刻なし | Codex が出典を確認。人の確認は `reference_check` に記録 |
 
 ## 出典と判断の根拠
 
@@ -140,12 +151,22 @@ an engine result. Passing these tests does not change the three pending human co
 追加された結果のメタデータは許容しますが、エンジンの答えを期待値として採用しません。ローカルにデータベースがなければ
 実データのテストはスキップします。人の確認とソフトウェアのテスト結果は別の証拠です。
 
-**11/19の検証：** `tests/test_reference_outings.py` の6件が、確認したローカルのデータベースで通りました
-（エンジンとの照合5件と、記録・確認状況の検査1件）。テストは外出データを変更する前に書きましたが、最初は
-テスト用ライブラリがなく実行できませんでした。期待値をエンジンの結果から写してはいません。テストが通っても、
-3件の人による確認が未了であることは変わりません。
-
 ## 経緯
+
+### 2026-11-20 17:13 — 本文から状態の記述を移した（D-35）
+
+- **問い：** 新しい決まりでは、今の状態は README.md にだけ書く。この本文の状態の記述をどうするか。
+- **決めたこと：** README.md（「単位ごとの状態」）に移し、本文は設計だけにする。外した文は、ここにそのまま残す：
+
+  > 11月19日の試作を確かめるための、記録つきの外出5件です。**人が確認した記録があるのは hc-001 と hc-002
+  > だけです。** hc-003〜005 は Codex が出典を確認し、人による確認は未了です。5件とも開発中の参照用であり、
+  > 未見の評価用セットではありません。最終の R5 の検証目標はまだ完了していません。
+  >
+  > **11/19の検証：** `tests/test_reference_outings.py` の6件が、確認したローカルのデータベースで通りました
+  > （エンジンとの照合5件と、記録・確認状況の検査1件）。テストは外出データを変更する前に書きましたが、最初は
+  > テスト用ライブラリがなく実行できませんでした。期待値をエンジンの結果から写してはいません。テストが通っても、
+  > 3件の人による確認が未了であることは変わりません。
+- **本文の変更：** 状態の文を外すか、README.md とファイル自身の記録を指す文にした。
 
 ### 2026-11-19 14:16 — 時刻表の版の表記を確かめた（Claude Code、Taka の依頼）
 

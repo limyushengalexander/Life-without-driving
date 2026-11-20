@@ -1787,3 +1787,27 @@ and commit IDs are retained. Interface-generated context and tool messages are n
 - **JA:** コミットしてプッシュして
 - **EN:** Commit and push.
 - **Done:** Committed the adoption of the revised build brief (D-35) and pushed to main.
+
+### 17:11 — Claude Code
+
+- **JA:** unit docの状態の記述も整理して
+- **EN:** Tidy up the status written in the unit docs too.
+- **Done:** Moved status text out of the four unit docs' bodies into a dated Decision log entry in each (text kept
+  word for word); r1 gained a Decision log section.
+
+### 17:12 — Claude Code
+
+- **JA:** （引用）低い：声はアンケートや協議会で集めている（安中市での頻度は確かめていない）。江津市では、住民が声を上げてから時刻が直った（根拠）
+  これ住民が知らせたいのもあるけど、プランナーが知りたいのほうが大きいんじゃないの？あと安中市の実態を調べて。
+- **EN:** (quoting N18's "met today") Residents want to tell, but isn't the planner's wish to know the bigger part?
+  Also, research the actual situation in Annaka.
+- **Done:** Read Annaka City's public transport plan (Feb 2026), its 2023 resident survey, the 2024 workshops and the
+  public-comment result, and answered in chat; no design files changed.
+
+### 17:18 — Claude Code
+
+- **JA:** aで書いて、コミットしてプッシュして approvedで
+- **EN:** Write it as (a), commit and push. Mark it approved.
+- **Done:** Rewrote N18 as the planner's need with Annaka's plan, survey, workshops and public comment as evidence,
+  added Annaka context to §1 and register row D-36 (approved by Taka; Alex not recorded), then committed the unit-doc
+  cleanup and this change and pushed.

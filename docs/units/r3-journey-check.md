@@ -1,11 +1,8 @@
 # Unit: journey check (R2, R3, R4)
 
-**Status (Nov 19):** direct-bus whole-outing engine, with separate supplied walking durations at home and
-destination. The two original human-checked cases are retained and the [reference audit](midpoint-reference-checks.md)
-adds three source-checked cases awaiting human confirmation. CLI, confirmed resident requests and the stored
-planner baseline use the same engine. The [workspace unit](midpoint-workspaces.md) defines version 1 validation,
-source provenance, roles and the map. Earlier approval discussions below remain historical; this body describes
-the current midpoint slice. Transfers, appointment windows and fares remain final-delivery work.
+Related: the [reference audit](midpoint-reference-checks.md) and the [workspace unit](midpoint-workspaces.md),
+which defines version 1 validation, source provenance, roles and the map. The command, confirmed resident requests
+and the stored planner baseline use the same engine. Earlier approval discussions below remain historical.
 
 ## Goal
 
@@ -125,6 +122,21 @@ Calculated walking (from locations; ODPT version), walking between stops, transf
 ## Decision log
 
 Newest first. Old entries are not rewritten.
+
+### 2026-11-20 17:13 — Status moved out of the body (D-35)
+
+- **Question:** under the new rule, current status is written only in README.md. What happens to the status in
+  this body?
+- **Decided:** moved to README.md ("Status by unit"); the body keeps the design. The removed text, kept here
+  word for word:
+
+  > **Status (Nov 19):** direct-bus whole-outing engine, with separate supplied walking durations at home and
+  > destination. The two original human-checked cases are retained and the [reference audit](midpoint-reference-checks.md)
+  > adds three source-checked cases awaiting human confirmation. CLI, confirmed resident requests and the stored
+  > planner baseline use the same engine. The [workspace unit](midpoint-workspaces.md) defines version 1 validation,
+  > source provenance, roles and the map. Earlier approval discussions below remain historical; this body describes
+  > the current midpoint slice. Transfers, appointment windows and fares remain final-delivery work.
+- **Body changes:** status sentences removed or replaced by pointers to README.md and the files' own records.
 
 ### 2026-11-18 22:06 — Approval point 2b, only the first failing reason, for the midpoint video (decided for now)
 
@@ -315,11 +327,8 @@ result as "works"), and rewording to "no direct bus" (it overstates the failure)
 
 # 単位: 外出の判定（R2、R3、R4）
 
-**状態（11/19）：** 直通の往復と用事を、家側・目的地側それぞれの入力された徒歩時間を含めて判定します。
-人が照合済みの元の2件に、[照合記録](midpoint-reference-checks.md)の出典照合済み・人の確認待ち3件を追加。
-コマンド・確認済み住民入力・保存した担当者基準は同じエンジンを使用します。[画面の単位](midpoint-workspaces.md)に
-版1の検証・出典・権限・地図を記録。以前の承認議論は経緯として残し、本文は現在の中間を示します。
-乗り換え・予約時間帯・運賃は最終までの作業です。
+関連：[照合記録](midpoint-reference-checks.md)と、版1の検証・出典・権限・地図を決める[画面の単位](midpoint-workspaces.md)。
+コマンド・確認済みの住民の入力・保存した担当者の基準は同じエンジンを使う。以前の承認の議論は経緯として残す。
 
 ## 目的
 
@@ -392,6 +401,18 @@ build-brief と同じ形。状態と理由は英語版の表のとおり。
 ## 経緯
 
 新しい順。過去の項目は書き換えない。
+
+### 2026-11-20 17:13 — 本文から状態の記述を移した（D-35）
+
+- **問い：** 新しい決まりでは、今の状態は README.md にだけ書く。この本文の状態の記述をどうするか。
+- **決めたこと：** README.md（「単位ごとの状態」）に移し、本文は設計だけにする。外した文は、ここにそのまま残す：
+
+  > **状態（11/19）：** 直通の往復と用事を、家側・目的地側それぞれの入力された徒歩時間を含めて判定します。
+  > 人が照合済みの元の2件に、[照合記録](midpoint-reference-checks.md)の出典照合済み・人の確認待ち3件を追加。
+  > コマンド・確認済み住民入力・保存した担当者基準は同じエンジンを使用します。[画面の単位](midpoint-workspaces.md)に
+  > 版1の検証・出典・権限・地図を記録。以前の承認議論は経緯として残し、本文は現在の中間を示します。
+  > 乗り換え・予約時間帯・運賃は最終までの作業です。
+- **本文の変更：** 状態の文を外すか、README.md とファイル自身の記録を指す文にした。
 
 ### 2026-11-18 22:06 — 承認点 2b（最初の理由だけを出す）を中間の動画でどう扱うか（ひとまず決定）
 
