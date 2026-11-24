@@ -37,6 +37,8 @@ destination, return journey (R3). Return one result with its reason (R4).
 - `appointment` (optional, on the destination, "HH:MM"): the outward journey must reach the stop by the appointment
   minus `walk_dest_min`, and the activity starts at the appointment (D-41, D-42). Without it, the activity starts on
   arrival. It suits anything with a fixed start: a clinic, a class, a booking, meeting someone.
+- `budget_yen` (optional, whole yen): checked against the cheapest published way to pay for the whole outing, cash
+  or a day pass that covers every bus used (D-43). Without it the fare is shown but not checked.
 - Walking is two numbers of minutes, given by the person or the outing file, not calculated. Default 0 each. In the
   class version the screen offers 0 / 5 / 10 / 15 for each.
   - `walk_home_min`: home ↔ start stop.
@@ -69,6 +71,11 @@ alighting stop and time, pole IDs), `transfers` (stop, arrival, departure, `wait
 by the appointment going out, or by the deadline coming back; `null` for a direct bus or when there is none). The
 result also has `notes`, which always says that no delay data are published. Example: `outings/tc-001.json`.
 
+When both journeys are found, the result has `fare` (R3c, D-43), whatever `max_transfers` is: `outward_yen`,
+`return_yen`, `total_yen` (adult cash, per boarding; `null` when any bus has no published fare, with
+`unknown_routes`), `basis`, `day_pass` (name, price, source, `cheaper`; `null` when no pass covers every bus) and
+`notes` (lower fares for children and disability certificates).
+
 | status | reason_code | When |
 |---|---|---|
 | `works_by_timetable` | `ok` | Outward and return journeys exist and the return arrives by the deadline |
@@ -77,10 +84,12 @@ result also has `notes`, which always says that no delay data are published. Exa
 | `no_suitable_journey` | `arrives_after_appointment` | Buses exist, but none reaches the destination in time for the appointment |
 | `no_suitable_journey` | `return_after_last_departure` | The last bus back leaves before the activity ends |
 | `no_suitable_journey` | `return_after_deadline` | A bus back exists, but it arrives after the deadline |
+| `no_suitable_journey` | `over_budget` | The journeys work, but the cheapest published way to pay is over `budget_yen` |
 | `no_suitable_journey` | `no_return_trip` | No bus (direct, or with one transfer if allowed) goes from the destination back to the origin that day |
 | `unable_to_determine` | `unknown_stop` | A stop name is not in the timetable |
 | `unable_to_determine` | `date_outside_timetable` | The date is outside the timetable's valid dates |
 | `unable_to_determine` | `missing_time` | A needed stop time is missing in the data |
+| `unable_to_determine` | `fare_unknown` | The journeys work and a budget is given, but a bus has no published fare |
 | `unable_to_determine` | `missing_location` | The only connections need a walk between two poles, and a pole has no location in the data |
 | `unable_to_determine` | `unsupported_input` | The input asks for something this version cannot do (more than one transfer, `max_walk_min` or `walk_min`, negative walking) |
 
@@ -101,7 +110,11 @@ result also has `notes`, which always says that no delay data are published. Exa
 6. Activity: starts at arrival + `walk_dest_min`, or at the appointment if that is later; ends `activity_min` later.
 7. Return: departing no earlier than the activity end + `walk_dest_min`, with `home` = arrival + `walk_home_min` by
    the deadline.
-8. The command (`scripts/check_outing.py`) reads the outing file and opens the database through the data layer
+8. Fare (D-43): each boarding adds its route's fare. The data layer reads it from `fare_attributes` and
+   `fare_rules`, only when it is a simple flat fare (JPY, `transfers = 0`, no origin, destination or zone
+   condition); anything else is unknown, never ¥0. Day passes come from `data/fare_passes.json`, hand-entered with a
+   source, matched to the feed by its source URL. The fare never changes which journey is chosen.
+9. The command (`scripts/check_outing.py`) reads the outing file and opens the database through the data layer
    (`src/lwd/data/outings.py`, `open_database` and `feed_ids` in `timetable.py`), then calls the engine. It uses the
    only feed in the database, or `--feed-id` when there is more than one.
 
@@ -142,15 +155,44 @@ outing file, unclear feed).
   `appointment` is validated. On the real data, `outings/tc-001.json` (hand-checked by Taka on Nov 24): Wed Nov 25,
   遠丸団地 8:13 → 安中駅 8:18, LL 8:20 → 碓氷病院前 8:33 (backup MS 8:25 → 8:39), appointment 9:00–10:30, MS 11:47 →
   安中駅 12:05, KS 12:10 → 遠丸団地 12:13; missing the KS 12:10 means 14:13, after 13:00. **works_by_timetable**.
+- Fares (`tests/test_fares.py`): a direct round trip is two fares and each transfer another; a route without a
+  published fare (or missing from the list) is unknown, not ¥0; no fare without a journey; the day pass is shown,
+  said to be cheaper or not, and not offered unless it covers every bus; the budget at the cheapest way to pay
+  works, one yen less is `over_budget`, cash only without a pass, `fare_unknown` with an unknown fare; `budget_yen`
+  is validated; the data layer reads fares per route, passes for this feed only, and no fare tables as unknown. On the
+  real data: tc-001 ¥600 + ¥600 = ¥1,200, day pass ¥500 (cheaper); hc-001 ¥300 + ¥300 = ¥600.
 
 ## Not in this unit
 
 Calculated walking from home or to the destination (from locations; ODPT version), more than one transfer, opening
-hours (an activity window), more than one destination in a day, on-demand, screens. Fares are R3c.
+hours (an activity window), more than one destination in a day, on-demand, screens. Child and disability fares,
+monthly passes and taxi vouchers (shown only as notes or not at all).
 
 ## Decision log
 
 Newest first. Old entries are not rewritten.
+
+### 2026-11-24 14:03 — tc-001 fare checked; budget against the day pass confirmed (D-43)
+
+- **Question:** (1) is tc-001's expected fare right? (2) may the budget be compared with the day pass as well as cash?
+- **Considered:** (1) the city's page (2441): adult ¥300 per boarding, one-day pass ¥500, no transfer discount; tc-001
+  uses four buses (KS 8:13, LL 8:20, MS 11:47, KS 12:10), so ¥1,200 in cash or ¥500 with the pass. (2) Example: a
+  ¥600 budget is over in cash (¥1,200) but within it with the pass (¥500), which is sold on the bus.
+- **Decided (Taka):** (1) correct; recorded in `outings/tc-001.json`. (2) Yes, as built.
+- **Body changes:** none (the body already describes this); the D-43 register row names the budget rule.
+
+### 2026-11-24 13:53 — Fares and budget built (R3c, D-43)
+
+- **Question:** build R3c as decided in D-43.
+- **Considered:** tests first (`tests/test_fares.py`, 21 tests, run red before the code). One choice made while
+  building, within D-43: the budget is compared with the cheapest published way to pay (cash, or a day pass covering
+  every bus), since a resident can buy the pass on the bus; without a pass, cash. Taka to confirm.
+- **Decided:** built. The local database had been imported before fares were read, so the real-data checks first
+  reported the fare as unknown (correct behaviour); re-importing the same feed file (`fetch_gtfs.py --from-disk`,
+  same SHA256) added the fare tables. 185 tests pass. tc-001's expected fare (¥1,200 cash, ¥500 pass) was written by
+  Claude Code from the city's page and awaits Taka's check.
+- **Body changes:** Input (`budget_yen`), Output (`fare`, `over_budget`, `fare_unknown`), How it works (step 8),
+  Tests, Not in this unit.
 
 ### 2026-11-24 13:38 — R3a and appointment times built; one more tie-break (D-40, D-42)
 
@@ -471,6 +513,8 @@ result as "works"), and rewording to "no direct bus" (it overstates the failure)
 - `max_transfers` は 0（直通の便だけ）か 1（同じ名前のバス停で1回乗り換え。D-42）。ほかの値は `unable_to_determine` にし、黙って無視しない
 - `appointment`（なくてもよい。行き先に書く。"HH:MM"）：行きは「予約 − `walk_dest_min`」までにバス停に着く便に限り、用事は予約の時刻から
   始まる（D-41、D-42）。なければ着いたらすぐ始める。病院に限らず、講座・予約・待ち合わせなど始まりが決まったものに使える
+- `budget_yen`（なくてもよい。円の整数）：外出全体を払ういちばん安い公表された方法（現金か、使うすべてのバスに使える1日券）と比べる（D-43）。
+  なければ運賃は出すが、比べない
 - 徒歩は2つの分数で、本人か外出のファイルが与える。計算はしない。省略するとそれぞれ0。授業版の画面では、それぞれ 0／5／10／15 から選ぶ
   - `walk_home_min`：家 ↔ 最初のバス停
   - `walk_dest_min`：着いたバス停 ↔ 目的地
@@ -484,10 +528,13 @@ build-brief と同じ形。状態と理由は英語版の表のとおり。`max_
 - `max_transfers: 1` のときは、`outward` と `return` に `legs`（乗る便ごとの路線・便・乗る停留所と時刻・降りる停留所と時刻・乗り場の ID）、
   `transfers`（停留所、着、発、待ち時間、最低乗り換え時間、乗り場の間の距離。直通なら空）、`backup`（乗り継ぎを逃したときの次の便と、
   それでも間に合うか。直通かない場合は `null`）が付く。結果には `notes` があり、遅れのデータが公開されていないことを必ず書く。例は `outings/tc-001.json`
+- 行きと帰りが見つかれば、`max_transfers` にかかわらず `fare` が付く（R3c、D-43）：`outward_yen`、`return_yen`、`total_yen`（大人・現金・
+  1回ごと。運賃の公表がないバスがあれば `null` にし、`unknown_routes` に書く）、`basis`、`day_pass`（名前、値段、出典、安いか。使うバスすべてに
+  使えるものがなければ `null`）、`notes`（子どもや障害者手帳の割引）
 - 時刻表上は成立／その日はバスがない／行きの便がない／予約に間に合う便がない（`arrives_after_appointment`）／用事が終わる前に最終便が出る／
-  帰りが期限に間に合わない／その日は帰る方向の便がない
+  帰りが期限に間に合わない／予算を超える（`over_budget`）／その日は帰る方向の便がない
 - 判定できない：バス停の名前が時刻表にない／日付が時刻表の有効期間の外／必要な時刻がデータにない／乗り場の場所がデータになく、
-  乗り場の間の徒歩が分からない（`missing_location`）／この版ではできないことを入力が求めている（2回以上の乗り換え、`max_walk_min` や `walk_min`、負の徒歩）
+  乗り場の間の徒歩が分からない（`missing_location`）／予算があるのに運賃の公表がないバスがある（`fare_unknown`）／この版ではできないことを入力が求めている（2回以上の乗り換え、`max_walk_min` や `walk_min`、負の徒歩）
 
 ## しくみ
 
@@ -501,7 +548,10 @@ build-brief と同じ形。状態と理由は英語版の表のとおり。`max_
 5. 行き：`earliest_departure` ＋ `walk_home_min` 以降に出る。予約があれば「予約 − `walk_dest_min`」までに着く。`leave_home` は発時刻 − `walk_home_min`
 6. 用事：着いた時刻 ＋ `walk_dest_min` か、それより遅ければ予約の時刻から始まり、`activity_min` 後に終わる
 7. 帰り：用事の終わり ＋ `walk_dest_min` 以降に出る。`home` ＝ 着いた時刻 ＋ `walk_home_min` が期限まで
-8. コマンド（`scripts/check_outing.py`）は、データの層（`src/lwd/data/outings.py`、`timetable.py` の `open_database` と
+8. 運賃（D-43）：乗るたびにその路線の運賃を足す。データの層が `fare_attributes` と `fare_rules` から読む。単純な均一運賃（円、`transfers = 0`、
+   乗る・降りる場所やゾーンの条件なし）のときだけで、それ以外は不明とし 0円にしない。1日券は `data/fare_passes.json`（出典つきで手で書いた）から、
+   フィードの取得元 URL で合わせて読む。運賃で便の選び方は変えない
+9. コマンド（`scripts/check_outing.py`）は、データの層（`src/lwd/data/outings.py`、`timetable.py` の `open_database` と
    `feed_ids`）を通して外出のファイルを読み、データベースを開き、エンジンを呼ぶ。データベースにある時刻表データが1つならそれを
    使い、複数あれば `--feed-id` で指定する
 
@@ -532,14 +582,39 @@ build-brief と同じ形。状態と理由は英語版の表のとおり。`max_
   予約の時刻から始まる。遅刻は `arrives_after_appointment`（バス停からの徒歩を含む）。`appointment` の形を確かめる。本物のデータで
   `outings/tc-001.json`（11/24 に Taka が手で確かめた）：11/25（水）遠丸団地 8:13 → 安中駅 8:18、LL 8:20 → 碓氷病院前 8:33（予備 MS 8:25 → 8:39）、
   予約 9:00〜10:30、MS 11:47 → 安中駅 12:05、KS 12:10 → 遠丸団地 12:13。KS 12:10 を逃すと 14:13 で 13:00 に間に合わない。**時刻表上は成立**
+- 運賃（`tests/test_fares.py`）：直通の往復は2回分、乗り換えごとにもう1回分。運賃の公表がない（一覧にない）路線は不明で 0円にしない。経路が
+  なければ運賃も出さない。1日券を出し、安いかどうかを書き、使うバスすべてに使えなければ出さない。予算がいちばん安い払い方ちょうどなら成立、
+  1円足りなければ `over_budget`、1日券がなければ現金で比べる、運賃が不明なら `fare_unknown`。`budget_yen` の形を確かめる。データの層が路線ごとの
+  運賃を読み、このフィードの1日券だけを読み、運賃の表がなければ不明とする。実データ：tc-001 は 600円 ＋ 600円 ＝ 1,200円、1日券500円（安い）。
+  hc-001 は 300円 ＋ 300円 ＝ 600円
 
 ## この単位でやらないこと
 
-家や目的地との間の、場所から計算する徒歩（ODPT 版）、2回以上の乗り換え、営業時間（用事の時間帯）、1日に複数の目的地、オンデマンド、画面。運賃は R3c。
+家や目的地との間の、場所から計算する徒歩（ODPT 版）、2回以上の乗り換え、営業時間（用事の時間帯）、1日に複数の目的地、オンデマンド、画面。
+子ども・障害者の運賃、1か月券などの定期的な乗り放題券、タクシー券（注記だけか、扱わない）。
 
 ## 経緯
 
 新しい順。過去の項目は書き換えない。
+
+### 2026-11-24 14:03 — tc-001 の運賃を確認、予算を1日券とも比べることを確認（D-43）
+
+- **問い：** (1) tc-001 の運賃の答えは正しいか。(2) 予算を現金だけでなく1日券とも比べてよいか。
+- **考えたこと：** (1) 市のページ（2441）：大人1回300円、1日券500円、乗り継ぎ割引なし。tc-001 は4本（KS 8:13、LL 8:20、MS 11:47、KS 12:10）に
+  乗るので、現金1,200円、1日券500円。(2) 例：予算600円は現金（1,200円）なら超えるが、車内で買える1日券（500円）なら足りる。
+- **決めたこと（Taka）：** (1) 正しい。`outings/tc-001.json` に記録した。(2) はい、今の作りのとおり。
+- **本文の変更：** なし（本文はすでにこの形）。登録簿の D-43 に予算の決まりを書いた。
+
+### 2026-11-24 13:53 — 運賃と予算を作った（R3c、D-43）
+
+- **問い：** D-43 のとおりに R3c を作る。
+- **考えたこと：** テストを先に書いた（`tests/test_fares.py`、21件。コードの前に走らせて失敗を確かめた）。作る途中で D-43 の範囲で1つ選んだ：
+  予算は、いちばん安い公表された払い方（現金か、使うバスすべてに使える1日券）と比べる。住民は1日券を車内で買えるため。1日券がなければ現金。
+  Taka に確かめてもらう。
+- **決めたこと：** 作った。手元のデータベースは運賃を読む前に取り込んでいたので、実データのテストは最初は運賃を「不明」と出した（正しい動き）。
+  同じフィードのファイルを取り込み直して（`fetch_gtfs.py --from-disk`、SHA256 は同じ）運賃の表を足した。テストは185件通過。tc-001 の運賃の答え
+  （現金1,200円、1日券500円）は Claude Code が市のページから書いたもので、Taka の確認待ち。
+- **本文の変更：** 入力（`budget_yen`）、出力（`fare`、`over_budget`、`fare_unknown`）、しくみ（8）、テスト、この単位でやらないこと。
 
 ### 2026-11-24 13:38 — R3a と予約の時刻を作った。同点のときの規則を1つ追加（D-40、D-42）
 

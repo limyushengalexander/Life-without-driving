@@ -33,6 +33,14 @@
       ],
       "transfers": [{ "stop": "安中駅", "arrive": "12:05", "depart": "12:10", "wait_min": 5 }],
       "backup": { "depart": "14:10", "arrive": "14:13", "in_time": false }
+    },
+    "fare": {
+      "outward_yen": 600,
+      "return_yen": 600,
+      "total_yen": 1200,
+      "day_pass_yen": 500,
+      "source": "https://www.city.annaka.lg.jp/page/2441.html (adult ¥300 per boarding; one-day pass ¥500; read 2026-11-24). Four boardings: KS, LL, MS, KS.",
+      "human_confirmation": "recorded: Taka checked ¥300 per boarding, the ¥500 one-day pass, no transfer discount and the four buses on the city's page, 2026-11-24"
     }
   },
   "reference_check": {

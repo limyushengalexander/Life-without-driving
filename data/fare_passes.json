@@ -1,0 +1,16 @@
+{
+  "about": "Ride passes not in the GTFS feed, entered by hand from the operator's or city's published page. Read only by the data layer (lwd.data.timetable). Each pass applies only to the feed whose source URL it names. route_ids null means every route in that feed. Recheck the page before relying on a price (D-43).",
+  "passes": [
+    {
+      "feed_source_url": "https://api.gtfs-data.jp/v2/organizations/annakacity/feeds/annakashi-rosenbus/files/feed.zip",
+      "name": "バスホーダイ 1日券 (An-bus one-day pass)",
+      "price_yen": 500,
+      "route_ids": null,
+      "where_to_buy": "On the bus, Annaka City Hall, Matsuida branch office, Voltex Arc; or online (GunMaaS)",
+      "source": "https://www.city.annaka.lg.jp/page/2441.html",
+      "also": "https://www.city.annaka.lg.jp/uploaded/attachment/17177.pdf",
+      "checked": "2026-11-24",
+      "checked_by": "Claude Code (page updated 2026-08-01); Taka and Alex agreed to use it (D-43)"
+    }
+  ]
+}

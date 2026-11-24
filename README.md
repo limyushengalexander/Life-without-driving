@@ -39,7 +39,7 @@ requirements are in the build brief §4.
 |---|---|---|
 | Repository, README, AI tool instructions | In progress | Alex |
 | Timetable import | Done for An-bus (4 routes) | Taka |
-| Journey engine | Direct buses, given walking, one transfer (R3a) and appointment times done (Nov 24); fares (R3c) not started | Taka |
+| Journey engine | Direct buses, given walking, one transfer (R3a), appointment times, and fares with a budget and the one-day pass (R3c) done (Nov 24). A database imported before Nov 24 has no fares: run `scripts/fetch_gtfs.py --from-disk` | Taka |
 | Reference outing set and baseline | 6 cases: hc-001, hc-002 and tc-001 (first transfer case, Nov 24) hand-checked; hc-003–005 source-checked by Codex, human check at the Nov 27 meeting (D-21); 15 cases including 5 held out are the Dec 3 target (D-37) | Both |
 | Resident and planner workspaces, result card | Midpoint version done; export not started | Alex |
 | Accounts and permissions | Done (fictional, local) | Alex |
@@ -157,6 +157,14 @@ permissions remain final work because those features do not yet exist. Do not us
 - [Annaka City's KS timetable](https://www.city.annaka.lg.jp/uploaded/attachment/21618.pdf), dated June 1, 2026,
   is the independent source for selected reference times. Its printed date differs from the GTFS version label;
   the [audit](docs/units/midpoint-reference-checks.md) records that distinction.
+- Annaka City's [LL](https://www.city.annaka.lg.jp/uploaded/attachment/21625.pdf) and MS
+  ([to Annaka Station](https://www.city.annaka.lg.jp/uploaded/attachment/21627.pdf),
+  [to Matsuida](https://www.city.annaka.lg.jp/uploaded/attachment/21628.pdf)) timetables, dated June 1, 2026, are the
+  sources for the hand-checked transfer case `outings/tc-001.json`.
+- Fares: the GTFS `fare_attributes` and `fare_rules` (¥300 per boarding). The one-day pass (¥500) in
+  `data/fare_passes.json` was entered by hand from the city's
+  [transport guide](https://www.city.annaka.lg.jp/page/2441.html) (read Nov 24, 2026); recheck it before relying on
+  the price.
 - The selected feed has four routes; it excludes the Annaka Station–City Hall line and Usui line. A failed check
   is about this selected fixed-route service, not every possible car-free option in Annaka.
 - Runtime: Python standard library and SQLite; development: pytest and Hatchling packaging. Claude Code and Codex
@@ -201,7 +209,7 @@ permissions remain final work because those features do not yet exist. Do not us
 |---|---|---|
 | リポジトリ、README、AI ツールへの指示 | 作業中 | Alex |
 | 時刻表の取り込み | あんバス（4路線）は完了 | Taka |
-| 判定エンジン | 直通の便、与えた徒歩、乗り換え1回（R3a）、予約の時刻は完了（11/24）。運賃（R3c）は未着手 | Taka |
+| 判定エンジン | 直通の便、与えた徒歩、乗り換え1回（R3a）、予約の時刻、運賃と予算と1日券（R3c）は完了（11/24）。11/24 より前に取り込んだデータベースには運賃がないので、`scripts/fetch_gtfs.py --from-disk` を実行する | Taka |
 | 参照の外出セットと基準 | 6件：hc-001、hc-002、tc-001（最初の乗り換えのケース、11/24）は手で確認済み。hc-003〜005 は Codex が出典と照合し、人の確認は 11/27 の定例（D-21）。12/3 の目標は未見の5件を含む15件（D-37） | ふたり |
 | 住民と担当者の画面、結果カード | 中間版は完了。出力は未着手 | Alex |
 | アカウントと権限 | 完了（架空、手元） | Alex |
@@ -262,7 +270,10 @@ Temp全体を指定してはいけません。一時保存先を新しくし、�
 
 あんバス GTFS と地図の元データは安中市公開、GTFS データリポジトリ経由、**CC BY 4.0** です。
 地図を表示・加工する際も出典を残します。取得したデータはこのリポジトリにコミットしません。
-市の KS 時刻表 PDF は2026/6/1現在で、GTFS の版名とは日付が違います。対象4路線には安中駅−市役所線と碓氷線は
+市の KS 時刻表 PDF は2026/6/1現在で、GTFS の版名とは日付が違います。乗り換えの手での確認（`outings/tc-001.json`）には、市の LL・MS の
+時刻表 PDF（2026/6/1現在）も使いました。運賃は GTFS の `fare_attributes` と `fare_rules`（1回300円）から出します。1日券（500円）は
+市の[公共交通のご案内](https://www.city.annaka.lg.jp/page/2441.html)から手で `data/fare_passes.json` に書きました（2026/11/24 に確認）。
+使う前に値段を確かめ直してください。対象4路線には安中駅−市役所線と碓氷線は
 含まれず、判定できない他の交通手段まで否定する結果ではありません。
 
 実行は Python 標準機能と SQLite、開発は pytest と Hatchling を使います。Claude Code と Codex の開発支援は

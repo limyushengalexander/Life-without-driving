@@ -2168,3 +2168,33 @@ and commit IDs are retained. Interface-generated context and tool messages are n
 - **JA:** コミットプッシュして。つぎは？
 - **EN:** Commit and push. What's next?
 - **Done:** Committed and pushed R3a, appointment times, tc-001 and the records (D-39 to D-42), and proposed the fares (R3c) plan.
+
+### 13:45 — Claude Code
+
+- **JA:** 住民はパスが支給されるとかないの？そこまで細かく調べてみて
+- **EN:** Don't residents get a pass issued, or anything like that? Look into it in that much detail.
+- **Done:** Read the city's pages on fares, passes, taxi vouchers, licence-return support and the 2025 fare revision; found no bus pass issued to older residents (the 65+ discount coupons ended in December 2025) and reported what applies.
+
+### 13:49 — Claude Code
+
+- **JA:** OK。全員同意
+- **EN:** OK. Everyone agrees.
+- **Done:** Recorded D-43 (fares and budget) and the Annaka fare findings in N3 ([build-brief Decision log, 2026-11-24 13:49](build-brief.md#decision-log)), and started R3c tests first.
+
+### 14:00 — Claude Code
+
+- **JA:** 何をどう確認してほしいの。具体的に言って。
+- **EN:** What exactly do you want me to check, and how? Be specific.
+- **Done:** Gave the two checks as concrete steps: the fare and day-pass prices on the city's page against tc-001's four buses, and a yes/no on comparing the budget with the day pass.
+
+### 14:03 — Claude Code
+
+- **JA:** はい　はい
+- **EN:** Yes, yes.
+- **Done:** Recorded Taka's check of tc-001's fare and the budget rule (compare with the day pass too) in D-43 and the [r3 Decision log, 2026-11-24 14:03](units/r3-journey-check.md#decision-log).
+
+### 14:04 — Claude Code
+
+- **JA:** こみぷしゅして。次は
+- **EN:** Commit and push. What's next?
+- **Done:** Committed and pushed fares and budget (R3c, D-43) with the fare data file and tests, and proposed the next step (R6 engine or resident AI).

@@ -16,7 +16,7 @@ CONTRACT_VERSION = "1"
 REQUIRED = ("outing_id", "date", "origin", "destinations", "earliest_departure", "return_deadline")
 METADATA_FIELDS = frozenset(("about", "expected", "reference", "reference_check", "metadata"))
 OUTING_FIELDS = frozenset(REQUIRED) | METADATA_FIELDS | {
-    "walk_home_min", "walk_dest_min", "max_transfers", "max_walk_min", "walk_min",
+    "walk_home_min", "walk_dest_min", "max_transfers", "max_walk_min", "walk_min", "budget_yen",
 }
 DESTINATION_FIELDS = frozenset(("stop", "activity_min", "appointment")) | METADATA_FIELDS
 
@@ -99,6 +99,10 @@ def validate_outing(outing: dict) -> dict:
     for field in ("walk_home_min", "walk_dest_min"):
         result[field] = _integer(result.get(field, 0), field, 0, 240)
     result["max_transfers"] = _integer(result.get("max_transfers", 0), "max_transfers")
+    if result.get("budget_yen") in (None, ""):
+        result.pop("budget_yen", None)  # optional: no budget means the fare is shown but not checked (D-43)
+    else:
+        result["budget_yen"] = _integer(result["budget_yen"], "budget_yen", 0, 1_000_000)
     for field in ("max_walk_min", "walk_min"):
         if field in result:
             result[field] = _integer(result[field], field, 0, 240)

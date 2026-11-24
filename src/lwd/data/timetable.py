@@ -5,6 +5,7 @@ Part of the data layer. The engine receives a DayTimetable and never opens the d
 
 from __future__ import annotations
 
+import json
 import math
 import sqlite3
 from dataclasses import dataclass, field
@@ -42,6 +43,71 @@ class DayTimetable:
     # stop_id -> (latitude, longitude), or None when the feed gives no usable location. Used for the walk between
     # two poles at a transfer (D-38, D-39); a missing location is never treated as 0 m.
     stop_points: dict[str, Optional[tuple[float, float]]] = field(default_factory=dict)
+    # route_id -> adult cash fare in yen per boarding, or None when no simple published fare applies (R3c, D-43).
+    # A route missing from this dict is unknown too; neither is ever treated as 0.
+    route_fares: dict[str, Optional[int]] = field(default_factory=dict)
+    # Ride passes for this feed from data/fare_passes.json: {name, price_yen, route_ids (None = all), source}.
+    day_passes: list[dict] = field(default_factory=list)
+
+
+DEFAULT_PASSES_FILE = Path(__file__).resolve().parents[3] / "data" / "fare_passes.json"
+
+
+def _has_table(conn: sqlite3.Connection, name: str) -> bool:
+    return conn.execute("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = ?", (name,)).fetchone() is not None
+
+
+def route_fares(conn: sqlite3.Connection, feed_id: str) -> dict[str, Optional[int]]:
+    """Adult cash fare per boarding for each route, from fare_attributes and fare_rules.
+
+    Only a simple flat fare is read: one fare per route, in JPY, with no transfer allowance (transfers = 0) and no
+    origin, destination or zone condition. Anything else gives None (unknown) for that route rather than a guess.
+    Without fare tables the result is empty, so every route is unknown.
+    """
+    if not _has_table(conn, "fare_attributes"):
+        return {}
+    attrs = {}
+    for fare_id, price, currency, transfers in conn.execute(
+        "SELECT fare_id, price, currency_type, transfers FROM fare_attributes WHERE feed_id = ?", (feed_id,)
+    ):
+        try:
+            yen = float(price)
+        except (TypeError, ValueError):
+            yen = None
+        simple = yen is not None and yen.is_integer() and yen >= 0 and currency == "JPY" and str(transfers) == "0"
+        attrs[fare_id] = int(yen) if simple else None
+    routes = [r[0] for r in conn.execute("SELECT route_id FROM routes WHERE feed_id = ?", (feed_id,))]
+    if not _has_table(conn, "fare_rules"):
+        # GTFS: with no fare_rules, a single fare applies to every route; several fares cannot be assigned.
+        only = next(iter(attrs.values())) if len(attrs) == 1 else None
+        return {route: only for route in routes}
+    cols = {r[1] for r in conn.execute('PRAGMA table_info("fare_rules")')}
+    conditions = [c for c in ("origin_id", "destination_id", "contains_id") if c in cols]
+    found: dict[str, set] = {route: set() for route in routes}
+    select = ", ".join(["fare_id", "route_id", *conditions])
+    for row in conn.execute(f"SELECT {select} FROM fare_rules WHERE feed_id = ?", (feed_id,)):
+        fare_id, route_id, extra = row[0], row[1], row[2:]
+        if route_id is None:
+            continue
+        found.setdefault(route_id, set()).add(None if any(extra) else attrs.get(fare_id))
+    return {route: (next(iter(v)) if len(v) == 1 else None) for route, v in found.items()}
+
+
+def day_passes(path: Optional[Path], source_url: Optional[str]) -> list[dict]:
+    """Passes from the hand-entered file that name this feed's source URL. A missing file means no passes."""
+    if path is None or source_url is None or not Path(path).is_file():
+        return []
+    data = json.loads(Path(path).read_text(encoding="utf-8"))
+    result = []
+    for p in data.get("passes", []):
+        if p.get("feed_source_url") != source_url:
+            continue
+        price = p.get("price_yen")
+        if not isinstance(price, int) or isinstance(price, bool) or price < 0 or not p.get("source"):
+            continue  # a pass without a usable price or a source is not used
+        result.append({"name": p.get("name"), "price_yen": price, "route_ids": p.get("route_ids"),
+                       "source": p["source"]})
+    return result
 
 
 def _point(lat, lon) -> Optional[tuple[float, float]]:
@@ -76,13 +142,13 @@ def feed_ids(conn: sqlite3.Connection) -> list[str]:
     return [r[0] for r in conn.execute("SELECT feed_id FROM feeds ORDER BY feed_id")]
 
 
-def load_day(conn: sqlite3.Connection, feed_id: str, day: date) -> DayTimetable:
+def load_day(conn: sqlite3.Connection, feed_id: str, day: date, passes_file: Optional[Path] = DEFAULT_PASSES_FILE) -> DayTimetable:
     feed = conn.execute(
-        "SELECT feed_version, valid_from, valid_to FROM feeds WHERE feed_id = ?", (feed_id,)
+        "SELECT feed_version, valid_from, valid_to, source_url FROM feeds WHERE feed_id = ?", (feed_id,)
     ).fetchone()
     if feed is None:
         raise ValueError(f"unknown feed_id {feed_id}")
-    version, valid_from, valid_to = feed
+    version, valid_from, valid_to, source_url = feed
     ymd = day.strftime("%Y%m%d")
     in_valid = bool(valid_from and valid_to and valid_from <= ymd <= valid_to)
 
@@ -95,6 +161,8 @@ def load_day(conn: sqlite3.Connection, feed_id: str, day: date) -> DayTimetable:
         in_valid_dates=in_valid,
         stop_names=names,
         stop_points={stop_id: _point(lat, lon) for stop_id, _, lat, lon in stops},
+        route_fares=route_fares(conn, feed_id),
+        day_passes=day_passes(passes_file, source_url),
     )
     if not in_valid:
         return result

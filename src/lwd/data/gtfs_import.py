@@ -22,6 +22,7 @@ from typing import Optional
 
 GTFS_TABLES = [
     "agency", "routes", "stops", "trips", "stop_times", "calendar", "calendar_dates", "feed_info", "translations", "shapes",
+    "fare_attributes", "fare_rules",
 ]
 
 WEEKDAYS = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]

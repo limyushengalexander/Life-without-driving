@@ -35,7 +35,7 @@ differ. A need marked **must** is pass or fail: it is never traded off against t
 |---|---|---|---|---|---|---|---|
 | N1 | Resident who no longer drives | Wants to shop near the station in the morning and be home by lunch | Know whether I can go, do the errand and get home the same day | Partly: the city publishes a timetable per route; going and coming back must be combined by hand. Whether route-search services include An-bus: not assessed | Statistics Bureau: nearly half of older people without a licence find getting around inconvenient, especially to hospital ([r4_case07](https://www.stat.go.jp/dstart/case/pdf/r4/r4_case07.pdf); year of the original survey not confirmed). Daisen City shared-taxi survey, free answers: if the hospital is busy they miss the 11:00 return trip; no bus back until 12:00 ([PDF](https://www.city.daisen.lg.jp/uploads/contents/archive_0000001524_00/03_H30_noriai.pdf)) | 5 | 5 |
 | N2 | Resident | Has a 10:00 clinic appointment of about an hour | Keep a fixed appointment (for example a clinic) | Low: nothing links the return trip to when the appointment ends (our assessment) | Daisen City free answers above (return depends on when the hospital visit ends) | 4 | 4 |
-| N3 | Resident | Wants to know the fare before deciding to go | Know what the outing costs | Partly: the An-bus fare is published; the total for an outing is added up by hand | Cabinet Office R3: replacing a car with taxis costs about ¥0.5–2.29 million a year in depopulated areas (model estimate) ([PDF](https://www8.cao.go.jp/koutu/chou-ken/r03/kourei/pdf/file1.pdf)). Against: in Daisen City only 4.1% asked for lower fares. So cost is an axis, not the main claim | 3 | 3 |
+| N3 | Resident | Wants to know the fare before deciding to go | Know what the outing costs | Partly: the An-bus fare is published; the total for an outing is added up by hand | Cabinet Office R3: replacing a car with taxis costs about ¥0.5–2.29 million a year in depopulated areas (model estimate) ([PDF](https://www8.cao.go.jp/koutu/chou-ken/r03/kourei/pdf/file1.pdf)). Against: in Daisen City only 4.1% asked for lower fares. So cost is an axis, not the main claim. Annaka (checked Nov 24, D-43): ¥300 per boarding with no transfer discount, so a round trip with a change costs ¥1,200 in cash; a one-day pass is ¥500; the 65+ discount coupons ended in December 2025 and no bus pass is issued to older residents; the city's support is taxi vouchers (75+ in the Annaka area), not usable on An-bus ([fares and passes](https://www.city.annaka.lg.jp/page/2441.html), [fare revision](https://www.city.annaka.lg.jp/uploaded/attachment/17177.pdf), [taxi vouchers](https://www.city.annaka.lg.jp/page/1909.html)) | 3 | 3 |
 | N4 | Resident | Can walk about 10 minutes, and only wants plans within that | Walk only as far as I can | Not assessed | MLIT 2026 policy on transport gaps lists "housing estates with many slopes within 300 m of a stop" as an example ([PDF](https://www.mlit.go.jp/sogoseisaku/transport/content/002005747.pdf)) | 3 | 4 |
 | N5 | Resident, family, helper | A family member living elsewhere checks a parent's clinic trip for them | Use it without app skills, or with someone helping | Not assessed | Assumption | 2 | 5 |
 | N6 | Resident | No bus fits; wants to know whether another time or on-demand would | Know what else could work when the bus does not (another time, on-demand) | Not assessed (whether Annaka's on-demand service publishes data: to check Dec 4) | Obama City R4: 60% of on-demand users want better operating days and times ([PDF](https://www1.city.obama.fukui.jp/kurashi/kokyokotsu/osirasenado/p006143_d/fil/siryou1.pdf)); otherwise assumption | 2 | 4 |
@@ -371,12 +371,25 @@ the record does not show the other person's agreement. Detail is in the linked D
 | D-40 | With transfers, which journey does R3a choose? | The one that reaches its end stop earliest; if several arrive at the same time, the one that leaves latest (shortest time on the way, including transfer waits); if still equal, the latest boarding of the last bus, so a loop bus passing the transfer stop twice is not ridden round the loop (added Nov 24 13:38, Taka). Same rule as the direct-bus engine. Other candidates are used only as the backup if a connection is missed (D-38) | accepted (unit owner, r3) | Claude Code / Taka | Nov 24 | r3, 2026-11-24 12:51 and 13:38 |
 | D-41 | When are appointment times (R2) built? | Moved from Tier 2 to Tier 1, built with R3a on Nov 24, so the hand-checked Tomaru Danchi case (9:00 appointment) can be the R3a test. Changes the D-37 tier table | accepted | Claude Code / Taka and Alex | Nov 24 | Decision log below, 2026-11-24 12:55 |
 | D-42 | R3a and appointment input and output | Destination field `appointment` ("HH:MM", optional); `max_transfers` 0 or 1; transfers at any stop with the same name; reason code `arrives_after_appointment`; outputs `legs`, `transfers`, `backup` and a no-delay-data note, keeping the existing fields | accepted (unit owner, r3) | Claude Code / Taka | Nov 24 | r3, 2026-11-24 13:26 |
+| D-43 | How does R3c report fares and a budget? | Fare per boarding from the feed's `fare_attributes` and `fare_rules` (An-bus: ¥300, no transfer discount), stated as "adult, cash"; a route without a published fare makes the fare unknown, never ¥0; the disability half fare is a note only. Optional input `budget_yen`, compared with the cheapest published way to pay (cash, or a day pass covering every bus; added Nov 24 14:03, Taka); reason codes `over_budget` and `fare_unknown`. A small data file sourced from the city's page gives the ¥500 one-day pass, and the result shows it when cheaper. Findings added to N3 | accepted | Claude Code / Taka and Alex | Nov 24 | Decision log below, 2026-11-24 13:49; r3, 2026-11-24 14:03 |
 
 *(D-11 and D-12 are unused.)*
 
 ## Decision log
 
 Newest first. Old entries are not rewritten.
+
+### 2026-11-24 13:49 — Fares and budget (R3c) designed; N3 evidence (D-43)
+
+- **Question:** how should R3c report fares, and do older residents in Annaka get a bus pass?
+- **Considered:** the feed (`fare_attributes`: ¥300, `transfers=0`; `fare_rules`: all four routes) and the city's
+  pages, read on Nov 24: adult ¥300, child ¥150, preschool free, half price with a disability certificate; one-day
+  pass ¥500, one month ¥5,000, three months ¥10,000; the 65+ discount coupons stopped selling on Dec 29, 2025; taxi
+  vouchers (Annaka area 75+, Matsuida area 70+) are for ordinary taxis only; licence-return support (65+) gives the
+  certificate fee and 12 × ¥500 taxi vouchers once. Not found: whether a driving-history certificate gives a bus
+  discount (left unknown).
+- **Decided:** D-43 (Taka and Alex, relayed by Taka). N3's evidence column gains the Annaka findings.
+- **Body changes:** §1 N3 evidence; §5 row D-43.
 
 ### 2026-11-24 12:55 — Appointment times moved to Tier 1 (D-41)
 
@@ -544,7 +557,7 @@ its direct-bus slice from the full Dec 3 target; detailed decisions and evidence
 |---|---|---|---|---|---|---|---|
 | N1 | 運転をやめた住民 | 朝、駅の近くで買い物をして、昼までに帰りたい | 行って、用事を済ませ、その日のうちに帰れるか知りたい | 一部：市は路線ごとに時刻表を出しているが、行きと帰りは手で組み合わせる。経路検索のサービスにあんバスが入っているか：未評価 | 統計局：免許を持たない高齢者の5割近くが移動に不便、特に病院（[r4_case07](https://www.stat.go.jp/dstart/case/pdf/r4/r4_case07.pdf)。元調査の年は未確認）。大仙市の乗合タクシー利用者アンケートの自由記述：病院が混むと 11時の帰りの便に間に合わない、帰りのバスが 12時まで無い（[PDF](https://www.city.daisen.lg.jp/uploads/contents/archive_0000001524_00/03_H30_noriai.pdf)） | 5 | 5 |
 | N2 | 住民 | 10時に1時間ほどの通院の予約がある | 決まった予約の時刻を守る（通院など） | 低い：帰りの便と予約の終わる時刻を結びつけるものがない（私たちの評価） | 上の大仙市の自由記述（帰りが通院の終わる時刻に左右される） | 4 | 4 |
-| N3 | 住民 | 行くか決める前に運賃を知りたい | 外出にいくらかかるか知りたい | 一部：あんバスの運賃は公表されている。外出全体の額は手で足す | 内閣府 R3：車の代わりにタクシーだと過疎地で年約50万〜229万円（モデル試算）（[PDF](https://www8.cao.go.jp/koutu/chou-ken/r03/kourei/pdf/file1.pdf)）。逆に、大仙市で「料金を安く」は 4.1%。費用は主張ではなく軸として扱う | 3 | 3 |
+| N3 | 住民 | 行くか決める前に運賃を知りたい | 外出にいくらかかるか知りたい | 一部：あんバスの運賃は公表されている。外出全体の額は手で足す | 内閣府 R3：車の代わりにタクシーだと過疎地で年約50万〜229万円（モデル試算）（[PDF](https://www8.cao.go.jp/koutu/chou-ken/r03/kourei/pdf/file1.pdf)）。逆に、大仙市で「料金を安く」は 4.1%。費用は主張ではなく軸として扱う。安中市（11/24 確認、D-43）：1回乗るごとに300円で乗り継ぎ割引はなく、乗り換えのある往復は現金で1,200円。1日券は500円。65歳以上の敬老割引回数券は2025年12月で終わり、高齢者にバスのパスは配られていない。市の支援はタクシー券（安中地域は75歳以上）で、あんバスには使えない（[運賃と乗り放題券](https://www.city.annaka.lg.jp/page/2441.html)、[運賃改正](https://www.city.annaka.lg.jp/uploaded/attachment/17177.pdf)、[タクシー券](https://www.city.annaka.lg.jp/page/1909.html)） | 3 | 3 |
 | N4 | 住民 | 10分ほどなら歩けるので、その範囲の案だけ欲しい | 歩ける範囲だけ歩きたい | 未評価 | 国交省 取組方針2026 が交通空白の例に「バス停から300m圏内だが坂道が多い団地」を挙げる（[PDF](https://www.mlit.go.jp/sogoseisaku/transport/content/002005747.pdf)） | 3 | 4 |
 | N5 | 住民・家族・支援者 | 離れて住む家族が、親の通院を代わりに確かめる | アプリに慣れていなくても、または誰かの助けで使える | 未評価 | 仮定 | 2 | 5 |
 | N6 | 住民 | 合うバスがないので、別の時間かオンデマンドならいけるか知りたい | バスがだめなとき、ほかに何ならいけるか知りたい（別の時間、オンデマンド） | 未評価（安中市のオンデマンドがデータを出しているか：12/4 に確認） | 小浜市 R4：デマンド利用者の 60% が運行日時の改善を希望（[PDF](https://www1.city.obama.fukui.jp/kurashi/kokyokotsu/osirasenado/p006143_d/fil/siryou1.pdf)）。ほかは仮定 | 2 | 4 |
@@ -866,12 +879,23 @@ plan.md にある。
 | D-40 | 乗り換えがあるとき、R3a はどの便を選ぶか | 終点にいちばん早く着く便。同じ時刻に着く便がいくつかあれば、いちばん遅く出る便（乗り換えの待ちを含めて、途中の時間がいちばん短い）。それでも同じなら、最後のバスに乗るのがいちばん遅い便（乗り換えの停留所を2回通るループの便で、ぐるっと回らない。11/24 13:38 に追加、Taka）。直通の便のエンジンと同じ規則。他の候補は、乗り継ぎを逃したときの次の便（D-38）にだけ使う | 採用（単位の担当者、r3） | Claude Code／Taka | 11/24 | r3、2026-11-24 12:51、13:38 |
 | D-41 | 予約の時刻（R2）をいつ作るか | Tier 2 から Tier 1 へ移し、11/24 に R3a と一緒に作る。手で確かめた遠丸団地のケース（9時の予約）を R3a のテストに使うため。D-37 の Tier の表を変える | 採用 | Claude Code／Taka と Alex | 11/24 | 下の経緯、2026-11-24 12:55 |
 | D-42 | R3a と予約の入力と出力 | 行き先の欄 `appointment`（"HH:MM"、なくてもよい）。`max_transfers` は 0 か 1。同じ名前の停留所ならどこでも乗り換えられる。理由コード `arrives_after_appointment`。出力に `legs`、`transfers`、`backup` と遅れのデータがない旨を足し、今の欄は残す | 採用（単位の担当者、r3） | Claude Code／Taka | 11/24 | r3、2026-11-24 13:26 |
+| D-43 | R3c は運賃と予算をどう出すか | 1回乗るごとの運賃をフィードの `fare_attributes` と `fare_rules` から出す（あんバス：300円、乗り継ぎ割引なし）。前提は「大人・現金」と書く。運賃の載っていない路線があれば不明とし、0円にしない。障害者の半額は注記だけ。入力 `budget_yen`（なくてもよい）。いちばん安い公表された払い方（現金か、使うバスすべてに使える1日券）と比べる（11/24 14:03 に追加、Taka）。理由コード `over_budget` と `fare_unknown`。市のページを出典にした小さなデータファイルで1日券500円を持ち、安くなるときは結果に出す。調べたことを N3 に足す | 採用 | Claude Code／Taka と Alex | 11/24 | 下の経緯、2026-11-24 13:49。r3、2026-11-24 14:03 |
 
 *（D-11 と D-12 は使っていない）*
 
 ## 経緯
 
 新しい順。過去の項目は書き換えない。
+
+### 2026-11-24 13:49 — 運賃と予算（R3c）の作り方、N3 の根拠（D-43）
+
+- **問い：** R3c で運賃をどう出すか。安中市の高齢の住民にバスのパスは配られているか。
+- **考えたこと：** フィード（`fare_attributes`：300円、`transfers=0`。`fare_rules`：4路線すべて）と、11/24 に読んだ市のページ：大人300円、
+  小学生150円、未就学児無料、障害者手帳などで半額。1日券500円、1か月5,000円、3か月10,000円。65歳以上の敬老割引回数券は2025年12月29日で
+  販売終了。タクシー券（安中地域75歳以上、松井田地域70歳以上）は一般タクシーだけ。免許の自主返納の支援（65歳以上）は証明書の手数料と
+  500円×12枚のタクシー券を1回。見つからなかったもの：運転経歴証明書でバスが割引になるか（不明のままにする）。
+- **決めたこと：** D-43（Taka と Alex。Taka が伝えた）。N3 の根拠の列に安中市の調べた結果を足す。
+- **本文の変更：** 1節 N3 の根拠、5節 D-43。
 
 ### 2026-11-24 12:55 — 予約の時刻を Tier 1 へ（D-41）
 

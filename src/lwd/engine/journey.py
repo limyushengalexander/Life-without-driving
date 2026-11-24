@@ -25,6 +25,12 @@ from lwd.data.timetable import DayTimetable, StopTime, Trip
 WALK_M_PER_MIN = 80  # D-39: real-estate advertising code, enforcement rules Art. 9(9)
 TRANSFER_MARGIN_MIN = 2  # D-38: OpenTripPlanner's default transfer slack
 MAX_TRANSFERS_SUPPORTED = 1
+FARE_BASIS = ("Adult cash fare per boarding, as published in the timetable data (fare_attributes and fare_rules); "
+              "each change of bus is a new fare unless the data say otherwise.")
+FARE_NOTES = (
+    "Children and people showing a disability certificate (and a carer) may pay less, for example half; check with "
+    "the operator.",
+)
 NO_DELAY_NOTE = ("Times are as published in the timetable. No delay data are published for these buses, so a "
                  "connection can be missed if a bus runs late.")
 
@@ -208,6 +214,32 @@ def _describe(j: _Journey) -> str:
     return text
 
 
+def _journey_fare(j: _Journey, fares: dict) -> tuple[Optional[int], list[str]]:
+    """Sum of the per-boarding fares, or None with the routes whose fare is unknown (never counted as 0)."""
+    unknown = [leg.trip.route_id for leg in j.legs if fares.get(leg.trip.route_id) is None]
+    if unknown:
+        return None, unknown
+    return sum(fares[leg.trip.route_id] for leg in j.legs), []
+
+
+def _fare(out: _Journey, back: _Journey, day: DayTimetable) -> dict:
+    """R3c (D-43): fares for the chosen journeys, plus a day pass if one covers every bus used."""
+    out_yen, out_unknown = _journey_fare(out, day.route_fares)
+    back_yen, back_unknown = _journey_fare(back, day.route_fares)
+    unknown = sorted(set(out_unknown + back_unknown))
+    total = None if unknown else out_yen + back_yen
+    routes = {leg.trip.route_id for leg in out.legs + back.legs}
+    covering = [p for p in day.day_passes if p["route_ids"] is None or routes <= set(p["route_ids"])]
+    best_pass = min(covering, key=lambda p: p["price_yen"]) if covering else None
+    day_pass = None
+    if best_pass is not None:
+        day_pass = {"name": best_pass["name"], "price_yen": best_pass["price_yen"], "source": best_pass["source"],
+                    "cheaper": total is not None and best_pass["price_yen"] < total}
+    return {"outward_yen": None if unknown else out_yen, "return_yen": None if unknown else back_yen,
+            "total_yen": total, "unknown_routes": unknown, "basis": FARE_BASIS, "day_pass": day_pass,
+            "notes": list(FARE_NOTES)}
+
+
 def check_outing(outing: dict, day: DayTimetable) -> dict:
     dest = outing["destinations"][0]  # the class version uses one destination
     origin, stop, activity = outing["origin"], dest["stop"], int(dest["activity_min"])
@@ -312,6 +344,21 @@ def check_outing(outing: dict, day: DayTimetable) -> dict:
                                     backup=_backup(backs, back, back_not_before, back_arrive_by))
             if f_backs["unknown_walk"] and unassessed_note not in result["notes"]:
                 result["notes"].append(unassessed_note)
+        result["fare"] = _fare(out, back, day)
+        budget = outing.get("budget_yen")
+        if budget is not None:
+            fare = result["fare"]
+            if fare["total_yen"] is None:
+                return done("unable_to_determine", "fare_unknown",
+                            f"The journeys work by the timetable, but the fare is not published for route(s) "
+                            f"{', '.join(fare['unknown_routes'])}, so the budget of ¥{budget} cannot be checked.")
+            ways = [fare["total_yen"]] + ([fare["day_pass"]["price_yen"]] if fare["day_pass"] else [])
+            if min(ways) > budget:
+                pass_text = (f", or ¥{fare['day_pass']['price_yen']} with a {fare['day_pass']['name']}"
+                             if fare["day_pass"] else "")
+                return done("no_suitable_journey", "over_budget",
+                            f"The journeys work by the timetable, but the fare is ¥{fare['total_yen']} in cash"
+                            f"{pass_text}, over the budget of ¥{budget}.")
         walking = (f" (walking {walk_home} minutes at home, {walk_dest} at {stop})"
                    if walk_home or walk_dest else "")
         if not with_transfers:
