@@ -2066,3 +2066,105 @@ and commit IDs are retained. Interface-generated context and tool messages are n
 - **JA:** コミットしてプッシュして／今日の作業計画は？
 - **EN:** Commit and push. / What is today's work plan?
 - **Done:** Committed and pushed the Nov 23–24 pull entries, and proposed today's plan against the Nov 24 checkpoint in `docs/plan.md`.
+
+### 11:40 — Claude Code
+
+- **JA:** 1から始めて、歩く速さも並行で調べて
+- **EN:** Start with 1, and research the walking speed in parallel.
+- **Done:** Downloaded the city's An-bus timetable PDFs and prepared a blank hand-check sheet for the Tomaru Danchi case (kept outside the repository), and started the walking-speed research.
+
+### 11:55 — Claude Code
+
+- **JA:** それでいい
+- **EN:** That's fine.
+- **Done:** Recorded the walking speed (80 m per minute, 1.0 m/s option for older users) as D-39; see [r3 Decision log, 2026-11-24 11:55](units/r3-journey-check.md#decision-log).
+
+### 11:56 — Claude Code
+
+- **JA:** 手計算はどうやってやるの
+- **EN:** How do I do the hand calculation?
+- **Done:** Explained the hand-check steps for the Tomaru Danchi case.
+
+### 11:56 — Claude Code
+
+- **JA:** Alexも承認でいいよ
+- **EN:** You can record Alex's approval too.
+- **Done:** Marked D-39 accepted by Taka and Alex and pointed D-38's walking-speed item to D-39.
+
+### 11:57 — Claude Code
+
+- **JA:** 記入表出して
+- **EN:** Show me the check sheet.
+- **Done:** Opened the Tomaru Danchi hand-check sheet in the editor.
+
+### 12:09 — Claude Code
+
+- **JA:** 高齢者の通院の平均滞在時間は？９時から１時間って現実的？
+- **EN:** What is the average time older people spend at a hospital visit? Is one hour from 9:00 realistic?
+- **Done:** Checked the MHLW 2023 Patient Behaviour Survey (waiting and consultation times; no total time at the hospital and no age breakdown in the summary) and proposed options for the appointment length.
+
+### 12:12 — Claude Code
+
+- **JA:** Bにしたら結果変わる？
+- **EN:** Does the result change with option B?
+- **Done:** Queried the GTFS (not a hand check): with 90 minutes the earliest return reaches Tomaru Danchi at 12:13, after the proposed 12:00 deadline; checked that the engine sorts stop sequences as numbers.
+
+### 12:14 — Claude Code
+
+- **JA:** あまり１２時までに帰れるか１３時までに帰れるかは重要ではないと思うんだけど
+- **EN:** I don't think it matters much whether they get home by 12:00 or by 13:00.
+- **Done:** Agreed and proposed a 90-minute visit with a deadline that does not bind (home by 13:00), so the case shows the transfer and the wait.
+
+### 12:14 — Claude Code
+
+- **JA:** いっしょやん
+- **EN:** That's the same thing.
+- **Done:** Set the hand-check sheet's conditions to a 90-minute visit, leaving the hospital after 10:30, home by 13:00.
+
+### 12:18 — Claude Code
+
+- **JA:** あなたが埋めて、私が確認するから。ソースも示して
+- **EN:** You fill it in and I'll check it. Show the sources too.
+- **Done:** Filled in the Tomaru Danchi sheet from the city's timetable PDFs (file, column and row for each time; orange cells checked on page images) for Taka to check; the readings match the GTFS.
+
+### 12:43 — Claude Code
+
+- **JA:** 確認したけど、所要時間と乗り換え時間が一番小さい便を選ぶんじゃないの？／他の候補ってどう使うの？
+- **EN:** I checked it, but shouldn't it pick the trip with the shortest travel and transfer time? / How are the other options used?
+- **Done:** Confirmed the engine's rule (earliest arrival, then latest departure), found the sheet's return missed MS 11:47 → 12:05 (5-minute transfer), flagged that appointment times are not built yet (Tier 2), and asked Taka to decide.
+
+### 12:51 — Claude Code
+
+- **JA:** 1はそれで。／２は意味わからんねんけど。ちゃんと説明して
+- **EN:** Go with 1. / I don't understand 2. Explain it properly.
+- **Done:** Recorded the journey-selection rule as D-40 ([r3 Decision log, 2026-11-24 12:51](units/r3-journey-check.md#decision-log)) and explained the appointment-time question again.
+
+### 12:55 — Claude Code
+
+- **JA:** 全員合意した。予約時刻って病院にしか使えないの？
+- **EN:** Everyone agreed. Can appointment times only be used for hospitals?
+- **Done:** Recorded D-41 (appointment times moved to Tier 1; [build-brief Decision log, 2026-11-24 12:55](build-brief.md#decision-log)), updated the tier table and the plan checkpoints, and explained that a fixed start time applies to any destination.
+
+### 12:57 — Claude Code
+
+- **JA:** おｋ．つぎは
+- **EN:** OK. What's next?
+- **Done:** Rewrote the sheet's return for D-40 (MS 11:47 → 12:05, KS 12:10 → 12:13) for Taka to re-check, and proposed the R3a and appointment-time plan (input, output, tests first).
+
+### 13:26 — Claude Code
+
+- **JA:** １．時刻は確認したが何列目かは確認していない。人間が確認することではない。／２それでいい
+- **EN:** 1. I checked the times but not the column numbers; that isn't something a person needs to check. / 2. That's fine.
+- **Done:** Recorded Taka's hand check of the Tomaru Danchi times and the R3a plan as D-42 ([r3 Decision log, 2026-11-24 13:26](units/r3-journey-check.md#decision-log)), and started writing the tests.
+
+### 13:38 — Claude Code
+
+- **JA:** それでいい
+- **EN:** That's fine.
+- **Done:** Built R3a and appointment times tests first (164 tests pass), added the last-bus tie-break to D-40, and updated the r3 body and README status; see [r3 Decision log, 2026-11-24 13:38](units/r3-journey-check.md#decision-log).
+
+### 13:41 — Claude Code
+
+- **JA:** コミットプッシュして。つぎは？
+- **EN:** Commit and push. What's next?
+- **Done:** Committed and pushed R3a, appointment times, tc-001 and the records (D-39 to D-42), and proposed the fares (R3c) plan.

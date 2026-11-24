@@ -5,6 +5,7 @@ Part of the data layer. The engine receives a DayTimetable and never opens the d
 
 from __future__ import annotations
 
+import math
 import sqlite3
 from dataclasses import dataclass, field
 from datetime import date
@@ -38,6 +39,21 @@ class DayTimetable:
     in_valid_dates: bool
     stop_names: set[str] = field(default_factory=set)
     trips: list[Trip] = field(default_factory=list)
+    # stop_id -> (latitude, longitude), or None when the feed gives no usable location. Used for the walk between
+    # two poles at a transfer (D-38, D-39); a missing location is never treated as 0 m.
+    stop_points: dict[str, Optional[tuple[float, float]]] = field(default_factory=dict)
+
+
+def _point(lat, lon) -> Optional[tuple[float, float]]:
+    try:
+        latitude, longitude = float(lat), float(lon)
+    except (TypeError, ValueError):
+        return None
+    if not (math.isfinite(latitude) and math.isfinite(longitude)):
+        return None
+    if not (-90 <= latitude <= 90 and -180 <= longitude <= 180):
+        return None
+    return latitude, longitude
 
 
 def gtfs_time_to_min(value: Optional[str]) -> Optional[int]:
@@ -70,13 +86,15 @@ def load_day(conn: sqlite3.Connection, feed_id: str, day: date) -> DayTimetable:
     ymd = day.strftime("%Y%m%d")
     in_valid = bool(valid_from and valid_to and valid_from <= ymd <= valid_to)
 
-    names = {r[0] for r in conn.execute("SELECT stop_name FROM stops WHERE feed_id = ?", (feed_id,)) if r[0]}
+    stops = conn.execute("SELECT stop_id, stop_name, stop_lat, stop_lon FROM stops WHERE feed_id = ?", (feed_id,)).fetchall()
+    names = {name for _, name, _, _ in stops if name}
     result = DayTimetable(
         day=day,
         feed_id=feed_id,
         data_version=f"{feed_id} {version or ''}".strip(),
         in_valid_dates=in_valid,
         stop_names=names,
+        stop_points={stop_id: _point(lat, lon) for stop_id, _, lat, lon in stops},
     )
     if not in_valid:
         return result

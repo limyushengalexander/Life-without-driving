@@ -215,8 +215,9 @@ def test_walk_back_to_the_stop_can_miss_the_last_bus(mini_db):
     assert (r["status"], r["reason_code"]) == ("no_suitable_journey", "return_after_last_departure")
 
 
-def test_transfers_are_not_supported_yet(mini_db):
-    r = run(mini_db, outing(max_transfers=1))
+def test_more_than_one_transfer_is_not_supported(mini_db):
+    # One transfer is supported since D-42 (tests/test_transfers.py); two or more are refused, not ignored.
+    r = run(mini_db, outing(max_transfers=2))
     assert (r["status"], r["reason_code"]) == ("unable_to_determine", "unsupported_input")
 
 

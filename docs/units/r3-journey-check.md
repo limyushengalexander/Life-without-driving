@@ -32,7 +32,11 @@ destination, return journey (R3). Return one result with its reason (R4).
 - Outings are kept as JSON files in `outings/`, one file per outing. A file may add `about`: who the outing is for,
   why each value was chosen, and the hand-checked result. The engine ignores it. This is the start of the test
   outing set (R5).
-- Direct buses only (`max_transfers: 0`; any other value gives `unable_to_determine`). Transfers come later.
+- `max_transfers` is 0 (direct buses only) or 1 (one change of bus, at any stop with the same name; D-42). Any
+  other value gives `unable_to_determine`, never silently ignored.
+- `appointment` (optional, on the destination, "HH:MM"): the outward journey must reach the stop by the appointment
+  minus `walk_dest_min`, and the activity starts at the appointment (D-41, D-42). Without it, the activity starts on
+  arrival. It suits anything with a fixed start: a clinic, a class, a booking, meeting someone.
 - Walking is two numbers of minutes, given by the person or the outing file, not calculated. Default 0 each. In the
   class version the screen offers 0 / 5 / 10 / 15 for each.
   - `walk_home_min`: home ↔ start stop.
@@ -43,7 +47,7 @@ destination, return journey (R3). Return one result with its reason (R4).
 
 ## Output (R4)
 
-Same shape as the build brief:
+Same shape as the build brief. With `max_transfers: 0` the result has exactly this shape (unchanged by R3a):
 
 ```json
 {
@@ -59,34 +63,50 @@ Same shape as the build brief:
 }
 ```
 
+With `max_transfers: 1`, `outward` and `return` also carry `legs` (each bus: route, trip, boarding stop and time,
+alighting stop and time, pole IDs), `transfers` (stop, arrival, departure, `wait_min`, `min_transfer_min`,
+`walk_m`; empty for a direct bus) and `backup` (the next option if the connection is missed, with `in_time`: still
+by the appointment going out, or by the deadline coming back; `null` for a direct bus or when there is none). The
+result also has `notes`, which always says that no delay data are published. Example: `outings/tc-001.json`.
+
 | status | reason_code | When |
 |---|---|---|
 | `works_by_timetable` | `ok` | Outward and return journeys exist and the return arrives by the deadline |
 | `no_suitable_journey` | `no_service_on_date` | No bus runs on that date |
-| `no_suitable_journey` | `no_outward_trip` | No direct bus from the origin reaches the destination after the earliest departure |
+| `no_suitable_journey` | `no_outward_trip` | No bus (direct, or with one transfer if allowed) from the origin reaches the destination after the earliest departure |
+| `no_suitable_journey` | `arrives_after_appointment` | Buses exist, but none reaches the destination in time for the appointment |
 | `no_suitable_journey` | `return_after_last_departure` | The last bus back leaves before the activity ends |
 | `no_suitable_journey` | `return_after_deadline` | A bus back exists, but it arrives after the deadline |
-| `no_suitable_journey` | `no_return_trip` | No direct bus goes from the destination back to the origin that day |
+| `no_suitable_journey` | `no_return_trip` | No bus (direct, or with one transfer if allowed) goes from the destination back to the origin that day |
 | `unable_to_determine` | `unknown_stop` | A stop name is not in the timetable |
 | `unable_to_determine` | `date_outside_timetable` | The date is outside the timetable's valid dates |
 | `unable_to_determine` | `missing_time` | A needed stop time is missing in the data |
-| `unable_to_determine` | `unsupported_input` | The input asks for something this version cannot do (transfers, `max_walk_min` or `walk_min`, negative walking) |
+| `unable_to_determine` | `missing_location` | The only connections need a walk between two poles, and a pole has no location in the data |
+| `unable_to_determine` | `unsupported_input` | The input asks for something this version cannot do (more than one transfer, `max_walk_min` or `walk_min`, negative walking) |
 
 ## How it works
 
-1. The data layer loads the trips that run on the date, each with its stops in order (`src/lwd/data/timetable.py`).
-2. The engine (`src/lwd/engine/journey.py`) uses only that list, never the database.
-3. Outward: the earliest arrival at the destination, boarding at the origin no earlier than `earliest_departure` +
-   `walk_home_min` and getting off later on the same trip. A trip may pass the same stop twice (loop routes).
-   `leave_home` = departure − `walk_home_min`.
-4. Activity: starts at arrival + `walk_dest_min`, ends `activity_min` later.
-5. Return: the earliest arrival back at the origin, boarding at the destination no earlier than the activity end +
-   `walk_dest_min`, with `home` = arrival + `walk_home_min` by the deadline.
-6. The command (`scripts/check_outing.py`) reads the outing file and opens the database through the data layer
+1. The data layer loads the trips that run on the date, each with its stops in order, and each pole's location
+   (`src/lwd/data/timetable.py`).
+2. The engine (`src/lwd/engine/journey.py`) uses only that, never the database.
+3. Journeys: a direct ride on one trip, or (with `max_transfers: 1`) two trips joined at a stop with the same name. A
+   connection counts when arrival + minimum ≤ departure; minimum = walk between the two poles (straight line, 80 m
+   per minute, rounded up) + 2 minutes (D-38, D-39). A pole without a location is never treated as 0 m: such
+   connections are left out, and if nothing else works the result is `missing_location`. A trip may pass the same
+   stop twice (loop routes).
+4. Choice (D-40): the earliest arrival; then the latest departure; then the latest boarding of the last bus; then
+   fewer buses. The backup is the best journey with the same first bus and a later second bus.
+5. Outward: departing no earlier than `earliest_departure` + `walk_home_min`, and (with an appointment) arriving by
+   the appointment − `walk_dest_min`. `leave_home` = departure − `walk_home_min`.
+6. Activity: starts at arrival + `walk_dest_min`, or at the appointment if that is later; ends `activity_min` later.
+7. Return: departing no earlier than the activity end + `walk_dest_min`, with `home` = arrival + `walk_home_min` by
+   the deadline.
+8. The command (`scripts/check_outing.py`) reads the outing file and opens the database through the data layer
    (`src/lwd/data/outings.py`, `open_database` and `feed_ids` in `timetable.py`), then calls the engine. It uses the
    only feed in the database, or `--feed-id` when there is more than one.
 
-Until transfers exist, the reasons say "No direct bus…", so a journey that needs a change is not reported as "no bus".
+With `max_transfers: 0` the reasons still say "No direct bus…", so a journey that needs a change is not reported as
+"no bus".
 
 ## Run
 
@@ -114,14 +134,78 @@ outing file, unclear feed).
 - The command (`tests/test_check_outing.py`): a working outing exits 0; an unknown stop is a result, not an error;
   a missing database exits non-zero with a message; the files in `outings/` match the hand-checked tests; the two
   hand-checked outings run through the command on the real data.
+- Transfers and appointments (`tests/test_transfers.py`, a made-up day built in memory): exactly 2 minutes connects
+  and 1 minute does not; poles about 100 m apart need 4 minutes; a missing pole location is unknown, not 0 m; equal
+  arrivals prefer the later departure; a loop bus is boarded the second time it passes; a direct bus is still found;
+  the backup and whether it is in time; the no-delay note; `max_transfers` 0 does not transfer and 2 is refused; the
+  activity starts at the appointment; arriving late is `arrives_after_appointment`, counting the walk from the stop;
+  `appointment` is validated. On the real data, `outings/tc-001.json` (hand-checked by Taka on Nov 24): Wed Nov 25,
+  遠丸団地 8:13 → 安中駅 8:18, LL 8:20 → 碓氷病院前 8:33 (backup MS 8:25 → 8:39), appointment 9:00–10:30, MS 11:47 →
+  安中駅 12:05, KS 12:10 → 遠丸団地 12:13; missing the KS 12:10 means 14:13, after 13:00. **works_by_timetable**.
 
 ## Not in this unit
 
-Calculated walking (from locations; ODPT version), walking between stops, transfers, more than one destination in a day, on-demand, screens.
+Calculated walking from home or to the destination (from locations; ODPT version), more than one transfer, opening
+hours (an activity window), more than one destination in a day, on-demand, screens. Fares are R3c.
 
 ## Decision log
 
 Newest first. Old entries are not rewritten.
+
+### 2026-11-24 13:38 — R3a and appointment times built; one more tie-break (D-40, D-42)
+
+- **Question:** on the real data the backup for the Tomaru Danchi return came out as boarding the KS at 13:58, not
+  14:10. The 13:35 KS calls at Annaka Station twice (13:58, and 14:10 after the Itahana loop); both arrive at 14:13
+  and both start from the hospital at the same time, so D-40 could not tell them apart.
+- **Considered:** leave the tie to the order of the data; or prefer the latest boarding of the last bus, which keeps
+  to D-40's aim of the shortest time on the way. This rule was found because the hand-checked answer said 14:10, so
+  Taka was asked to decide it explicitly rather than accept it as a test fix.
+- **Decided (Taka, unit owner):** add the tie-break: after earliest arrival and latest departure, the latest boarding
+  of the last bus; then fewer buses.
+- **Body changes:** Input, Output, How it works, Tests and "Not in this unit" rewritten for transfers and
+  appointment times. Tests: 164 pass (19 new in `tests/test_transfers.py`); `test_journey.py`'s "transfers are not
+  supported yet" became "more than one transfer is not supported" (D-42).
+
+### 2026-11-24 13:26 — R3a plan approved; Tomaru Danchi times hand-checked (D-42)
+
+- **Question:** the input and output for transfers and appointment times, and the human check of the Tomaru Danchi
+  case.
+- **Considered:** the plan proposed at 12:57 (input `appointment` and `max_transfers` 0 or 1; minimum transfer time
+  per D-38 and D-39; selection per D-40; missing pole coordinates reported as unknown, never as 0 m; outputs
+  `legs`, `transfers`, `backup`; tests first on a made-up timetable, then the real case).
+- **Decided (Taka, unit owner):** the plan, including the name `appointment`, transfers at any stop with the same
+  name, and the reason code `arrives_after_appointment`. Taka checked every time on the sheet against the city's
+  timetable PDFs (KS 21624, LL 21625, MS 21627 and 21628, all "as of June 1, 2026"): outward KS 8:13 → Annaka
+  Station 8:18, LL 8:20 → 碓氷病院前 8:33 (backup MS 8:25 → 8:39); appointment 9:00–10:30; return MS 11:47 → 12:05,
+  KS 12:10 → Tomaru Danchi 12:13; if the KS 12:10 is missed, the next reaches home at 14:13, after 13:00. The
+  column and row pointers were added by Claude Code and are not part of the human check (Taka).
+- **Body changes:** none yet; the body is updated when R3a is built.
+
+### 2026-11-24 12:51 — Which journey to choose with a transfer (D-40)
+
+- **Question:** in the Tomaru Danchi hand-check sheet, the return listed the first buses after leaving the hospital
+  (MS 10:57 → Annaka Station 11:15, then a 55-minute wait for the KS 12:10). Taka asked whether the journey with the
+  shortest travel and transfer time should be chosen instead.
+- **Considered:** the direct-bus engine already picks the earliest arrival and, among equal arrivals, the latest
+  departure (`_earliest` in `src/lwd/engine/journey.py`). For this return every option reaches Tomaru Danchi at
+  12:13, and the latest departure is MS 碓氷病院前 11:47 → Annaka Station 12:05, then KS 12:10 (5-minute wait).
+- **Decided (Taka, unit owner):** the same rule for journeys with a transfer: earliest arrival at the end stop, then
+  latest departure. Other candidates are used only as the backup if a connection is missed (D-38).
+- **Body changes:** none yet; R3a's output will include it when built.
+
+### 2026-11-24 11:55 — Walking speed for transfers: 80 m per minute (D-39)
+
+- **Question:** D-38 left the walking speed between poles open. What speed, from what source?
+- **Considered:** the real-estate advertising code's enforcement rules, Article 9(9): 80 m of road distance per
+  minute, part-minutes rounded up (text read); MLIT's urban-structure indicators (walking catchments of 800 m and
+  500 m for older people, no speed); a 1.0 m/s pedestrian-signal value (seen only as a citation, not checked);
+  Seino et al., PLoS ONE 2014 (Japanese aged 65+, usual gait 0.92–1.39 m/s by age and sex; 80+ means 0.92–1.16 m/s);
+  Bohannon 1997 and 2011; OpenTripPlanner (`walkSpeed` 1.33 m/s in v2.4, `transferSlack` 2 minutes). Google does
+  not publish its walking speed.
+- **Decided:** 80 m per minute by default; 1.0 m/s as an option for older users. Straight-line distance between
+  poles from the feed coordinates, with no detour factor (none sourced), so walks may come out short. Taka agrees;
+  Alex agrees (relayed by Taka), so D-39 is accepted. The Tomaru Danchi case is not affected: Annaka Station is one pole (0 m).
+- **Body changes:** none yet; R3a's input and output will include it when built.
 
 ### 2026-11-20 18:04 — Minimum transfer time revised: walking between poles + 2 minutes (D-38)
 
@@ -384,7 +468,9 @@ result as "works"), and rewording to "no direct bus" (it overstates the failure)
 - `destinations` はリスト。授業版では目的地は1件
 - 外出は `outings/` に1件1ファイルの JSON で置く。ファイルには `about`（誰の外出か、値ごとの理由、手で確かめた結果）を
   足してよい。エンジンは使わない。テスト用の外出セット（R5）の始まり
-- 直通の便だけ（`max_transfers: 0`。ほかの値は `unable_to_determine`）。乗り換えは後で足す
+- `max_transfers` は 0（直通の便だけ）か 1（同じ名前のバス停で1回乗り換え。D-42）。ほかの値は `unable_to_determine` にし、黙って無視しない
+- `appointment`（なくてもよい。行き先に書く。"HH:MM"）：行きは「予約 − `walk_dest_min`」までにバス停に着く便に限り、用事は予約の時刻から
+  始まる（D-41、D-42）。なければ着いたらすぐ始める。病院に限らず、講座・予約・待ち合わせなど始まりが決まったものに使える
 - 徒歩は2つの分数で、本人か外出のファイルが与える。計算はしない。省略するとそれぞれ0。授業版の画面では、それぞれ 0／5／10／15 から選ぶ
   - `walk_home_min`：家 ↔ 最初のバス停
   - `walk_dest_min`：着いたバス停 ↔ 目的地
@@ -394,25 +480,32 @@ result as "works"), and rewording to "no direct bus" (it overstates the failure)
 
 ## 出力（R4）
 
-build-brief と同じ形。状態と理由は英語版の表のとおり。
-- 時刻表上は成立／その日はバスがない／行きの直通の便がない／用事が終わる前に最終便が出る／帰りが期限に間に合わない／
-  その日は帰る方向の直通の便がない
-- 判定できない：バス停の名前が時刻表にない／日付が時刻表の有効期間の外／必要な時刻がデータにない／
-  この版ではできないことを入力が求めている（乗り換え、`max_walk_min` や `walk_min`、負の徒歩）
+build-brief と同じ形。状態と理由は英語版の表のとおり。`max_transfers: 0` の結果の形は R3a の前と同じ。
+- `max_transfers: 1` のときは、`outward` と `return` に `legs`（乗る便ごとの路線・便・乗る停留所と時刻・降りる停留所と時刻・乗り場の ID）、
+  `transfers`（停留所、着、発、待ち時間、最低乗り換え時間、乗り場の間の距離。直通なら空）、`backup`（乗り継ぎを逃したときの次の便と、
+  それでも間に合うか。直通かない場合は `null`）が付く。結果には `notes` があり、遅れのデータが公開されていないことを必ず書く。例は `outings/tc-001.json`
+- 時刻表上は成立／その日はバスがない／行きの便がない／予約に間に合う便がない（`arrives_after_appointment`）／用事が終わる前に最終便が出る／
+  帰りが期限に間に合わない／その日は帰る方向の便がない
+- 判定できない：バス停の名前が時刻表にない／日付が時刻表の有効期間の外／必要な時刻がデータにない／乗り場の場所がデータになく、
+  乗り場の間の徒歩が分からない（`missing_location`）／この版ではできないことを入力が求めている（2回以上の乗り換え、`max_walk_min` や `walk_min`、負の徒歩）
 
 ## しくみ
 
-1. データの層が、その日に走る便を、停まる順のバス停と一緒に読み込む（`src/lwd/data/timetable.py`）
-2. 判定エンジン（`src/lwd/engine/journey.py`）はその一覧だけを使い、データベースには触らない
-3. 行き：`earliest_departure` ＋ `walk_home_min` 以降に出発地で乗り、同じ便のあとのほうで目的地に一番早く着く便
-   （ループの路線では、同じバス停を2回通ることがある）。`leave_home` は発時刻 − `walk_home_min`
-4. 用事：着いた時刻 ＋ `walk_dest_min` から始まり、`activity_min` 後に終わる
-5. 帰り：用事の終わり ＋ `walk_dest_min` 以降に目的地で乗り、出発地に一番早く着く便。`home` ＝ 着いた時刻 ＋ `walk_home_min` が期限まで
-6. コマンド（`scripts/check_outing.py`）は、データの層（`src/lwd/data/outings.py`、`timetable.py` の `open_database` と
+1. データの層が、その日に走る便を、停まる順のバス停と乗り場の場所と一緒に読み込む（`src/lwd/data/timetable.py`）
+2. 判定エンジン（`src/lwd/engine/journey.py`）はそれだけを使い、データベースには触らない
+3. 経路：1つの便に乗る直通か、（`max_transfers: 1` なら）同じ名前のバス停でつないだ2つの便。着く時刻 ＋ 最低時間 ≦ 出る時刻 なら
+   乗り継げる。最低時間 ＝ 2つの乗り場の間の徒歩（直線、分速80m、切り上げ）＋ 2分（D-38、D-39）。場所のない乗り場は 0m とせず、
+   その乗り継ぎは外す。ほかに成り立つものがなければ `missing_location`。ループの路線では同じバス停を2回通ることがある
+4. 選び方（D-40）：いちばん早く着く → いちばん遅く出る → 最後のバスに乗るのがいちばん遅い → バスの数が少ない。乗り継ぎを逃したときの
+   次の便は、同じ最初の便と、あとの2本目の便でいちばんよいもの
+5. 行き：`earliest_departure` ＋ `walk_home_min` 以降に出る。予約があれば「予約 − `walk_dest_min`」までに着く。`leave_home` は発時刻 − `walk_home_min`
+6. 用事：着いた時刻 ＋ `walk_dest_min` か、それより遅ければ予約の時刻から始まり、`activity_min` 後に終わる
+7. 帰り：用事の終わり ＋ `walk_dest_min` 以降に出る。`home` ＝ 着いた時刻 ＋ `walk_home_min` が期限まで
+8. コマンド（`scripts/check_outing.py`）は、データの層（`src/lwd/data/outings.py`、`timetable.py` の `open_database` と
    `feed_ids`）を通して外出のファイルを読み、データベースを開き、エンジンを呼ぶ。データベースにある時刻表データが1つならそれを
    使い、複数あれば `--feed-id` で指定する
 
-乗り換えを作るまでは、理由の文は「No direct bus…」とする。乗り換えが要る外出を「バスがない」と言わないため。
+`max_transfers: 0` のときは、理由の文は今も「No direct bus…」とする。乗り換えが要る外出を「バスがない」と言わないため。
 
 ## 動かし方
 
@@ -433,14 +526,65 @@ build-brief と同じ形。状態と理由は英語版の表のとおり。
   店 9:52〜10:52、12:07 → 12:28、家 12:33。**時刻表上は成立**
 - コマンド（`tests/test_check_outing.py`）：成り立つ外出は終了コード 0。ないバス停は結果であってエラーではない。データベースが
   ないときはメッセージを出して 0 以外。`outings/` のファイルが手で確かめたテストと同じ。手で確かめた2件を本物のデータでコマンドから流す
+- 乗り換えと予約（`tests/test_transfers.py`。作り物の1日をその場で組む）：2分ちょうどなら乗り継げ、1分足りなければ乗れない。約100m 離れた
+  乗り場は4分要る。場所のない乗り場は「分からない」で 0m としない。着く時刻が同じなら遅く出る便。ループの便は2回目に通るときに乗る。直通も
+  見つかる。乗り継ぎを逃したときの次の便と、それが間に合うか。遅れのデータがない旨。`max_transfers` 0 では乗り換えず、2 は断る。用事は
+  予約の時刻から始まる。遅刻は `arrives_after_appointment`（バス停からの徒歩を含む）。`appointment` の形を確かめる。本物のデータで
+  `outings/tc-001.json`（11/24 に Taka が手で確かめた）：11/25（水）遠丸団地 8:13 → 安中駅 8:18、LL 8:20 → 碓氷病院前 8:33（予備 MS 8:25 → 8:39）、
+  予約 9:00〜10:30、MS 11:47 → 安中駅 12:05、KS 12:10 → 遠丸団地 12:13。KS 12:10 を逃すと 14:13 で 13:00 に間に合わない。**時刻表上は成立**
 
 ## この単位でやらないこと
 
-場所から計算する徒歩（ODPT 版）、バス停の間の歩き、乗り換え、1日に複数の目的地、オンデマンド、画面。
+家や目的地との間の、場所から計算する徒歩（ODPT 版）、2回以上の乗り換え、営業時間（用事の時間帯）、1日に複数の目的地、オンデマンド、画面。運賃は R3c。
 
 ## 経緯
 
 新しい順。過去の項目は書き換えない。
+
+### 2026-11-24 13:38 — R3a と予約の時刻を作った。同点のときの規則を1つ追加（D-40、D-42）
+
+- **問い：** 実データで、遠丸団地の帰りの「乗り継ぎを逃したときの次の便」が KS 14:10 ではなく 13:58 乗車になった。13:35 発の KS は
+  安中駅に2回止まる（13:58 と、板鼻を回ったあとの 14:10）。どちらも 14:13 に着き、病院を出る時刻も同じなので、D-40 では区別できない。
+- **考えたこと：** データの並び順に任せる。または、最後のバスに乗るのがいちばん遅い便を選ぶ（D-40 の「途中の時間を短く」に沿う）。
+  この規則は、手で確かめた答えが 14:10 だったことから見つかったので、テストを通すための修正として済ませず、Taka に明示的に決めてもらった。
+- **決めたこと（担当者の Taka）：** いちばん早く着く → いちばん遅く出る、のあとに「最後のバスに乗るのがいちばん遅い便」を足す。その次はバスの数が少ないほう。
+- **本文の変更：** 入力、出力、しくみ、テスト、「この単位でやらないこと」を乗り換えと予約の時刻に合わせて書き直した。テストは164件通過
+  （`tests/test_transfers.py` に新しく19件）。`test_journey.py` の「乗り換えは未対応」を「2回以上の乗り換えは未対応」に変えた（D-42）。
+
+### 2026-11-24 13:26 — R3a の計画を承認、遠丸団地の時刻を手で確認（D-42）
+
+- **問い：** 乗り換えと予約の時刻の入力と出力。遠丸団地のケースの人による確認。
+- **考えたこと：** 12:57 に出した計画（入力 `appointment`、`max_transfers` は 0 か 1。最低乗り換え時間は D-38 と D-39、選び方は D-40。
+  乗り場の座標がなければ 0m とせず「分からない」。出力 `legs`、`transfers`、`backup`。先に作り物の時刻表でテストを書き、次に実データのケース）。
+- **決めたこと（担当者の Taka）：** 計画どおり。名前は `appointment`、同じ名前の停留所ならどこでも乗り換えられる、理由コードは
+  `arrives_after_appointment`。Taka は確認表のすべての時刻を市の時刻表 PDF（KS 21624、LL 21625、MS 21627・21628、いずれも
+  「2026年6月1日現在」）で確かめた：行き KS 8:13 → 安中駅 8:18、LL 8:20 → 碓氷病院前 8:33（予備 MS 8:25 → 8:39）。予約 9:00〜10:30。
+  帰り MS 11:47 → 12:05、KS 12:10 → 遠丸団地 12:13。KS 12:10 を逃すと次は 14:13 着で 13:00 に間に合わない。
+  列と行の目印は Claude Code が付けたもので、人の確認の対象ではない（Taka）。
+- **本文の変更：** まだない。R3a を作るときに本文を直す。
+
+### 2026-11-24 12:51 — 乗り換えがあるときにどの便を選ぶか（D-40）
+
+- **問い：** 遠丸団地の確認表では、帰りに「病院を出たあと最初の便」を挙げていた（MS 10:57 → 安中駅 11:15、KS 12:10 まで55分待ち）。
+  Taka から、所要時間と乗り換え時間がいちばん短い便を選ぶべきではないかと指摘があった。
+- **考えたこと：** 直通の便のエンジンはすでに、いちばん早く着く便、同じなら出るのがいちばん遅い便を選んでいる
+  （`src/lwd/engine/journey.py` の `_earliest`）。この帰りはどの便でも遠丸団地に12:13に着き、出るのがいちばん遅いのは
+  MS 碓氷病院前 11:47 → 安中駅 12:05、KS 12:10（待ち5分）。
+- **決めたこと（担当者の Taka）：** 乗り換えがあるときも同じ規則：終点にいちばん早く着く便、同じなら出るのがいちばん遅い便。
+  他の候補は、乗り継ぎを逃したときの次の便（D-38）にだけ使う。
+- **本文の変更：** まだない。R3a を作るときに出力に入れる。
+
+### 2026-11-24 11:55 — 乗り換えの徒歩の速さ：分速80m（D-39）
+
+- **問い：** D-38 で乗り場の間の徒歩の速さは未決だった。何を出典に、いくつにするか。
+- **考えたこと：** 不動産の表示に関する公正競争規約施行規則 第9条(9)：道路距離80mにつき1分、1分未満は切り上げ（条文を確認）。
+  国土交通省の都市構造の評価の指標（徒歩圏800m、高齢者徒歩圏500m。速さはない）。歩行者信号の秒速1.0m（引用で見ただけで未確認）。
+  Seino ほか, PLoS ONE 2014（65歳以上の日本人、ふだんの歩行 0.92〜1.39 m/s、80歳以上の平均 0.92〜1.16 m/s）。Bohannon 1997・2011。
+  OpenTripPlanner（v2.4 の `walkSpeed` 1.33 m/s、`transferSlack` 2分）。Google の歩く速さは非公開。
+- **決めたこと：** 初期値は分速80m。高齢者向けの選択肢として秒速1.0m。乗り場の間はデータの座標による直線距離で、回り道の係数はかけない
+  （出典がない）ため、徒歩が短めに出ることがある。Taka は同意。Alex も同意（Taka が伝えた）ため D-39 は採用。遠丸団地のケースには影響しない
+  （安中駅は1つの乗り場で0m）。
+- **本文の変更：** まだない。R3a を作るときに入力と出力に入れる。
 
 ### 2026-11-20 18:04 — 乗り換えの最低時間を見直し：乗り場の間の徒歩＋2分（D-38）
 

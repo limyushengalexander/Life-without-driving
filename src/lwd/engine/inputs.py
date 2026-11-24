@@ -18,7 +18,7 @@ METADATA_FIELDS = frozenset(("about", "expected", "reference", "reference_check"
 OUTING_FIELDS = frozenset(REQUIRED) | METADATA_FIELDS | {
     "walk_home_min", "walk_dest_min", "max_transfers", "max_walk_min", "walk_min",
 }
-DESTINATION_FIELDS = frozenset(("stop", "activity_min")) | METADATA_FIELDS
+DESTINATION_FIELDS = frozenset(("stop", "activity_min", "appointment")) | METADATA_FIELDS
 
 
 def _text(value, field: str) -> str:
@@ -91,6 +91,10 @@ def validate_outing(outing: dict) -> dict:
     _known_fields(destination, DESTINATION_FIELDS, "destination")
     destination["stop"] = _text(destination.get("stop"), "destination stop")
     destination["activity_min"] = _integer(destination.get("activity_min"), "activity_min", 1, 1440)
+    if destination.get("appointment") in (None, ""):
+        destination.pop("appointment", None)  # optional: without it the activity starts on arrival (D-42)
+    else:
+        destination["appointment"] = _time(destination["appointment"], "appointment")
 
     for field in ("walk_home_min", "walk_dest_min"):
         result[field] = _integer(result.get(field, 0), field, 0, 240)

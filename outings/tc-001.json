@@ -1,0 +1,65 @@
+{
+  "outing_id": "tc-001",
+  "date": "2026-11-25",
+  "origin": "遠丸団地",
+  "destinations": [{ "stop": "碓氷病院前", "activity_min": 90, "appointment": "09:00" }],
+  "earliest_departure": "08:00",
+  "return_deadline": "13:00",
+  "walk_home_min": 0,
+  "walk_dest_min": 0,
+  "max_transfers": 1,
+  "expected": {
+    "status": "works_by_timetable",
+    "reason_code": "ok",
+    "outward": {
+      "leave_home": "08:13",
+      "depart": "08:13",
+      "arrive": "08:33",
+      "legs": [
+        { "board": "遠丸団地", "depart": "08:13", "alight": "安中駅", "arrive": "08:18" },
+        { "board": "安中駅", "depart": "08:20", "alight": "碓氷病院前", "arrive": "08:33" }
+      ],
+      "transfers": [{ "stop": "安中駅", "arrive": "08:18", "depart": "08:20", "wait_min": 2 }],
+      "backup": { "depart": "08:25", "arrive": "08:39", "in_time": true }
+    },
+    "activity": { "start": "09:00", "end": "10:30" },
+    "return": {
+      "depart": "11:47",
+      "arrive": "12:13",
+      "home": "12:13",
+      "legs": [
+        { "board": "碓氷病院前", "depart": "11:47", "alight": "安中駅", "arrive": "12:05" },
+        { "board": "安中駅", "depart": "12:10", "alight": "遠丸団地", "arrive": "12:13" }
+      ],
+      "transfers": [{ "stop": "安中駅", "arrive": "12:05", "depart": "12:10", "wait_min": 5 }],
+      "backup": { "depart": "14:10", "arrive": "14:13", "in_time": false }
+    }
+  },
+  "reference_check": {
+    "method": "human_check_of_ai_filled_sheet",
+    "human_confirmation": "recorded",
+    "human_check_date": "2026-11-24",
+    "checked_by": "Taka",
+    "sources": [
+      { "url": "https://www.city.annaka.lg.jp/uploaded/attachment/21624.pdf", "title": "KS North Shuttle timetable (same file as 21618)", "as_of": "2026-06-01" },
+      { "url": "https://www.city.annaka.lg.jp/uploaded/attachment/21625.pdf", "title": "LL South Loop (Usui Hospital first) timetable", "as_of": "2026-06-01" },
+      { "url": "https://www.city.annaka.lg.jp/uploaded/attachment/21627.pdf", "title": "MS Matsuida-Annaka Shuttle (towards Annaka Station) timetable", "as_of": "2026-06-01" },
+      { "url": "https://www.city.annaka.lg.jp/uploaded/attachment/21628.pdf", "title": "MS Matsuida-Annaka Shuttle (towards Matsuida office) timetable", "as_of": "2026-06-01" }
+    ],
+    "reasoning": "Claude Code read the times from the PDFs into a sheet; Taka checked every time against the PDFs on 2026-11-24 (column and row pointers were not part of the human check). Rules: minimum transfer = walking between poles + 2 minutes (D-38, D-39; Annaka Station is one pole, so 2 minutes); earliest arrival, then latest departure (D-40); the activity starts at the appointment (D-41). Every return option reaches home at 12:13 via the KS 12:10; the latest departure is the MS 11:47.",
+    "feed_snapshot": {
+      "source_url": "https://api.gtfs-data.jp/v2/organizations/annakacity/feeds/annakashi-rosenbus/files/feed.zip",
+      "licence": "CC BY 4.0",
+      "retrieved_at": "2026-11-19T09:01:05+00:00",
+      "sha256": "9977c46c8d03c473f584535df103977f6c2ee25daa6abfe84307a45eb6b171a5",
+      "feed_version": "2026/03/02改正-見える化ver2.6e",
+      "valid_from": "2026-05-15",
+      "valid_to": "2027-03-31"
+    }
+  },
+  "about": {
+    "who": "An older resident of Tomaru Danchi who no longer drives, going to a 9:00 hospital appointment (chosen Nov 20).",
+    "why_values": "Weekday (Wed Nov 25, not a holiday); leave after 08:00; 90 minutes at the hospital (MHLW 2023 Patient Behaviour Survey: about 70% of outpatients wait under an hour); home by 13:00, for lunch, so the deadline does not decide the result (Taka, Nov 24).",
+    "hand_checked": "Times read from the city's timetable PDFs by Claude Code and checked by Taka on 2026-11-24. Expected: works_by_timetable, with a 2-minute transfer going out and a 5-minute transfer coming back; missing the KS 12:10 means getting home at 14:13."
+  }
+}

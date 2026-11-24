@@ -320,8 +320,8 @@ when the one before works. Checkpoints are in plan.md.
 
 | Tier | What it lets us show | Requirements |
 |---|---|---|
-| 1 | A resident checks an outing (with one transfer and the fare) and asks the AI about the result; the planner applies a timetable change and sees which outings it helps or harms; checked on held-out cases and reproducible from the README | R3a, R3c, R8a–R8c (resident), R5a ([N] = 15, [M] = 5, including hc-003–005), R5b, R6 (2 changes), M7, final video |
-| 2 | + The AI explains a timetable comparison to the planner; results can be exported with their evidence; appointment times | R8a on R6 results (planner P1), R15b, R2 appointment time, R8 evaluation with [P] = 10 |
+| 1 | A resident checks an outing (with one transfer, an appointment time and the fare) and asks the AI about the result; the planner applies a timetable change and sees which outings it helps or harms; checked on held-out cases and reproducible from the README | R3a, R2 appointment time (D-41), R3c, R8a–R8c (resident), R5a ([N] = 15, [M] = 5, including hc-003–005), R5b, R6 (2 changes), M7, final video |
+| 2 | + The AI explains a timetable comparison to the planner; results can be exported with their evidence | R8a on R6 results (planner P1), R15b, R8 evaluation with [P] = 10 |
 | 3 | + The planner sees grouped fictional resident checks and can ask the AI about the results; more cases, a fuller AI evaluation, proxy users | R9a, R9b, R5a ([N] = 20–30), R8c on the baseline (planner P2), R8 evaluation with [P] = 20, M6 (3 proxy users) |
 
 ## §5. Decision register
@@ -366,13 +366,27 @@ the record does not show the other person's agreement. Detail is in the linked D
 | D-35 | Adopt the revised build brief, the one-place-per-question structure and the CLAUDE.md rules? | Yes; the proposal replaced this file, status moved to README, plan.md keeps schedule, owners and hours | accepted | Taka (drafted by Claude Code) / Taka and Alex | Nov 20 | Decision log below, 2026-11-20 |
 | D-36 | Whose need is N18? | The town transport planner's: know, between plan reviews, which outings residents cannot make; residents are the ones who report | accepted | Taka / Taka and Alex | Nov 20 | Decision log below, 2026-11-20 17:18 |
 | D-37 | What do we build by Dec 3, and in what order? | All of Tiers 1–3 (§4), as the build order; the resident AI is in Tier 1; planner AI: explain a comparison (Tier 2), questions on the baseline (Tier 3) | accepted | Alex / Taka and Alex | Nov 20 | Decision log below, 2026-11-20 17:35 |
-| D-38 | Which outing is the first transfer case for R3a? | Tomaru Danchi → Annaka Station (transfer) → Usui Hospital, weekday, 9:00 appointment; times to be hand-checked. Minimum transfer time = walking between the two poles + a 2-minute margin (OpenTripPlanner's default), counted as arrival + minimum ≤ departure; the result shows the waiting time, the next option if the connection is missed, and that no delay data are published. Walking speed and its source: **open** | accepted (walking speed open) | Claude Code / Taka and Alex | Nov 20 | r3, 2026-11-20 17:47, 17:55 and 18:04 |
+| D-38 | Which outing is the first transfer case for R3a? | Tomaru Danchi → Annaka Station (transfer) → Usui Hospital, weekday, 9:00 appointment; times to be hand-checked. Minimum transfer time = walking between the two poles + a 2-minute margin (OpenTripPlanner's default), counted as arrival + minimum ≤ departure; the result shows the waiting time, the next option if the connection is missed, and that no delay data are published. Walking speed: D-39 | accepted (walking speed: D-39) | Claude Code / Taka and Alex | Nov 20 | r3, 2026-11-20 17:47, 17:55 and 18:04 |
+| D-39 | Walking speed for the walk between poles in D-38? | 80 m per minute (1.33 m/s), from Article 9(9) of the enforcement rules of the real-estate advertising code (不動産の表示に関する公正競争規約施行規則); equals the OpenTripPlanner v2.4 default; 1.0 m/s (60 m per minute) as an option for older users (Seino et al., PLoS ONE 2014: mean 0.92–1.16 m/s at 80+). Distance between poles is straight-line from the feed, with no detour factor (none sourced), so walks may come out short | accepted | Claude Code / Taka and Alex | Nov 24 | r3, 2026-11-24 11:55 |
+| D-40 | With transfers, which journey does R3a choose? | The one that reaches its end stop earliest; if several arrive at the same time, the one that leaves latest (shortest time on the way, including transfer waits); if still equal, the latest boarding of the last bus, so a loop bus passing the transfer stop twice is not ridden round the loop (added Nov 24 13:38, Taka). Same rule as the direct-bus engine. Other candidates are used only as the backup if a connection is missed (D-38) | accepted (unit owner, r3) | Claude Code / Taka | Nov 24 | r3, 2026-11-24 12:51 and 13:38 |
+| D-41 | When are appointment times (R2) built? | Moved from Tier 2 to Tier 1, built with R3a on Nov 24, so the hand-checked Tomaru Danchi case (9:00 appointment) can be the R3a test. Changes the D-37 tier table | accepted | Claude Code / Taka and Alex | Nov 24 | Decision log below, 2026-11-24 12:55 |
+| D-42 | R3a and appointment input and output | Destination field `appointment` ("HH:MM", optional); `max_transfers` 0 or 1; transfers at any stop with the same name; reason code `arrives_after_appointment`; outputs `legs`, `transfers`, `backup` and a no-delay-data note, keeping the existing fields | accepted (unit owner, r3) | Claude Code / Taka | Nov 24 | r3, 2026-11-24 13:26 |
 
 *(D-11 and D-12 are unused.)*
 
 ## Decision log
 
 Newest first. Old entries are not rewritten.
+
+### 2026-11-24 12:55 — Appointment times moved to Tier 1 (D-41)
+
+- **Question:** the engine has no appointment time: it starts the activity on arrival (8:33) and ends it at 10:03,
+  so the hand-checked Tomaru Danchi case (9:00–10:30, home 12:13) cannot be its test.
+- **Considered:** (a) build appointment times now with R3a: the outward bus must arrive by the appointment, and the
+  activity starts at the later of arrival and appointment; (b) wait for Tier 2 and hand-check a "start on arrival"
+  version instead.
+- **Decided:** (a); Taka and Alex agreed (relayed by Taka).
+- **Body changes:** §4 tier table: "R2 appointment time" moves from Tier 2 to Tier 1; §5 row D-41.
 
 ### 2026-11-20 17:50 — Video in git, Alex's approvals, held-out cases (Taka and Alex)
 
@@ -802,8 +816,8 @@ plan.md にある。
 
 | 段階 | 見せられるようになること | 要件 |
 |---|---|---|
-| 1 | 住民が外出を確かめ（乗り換え1回と運賃つき）、結果について AI に聞ける。担当者は時刻表の変更を当て、どの外出が助かり、どれが困るかを見る。未見のケースで確かめてあり、README から再現できる | R3a、R3c、R8a〜R8c（住民）、R5a（[N] = 15、[M] = 5、hc-003〜005 を含む）、R5b、R6（変更2通り）、M7、最終の動画 |
-| 2 | ＋ AI が担当者に時刻表の比較を説明する。結果を根拠つきで出力できる。予約の時刻 | R6 の結果への R8a（担当者 P1）、R15b、R2 の予約の時刻、[P] = 10 での R8 の評価 |
+| 1 | 住民が外出を確かめ（乗り換え1回、予約の時刻、運賃つき）、結果について AI に聞ける。担当者は時刻表の変更を当て、どの外出が助かり、どれが困るかを見る。未見のケースで確かめてあり、README から再現できる | R3a、R2 の予約の時刻（D-41）、R3c、R8a〜R8c（住民）、R5a（[N] = 15、[M] = 5、hc-003〜005 を含む）、R5b、R6（変更2通り）、M7、最終の動画 |
+| 2 | ＋ AI が担当者に時刻表の比較を説明する。結果を根拠つきで出力できる | R6 の結果への R8a（担当者 P1）、R15b、[P] = 10 での R8 の評価 |
 | 3 | ＋ 担当者が架空の住民の判定のまとめを見て、結果について AI に聞ける。ケースを増やし、AI の評価を広げ、代理の利用者で試す | R9a、R9b、R5a（[N] = 20〜30）、基準への R8c（担当者 P2）、[P] = 20 での R8 の評価、M6（代理の利用者3人） |
 
 ## 5節 決定の台帳
@@ -847,13 +861,26 @@ plan.md にある。
 | D-35 | 改訂した build brief、1つの問いに1つの置き場の構成、CLAUDE.md の決まりを採るか | 採る。変更案がこのファイルに置き換わり、状態は README へ、plan.md は日程・担当・時間だけ | 採用 | Taka（下書きは Claude Code）／Taka と Alex | 11/20 | 下の経緯、2026-11-20 |
 | D-36 | N18 は誰のニーズか | 町の交通担当者のもの：計画の見直しの間にも、住民がどの外出をできずにいるかを知りたい。住民は知らせる側 | 採用 | Taka／Taka と Alex | 11/20 | 下の経緯、2026-11-20 17:18 |
 | D-37 | 12/3 までに何を、どの順で作るか | Tier 1〜3 をすべて（4節）、作る順番として。住民の AI は Tier 1。担当者の AI：比較の説明（Tier 2）、基準への質問（Tier 3） | 採用 | Alex／Taka と Alex | 11/20 | 下の経緯、2026-11-20 17:35 |
-| D-38 | R3a の最初の乗り換えのケースはどれか | 遠丸団地 → 安中駅（乗り換え）→ 碓氷病院前、平日、9時の通院。時刻は手で確かめる。乗り換えの最低時間 ＝ 2つの乗り場の間の徒歩 ＋ ゆとり2分（OpenTripPlanner の既定値）。着く時刻 ＋ 最低時間 ≦ 出る時刻 なら乗り継げる。結果に待ち時間、乗り遅れたときの次の便、遅れのデータが公開されていないことを示す。歩く速さとその出典は**未決** | 採用（歩く速さは未決） | Claude Code／Taka と Alex | 11/20 | r3、2026-11-20 17:47、17:55、18:04 |
+| D-38 | R3a の最初の乗り換えのケースはどれか | 遠丸団地 → 安中駅（乗り換え）→ 碓氷病院前、平日、9時の通院。時刻は手で確かめる。乗り換えの最低時間 ＝ 2つの乗り場の間の徒歩 ＋ ゆとり2分（OpenTripPlanner の既定値）。着く時刻 ＋ 最低時間 ≦ 出る時刻 なら乗り継げる。結果に待ち時間、乗り遅れたときの次の便、遅れのデータが公開されていないことを示す。歩く速さは D-39 | 採用（歩く速さは D-39） | Claude Code／Taka と Alex | 11/20 | r3、2026-11-20 17:47、17:55、18:04 |
+| D-39 | D-38 の乗り場の間の徒歩の速さ | 分速80m（秒速1.33m）。出典は不動産の表示に関する公正競争規約施行規則 第9条(9)。OpenTripPlanner v2.4 の既定値と同じ。高齢者向けの選択肢として秒速1.0m（分速60m）（Seino ほか, PLoS ONE 2014：80歳以上の平均 0.92〜1.16 m/s）。乗り場の間の距離はデータの座標による直線距離で、回り道の係数はかけない（出典がない）ため、徒歩が短めに出ることがある | 採用 | Claude Code／Taka と Alex | 11/24 | r3、2026-11-24 11:55 |
+| D-40 | 乗り換えがあるとき、R3a はどの便を選ぶか | 終点にいちばん早く着く便。同じ時刻に着く便がいくつかあれば、いちばん遅く出る便（乗り換えの待ちを含めて、途中の時間がいちばん短い）。それでも同じなら、最後のバスに乗るのがいちばん遅い便（乗り換えの停留所を2回通るループの便で、ぐるっと回らない。11/24 13:38 に追加、Taka）。直通の便のエンジンと同じ規則。他の候補は、乗り継ぎを逃したときの次の便（D-38）にだけ使う | 採用（単位の担当者、r3） | Claude Code／Taka | 11/24 | r3、2026-11-24 12:51、13:38 |
+| D-41 | 予約の時刻（R2）をいつ作るか | Tier 2 から Tier 1 へ移し、11/24 に R3a と一緒に作る。手で確かめた遠丸団地のケース（9時の予約）を R3a のテストに使うため。D-37 の Tier の表を変える | 採用 | Claude Code／Taka と Alex | 11/24 | 下の経緯、2026-11-24 12:55 |
+| D-42 | R3a と予約の入力と出力 | 行き先の欄 `appointment`（"HH:MM"、なくてもよい）。`max_transfers` は 0 か 1。同じ名前の停留所ならどこでも乗り換えられる。理由コード `arrives_after_appointment`。出力に `legs`、`transfers`、`backup` と遅れのデータがない旨を足し、今の欄は残す | 採用（単位の担当者、r3） | Claude Code／Taka | 11/24 | r3、2026-11-24 13:26 |
 
 *（D-11 と D-12 は使っていない）*
 
 ## 経緯
 
 新しい順。過去の項目は書き換えない。
+
+### 2026-11-24 12:55 — 予約の時刻を Tier 1 へ（D-41）
+
+- **問い：** エンジンには予約の時刻がない。着いた 8:33 に用事を始め 10:03 に終わるため、手で確かめた遠丸団地のケース
+  （9:00〜10:30、12:13 帰宅）をそのままテストにできない。
+- **考えたこと：** (a) 今 R3a と一緒に予約の時刻を作る（行きは予約までに着く便、用事は着いた時刻と予約の遅いほうから始める）。
+  (b) Tier 2 まで待ち、「着いたらすぐ始める」版を手で確かめ直す。
+- **決めたこと：** (a)。Taka と Alex が合意（Taka が伝えた）。
+- **本文の変更：** 4節の Tier の表で「R2 の予約の時刻」を Tier 2 から Tier 1 へ。5節に D-41。
 
 ### 2026-11-20 17:50 — git の動画、Alex の承認、未見のケース（Taka と Alex）
 
