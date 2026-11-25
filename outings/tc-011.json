@@ -1,0 +1,62 @@
+{
+  "outing_id": "tc-011",
+  "date": "2026-12-03",
+  "origin": "秋間公民館前",
+  "walk_home_min": 0,
+  "walk_dest_min": 0,
+  "max_transfers": 0,
+  "destinations": [
+    {
+      "stop": "磯部温泉",
+      "activity_min": 120
+    }
+  ],
+  "earliest_departure": "08:30",
+  "return_deadline": "15:00",
+  "expected": {
+    "status": "no_suitable_journey",
+    "reason_code": "no_outward_trip",
+    "outward": null,
+    "activity": null,
+    "return": null
+  },
+  "reference_check": {
+    "method": "ai_full_comparison_with_human_spot_check",
+    "human_confirmation": "spot_checked",
+    "human_check_date": "2026-11-25",
+    "checked_by": "Taka",
+    "check_note": "2026-11-25: Claude Code compared every expected time with the PDFs' text layer (pdftotext; the first reading used the page images) and the Saturday colours with page images; all matched. Taka then spot-checked two deciding rows: tc-008, the MS 7:00 from 松井田庁舎 (21627) is orange; tc-009, the RL 18:35 from 安中駅 (21626) ends at 原市団地. Other rows were not checked by a person.",
+    "sources": [
+      {
+        "url": "https://www.city.annaka.lg.jp/uploaded/attachment/21624.pdf",
+        "title": "KS North Shuttle timetable",
+        "as_of": "2026-06-01"
+      },
+      {
+        "url": "https://www.city.annaka.lg.jp/uploaded/attachment/21625.pdf",
+        "title": "LL South Loop (Usui Hospital first) timetable",
+        "as_of": "2026-06-01"
+      },
+      {
+        "url": "https://www.city.annaka.lg.jp/uploaded/attachment/21626.pdf",
+        "title": "RL South Loop (Isobe Station first) timetable",
+        "as_of": "2026-06-01"
+      }
+    ],
+    "reasoning": "Same trip as tc-005 but with no transfer allowed. 秋間公民館前 is served only by the KS (21624), which does not call at 磯部温泉; 磯部温泉 is served by the LL and RL (21625, 21626), which do not call at 秋間公民館前. So no direct bus.",
+    "feed_snapshot": {
+      "source_url": "https://api.gtfs-data.jp/v2/organizations/annakacity/feeds/annakashi-rosenbus/files/feed.zip",
+      "licence": "CC BY 4.0",
+      "retrieved_at": "2026-11-19T09:01:05+00:00",
+      "sha256": "9977c46c8d03c473f584535df103977f6c2ee25daa6abfe84307a45eb6b171a5",
+      "feed_version": "2026/03/02改正-見える化ver2.6e",
+      "valid_from": "2026-05-15",
+      "valid_to": "2027-03-31"
+    }
+  },
+  "about": {
+    "who": "The Akima resident of tc-005, if they will not change buses.",
+    "why_values": "Tests that a trip needing a transfer is reported as no direct bus when transfers are not allowed.",
+    "hand_checked": "Times read from the city's timetable PDFs (text and page images for orange cells) by Claude Code on 2026-11-25, before running the engine; awaiting a person's check."
+  }
+}

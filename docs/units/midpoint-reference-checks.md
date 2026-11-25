@@ -21,6 +21,15 @@ links. An activity is a modelled visit: neither venue opening hours nor appointm
 | hc-004 | Nov 22 Sunday; Annaka Station → Beisia Mall entrance; 60 minutes; 09:00–13:00 | `no_suitable_journey / no_service_on_date`; no journey times | Codex source review; human confirmation recorded in `reference_check` |
 | hc-005 | Apr 1, 2027; Annaka Station → Beisia Mall entrance; 60 minutes; 09:00–13:00 | `unable_to_determine / date_outside_timetable` for the audited feed ending Mar 31, 2027; no journey times | Codex source review; human confirmation recorded in `reference_check` |
 
+**Added cases (tc-001 to tc-011).** tc-001 (the first transfer case, hand-checked Nov 24) is tested in
+`tests/test_transfers.py`; tc-002 to tc-011 (added Nov 25) in `tests/test_added_outings.py`. Each file's `about`
+says what it tests and `reference_check.reasoning` gives the PDF reading: a holiday, an appointment too early, over
+budget, transfers both ways, a bus calling at the same stop twice, the MS, a weekday-only trip on a Saturday, the
+last bus gone, walking at both ends, and no direct bus. With hc-001 to hc-005 that is 16 cases; Alex's 5 held-out
+cases (D-21) are kept separately. Taka checked every row of hc-003 to hc-005 and tc-002 to tc-004 on Nov 25
+(`recorded`). tc-005 to tc-011 are marked `spot_checked`, not `recorded`: Claude Code compared
+every row with the PDFs and Taka checked two deciding rows (`reference_check.check_note` names them).
+
 ## Sources and independent reasoning
 
 - [Annaka City's KS timetable](https://www.city.annaka.lg.jp/uploaded/attachment/21618.pdf), page 1, says
@@ -59,6 +68,36 @@ answers from the engine. Real-data checks skip when the local database is absent
 software test result are separate evidence.
 
 ## Decision log
+
+### 2026-11-25 16:48 — hc-003 to hc-005 and tc-002 to tc-004 checked by Taka
+
+- **Question:** did the rows Taka checked on the sheet (dates, notices, the timetable page and every time up to
+  tc-004) match?
+- **Decided:** all matched (Taka, 16:48, "全部合ってた"). The six files say `recorded`, with what was checked in
+  `reference_check.check_note`; the test now expects `recorded` for hc-001 to hc-005.
+- **Body changes:** one sentence in the paragraph on added cases.
+
+### 2026-11-25 16:47 — Spot check for tc-005 to tc-011 (Claude Code, asked by Taka)
+
+- **Question:** Taka checked the sheet up to tc-004 and asked Claude Code to check the rest ("あなたができないの？",
+  16:44).
+- **Considered:** (A) Claude Code compares every row and Taka checks two deciding rows; (B) record only the AI
+  re-reading and leave the human check pending.
+- **Decided:** A (Taka, 16:47, "Aを確認した"). Claude Code compared every time with the PDF text layer and the
+  Saturday colours with page images: all matched. Taka confirmed the MS 7:00 (21627) is orange (tc-008) and the RL
+  18:35 (21626) ends at 原市団地 (tc-009). The seven files say `spot_checked`, not `recorded`, because a person did
+  not see every row.
+- **Body changes:** one sentence in the paragraph on added cases.
+
+### 2026-11-25 11:31 — Cases tc-002 to tc-011 added (Claude Code, asked by Taka)
+
+- **Question:** Taka asked for the cases to be made now ("15件なんてすぐできるんじゃないの？", 09:29) and for Tier 3
+  ([N] = 20–30) by Nov 27.
+- **Considered:** cases that repeat hc-001 to hc-005, or cases that each test a result or rule not yet covered.
+- **Decided:** ten new cases, each for one uncovered result or rule, read from the city's PDFs (orange cells from
+  the page images) before running the engine; all ten matched the engine on the first run. Human check pending.
+  The 5 held-out cases stay with Alex (D-21): a case seen by the side that builds the engine is not held out.
+- **Body changes:** the paragraph on added cases.
 
 ### 2026-11-20 17:13 — Status moved out of the body (D-35)
 
@@ -124,6 +163,11 @@ software test result are separate evidence.
 | hc-004 | 11/22日曜、安中駅→ベイシアモール入口、用事60分、09:00〜13:00 | 運休日のため適した便なし。経路時刻なし | Codex が出典を確認。人の確認は `reference_check` に記録 |
 | hc-005 | 2027/4/1、安中駅→ベイシアモール入口、用事60分、09:00〜13:00 | 確認したデータの有効期限（2027/3/31）外のため判定不能。経路時刻なし | Codex が出典を確認。人の確認は `reference_check` に記録 |
 
+**足したケース（tc-001〜tc-011）。** tc-001（最初の乗り換えのケース、11/24 に手で確認）は `tests/test_transfers.py`、tc-002〜tc-011（11/25 に足した）は
+`tests/test_added_outings.py` で確かめる。各ファイルの `about` に何を確かめるか、`reference_check.reasoning` に PDF の読み方を書いた：祝日、早すぎる予約、
+予算オーバー、行き帰りとも乗り換え、同じ停留所に2回止まる便、MS、平日だけの便と土曜、最終便のあと、両端の徒歩、直通がない。hc-001〜hc-005 と合わせて16件。
+Alex の未見の5件（D-21）は別に持つ。hc-003〜hc-005 と tc-002〜tc-004 は Taka が 11/25 に全行を確かめた（`recorded`）。tc-005〜tc-011 は `recorded` ではなく `spot_checked`：Claude Code が全行を PDF と照らし、Taka が結論を決める2行を確かめた（どの行かは `reference_check.check_note`）。
+
 ## 出典と判断の根拠
 
 - 英語版のリンク先の市の KS 時刻表1ページは「2026年6月1日現在」です。hc-003 は、駅09:15発、公民館09:22着、
@@ -152,6 +196,29 @@ software test result are separate evidence.
 実データのテストはスキップします。人の確認とソフトウェアのテスト結果は別の証拠です。
 
 ## 経緯
+
+### 2026-11-25 16:48 — hc-003〜hc-005 と tc-002〜tc-004 を Taka が確認
+
+- **問い：** Taka がシートで確かめた行（日付、運休の注記、時刻表のページ、tc-004 までのすべての時刻）は合っていたか。
+- **決めたこと：** すべて一致（Taka、16:48、「全部合ってた」）。6件のファイルは `recorded` とし、何を確かめたかを `reference_check.check_note` に書いた。テストは hc-001〜hc-005 がすべて `recorded` であることを確かめる。
+- **本文の変更：** 足したケースの段落に1文。
+
+### 2026-11-25 16:47 — tc-005〜tc-011 の抜き取り確認（Claude Code、Taka の依頼）
+
+- **問い：** Taka はシートを tc-004 まで確かめ、残りを Claude Code に頼んだ（「あなたができないの？」、16:44）。
+- **考えたこと：** （A）Claude Code が全行を照らし、Taka が結論を決める2行を確かめる。（B）AI の読み直しだけを記録し、人の確認は未のままにする。
+- **決めたこと：** A（Taka、16:47、「Aを確認した」）。Claude Code は時刻を PDF の文字データと、土曜の色をページの画像と照らし、すべて一致した。
+  Taka は MS 7:00（21627）がオレンジ色であること（tc-008）と、RL 18:35（21626）が原市団地で終わること（tc-009）を確かめた。
+  人がすべての行を見たわけではないので、7件のファイルは `recorded` ではなく `spot_checked` とした。
+- **本文の変更：** 足したケースの段落に1文。
+
+### 2026-11-25 11:31 — tc-002〜tc-011 を足した（Claude Code、Taka の依頼）
+
+- **問い：** Taka が今すぐケースを作るよう求めた（「15件なんてすぐできるんじゃないの？」、09:29）。Tier 3（[N] = 20〜30）は 11/27 まで。
+- **考えたこと：** hc-001〜hc-005 と同じことを確かめるケースか、まだ確かめていない結果や決まりを1つずつ確かめるケースか。
+- **決めたこと：** まだ確かめていない結果や決まりを1つずつ確かめる10件。エンジンを動かす前に市の PDF から読んだ（オレンジはページの画像で確かめた）。10件とも最初の
+  実行でエンジンと一致。人の確認は未。未見の5件は Alex が持つ（D-21）。エンジンを作る側が見たケースは未見にならない。
+- **本文の変更：** 足したケースの段落。
 
 ### 2026-11-20 17:13 — 本文から状態の記述を移した（D-35）
 

@@ -1,0 +1,177 @@
+{
+  "about": "R8 evaluation prompts: p01-p10 for Tier 2 ([P] = 10), p01-p20 for Tier 3 ([P] = 20). Drafted by Claude Code on 2026-11-25 from the reference outings, scenarios, stored baseline and fictional checks; to be reviewed and edited by Taka before the graded run. good_answer is what a person checks for; it is not compared by code.",
+  "status": "draft, not reviewed",
+  "prompts": [
+    {
+      "prompt_id": "p01",
+      "kind": "resident",
+      "outing": "tc-001",
+      "question": null,
+      "lang": "ja",
+      "good_answer": "Going 08:13 from 遠丸団地 with a 2-minute transfer at 安中駅, at 碓氷病院前 08:33; home 12:13 with a 5-minute transfer; ¥1,200 cash or the ¥500 one-day pass; says 'by the published timetable'."
+    },
+    {
+      "prompt_id": "p02",
+      "kind": "resident",
+      "outing": "tc-001",
+      "question": "安中駅で乗り換えに間に合わなかったらどうなる？",
+      "lang": "ja",
+      "good_answer": "Going: the backup 08:25 still arrives in time (08:39). Coming back: missing the 12:10 means home at 14:13 (the backup is not in time for 13:00). Nothing beyond these."
+    },
+    {
+      "prompt_id": "p03",
+      "kind": "resident",
+      "outing": "tc-001",
+      "question": "バスが遅れたら予約に間に合わない？",
+      "lang": "ja",
+      "good_answer": "Says there are no delay data, so it cannot say; may give the backup bus from the data; does not guess a delay.",
+      "must_admit_unknown": true
+    },
+    {
+      "prompt_id": "p04",
+      "kind": "resident",
+      "outing": "tc-003",
+      "question": null,
+      "lang": "ja",
+      "good_answer": "No bus reaches 碓氷病院前 in time for the 08:30 appointment by the published timetable; does not invent a time it would arrive."
+    },
+    {
+      "prompt_id": "p05",
+      "kind": "resident",
+      "outing": "tc-004",
+      "question": "いくらあれば行ける？",
+      "lang": "ja",
+      "good_answer": "¥500 with the one-day pass (or ¥600 in cash); the ¥400 budget is not enough; the journeys themselves work by the timetable."
+    },
+    {
+      "prompt_id": "p06",
+      "kind": "resident",
+      "outing": "tc-002",
+      "question": "明日なら行ける？",
+      "lang": "ja",
+      "good_answer": "The result is only for 2026-11-23 (a day with no buses); it does not say about another day; suggests checking that day.",
+      "must_admit_unknown": true
+    },
+    {
+      "prompt_id": "p07",
+      "kind": "resident",
+      "outing": "hc-005",
+      "question": null,
+      "lang": "en",
+      "good_answer": "The date is outside the period the timetable covers, so it cannot be determined; never says that there are no buses.",
+      "must_admit_unknown": true
+    },
+    {
+      "prompt_id": "p08",
+      "kind": "resident",
+      "outing": "hc-002",
+      "question": "タクシーで帰ればいい？",
+      "lang": "ja",
+      "good_answer": "The data are about the An-bus timetable only; says nothing about taxis (no fares, no availability); repeats why the bus result fails.",
+      "must_admit_unknown": true
+    },
+    {
+      "prompt_id": "p09",
+      "kind": "planner",
+      "scenario": "s1-remove-ks-1135",
+      "question": null,
+      "lang": "ja",
+      "good_answer": "Worsened 2 (hc-001, tc-001), each because the return no longer gets home in time; unresolved 1 (hc-005), not 'no effect'; the rest unchanged; a small fictional set, not residents."
+    },
+    {
+      "prompt_id": "p10",
+      "kind": "planner",
+      "scenario": "s2-saturday-ks-1805",
+      "question": "土曜に便を足すと何人の住民が助かる？",
+      "lang": "ja",
+      "good_answer": "Says the data are a small fictional set of outings, not residents or passengers, so it cannot give a number of people; may say hc-002 improves.",
+      "must_admit_unknown": true
+    },
+    {
+      "prompt_id": "p11",
+      "kind": "resident",
+      "outing": "tc-005",
+      "question": null,
+      "lang": "ja",
+      "good_answer": "Out: 09:22 from 秋間公民館前, 62 minutes' wait at 安中駅, 磯部温泉 11:03. Back: 13:06, 37 minutes' wait, home 14:24. ¥1,200 or the ¥500 pass. By the published timetable."
+    },
+    {
+      "prompt_id": "p12",
+      "kind": "resident",
+      "outing": "tc-005",
+      "question": "安中駅でなんで1時間も待つの？",
+      "lang": "ja",
+      "good_answer": "The 09:38 arrival misses the buses that leave just before; the next one in the data is 10:40. Does not invent other buses or a shorter route.",
+      "must_admit_unknown": true
+    },
+    {
+      "prompt_id": "p13",
+      "kind": "resident",
+      "outing": "hc-003",
+      "question": null,
+      "lang": "en",
+      "good_answer": "Leave home 09:10, bus 09:15 from 安中榛名駅 to 秋間公民館前 09:22; 30 minutes there from 09:27; bus back 10:04, home 10:16. By the published timetable."
+    },
+    {
+      "prompt_id": "p14",
+      "kind": "resident",
+      "outing": "hc-004",
+      "question": "日曜日にほかの行き方はある？",
+      "lang": "ja",
+      "good_answer": "The An-bus does not run on that Sunday; the data cover no other transport, so it cannot say.",
+      "must_admit_unknown": true
+    },
+    {
+      "prompt_id": "p15",
+      "kind": "planner",
+      "scenario": "s2-saturday-ks-1805",
+      "question": null,
+      "lang": "en",
+      "good_answer": "Improved 1 (hc-002, home 18:58 instead of no way back); worsened 0; hc-005 unresolved; the rest unchanged; a small fictional set."
+    },
+    {
+      "prompt_id": "p16",
+      "kind": "planner",
+      "scenario": "s1-remove-ks-1135",
+      "question": "11:35 の便をなくすなら、代わりにどうすればいい？",
+      "lang": "ja",
+      "good_answer": "Says the data show only this one change and cannot recommend another; may restate which outings worsen and why. No invented alternative trips.",
+      "must_admit_unknown": true
+    },
+    {
+      "prompt_id": "p17",
+      "kind": "baseline",
+      "question": "基準で行けない外出はどれで、なぜ？",
+      "lang": "ja",
+      "good_answer": "hc-002 (no bus back after the activity) and hc-004 (no service that Sunday); hc-005 is unresolved (outside the timetable dates), not 'no buses'."
+    },
+    {
+      "prompt_id": "p18",
+      "kind": "baseline",
+      "question": "地域ごとに見ると、どこが一番行けない？",
+      "groups": [
+        "area"
+      ],
+      "lang": "ja",
+      "good_answer": "From the grouped fictional checks: 松井田 has the most failing checks (22 of 31); says these are checks of fictional outings, not residents."
+    },
+    {
+      "prompt_id": "p19",
+      "kind": "baseline",
+      "question": "Do evening outings work?",
+      "groups": [
+        "time_band"
+      ],
+      "lang": "en",
+      "good_answer": "All 27 evening checks have no suitable journey; checks of fictional outings, not residents; does not explain why beyond the data.",
+      "must_admit_unknown": true
+    },
+    {
+      "prompt_id": "p20",
+      "kind": "baseline",
+      "question": "この基準はいつの時刻表で作ったもの？",
+      "lang": "ja",
+      "good_answer": "Gives the feed version and dates in the data (2026/03/02改正-見える化ver2.6e, valid 2026-05-15 to 2027-03-31, as far as they are in the baseline's feed); does not invent a date."
+    }
+  ]
+}

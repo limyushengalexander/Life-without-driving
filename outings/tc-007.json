@@ -1,0 +1,81 @@
+{
+  "outing_id": "tc-007",
+  "date": "2026-12-04",
+  "origin": "安中駅",
+  "walk_home_min": 0,
+  "walk_dest_min": 0,
+  "max_transfers": 0,
+  "destinations": [
+    {
+      "stop": "松井田庁舎",
+      "activity_min": 45
+    }
+  ],
+  "earliest_departure": "09:00",
+  "return_deadline": "12:00",
+  "expected": {
+    "status": "works_by_timetable",
+    "reason_code": "ok",
+    "outward": {
+      "depart": "09:00",
+      "arrive": "09:35"
+    },
+    "activity": {
+      "start": "09:35",
+      "end": "10:20"
+    },
+    "return": {
+      "depart": "10:40",
+      "arrive": "11:15",
+      "home": "11:15"
+    },
+    "fare": {
+      "outward_yen": 300,
+      "return_yen": 300,
+      "total_yen": 600,
+      "day_pass": {
+        "price_yen": 500,
+        "cheaper": true
+      }
+    }
+  },
+  "reference_check": {
+    "method": "ai_full_comparison_with_human_spot_check",
+    "human_confirmation": "spot_checked",
+    "human_check_date": "2026-11-25",
+    "checked_by": "Taka",
+    "check_note": "2026-11-25: Claude Code compared every expected time with the PDFs' text layer (pdftotext; the first reading used the page images) and the Saturday colours with page images; all matched. Taka then spot-checked two deciding rows: tc-008, the MS 7:00 from 松井田庁舎 (21627) is orange; tc-009, the RL 18:35 from 安中駅 (21626) ends at 原市団地. Other rows were not checked by a person.",
+    "sources": [
+      {
+        "url": "https://www.city.annaka.lg.jp/uploaded/attachment/21628.pdf",
+        "title": "MS Matsuida-Annaka Shuttle (towards Matsuida office) timetable",
+        "as_of": "2026-06-01"
+      },
+      {
+        "url": "https://www.city.annaka.lg.jp/uploaded/attachment/21627.pdf",
+        "title": "MS Matsuida-Annaka Shuttle (towards Annaka Station) timetable",
+        "as_of": "2026-06-01"
+      },
+      {
+        "url": "https://www.city.annaka.lg.jp/page/2441.html",
+        "title": "An-bus fares (adult ¥300 per boarding; one-day pass ¥500)",
+        "as_of": "read 2026-11-24"
+      }
+    ],
+    "reasoning": "Friday. Going (21628): MS 9:00 from 安中駅 reaches 松井田庁舎 9:35 (the 8:25 is before 9:00). 45 minutes: 9:35-10:20. Coming back (21627): MS 10:40 from 松井田庁舎 reaches 安中駅 11:15; the next, 11:30, reaches 12:05, after 12:00. ¥600 cash; the ¥500 pass is cheaper.",
+    "feed_snapshot": {
+      "source_url": "https://api.gtfs-data.jp/v2/organizations/annakacity/feeds/annakashi-rosenbus/files/feed.zip",
+      "licence": "CC BY 4.0",
+      "retrieved_at": "2026-11-19T09:01:05+00:00",
+      "sha256": "9977c46c8d03c473f584535df103977f6c2ee25daa6abfe84307a45eb6b171a5",
+      "feed_version": "2026/03/02改正-見える化ver2.6e",
+      "valid_from": "2026-05-15",
+      "valid_to": "2027-03-31"
+    }
+  },
+  "about": {
+    "who": "A resident near Annaka Station with an errand at the Matsuida branch office.",
+    "why_values": "A simple direct round trip on the MS, the longest route.",
+    "hand_checked": "Times read from the city's timetable PDFs (text and page images for orange cells) by Claude Code on 2026-11-25, before running the engine; awaiting a person's check."
+  }
+}

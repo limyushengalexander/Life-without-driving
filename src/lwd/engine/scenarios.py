@@ -119,3 +119,14 @@ def classify(before: dict, after: dict) -> tuple[str, str]:
     if key_after > key_before:
         return "worsened", why
     return "unchanged", why
+
+
+def compare(scenario: dict, checked: list[tuple[str, dict, dict]]) -> dict:
+    """The comparison for one scenario from (outing_id, before, after) results: a label and reason per outing, and
+    the counts per label. Shared by the command and the planner explanation (P1)."""
+    rows = []
+    for outing_id, before, after in checked:
+        label, why = classify(before, after)
+        rows.append({"outing_id": outing_id, "label": label, "why": why, "before": before, "after": after})
+    counts = {label: sum(r["label"] == label for r in rows) for label in LABELS}
+    return {"scenario_id": scenario["scenario_id"], "title": scenario["title"], "counts": counts, "outings": rows}

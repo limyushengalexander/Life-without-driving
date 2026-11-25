@@ -40,7 +40,7 @@ def test_reference_set_has_five_documented_cases_and_all_three_results():
         assert snapshot["retrieved_at"]
         assert len(snapshot["sha256"]) == 64
     assert [o["reference_check"]["human_confirmation"] for o in cases] == [
-        "recorded", "recorded", "pending", "pending", "pending"
+        "recorded", "recorded", "recorded", "recorded", "recorded"
     ]
 
 

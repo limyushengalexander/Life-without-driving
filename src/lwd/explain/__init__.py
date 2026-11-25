@@ -17,7 +17,19 @@ import re
 from pathlib import Path
 from typing import Mapping, Optional
 
+from lwd.engine.inputs import METADATA_FIELDS
+
 ENV_KEYS = ("LWD_AI_API_KEY", "LWD_AI_BASE_URL", "LWD_AI_MODEL")
+
+
+def input_only(outing: dict) -> dict:
+    """The outing as the person entered it: without expected answers, hand-check notes or other metadata, which
+    the AI must never see (they would give it the answer)."""
+    clean = {k: v for k, v in outing.items() if k not in METADATA_FIELDS}
+    if isinstance(clean.get("destinations"), list):
+        clean["destinations"] = [{k: v for k, v in d.items() if k not in METADATA_FIELDS} if isinstance(d, dict) else d
+                                 for d in clean["destinations"]]
+    return clean
 
 SYSTEM = """You explain the result of a bus-trip check to an older resident of Annaka, Japan, who does not drive.
 The check was done by code against the published timetable. You did not calculate it and you must not add to it.
@@ -33,11 +45,6 @@ Rules:
   or result.outward.transfers.0.wait_min>"], "uncertain": ["<what DATA does not tell>"]}}"""
 
 LANGUAGES = {"ja": "in Japanese", "en": "in English"}
-
-
-def _fixed(result: dict, problem: str) -> dict:
-    return {"source": "fixed", "text": result.get("reason") or "", "cited_fields": [], "uncertain": [],
-            "ai_problem": problem}
 
 
 def _walk(value, path=""):
@@ -65,7 +72,7 @@ def _has_path(data, path: str) -> bool:
 
 
 _HHMM = re.compile(r"(?<!\d)(\d{1,2}):(\d{2})(?!\d)")
-_JA_TIME = re.compile(r"(?<!\d)(\d{1,2})時(?:(\d{1,2})分|(半))?")
+_JA_TIME = re.compile(r"(?<!\d)(\d{1,2})時(?!間)(?:(\d{1,2})分|(半))?")
 _YEN = re.compile(r"[¥￥]\s?(\d[\d,]*)|(\d[\d,]*)\s?円")
 _MINUTES = re.compile(r"(?<![\d:])(\d+)\s?(?:分|min(?:ute)?s?\b)")
 
@@ -82,6 +89,7 @@ def _facts_in_data(data) -> tuple[set, set, set]:
         elif isinstance(v, str):
             texts.append(v)
             times |= {f"{int(h):02d}:{m}" for h, m in _HHMM.findall(v)}
+            numbers |= {int((a or b).replace(",", "")) for a, b in _YEN.findall(v)}  # e.g. "budget of ¥400"
     return times, numbers, set(texts)
 
 
@@ -96,14 +104,15 @@ def _facts_in_words(words: list[str]) -> tuple[set, set, set]:
     return times, numbers, set(words)
 
 
-def check_answer(text: str, cited: list, data: dict, known_stops=(), asked=()) -> Optional[str]:
+def check_answer(text: str, cited: list, data: dict, known_stops=(), asked=(),
+                 prefixes=("outing.", "result.")) -> Optional[str]:
     """None if every checkable fact in the answer is in DATA or in the person's own questions (asked),
     otherwise what is wrong."""
     times, numbers, texts = _facts_in_data(data)
     q_times, q_numbers, q_texts = _facts_in_words(list(asked))
     times, numbers, texts = times | q_times, numbers | q_numbers, texts | q_texts
     for path in cited:
-        if not isinstance(path, str) or not path.startswith(("outing.", "result.")) or not _has_path(data, path):
+        if not isinstance(path, str) or not path.startswith(prefixes) or not _has_path(data, path):
             return f"cited field not in the data: {path}"
     rest = text
     for m in list(_JA_TIME.finditer(text)):
@@ -149,38 +158,122 @@ def _parse(text: str) -> Optional[dict]:
     return {"answer": reply["answer"], "cited_fields": cited, "uncertain": [str(u) for u in uncertain]}
 
 
-def explain(outing: dict, result: dict, ai, *, question: Optional[str] = None, history: Optional[list] = None,
-            lang: str = "ja", known_stops=()) -> dict:
-    """Explain the result (R8a) or answer a follow-up question (R8c); the fixed sentence when that fails (R8b).
+def _ask(ai, system: str, data: dict, task: str, question, history, fixed_text: str, check) -> dict:
+    """Send DATA (and any question) to the AI, parse its JSON reply and check it; the fixed text on any failure."""
+    def fixed(problem, ai_reply=""):
+        return {"source": "fixed", "text": fixed_text, "cited_fields": [], "uncertain": [], "ai_problem": problem,
+                "ai_reply": ai_reply}
 
-    Returns {"source": "ai" | "fixed", "text", "cited_fields", "uncertain", "ai_problem"}.
-    known_stops: every stop name in the timetable, so an answer naming a stop that is not in DATA is caught.
-    """
     if ai is None:
-        return _fixed(result, "no AI configured")
-    data = {"outing": outing, "result": result}
-    system = SYSTEM.format(language=LANGUAGES.get(lang, LANGUAGES["ja"]))
+        return fixed("no AI configured")
     opening = "DATA:\n" + json.dumps(data, ensure_ascii=False, sort_keys=True)
     if question is None:
-        messages = [{"role": "user", "content": opening + "\n\nExplain this result to the person."}]
+        messages = [{"role": "user", "content": opening + "\n\n" + task}]
     else:
         messages = [{"role": "user", "content": opening}, *(history or []), {"role": "user", "content": question}]
     try:
         reply = ai.complete(system, messages)
     except Exception as exc:  # any failure of the AI service: the result still shows (R8b)
-        return _fixed(result, f"AI error: {type(exc).__name__}: {exc}")
+        return fixed(f"AI error: {type(exc).__name__}: {exc}")
     if reply.get("stop_reason") == "refusal":
-        return _fixed(result, "AI refused to answer")
+        return fixed("AI refused to answer")
     parsed = _parse(reply.get("text") or "")
     if parsed is None:
-        return _fixed(result, "AI reply was not the expected JSON")
+        return fixed("AI reply was not the expected JSON", reply.get("text") or "")
     asked = [m["content"] for m in (history or []) if m.get("role") == "user" and isinstance(m.get("content"), str)]
     asked += [question] if question else []
-    problem = check_answer(parsed["answer"], parsed["cited_fields"], data, known_stops, asked)
+    problem = check(parsed, asked)
     if problem:
-        return _fixed(result, f"AI answer discarded: {problem}")
+        return fixed(f"AI answer discarded: {problem}", parsed["answer"])
     return {"source": "ai", "text": parsed["answer"], "cited_fields": parsed["cited_fields"],
-            "uncertain": parsed["uncertain"], "ai_problem": ""}
+            "uncertain": parsed["uncertain"], "ai_problem": "", "ai_reply": parsed["answer"]}
+
+
+def explain(outing: dict, result: dict, ai, *, question: Optional[str] = None, history: Optional[list] = None,
+            lang: str = "ja", known_stops=()) -> dict:
+    """Explain the result (R8a) or answer a follow-up question (R8c); the fixed sentence when that fails (R8b).
+
+    Returns {"source": "ai" | "fixed", "text", "cited_fields", "uncertain", "ai_problem", "ai_reply"}; ai_reply is
+    what the AI said, kept even when it was discarded (for the evaluation), never shown to the person instead.
+    known_stops: every stop name in the timetable, so an answer naming a stop that is not in DATA is caught.
+    """
+    data = {"outing": input_only(outing), "result": result}
+    system = SYSTEM.format(language=LANGUAGES.get(lang, LANGUAGES["ja"]))
+    return _ask(ai, system, data, "Explain this result to the person.", question, history,
+                result.get("reason") or "",
+                lambda p, asked: check_answer(p["answer"], p["cited_fields"], data, known_stops, asked))
+
+
+# --- P1 (Tier 2): the planner AI explains a scenario comparison ------------------------------------------
+
+PLANNER_SYSTEM = """You explain to a transport planner in Annaka, Japan, what one timetable change (a scenario) does
+to a set of reference outings. Code applied the change to the published timetable and checked every outing before
+and after it; you did not calculate anything and you must not add to it.
+
+Rules:
+- Use only facts in DATA (the comparison: the scenario, the counts per label and each outing's results before and
+  after). Do not add times, fares, stops, routes, numbers of passengers or residents, costs, or recommendations
+  that are not in DATA. The outings are a small fictional reference set, not a survey of residents.
+- Labels: improved, worsened, unchanged, unresolved (cannot be determined before or after; never treat it as
+  "no effect"). Name the outings by their outing_id.
+- Say "by the published timetable"; a result is not a guarantee.
+- If DATA does not answer the question, say so plainly and list what is missing under "uncertain".
+- Write {language}, briefly, for a planner.
+- Reply with JSON only, no other text:
+  {{"answer": "<your explanation>", "cited_fields": ["<dotted paths into DATA you used, e.g.
+  comparison.counts.worsened or comparison.outings.0.label>"], "uncertain": ["<what DATA does not tell>"]}}"""
+
+_COUNT = re.compile(r"(?<![\d:-])(\d+)\s?(?:件|つの外出|(?:outings?|cases?)\b)")
+_OUTING_ID = re.compile(r"(?<![A-Za-z0-9])([a-z]{2}-\d{3})(?!\d)")
+_LABELS_JA = {"improved": "改善", "worsened": "悪化", "unchanged": "変化なし", "unresolved": "判断できない"}
+
+
+def comparison_summary(comparison: dict, lang: str = "en") -> str:
+    """The fixed summary of a comparison, written by code: the counts and the outings for each label."""
+    parts = []
+    for label, n in comparison["counts"].items():
+        ids = [r["outing_id"] for r in comparison["outings"] if r["label"] == label]
+        listed = f" ({', '.join(ids)})" if ids and label != "unchanged" else ""
+        parts.append(f"{_LABELS_JA[label]} {n}件{listed}" if lang == "ja" else f"{label} {n}{listed}")
+    if lang == "ja":
+        return f"シナリオ「{comparison['title']}」：" + "、".join(parts) + "（公表の時刻表での判定）。"
+    return f"Scenario '{comparison['title']}': " + ", ".join(parts) + " (by the published timetable)."
+
+
+def _check_planner(text, cited, data, known_stops, asked, prefixes, ids, counts, what) -> Optional[str]:
+    problem = check_answer(text, cited, data, known_stops, asked, prefixes=prefixes)
+    if problem:
+        return problem
+    for outing_id in _OUTING_ID.findall(text):
+        if outing_id not in ids:
+            return f"outing not in the {what}: {outing_id}"
+    counts = set(counts) | _facts_in_words(list(asked))[1]
+    for n in _COUNT.findall(text):
+        if int(n) not in counts:
+            return f"count of outings not in the {what}: {n}"
+    return None
+
+
+def check_comparison_answer(text: str, cited: list, data: dict, known_stops=(), asked=()) -> Optional[str]:
+    """As check_answer, plus: every count of outings and every outing id in the answer must be in the comparison."""
+    comparison = data["comparison"]
+    return _check_planner(text, cited, data, known_stops, asked, ("comparison.",),
+                          {r["outing_id"] for r in comparison["outings"]},
+                          set(comparison["counts"].values()) | {len(comparison["outings"])}, "comparison")
+
+
+def explain_comparison(comparison: dict, ai, *, question: Optional[str] = None, history: Optional[list] = None,
+                       lang: str = "ja", known_stops=()) -> dict:
+    """Explain a scenario comparison to the planner (P1), or answer a follow-up question about it.
+
+    comparison: the output of lwd.engine.scenarios.compare. Same return shape as explain(); the fixed text is
+    comparison_summary().
+    """
+    data = {"comparison": comparison}
+    system = PLANNER_SYSTEM.format(language=LANGUAGES.get(lang, LANGUAGES["ja"]))
+    return _ask(ai, system, data, "Explain what this timetable change does to the reference outings.", question,
+                history, comparison_summary(comparison, lang),
+                lambda p, asked: check_comparison_answer(p["answer"], p["cited_fields"], data, known_stops, asked))
 
 
 class AnthropicFormatClient:
@@ -225,3 +318,68 @@ def client_from_env(env: Mapping[str, str]):
     except ImportError:
         return None, "the anthropic package is not installed (uv sync --extra ai)"
     return client, ""
+
+
+# --- P2 (Tier 3): the planner asks the AI about the baseline (R8c on the baseline) ---------------------------
+
+BASELINE_SYSTEM = """You answer a transport planner's questions about the baseline in Annaka, Japan: a small set of
+fictional reference outings, each checked by code against the published timetable, and possibly the grouped counts
+of checks of fictional resident outings. You did not calculate anything and you must not add to it.
+
+Rules:
+- Use only facts in DATA (the baseline: its counts per status and each outing with its result; and, if present,
+  the grouped counts). Do not add times, fares, stops, routes, numbers of passengers or residents, costs, or
+  recommendations that are not in DATA. The outings and the grouped checks are fictional, not residents.
+- Statuses: works_by_timetable, no_suitable_journey, unable_to_determine (cannot be determined; never "no buses").
+  Name outings by their outing_id.
+- Say "by the published timetable"; a result is not a guarantee.
+- If DATA does not answer the question, say so plainly and list what is missing under "uncertain".
+- Write {language}, briefly, for a planner.
+- Reply with JSON only, no other text:
+  {{"answer": "<your answer>", "cited_fields": ["<dotted paths into DATA you used, e.g.
+  baseline.counts.no_suitable_journey or baseline.outings.1.result.reason_code>"], "uncertain": ["<what DATA does
+  not tell>"]}}"""
+
+_STATUSES = ("works_by_timetable", "no_suitable_journey", "unable_to_determine")
+_STATUS_WORDS = {"works_by_timetable": ("works by the timetable", "時刻表で行ける"),
+                 "no_suitable_journey": ("no suitable journey", "行けない"),
+                 "unable_to_determine": ("unable to determine", "判断できない")}
+
+
+def baseline_data(snapshot: dict) -> dict:
+    """What the AI is given about a stored baseline (lwd.data.baseline snapshot): its id, feed, the counts per
+    status and each outing with its result."""
+    outings = [{"outing_id": r["outing"]["outing_id"], "outing": input_only(r["outing"]), "result": r["result"]}
+               for r in snapshot["rows"]]
+    return {"baseline_id": snapshot.get("baseline_id"), "created_at": snapshot.get("created_at"),
+            "feed": snapshot.get("feed"),
+            "counts": {s: sum(o["result"]["status"] == s for o in outings) for s in _STATUSES},
+            "outings": outings}
+
+
+def baseline_summary(base: dict, lang: str = "en") -> str:
+    parts = []
+    for s in _STATUSES:
+        ids = [o["outing_id"] for o in base["outings"] if o["result"]["status"] == s]
+        listed = f" ({', '.join(ids)})" if ids and s != "works_by_timetable" else ""
+        word = _STATUS_WORDS[s][1 if lang == "ja" else 0]
+        parts.append(f"{word} {base['counts'][s]}件{listed}" if lang == "ja" else f"{word} {base['counts'][s]}{listed}")
+    if lang == "ja":
+        return f"AI では答えられませんでした。基準 {base['baseline_id']} の参照の外出 {len(base['outings'])}件：" + "、".join(parts) + "。"
+    return (f"The AI could not answer. Baseline {base['baseline_id']}, {len(base['outings'])} reference outings: "
+            + ", ".join(parts) + ".")
+
+
+def explain_baseline(snapshot: dict, ai, *, question: str, history: Optional[list] = None, groups: Optional[dict] = None,
+                     lang: str = "ja", known_stops=()) -> dict:
+    """Answer the planner's question about the baseline (P2), optionally with the R9 grouped counts."""
+    base = baseline_data(snapshot)
+    data = {"baseline": base, **({"groups": groups} if groups else {})}
+    counts = set(base["counts"].values()) | {len(base["outings"])}
+    if groups:
+        counts |= {v for _, v in _walk(groups) if isinstance(v, int) and not isinstance(v, bool)}
+    system = BASELINE_SYSTEM.format(language=LANGUAGES.get(lang, LANGUAGES["ja"]))
+    return _ask(ai, system, data, "", question, history, baseline_summary(base, lang),
+                lambda p, asked: _check_planner(p["answer"], p["cited_fields"], data, known_stops, asked,
+                                                ("baseline.", "groups."), {o["outing_id"] for o in base["outings"]},
+                                                counts, "baseline"))

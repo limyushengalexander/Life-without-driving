@@ -1,0 +1,130 @@
+{
+  "outing_id": "tc-005",
+  "date": "2026-11-26",
+  "origin": "秋間公民館前",
+  "walk_home_min": 0,
+  "walk_dest_min": 0,
+  "max_transfers": 1,
+  "destinations": [
+    {
+      "stop": "磯部温泉",
+      "activity_min": 120
+    }
+  ],
+  "earliest_departure": "08:30",
+  "return_deadline": "15:00",
+  "expected": {
+    "status": "works_by_timetable",
+    "reason_code": "ok",
+    "outward": {
+      "depart": "09:22",
+      "arrive": "11:03",
+      "legs": [
+        {
+          "board": "秋間公民館前",
+          "depart": "09:22",
+          "alight": "安中駅",
+          "arrive": "09:38"
+        },
+        {
+          "board": "安中駅",
+          "depart": "10:40",
+          "alight": "磯部温泉",
+          "arrive": "11:03"
+        }
+      ],
+      "transfers": [
+        {
+          "stop": "安中駅",
+          "arrive": "09:38",
+          "depart": "10:40",
+          "wait_min": 62
+        }
+      ]
+    },
+    "activity": {
+      "start": "11:03",
+      "end": "13:03"
+    },
+    "return": {
+      "depart": "13:06",
+      "arrive": "14:24",
+      "home": "14:24",
+      "legs": [
+        {
+          "board": "磯部温泉",
+          "depart": "13:06",
+          "alight": "安中駅",
+          "arrive": "13:33"
+        },
+        {
+          "board": "安中駅",
+          "depart": "14:10",
+          "alight": "秋間公民館前",
+          "arrive": "14:24"
+        }
+      ],
+      "transfers": [
+        {
+          "stop": "安中駅",
+          "arrive": "13:33",
+          "depart": "14:10",
+          "wait_min": 37
+        }
+      ]
+    },
+    "fare": {
+      "outward_yen": 600,
+      "return_yen": 600,
+      "total_yen": 1200,
+      "day_pass": {
+        "price_yen": 500,
+        "cheaper": true
+      }
+    }
+  },
+  "reference_check": {
+    "method": "ai_full_comparison_with_human_spot_check",
+    "human_confirmation": "spot_checked",
+    "human_check_date": "2026-11-25",
+    "checked_by": "Taka",
+    "check_note": "2026-11-25: Claude Code compared every expected time with the PDFs' text layer (pdftotext; the first reading used the page images) and the Saturday colours with page images; all matched. Taka then spot-checked two deciding rows: tc-008, the MS 7:00 from 松井田庁舎 (21627) is orange; tc-009, the RL 18:35 from 安中駅 (21626) ends at 原市団地. Other rows were not checked by a person.",
+    "sources": [
+      {
+        "url": "https://www.city.annaka.lg.jp/uploaded/attachment/21624.pdf",
+        "title": "KS North Shuttle timetable",
+        "as_of": "2026-06-01"
+      },
+      {
+        "url": "https://www.city.annaka.lg.jp/uploaded/attachment/21625.pdf",
+        "title": "LL South Loop (Usui Hospital first) timetable",
+        "as_of": "2026-06-01"
+      },
+      {
+        "url": "https://www.city.annaka.lg.jp/uploaded/attachment/21626.pdf",
+        "title": "RL South Loop (Isobe Station first) timetable",
+        "as_of": "2026-06-01"
+      },
+      {
+        "url": "https://www.city.annaka.lg.jp/page/2441.html",
+        "title": "An-bus fares (adult ¥300 per boarding; one-day pass ¥500)",
+        "as_of": "read 2026-11-24"
+      }
+    ],
+    "reasoning": "Thursday. Going: KS 9:22 from 秋間公民館前 (9:15 from 安中榛名駅) reaches 安中駅 9:38, just after the LL 9:30 and RL 9:35 have left; the next is LL 10:40, reaching 磯部温泉 11:03 (RL 10:45 reaches 11:06). The KS 10:32 reaches 安中駅 10:48, too late for both. 120 minutes there: 11:03-13:03. Coming back: RL 13:06 from 磯部温泉 reaches 安中駅 13:33. The KS 13:35 trip calls at 安中駅 twice (13:58, then 14:10 after the Beisia loop) and reaches 秋間公民館前 14:24; by D-40 the later boarding, 14:10, is chosen (same arrival, same departure). The next way home (LL 14:13 to 安中駅 14:35, KS 15:08) reaches 秋間公民館前 15:22, after 15:00. Annaka Station is assumed to be one pole for RL and KS, as for LL/MS and KS in tc-001 (2-minute minimum); the waits are much longer, so this does not decide the result. Four boardings: ¥1,200 cash; the ¥500 pass is cheaper.",
+    "feed_snapshot": {
+      "source_url": "https://api.gtfs-data.jp/v2/organizations/annakacity/feeds/annakashi-rosenbus/files/feed.zip",
+      "licence": "CC BY 4.0",
+      "retrieved_at": "2026-11-19T09:01:05+00:00",
+      "sha256": "9977c46c8d03c473f584535df103977f6c2ee25daa6abfe84307a45eb6b171a5",
+      "feed_version": "2026/03/02改正-見える化ver2.6e",
+      "valid_from": "2026-05-15",
+      "valid_to": "2027-03-31"
+    }
+  },
+  "about": {
+    "who": "An older resident of the Akima area spending two hours at Isobe hot spring, home by 15:00.",
+    "why_values": "A transfer on both legs with long waits at Annaka Station, a bus that calls at the same stop twice, and the RL route, which no other case uses.",
+    "hand_checked": "Times read from the city's timetable PDFs by Claude Code on 2026-11-25, before running the engine; awaiting a person's check."
+  }
+}

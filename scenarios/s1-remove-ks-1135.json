@@ -12,5 +12,5 @@
     "hc-005": { "label": "unresolved", "why": "April 1, 2027 is outside the timetable's dates either way." },
     "tc-001": { "label": "worsened", "why": "The return KS 12:10 → 12:13 is this trip. The next KS from 安中駅 is 14:10 → 遠丸団地 14:13, after 13:00." }
   },
-  "expected_check": "Reasoned from the PDF by Claude Code on 2026-11-24; awaiting Taka's check."
+  "expected_check": "Reasoned from the PDF by Claude Code on 2026-11-24; times checked against the PDF by Taka on 2026-11-25 (column pointers not part of the human check)."
 }

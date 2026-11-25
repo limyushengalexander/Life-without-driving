@@ -1,0 +1,63 @@
+{
+  "outing_id": "tc-002",
+  "date": "2026-11-23",
+  "origin": "遠丸団地",
+  "walk_home_min": 0,
+  "walk_dest_min": 0,
+  "max_transfers": 1,
+  "destinations": [
+    {
+      "stop": "碓氷病院前",
+      "activity_min": 90,
+      "appointment": "09:00"
+    }
+  ],
+  "earliest_departure": "08:00",
+  "return_deadline": "13:00",
+  "expected": {
+    "status": "no_suitable_journey",
+    "reason_code": "no_service_on_date",
+    "outward": null,
+    "activity": null,
+    "return": null
+  },
+  "reference_check": {
+    "method": "human_check_of_ai_filled_sheet",
+    "human_confirmation": "recorded",
+    "human_check_date": "2026-11-25",
+    "checked_by": "Taka",
+    "check_note": "Taka checked the date (Monday, Labour Thanksgiving Day) and the holiday notice on the KS and LL PDFs against a sheet Claude Code filled from the expected values (2026-11-25); all matched.",
+    "sources": [
+      {
+        "url": "https://www.city.annaka.lg.jp/uploaded/attachment/21624.pdf",
+        "title": "KS North Shuttle timetable",
+        "as_of": "2026-06-01"
+      },
+      {
+        "url": "https://www.city.annaka.lg.jp/uploaded/attachment/21625.pdf",
+        "title": "LL South Loop (Usui Hospital first) timetable",
+        "as_of": "2026-06-01"
+      },
+      {
+        "url": "https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html",
+        "title": "Cabinet Office: national holidays (Labour Thanksgiving Day, Nov 23)",
+        "as_of": "read 2026-11-25"
+      }
+    ],
+    "reasoning": "Same outing as tc-001 but on Monday 2026-11-23, Labour Thanksgiving Day, a national holiday. The KS and LL PDFs say 'no service on Sundays, holidays and Dec 30-Jan 3' (top of each page). So no bus runs that day: a published no-service result, not unknown.",
+    "feed_snapshot": {
+      "source_url": "https://api.gtfs-data.jp/v2/organizations/annakacity/feeds/annakashi-rosenbus/files/feed.zip",
+      "licence": "CC BY 4.0",
+      "retrieved_at": "2026-11-19T09:01:05+00:00",
+      "sha256": "9977c46c8d03c473f584535df103977f6c2ee25daa6abfe84307a45eb6b171a5",
+      "feed_version": "2026/03/02改正-見える化ver2.6e",
+      "valid_from": "2026-05-15",
+      "valid_to": "2027-03-31"
+    }
+  },
+  "about": {
+    "who": "The Tomaru Danchi resident of tc-001, with the same 9:00 hospital appointment, but on a public holiday.",
+    "why_values": "Tests that a national holiday on a weekday is a no-service day, not a normal weekday.",
+    "hand_checked": "Times read from the city's timetable PDFs by Claude Code on 2026-11-25, before running the engine; awaiting a person's check."
+  }
+}

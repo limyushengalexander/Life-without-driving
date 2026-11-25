@@ -200,3 +200,20 @@ def test_times_the_person_asked_about_may_be_repeated_back():
 def test_a_time_neither_in_the_data_nor_asked_is_still_discarded():
     e, _ = run(answer("12時に終わったら、12:40のバスがあります。", cited=[]), question="12時に終わったら？")
     assert e["source"] == "fixed" and "12:40" in e["ai_problem"]
+
+
+def test_a_duration_in_hours_is_not_read_as_a_clock_time():
+    e, _ = run(answer("病院には1時間半いて、2時間後に帰ります。", cited=[]))
+    assert e["source"] == "ai", e["ai_problem"]
+
+
+def test_the_ai_never_gets_the_expected_answer_or_the_hand_check_notes():
+    outing = dict(OUTING, expected={"status": "works_by_timetable"}, reference_check={"reasoning": "from the PDF"},
+                  about={"who": "x"})
+    outing["destinations"] = [dict(OUTING["destinations"][0], about="y")]
+    ai = FakeAI(answer("8時13分のバスです。"))
+    explain(outing, RESULT, ai, known_stops=KNOWN_STOPS)
+    sent = ai.calls[0]["messages"][0]["content"]
+    for word in ("expected", "reference_check", "from the PDF", '"about"'):
+        assert word not in sent
+    assert "遠丸団地" in sent and "earliest_departure" in sent

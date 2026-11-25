@@ -1,0 +1,63 @@
+{
+  "outing_id": "tc-003",
+  "date": "2026-11-25",
+  "origin": "遠丸団地",
+  "walk_home_min": 0,
+  "walk_dest_min": 0,
+  "max_transfers": 1,
+  "destinations": [
+    {
+      "stop": "碓氷病院前",
+      "activity_min": 60,
+      "appointment": "08:30"
+    }
+  ],
+  "earliest_departure": "07:00",
+  "return_deadline": "13:00",
+  "expected": {
+    "status": "no_suitable_journey",
+    "reason_code": "arrives_after_appointment",
+    "outward": null,
+    "activity": null,
+    "return": null
+  },
+  "reference_check": {
+    "method": "human_check_of_ai_filled_sheet",
+    "human_confirmation": "recorded",
+    "human_check_date": "2026-11-25",
+    "checked_by": "Taka",
+    "check_note": "Taka checked the date and every time on the KS, LL and RL PDFs against a sheet Claude Code filled from the expected values (2026-11-25); all matched.",
+    "sources": [
+      {
+        "url": "https://www.city.annaka.lg.jp/uploaded/attachment/21624.pdf",
+        "title": "KS North Shuttle timetable",
+        "as_of": "2026-06-01"
+      },
+      {
+        "url": "https://www.city.annaka.lg.jp/uploaded/attachment/21625.pdf",
+        "title": "LL South Loop (Usui Hospital first) timetable",
+        "as_of": "2026-06-01"
+      },
+      {
+        "url": "https://www.city.annaka.lg.jp/uploaded/attachment/21626.pdf",
+        "title": "RL South Loop (Isobe Station first) timetable",
+        "as_of": "2026-06-01"
+      }
+    ],
+    "reasoning": "Wednesday. From 遠丸団地 the KS reaches 安中駅 at 7:23 (KS3, 7:00 from 安中榛名駅) or 8:18 (KS1, 7:55). From 安中駅 the first LL is 8:20, reaching 碓氷病院前 8:33; the first RL is 8:20/8:25, reaching 碓氷病院前 8:54. The LL3 7:15 at 碓氷病院前 starts at 原市団地, not 安中駅, so it cannot be reached. No KS, LL or RL bus goes direct from 遠丸団地 to 碓氷病院前. Earliest arrival 8:33, after the 8:30 appointment.",
+    "feed_snapshot": {
+      "source_url": "https://api.gtfs-data.jp/v2/organizations/annakacity/feeds/annakashi-rosenbus/files/feed.zip",
+      "licence": "CC BY 4.0",
+      "retrieved_at": "2026-11-19T09:01:05+00:00",
+      "sha256": "9977c46c8d03c473f584535df103977f6c2ee25daa6abfe84307a45eb6b171a5",
+      "feed_version": "2026/03/02改正-見える化ver2.6e",
+      "valid_from": "2026-05-15",
+      "valid_to": "2027-03-31"
+    }
+  },
+  "about": {
+    "who": "The same Tomaru Danchi resident, with an 8:30 appointment instead of 9:00.",
+    "why_values": "An early appointment that the first buses cannot reach; tests the appointment check (D-41).",
+    "hand_checked": "Times read from the city's timetable PDFs by Claude Code on 2026-11-25, before running the engine; awaiting a person's check."
+  }
+}

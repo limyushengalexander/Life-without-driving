@@ -25,8 +25,11 @@
     "return": null
   },
   "reference_check": {
-    "method": "source_reviewed_by_ai",
-    "human_confirmation": "pending",
+    "method": "human_check_of_ai_filled_sheet",
+    "human_confirmation": "recorded",
+    "human_check_date": "2026-11-25",
+    "checked_by": "Taka",
+    "check_note": "Taka checked the date (Sunday) and the KS PDF notice that all trips stop on Sundays and holidays against a sheet Claude Code filled from the expected values (2026-11-25); all matched.",
     "reviewed_by": "Codex",
     "reviewed_on": "2026-11-19",
     "sources": [

@@ -1,0 +1,82 @@
+{
+  "outing_id": "tc-004",
+  "date": "2026-11-26",
+  "origin": "安中駅",
+  "walk_home_min": 0,
+  "walk_dest_min": 0,
+  "max_transfers": 0,
+  "destinations": [
+    {
+      "stop": "磯部温泉",
+      "activity_min": 60
+    }
+  ],
+  "earliest_departure": "09:00",
+  "return_deadline": "13:00",
+  "budget_yen": 400,
+  "expected": {
+    "status": "no_suitable_journey",
+    "reason_code": "over_budget",
+    "outward": {
+      "depart": "09:30",
+      "arrive": "09:53"
+    },
+    "activity": {
+      "start": "09:53",
+      "end": "10:53"
+    },
+    "return": {
+      "depart": "11:03",
+      "arrive": "11:25",
+      "home": "11:25"
+    },
+    "fare": {
+      "outward_yen": 300,
+      "return_yen": 300,
+      "total_yen": 600,
+      "day_pass": {
+        "price_yen": 500,
+        "cheaper": true
+      }
+    }
+  },
+  "reference_check": {
+    "method": "human_check_of_ai_filled_sheet",
+    "human_confirmation": "recorded",
+    "human_check_date": "2026-11-25",
+    "checked_by": "Taka",
+    "check_note": "Taka checked the date and every time on the LL and RL PDFs against a sheet Claude Code filled from the expected values (2026-11-25); all matched.",
+    "sources": [
+      {
+        "url": "https://www.city.annaka.lg.jp/uploaded/attachment/21625.pdf",
+        "title": "LL South Loop (Usui Hospital first) timetable",
+        "as_of": "2026-06-01"
+      },
+      {
+        "url": "https://www.city.annaka.lg.jp/uploaded/attachment/21626.pdf",
+        "title": "RL South Loop (Isobe Station first) timetable",
+        "as_of": "2026-06-01"
+      },
+      {
+        "url": "https://www.city.annaka.lg.jp/page/2441.html",
+        "title": "An-bus fares (adult ¥300 per boarding; one-day pass ¥500)",
+        "as_of": "read 2026-11-24"
+      }
+    ],
+    "reasoning": "Thursday (not a holiday). Going: LL 9:30 from 安中駅 reaches 磯部温泉 9:53; the RL leaving 安中駅 9:30/9:35 reaches it later (9:56). 60 minutes there: 9:53-10:53. Coming back after 10:53: LL 11:03 from 磯部温泉 reaches 安中駅 11:25; RL 11:06 reaches 11:33. Earliest arrival: LL 11:03. Two boardings at ¥300 = ¥600 cash; the ¥500 one-day pass is cheaper; both are over the ¥400 budget.",
+    "feed_snapshot": {
+      "source_url": "https://api.gtfs-data.jp/v2/organizations/annakacity/feeds/annakashi-rosenbus/files/feed.zip",
+      "licence": "CC BY 4.0",
+      "retrieved_at": "2026-11-19T09:01:05+00:00",
+      "sha256": "9977c46c8d03c473f584535df103977f6c2ee25daa6abfe84307a45eb6b171a5",
+      "feed_version": "2026/03/02改正-見える化ver2.6e",
+      "valid_from": "2026-05-15",
+      "valid_to": "2027-03-31"
+    }
+  },
+  "about": {
+    "who": "A resident near Annaka Station who wants a morning at Isobe hot spring and has at most ¥400 to spend on the bus.",
+    "why_values": "The journeys work by the timetable, but the cheapest way to pay (¥500 pass) is over budget; tests R3c's budget check (D-43).",
+    "hand_checked": "Times read from the city's timetable PDFs by Claude Code on 2026-11-25, before running the engine; awaiting a person's check."
+  }
+}

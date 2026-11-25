@@ -1,0 +1,2649 @@
+{
+ "about": "Fictional resident checks for the planner's grouped view (R9). Demonstration data: no real person or request is behind any record.",
+ "procedure": "No real person or real request is behind any record. Each record is drawn with Python's random.Random(seed):\nan area, then an origin stop in that area; a purpose, then a destination stop for that purpose; a date from\n2026-11-26 to 2026-12-31 (any day, so some fall on days without service); a time band, then an earliest departure\nin it. The activity length and the return deadline follow from the purpose and the departure. Areas are assigned\nfrom the place names in the stop names. The same seed always gives the same file.",
+ "seed": 20261125,
+ "n": 120,
+ "made_by": "scripts/make_fictional_checks.py",
+ "checks": [
+  {
+   "check_id": "fc-001",
+   "fictional": true,
+   "area": "秋間",
+   "purpose": "office",
+   "outing": {
+    "outing_id": "fc-001",
+    "date": "2026-11-28",
+    "origin": "秋間小前",
+    "destinations": [
+     {
+      "stop": "市役所入口",
+      "activity_min": 45
+     }
+    ],
+    "earliest_departure": "18:00",
+    "return_deadline": "21:00",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-002",
+   "fictional": true,
+   "area": "みのりが丘",
+   "purpose": "leisure",
+   "outing": {
+    "outing_id": "fc-002",
+    "date": "2026-12-24",
+    "origin": "みのりが丘３番街",
+    "destinations": [
+     {
+      "stop": "磯部温泉",
+      "activity_min": 120
+     }
+    ],
+    "earliest_departure": "08:30",
+    "return_deadline": "13:30",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-003",
+   "fictional": true,
+   "area": "松井田",
+   "purpose": "hospital",
+   "outing": {
+    "outing_id": "fc-003",
+    "date": "2026-12-14",
+    "origin": "郷原東",
+    "destinations": [
+     {
+      "stop": "松井田病院入口",
+      "activity_min": 90
+     }
+    ],
+    "earliest_departure": "09:00",
+    "return_deadline": "14:00",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-004",
+   "fictional": true,
+   "area": "磯部",
+   "purpose": "shopping",
+   "outing": {
+    "outing_id": "fc-004",
+    "date": "2026-12-13",
+    "origin": "磯部幼稚園",
+    "destinations": [
+     {
+      "stop": "ベイシアモール入口",
+      "activity_min": 60
+     }
+    ],
+    "earliest_departure": "07:30",
+    "return_deadline": "12:30",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-005",
+   "fictional": true,
+   "area": "みのりが丘",
+   "purpose": "office",
+   "outing": {
+    "outing_id": "fc-005",
+    "date": "2026-12-13",
+    "origin": "みのりが丘集会所前",
+    "destinations": [
+     {
+      "stop": "市役所入口",
+      "activity_min": 45
+     }
+    ],
+    "earliest_departure": "16:00",
+    "return_deadline": "21:00",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-006",
+   "fictional": true,
+   "area": "秋間",
+   "purpose": "office",
+   "outing": {
+    "outing_id": "fc-006",
+    "date": "2026-12-25",
+    "origin": "秋間公民館前",
+    "destinations": [
+     {
+      "stop": "市役所入口",
+      "activity_min": 45
+     }
+    ],
+    "earliest_departure": "18:00",
+    "return_deadline": "21:00",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-007",
+   "fictional": true,
+   "area": "みのりが丘",
+   "purpose": "shopping",
+   "outing": {
+    "outing_id": "fc-007",
+    "date": "2026-12-08",
+    "origin": "みのりが丘集会所前",
+    "destinations": [
+     {
+      "stop": "ベイシアモール入口",
+      "activity_min": 60
+     }
+    ],
+    "earliest_departure": "18:00",
+    "return_deadline": "21:00",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-008",
+   "fictional": true,
+   "area": "秋間",
+   "purpose": "shopping",
+   "outing": {
+    "outing_id": "fc-008",
+    "date": "2026-11-30",
+    "origin": "秋間公民館前",
+    "destinations": [
+     {
+      "stop": "ベイシアモール入口",
+      "activity_min": 60
+     }
+    ],
+    "earliest_departure": "15:00",
+    "return_deadline": "20:00",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-009",
+   "fictional": true,
+   "area": "磯部",
+   "purpose": "leisure",
+   "outing": {
+    "outing_id": "fc-009",
+    "date": "2026-12-16",
+    "origin": "下磯部さざんかタウン",
+    "destinations": [
+     {
+      "stop": "磯部温泉",
+      "activity_min": 120
+     }
+    ],
+    "earliest_departure": "13:00",
+    "return_deadline": "18:00",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-010",
+   "fictional": true,
+   "area": "みのりが丘",
+   "purpose": "leisure",
+   "outing": {
+    "outing_id": "fc-010",
+    "date": "2026-11-27",
+    "origin": "みのりが丘３番街",
+    "destinations": [
+     {
+      "stop": "磯部温泉",
+      "activity_min": 120
+     }
+    ],
+    "earliest_departure": "14:00",
+    "return_deadline": "19:00",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-011",
+   "fictional": true,
+   "area": "遠丸・城下",
+   "purpose": "hospital",
+   "outing": {
+    "outing_id": "fc-011",
+    "date": "2026-12-19",
+    "origin": "城下橋",
+    "destinations": [
+     {
+      "stop": "須藤病院前",
+      "activity_min": 90
+     }
+    ],
+    "earliest_departure": "16:00",
+    "return_deadline": "21:00",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-012",
+   "fictional": true,
+   "area": "原市",
+   "purpose": "hospital",
+   "outing": {
+    "outing_id": "fc-012",
+    "date": "2026-12-11",
+    "origin": "原市小前",
+    "destinations": [
+     {
+      "stop": "須藤病院前",
+      "activity_min": 90
+     }
+    ],
+    "earliest_departure": "13:00",
+    "return_deadline": "18:00",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-013",
+   "fictional": true,
+   "area": "原市",
+   "purpose": "leisure",
+   "outing": {
+    "outing_id": "fc-013",
+    "date": "2026-12-31",
+    "origin": "原市団地",
+    "destinations": [
+     {
+      "stop": "磯部温泉",
+      "activity_min": 120
+     }
+    ],
+    "earliest_departure": "07:30",
+    "return_deadline": "12:30",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-014",
+   "fictional": true,
+   "area": "松井田",
+   "purpose": "shopping",
+   "outing": {
+    "outing_id": "fc-014",
+    "date": "2026-12-16",
+    "origin": "松井田四つ角",
+    "destinations": [
+     {
+      "stop": "ベイシアモール入口",
+      "activity_min": 60
+     }
+    ],
+    "earliest_departure": "18:00",
+    "return_deadline": "21:00",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-015",
+   "fictional": true,
+   "area": "原市",
+   "purpose": "shopping",
+   "outing": {
+    "outing_id": "fc-015",
+    "date": "2026-11-29",
+    "origin": "原市小前",
+    "destinations": [
+     {
+      "stop": "ベイシアモール入口",
+      "activity_min": 60
+     }
+    ],
+    "earliest_departure": "10:30",
+    "return_deadline": "15:30",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-016",
+   "fictional": true,
+   "area": "磯部",
+   "purpose": "hospital",
+   "outing": {
+    "outing_id": "fc-016",
+    "date": "2026-12-26",
+    "origin": "磯部幼稚園",
+    "destinations": [
+     {
+      "stop": "松井田病院入口",
+      "activity_min": 90
+     }
+    ],
+    "earliest_departure": "07:30",
+    "return_deadline": "12:30",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-017",
+   "fictional": true,
+   "area": "秋間",
+   "purpose": "hospital",
+   "outing": {
+    "outing_id": "fc-017",
+    "date": "2026-12-15",
+    "origin": "秋間公民館前",
+    "destinations": [
+     {
+      "stop": "須藤病院前",
+      "activity_min": 90
+     }
+    ],
+    "earliest_departure": "09:00",
+    "return_deadline": "14:00",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-018",
+   "fictional": true,
+   "area": "磯部",
+   "purpose": "office",
+   "outing": {
+    "outing_id": "fc-018",
+    "date": "2026-12-02",
+    "origin": "磯部公民館",
+    "destinations": [
+     {
+      "stop": "市役所入口",
+      "activity_min": 45
+     }
+    ],
+    "earliest_departure": "15:00",
+    "return_deadline": "20:00",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-019",
+   "fictional": true,
+   "area": "原市",
+   "purpose": "leisure",
+   "outing": {
+    "outing_id": "fc-019",
+    "date": "2026-12-29",
+    "origin": "原市四丁目",
+    "destinations": [
+     {
+      "stop": "磯部温泉",
+      "activity_min": 120
+     }
+    ],
+    "earliest_departure": "10:30",
+    "return_deadline": "15:30",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-020",
+   "fictional": true,
+   "area": "松井田",
+   "purpose": "leisure",
+   "outing": {
+    "outing_id": "fc-020",
+    "date": "2026-12-26",
+    "origin": "西松井田駅",
+    "destinations": [
+     {
+      "stop": "磯部温泉",
+      "activity_min": 120
+     }
+    ],
+    "earliest_departure": "18:00",
+    "return_deadline": "21:00",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-021",
+   "fictional": true,
+   "area": "松井田",
+   "purpose": "leisure",
+   "outing": {
+    "outing_id": "fc-021",
+    "date": "2026-11-26",
+    "origin": "郷原東",
+    "destinations": [
+     {
+      "stop": "磯部温泉",
+      "activity_min": 120
+     }
+    ],
+    "earliest_departure": "16:00",
+    "return_deadline": "21:00",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-022",
+   "fictional": true,
+   "area": "松井田",
+   "purpose": "office",
+   "outing": {
+    "outing_id": "fc-022",
+    "date": "2026-12-18",
+    "origin": "郷原東",
+    "destinations": [
+     {
+      "stop": "市役所入口",
+      "activity_min": 45
+     }
+    ],
+    "earliest_departure": "07:30",
+    "return_deadline": "12:30",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-023",
+   "fictional": true,
+   "area": "原市",
+   "purpose": "leisure",
+   "outing": {
+    "outing_id": "fc-023",
+    "date": "2026-12-06",
+    "origin": "原市四丁目",
+    "destinations": [
+     {
+      "stop": "磯部温泉",
+      "activity_min": 120
+     }
+    ],
+    "earliest_departure": "11:30",
+    "return_deadline": "16:30",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-024",
+   "fictional": true,
+   "area": "磯部",
+   "purpose": "office",
+   "outing": {
+    "outing_id": "fc-024",
+    "date": "2026-12-07",
+    "origin": "磯部公民館",
+    "destinations": [
+     {
+      "stop": "市役所入口",
+      "activity_min": 45
+     }
+    ],
+    "earliest_departure": "16:00",
+    "return_deadline": "21:00",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-025",
+   "fictional": true,
+   "area": "原市",
+   "purpose": "office",
+   "outing": {
+    "outing_id": "fc-025",
+    "date": "2026-12-21",
+    "origin": "原市四丁目",
+    "destinations": [
+     {
+      "stop": "市役所入口",
+      "activity_min": 45
+     }
+    ],
+    "earliest_departure": "14:00",
+    "return_deadline": "19:00",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-026",
+   "fictional": true,
+   "area": "原市",
+   "purpose": "leisure",
+   "outing": {
+    "outing_id": "fc-026",
+    "date": "2026-12-24",
+    "origin": "原市四丁目",
+    "destinations": [
+     {
+      "stop": "磯部温泉",
+      "activity_min": 120
+     }
+    ],
+    "earliest_departure": "18:00",
+    "return_deadline": "21:00",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-027",
+   "fictional": true,
+   "area": "遠丸・城下",
+   "purpose": "hospital",
+   "outing": {
+    "outing_id": "fc-027",
+    "date": "2026-11-27",
+    "origin": "遠丸団地",
+    "destinations": [
+     {
+      "stop": "松井田病院入口",
+      "activity_min": 90
+     }
+    ],
+    "earliest_departure": "15:00",
+    "return_deadline": "20:00",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-028",
+   "fictional": true,
+   "area": "松井田",
+   "purpose": "shopping",
+   "outing": {
+    "outing_id": "fc-028",
+    "date": "2026-12-14",
+    "origin": "松井田四つ角",
+    "destinations": [
+     {
+      "stop": "ベイシアモール入口",
+      "activity_min": 60
+     }
+    ],
+    "earliest_departure": "15:00",
+    "return_deadline": "20:00",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-029",
+   "fictional": true,
+   "area": "磯部",
+   "purpose": "hospital",
+   "outing": {
+    "outing_id": "fc-029",
+    "date": "2026-12-15",
+    "origin": "磯部幼稚園",
+    "destinations": [
+     {
+      "stop": "松井田病院入口",
+      "activity_min": 90
+     }
+    ],
+    "earliest_departure": "10:30",
+    "return_deadline": "15:30",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-030",
+   "fictional": true,
+   "area": "遠丸・城下",
+   "purpose": "office",
+   "outing": {
+    "outing_id": "fc-030",
+    "date": "2026-12-01",
+    "origin": "城下橋",
+    "destinations": [
+     {
+      "stop": "市役所入口",
+      "activity_min": 45
+     }
+    ],
+    "earliest_departure": "09:00",
+    "return_deadline": "14:00",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-031",
+   "fictional": true,
+   "area": "松井田",
+   "purpose": "shopping",
+   "outing": {
+    "outing_id": "fc-031",
+    "date": "2026-12-04",
+    "origin": "郷原東",
+    "destinations": [
+     {
+      "stop": "ベイシアモール入口",
+      "activity_min": 60
+     }
+    ],
+    "earliest_departure": "15:00",
+    "return_deadline": "20:00",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-032",
+   "fictional": true,
+   "area": "原市",
+   "purpose": "hospital",
+   "outing": {
+    "outing_id": "fc-032",
+    "date": "2026-12-02",
+    "origin": "原市小前",
+    "destinations": [
+     {
+      "stop": "松井田病院入口",
+      "activity_min": 90
+     }
+    ],
+    "earliest_departure": "18:00",
+    "return_deadline": "21:00",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-033",
+   "fictional": true,
+   "area": "磯部",
+   "purpose": "leisure",
+   "outing": {
+    "outing_id": "fc-033",
+    "date": "2026-11-30",
+    "origin": "下磯部さざんかタウン",
+    "destinations": [
+     {
+      "stop": "磯部温泉",
+      "activity_min": 120
+     }
+    ],
+    "earliest_departure": "11:30",
+    "return_deadline": "16:30",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-034",
+   "fictional": true,
+   "area": "みのりが丘",
+   "purpose": "shopping",
+   "outing": {
+    "outing_id": "fc-034",
+    "date": "2026-12-02",
+    "origin": "みのりが丘３番街",
+    "destinations": [
+     {
+      "stop": "ベイシアモール入口",
+      "activity_min": 60
+     }
+    ],
+    "earliest_departure": "14:00",
+    "return_deadline": "19:00",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-035",
+   "fictional": true,
+   "area": "遠丸・城下",
+   "purpose": "leisure",
+   "outing": {
+    "outing_id": "fc-035",
+    "date": "2026-12-03",
+    "origin": "城下橋",
+    "destinations": [
+     {
+      "stop": "磯部温泉",
+      "activity_min": 120
+     }
+    ],
+    "earliest_departure": "16:00",
+    "return_deadline": "21:00",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-036",
+   "fictional": true,
+   "area": "原市",
+   "purpose": "office",
+   "outing": {
+    "outing_id": "fc-036",
+    "date": "2026-12-13",
+    "origin": "原市四丁目",
+    "destinations": [
+     {
+      "stop": "市役所入口",
+      "activity_min": 45
+     }
+    ],
+    "earliest_departure": "10:30",
+    "return_deadline": "15:30",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-037",
+   "fictional": true,
+   "area": "磯部",
+   "purpose": "office",
+   "outing": {
+    "outing_id": "fc-037",
+    "date": "2026-12-30",
+    "origin": "磯部公民館",
+    "destinations": [
+     {
+      "stop": "市役所入口",
+      "activity_min": 45
+     }
+    ],
+    "earliest_departure": "18:00",
+    "return_deadline": "21:00",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-038",
+   "fictional": true,
+   "area": "秋間",
+   "purpose": "office",
+   "outing": {
+    "outing_id": "fc-038",
+    "date": "2026-12-10",
+    "origin": "秋間団地",
+    "destinations": [
+     {
+      "stop": "市役所入口",
+      "activity_min": 45
+     }
+    ],
+    "earliest_departure": "10:30",
+    "return_deadline": "15:30",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-039",
+   "fictional": true,
+   "area": "松井田",
+   "purpose": "office",
+   "outing": {
+    "outing_id": "fc-039",
+    "date": "2026-12-15",
+    "origin": "松井田四つ角",
+    "destinations": [
+     {
+      "stop": "市役所入口",
+      "activity_min": 45
+     }
+    ],
+    "earliest_departure": "09:00",
+    "return_deadline": "14:00",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-040",
+   "fictional": true,
+   "area": "原市",
+   "purpose": "office",
+   "outing": {
+    "outing_id": "fc-040",
+    "date": "2026-12-06",
+    "origin": "原市団地",
+    "destinations": [
+     {
+      "stop": "市役所入口",
+      "activity_min": 45
+     }
+    ],
+    "earliest_departure": "09:00",
+    "return_deadline": "14:00",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-041",
+   "fictional": true,
+   "area": "秋間",
+   "purpose": "office",
+   "outing": {
+    "outing_id": "fc-041",
+    "date": "2026-11-28",
+    "origin": "秋間小前",
+    "destinations": [
+     {
+      "stop": "市役所入口",
+      "activity_min": 45
+     }
+    ],
+    "earliest_departure": "09:00",
+    "return_deadline": "14:00",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-042",
+   "fictional": true,
+   "area": "秋間",
+   "purpose": "leisure",
+   "outing": {
+    "outing_id": "fc-042",
+    "date": "2026-12-17",
+    "origin": "秋間団地",
+    "destinations": [
+     {
+      "stop": "磯部温泉",
+      "activity_min": 120
+     }
+    ],
+    "earliest_departure": "13:00",
+    "return_deadline": "18:00",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-043",
+   "fictional": true,
+   "area": "松井田",
+   "purpose": "shopping",
+   "outing": {
+    "outing_id": "fc-043",
+    "date": "2026-12-26",
+    "origin": "松井田四つ角",
+    "destinations": [
+     {
+      "stop": "ベイシアモール入口",
+      "activity_min": 60
+     }
+    ],
+    "earliest_departure": "18:00",
+    "return_deadline": "21:00",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-044",
+   "fictional": true,
+   "area": "磯部",
+   "purpose": "leisure",
+   "outing": {
+    "outing_id": "fc-044",
+    "date": "2026-12-07",
+    "origin": "磯部公民館",
+    "destinations": [
+     {
+      "stop": "磯部温泉",
+      "activity_min": 120
+     }
+    ],
+    "earliest_departure": "15:00",
+    "return_deadline": "20:00",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-045",
+   "fictional": true,
+   "area": "松井田",
+   "purpose": "shopping",
+   "outing": {
+    "outing_id": "fc-045",
+    "date": "2026-11-29",
+    "origin": "西松井田駅",
+    "destinations": [
+     {
+      "stop": "ベイシアモール入口",
+      "activity_min": 60
+     }
+    ],
+    "earliest_departure": "18:00",
+    "return_deadline": "21:00",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-046",
+   "fictional": true,
+   "area": "みのりが丘",
+   "purpose": "leisure",
+   "outing": {
+    "outing_id": "fc-046",
+    "date": "2026-12-11",
+    "origin": "みのりが丘３番街",
+    "destinations": [
+     {
+      "stop": "磯部温泉",
+      "activity_min": 120
+     }
+    ],
+    "earliest_departure": "13:00",
+    "return_deadline": "18:00",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-047",
+   "fictional": true,
+   "area": "原市",
+   "purpose": "leisure",
+   "outing": {
+    "outing_id": "fc-047",
+    "date": "2026-12-22",
+    "origin": "原市小前",
+    "destinations": [
+     {
+      "stop": "磯部温泉",
+      "activity_min": 120
+     }
+    ],
+    "earliest_departure": "14:00",
+    "return_deadline": "19:00",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-048",
+   "fictional": true,
+   "area": "秋間",
+   "purpose": "hospital",
+   "outing": {
+    "outing_id": "fc-048",
+    "date": "2026-12-03",
+    "origin": "秋間小前",
+    "destinations": [
+     {
+      "stop": "須藤病院前",
+      "activity_min": 90
+     }
+    ],
+    "earliest_departure": "15:00",
+    "return_deadline": "20:00",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-049",
+   "fictional": true,
+   "area": "磯部",
+   "purpose": "office",
+   "outing": {
+    "outing_id": "fc-049",
+    "date": "2026-12-13",
+    "origin": "磯部公民館",
+    "destinations": [
+     {
+      "stop": "市役所入口",
+      "activity_min": 45
+     }
+    ],
+    "earliest_departure": "18:00",
+    "return_deadline": "21:00",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-050",
+   "fictional": true,
+   "area": "原市",
+   "purpose": "office",
+   "outing": {
+    "outing_id": "fc-050",
+    "date": "2026-12-25",
+    "origin": "原市団地",
+    "destinations": [
+     {
+      "stop": "市役所入口",
+      "activity_min": 45
+     }
+    ],
+    "earliest_departure": "18:00",
+    "return_deadline": "21:00",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-051",
+   "fictional": true,
+   "area": "松井田",
+   "purpose": "hospital",
+   "outing": {
+    "outing_id": "fc-051",
+    "date": "2026-12-06",
+    "origin": "西松井田駅",
+    "destinations": [
+     {
+      "stop": "松井田病院入口",
+      "activity_min": 90
+     }
+    ],
+    "earliest_departure": "15:00",
+    "return_deadline": "20:00",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-052",
+   "fictional": true,
+   "area": "遠丸・城下",
+   "purpose": "shopping",
+   "outing": {
+    "outing_id": "fc-052",
+    "date": "2026-12-22",
+    "origin": "城下橋",
+    "destinations": [
+     {
+      "stop": "ベイシアモール入口",
+      "activity_min": 60
+     }
+    ],
+    "earliest_departure": "10:30",
+    "return_deadline": "15:30",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-053",
+   "fictional": true,
+   "area": "松井田",
+   "purpose": "leisure",
+   "outing": {
+    "outing_id": "fc-053",
+    "date": "2026-12-26",
+    "origin": "西松井田駅",
+    "destinations": [
+     {
+      "stop": "磯部温泉",
+      "activity_min": 120
+     }
+    ],
+    "earliest_departure": "18:00",
+    "return_deadline": "21:00",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-054",
+   "fictional": true,
+   "area": "原市",
+   "purpose": "office",
+   "outing": {
+    "outing_id": "fc-054",
+    "date": "2026-12-19",
+    "origin": "原市四丁目",
+    "destinations": [
+     {
+      "stop": "市役所入口",
+      "activity_min": 45
+     }
+    ],
+    "earliest_departure": "07:30",
+    "return_deadline": "12:30",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-055",
+   "fictional": true,
+   "area": "秋間",
+   "purpose": "office",
+   "outing": {
+    "outing_id": "fc-055",
+    "date": "2026-12-15",
+    "origin": "秋間団地",
+    "destinations": [
+     {
+      "stop": "市役所入口",
+      "activity_min": 45
+     }
+    ],
+    "earliest_departure": "10:30",
+    "return_deadline": "15:30",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-056",
+   "fictional": true,
+   "area": "遠丸・城下",
+   "purpose": "shopping",
+   "outing": {
+    "outing_id": "fc-056",
+    "date": "2026-12-31",
+    "origin": "小間入口",
+    "destinations": [
+     {
+      "stop": "ベイシアモール入口",
+      "activity_min": 60
+     }
+    ],
+    "earliest_departure": "09:00",
+    "return_deadline": "14:00",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-057",
+   "fictional": true,
+   "area": "みのりが丘",
+   "purpose": "shopping",
+   "outing": {
+    "outing_id": "fc-057",
+    "date": "2026-12-19",
+    "origin": "みのりが丘３番街",
+    "destinations": [
+     {
+      "stop": "ベイシアモール入口",
+      "activity_min": 60
+     }
+    ],
+    "earliest_departure": "18:00",
+    "return_deadline": "21:00",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-058",
+   "fictional": true,
+   "area": "松井田",
+   "purpose": "hospital",
+   "outing": {
+    "outing_id": "fc-058",
+    "date": "2026-12-12",
+    "origin": "松井田四つ角",
+    "destinations": [
+     {
+      "stop": "松井田病院入口",
+      "activity_min": 90
+     }
+    ],
+    "earliest_departure": "08:30",
+    "return_deadline": "13:30",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-059",
+   "fictional": true,
+   "area": "原市",
+   "purpose": "shopping",
+   "outing": {
+    "outing_id": "fc-059",
+    "date": "2026-12-31",
+    "origin": "原市団地",
+    "destinations": [
+     {
+      "stop": "ベイシアモール入口",
+      "activity_min": 60
+     }
+    ],
+    "earliest_departure": "14:00",
+    "return_deadline": "19:00",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-060",
+   "fictional": true,
+   "area": "原市",
+   "purpose": "leisure",
+   "outing": {
+    "outing_id": "fc-060",
+    "date": "2026-12-29",
+    "origin": "原市団地",
+    "destinations": [
+     {
+      "stop": "磯部温泉",
+      "activity_min": 120
+     }
+    ],
+    "earliest_departure": "16:00",
+    "return_deadline": "21:00",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-061",
+   "fictional": true,
+   "area": "原市",
+   "purpose": "hospital",
+   "outing": {
+    "outing_id": "fc-061",
+    "date": "2026-12-17",
+    "origin": "原市四丁目",
+    "destinations": [
+     {
+      "stop": "松井田病院入口",
+      "activity_min": 90
+     }
+    ],
+    "earliest_departure": "08:30",
+    "return_deadline": "13:30",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-062",
+   "fictional": true,
+   "area": "秋間",
+   "purpose": "office",
+   "outing": {
+    "outing_id": "fc-062",
+    "date": "2026-12-04",
+    "origin": "秋間公民館前",
+    "destinations": [
+     {
+      "stop": "市役所入口",
+      "activity_min": 45
+     }
+    ],
+    "earliest_departure": "11:30",
+    "return_deadline": "16:30",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-063",
+   "fictional": true,
+   "area": "みのりが丘",
+   "purpose": "leisure",
+   "outing": {
+    "outing_id": "fc-063",
+    "date": "2026-11-29",
+    "origin": "みのりが丘３番街",
+    "destinations": [
+     {
+      "stop": "磯部温泉",
+      "activity_min": 120
+     }
+    ],
+    "earliest_departure": "07:30",
+    "return_deadline": "12:30",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-064",
+   "fictional": true,
+   "area": "遠丸・城下",
+   "purpose": "leisure",
+   "outing": {
+    "outing_id": "fc-064",
+    "date": "2026-12-26",
+    "origin": "小間入口",
+    "destinations": [
+     {
+      "stop": "磯部温泉",
+      "activity_min": 120
+     }
+    ],
+    "earliest_departure": "15:00",
+    "return_deadline": "20:00",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-065",
+   "fictional": true,
+   "area": "松井田",
+   "purpose": "shopping",
+   "outing": {
+    "outing_id": "fc-065",
+    "date": "2026-12-07",
+    "origin": "西松井田駅",
+    "destinations": [
+     {
+      "stop": "ベイシアモール入口",
+      "activity_min": 60
+     }
+    ],
+    "earliest_departure": "09:00",
+    "return_deadline": "14:00",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-066",
+   "fictional": true,
+   "area": "松井田",
+   "purpose": "shopping",
+   "outing": {
+    "outing_id": "fc-066",
+    "date": "2026-11-30",
+    "origin": "西松井田駅",
+    "destinations": [
+     {
+      "stop": "ベイシアモール入口",
+      "activity_min": 60
+     }
+    ],
+    "earliest_departure": "08:30",
+    "return_deadline": "13:30",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-067",
+   "fictional": true,
+   "area": "秋間",
+   "purpose": "leisure",
+   "outing": {
+    "outing_id": "fc-067",
+    "date": "2026-12-29",
+    "origin": "秋間団地",
+    "destinations": [
+     {
+      "stop": "磯部温泉",
+      "activity_min": 120
+     }
+    ],
+    "earliest_departure": "09:00",
+    "return_deadline": "14:00",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-068",
+   "fictional": true,
+   "area": "秋間",
+   "purpose": "office",
+   "outing": {
+    "outing_id": "fc-068",
+    "date": "2026-12-13",
+    "origin": "秋間団地",
+    "destinations": [
+     {
+      "stop": "市役所入口",
+      "activity_min": 45
+     }
+    ],
+    "earliest_departure": "18:00",
+    "return_deadline": "21:00",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-069",
+   "fictional": true,
+   "area": "みのりが丘",
+   "purpose": "hospital",
+   "outing": {
+    "outing_id": "fc-069",
+    "date": "2026-11-27",
+    "origin": "みのりが丘集会所前",
+    "destinations": [
+     {
+      "stop": "松井田病院入口",
+      "activity_min": 90
+     }
+    ],
+    "earliest_departure": "14:00",
+    "return_deadline": "19:00",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-070",
+   "fictional": true,
+   "area": "磯部",
+   "purpose": "leisure",
+   "outing": {
+    "outing_id": "fc-070",
+    "date": "2026-11-29",
+    "origin": "磯部幼稚園",
+    "destinations": [
+     {
+      "stop": "磯部温泉",
+      "activity_min": 120
+     }
+    ],
+    "earliest_departure": "09:00",
+    "return_deadline": "14:00",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-071",
+   "fictional": true,
+   "area": "原市",
+   "purpose": "leisure",
+   "outing": {
+    "outing_id": "fc-071",
+    "date": "2026-12-18",
+    "origin": "原市団地",
+    "destinations": [
+     {
+      "stop": "磯部温泉",
+      "activity_min": 120
+     }
+    ],
+    "earliest_departure": "15:00",
+    "return_deadline": "20:00",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-072",
+   "fictional": true,
+   "area": "松井田",
+   "purpose": "office",
+   "outing": {
+    "outing_id": "fc-072",
+    "date": "2026-12-04",
+    "origin": "西松井田駅",
+    "destinations": [
+     {
+      "stop": "市役所入口",
+      "activity_min": 45
+     }
+    ],
+    "earliest_departure": "18:00",
+    "return_deadline": "21:00",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-073",
+   "fictional": true,
+   "area": "遠丸・城下",
+   "purpose": "office",
+   "outing": {
+    "outing_id": "fc-073",
+    "date": "2026-12-01",
+    "origin": "城下橋",
+    "destinations": [
+     {
+      "stop": "市役所入口",
+      "activity_min": 45
+     }
+    ],
+    "earliest_departure": "09:00",
+    "return_deadline": "14:00",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-074",
+   "fictional": true,
+   "area": "松井田",
+   "purpose": "leisure",
+   "outing": {
+    "outing_id": "fc-074",
+    "date": "2026-12-02",
+    "origin": "西松井田駅",
+    "destinations": [
+     {
+      "stop": "磯部温泉",
+      "activity_min": 120
+     }
+    ],
+    "earliest_departure": "16:00",
+    "return_deadline": "21:00",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-075",
+   "fictional": true,
+   "area": "遠丸・城下",
+   "purpose": "hospital",
+   "outing": {
+    "outing_id": "fc-075",
+    "date": "2026-12-05",
+    "origin": "遠丸団地",
+    "destinations": [
+     {
+      "stop": "須藤病院前",
+      "activity_min": 90
+     }
+    ],
+    "earliest_departure": "10:30",
+    "return_deadline": "15:30",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-076",
+   "fictional": true,
+   "area": "原市",
+   "purpose": "hospital",
+   "outing": {
+    "outing_id": "fc-076",
+    "date": "2026-12-10",
+    "origin": "原市四丁目",
+    "destinations": [
+     {
+      "stop": "須藤病院前",
+      "activity_min": 90
+     }
+    ],
+    "earliest_departure": "10:30",
+    "return_deadline": "15:30",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-077",
+   "fictional": true,
+   "area": "秋間",
+   "purpose": "hospital",
+   "outing": {
+    "outing_id": "fc-077",
+    "date": "2026-12-16",
+    "origin": "秋間小前",
+    "destinations": [
+     {
+      "stop": "松井田病院入口",
+      "activity_min": 90
+     }
+    ],
+    "earliest_departure": "15:00",
+    "return_deadline": "20:00",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-078",
+   "fictional": true,
+   "area": "みのりが丘",
+   "purpose": "hospital",
+   "outing": {
+    "outing_id": "fc-078",
+    "date": "2026-12-21",
+    "origin": "みのりが丘集会所前",
+    "destinations": [
+     {
+      "stop": "須藤病院前",
+      "activity_min": 90
+     }
+    ],
+    "earliest_departure": "07:30",
+    "return_deadline": "12:30",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-079",
+   "fictional": true,
+   "area": "松井田",
+   "purpose": "hospital",
+   "outing": {
+    "outing_id": "fc-079",
+    "date": "2026-12-30",
+    "origin": "西松井田駅",
+    "destinations": [
+     {
+      "stop": "須藤病院前",
+      "activity_min": 90
+     }
+    ],
+    "earliest_departure": "07:30",
+    "return_deadline": "12:30",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-080",
+   "fictional": true,
+   "area": "松井田",
+   "purpose": "office",
+   "outing": {
+    "outing_id": "fc-080",
+    "date": "2026-12-06",
+    "origin": "西松井田駅",
+    "destinations": [
+     {
+      "stop": "市役所入口",
+      "activity_min": 45
+     }
+    ],
+    "earliest_departure": "11:30",
+    "return_deadline": "16:30",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-081",
+   "fictional": true,
+   "area": "原市",
+   "purpose": "hospital",
+   "outing": {
+    "outing_id": "fc-081",
+    "date": "2026-11-30",
+    "origin": "原市小前",
+    "destinations": [
+     {
+      "stop": "松井田病院入口",
+      "activity_min": 90
+     }
+    ],
+    "earliest_departure": "08:30",
+    "return_deadline": "13:30",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-082",
+   "fictional": true,
+   "area": "遠丸・城下",
+   "purpose": "shopping",
+   "outing": {
+    "outing_id": "fc-082",
+    "date": "2026-12-08",
+    "origin": "城下橋",
+    "destinations": [
+     {
+      "stop": "ベイシアモール入口",
+      "activity_min": 60
+     }
+    ],
+    "earliest_departure": "18:00",
+    "return_deadline": "21:00",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-083",
+   "fictional": true,
+   "area": "磯部",
+   "purpose": "office",
+   "outing": {
+    "outing_id": "fc-083",
+    "date": "2026-12-10",
+    "origin": "下磯部さざんかタウン",
+    "destinations": [
+     {
+      "stop": "市役所入口",
+      "activity_min": 45
+     }
+    ],
+    "earliest_departure": "14:00",
+    "return_deadline": "19:00",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-084",
+   "fictional": true,
+   "area": "原市",
+   "purpose": "office",
+   "outing": {
+    "outing_id": "fc-084",
+    "date": "2026-12-26",
+    "origin": "原市小前",
+    "destinations": [
+     {
+      "stop": "市役所入口",
+      "activity_min": 45
+     }
+    ],
+    "earliest_departure": "07:30",
+    "return_deadline": "12:30",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-085",
+   "fictional": true,
+   "area": "遠丸・城下",
+   "purpose": "office",
+   "outing": {
+    "outing_id": "fc-085",
+    "date": "2026-12-14",
+    "origin": "城下橋",
+    "destinations": [
+     {
+      "stop": "市役所入口",
+      "activity_min": 45
+     }
+    ],
+    "earliest_departure": "10:30",
+    "return_deadline": "15:30",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-086",
+   "fictional": true,
+   "area": "松井田",
+   "purpose": "shopping",
+   "outing": {
+    "outing_id": "fc-086",
+    "date": "2026-12-04",
+    "origin": "西松井田駅",
+    "destinations": [
+     {
+      "stop": "ベイシアモール入口",
+      "activity_min": 60
+     }
+    ],
+    "earliest_departure": "09:00",
+    "return_deadline": "14:00",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-087",
+   "fictional": true,
+   "area": "遠丸・城下",
+   "purpose": "office",
+   "outing": {
+    "outing_id": "fc-087",
+    "date": "2026-12-09",
+    "origin": "小間入口",
+    "destinations": [
+     {
+      "stop": "市役所入口",
+      "activity_min": 45
+     }
+    ],
+    "earliest_departure": "10:30",
+    "return_deadline": "15:30",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-088",
+   "fictional": true,
+   "area": "松井田",
+   "purpose": "leisure",
+   "outing": {
+    "outing_id": "fc-088",
+    "date": "2026-12-27",
+    "origin": "松井田四つ角",
+    "destinations": [
+     {
+      "stop": "磯部温泉",
+      "activity_min": 120
+     }
+    ],
+    "earliest_departure": "18:00",
+    "return_deadline": "21:00",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-089",
+   "fictional": true,
+   "area": "みのりが丘",
+   "purpose": "leisure",
+   "outing": {
+    "outing_id": "fc-089",
+    "date": "2026-12-12",
+    "origin": "みのりが丘４番街",
+    "destinations": [
+     {
+      "stop": "磯部温泉",
+      "activity_min": 120
+     }
+    ],
+    "earliest_departure": "18:00",
+    "return_deadline": "21:00",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-090",
+   "fictional": true,
+   "area": "秋間",
+   "purpose": "shopping",
+   "outing": {
+    "outing_id": "fc-090",
+    "date": "2026-12-02",
+    "origin": "秋間公民館前",
+    "destinations": [
+     {
+      "stop": "ベイシアモール入口",
+      "activity_min": 60
+     }
+    ],
+    "earliest_departure": "14:00",
+    "return_deadline": "19:00",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-091",
+   "fictional": true,
+   "area": "秋間",
+   "purpose": "shopping",
+   "outing": {
+    "outing_id": "fc-091",
+    "date": "2026-12-06",
+    "origin": "秋間団地",
+    "destinations": [
+     {
+      "stop": "ベイシアモール入口",
+      "activity_min": 60
+     }
+    ],
+    "earliest_departure": "08:30",
+    "return_deadline": "13:30",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-092",
+   "fictional": true,
+   "area": "みのりが丘",
+   "purpose": "shopping",
+   "outing": {
+    "outing_id": "fc-092",
+    "date": "2026-12-23",
+    "origin": "みのりが丘集会所前",
+    "destinations": [
+     {
+      "stop": "ベイシアモール入口",
+      "activity_min": 60
+     }
+    ],
+    "earliest_departure": "15:00",
+    "return_deadline": "20:00",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-093",
+   "fictional": true,
+   "area": "松井田",
+   "purpose": "shopping",
+   "outing": {
+    "outing_id": "fc-093",
+    "date": "2026-12-10",
+    "origin": "郷原東",
+    "destinations": [
+     {
+      "stop": "ベイシアモール入口",
+      "activity_min": 60
+     }
+    ],
+    "earliest_departure": "14:00",
+    "return_deadline": "19:00",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-094",
+   "fictional": true,
+   "area": "原市",
+   "purpose": "office",
+   "outing": {
+    "outing_id": "fc-094",
+    "date": "2026-12-10",
+    "origin": "原市四丁目",
+    "destinations": [
+     {
+      "stop": "市役所入口",
+      "activity_min": 45
+     }
+    ],
+    "earliest_departure": "15:00",
+    "return_deadline": "20:00",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-095",
+   "fictional": true,
+   "area": "秋間",
+   "purpose": "leisure",
+   "outing": {
+    "outing_id": "fc-095",
+    "date": "2026-12-17",
+    "origin": "秋間小前",
+    "destinations": [
+     {
+      "stop": "磯部温泉",
+      "activity_min": 120
+     }
+    ],
+    "earliest_departure": "10:30",
+    "return_deadline": "15:30",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-096",
+   "fictional": true,
+   "area": "松井田",
+   "purpose": "hospital",
+   "outing": {
+    "outing_id": "fc-096",
+    "date": "2026-12-13",
+    "origin": "松井田四つ角",
+    "destinations": [
+     {
+      "stop": "須藤病院前",
+      "activity_min": 90
+     }
+    ],
+    "earliest_departure": "15:00",
+    "return_deadline": "20:00",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-097",
+   "fictional": true,
+   "area": "秋間",
+   "purpose": "office",
+   "outing": {
+    "outing_id": "fc-097",
+    "date": "2026-12-10",
+    "origin": "秋間公民館前",
+    "destinations": [
+     {
+      "stop": "市役所入口",
+      "activity_min": 45
+     }
+    ],
+    "earliest_departure": "07:30",
+    "return_deadline": "12:30",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-098",
+   "fictional": true,
+   "area": "みのりが丘",
+   "purpose": "office",
+   "outing": {
+    "outing_id": "fc-098",
+    "date": "2026-12-18",
+    "origin": "みのりが丘４番街",
+    "destinations": [
+     {
+      "stop": "市役所入口",
+      "activity_min": 45
+     }
+    ],
+    "earliest_departure": "08:30",
+    "return_deadline": "13:30",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-099",
+   "fictional": true,
+   "area": "松井田",
+   "purpose": "leisure",
+   "outing": {
+    "outing_id": "fc-099",
+    "date": "2026-12-25",
+    "origin": "郷原東",
+    "destinations": [
+     {
+      "stop": "磯部温泉",
+      "activity_min": 120
+     }
+    ],
+    "earliest_departure": "15:00",
+    "return_deadline": "20:00",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-100",
+   "fictional": true,
+   "area": "松井田",
+   "purpose": "hospital",
+   "outing": {
+    "outing_id": "fc-100",
+    "date": "2026-12-21",
+    "origin": "西松井田駅",
+    "destinations": [
+     {
+      "stop": "須藤病院前",
+      "activity_min": 90
+     }
+    ],
+    "earliest_departure": "11:30",
+    "return_deadline": "16:30",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-101",
+   "fictional": true,
+   "area": "松井田",
+   "purpose": "shopping",
+   "outing": {
+    "outing_id": "fc-101",
+    "date": "2026-11-30",
+    "origin": "郷原東",
+    "destinations": [
+     {
+      "stop": "ベイシアモール入口",
+      "activity_min": 60
+     }
+    ],
+    "earliest_departure": "16:00",
+    "return_deadline": "21:00",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-102",
+   "fictional": true,
+   "area": "松井田",
+   "purpose": "hospital",
+   "outing": {
+    "outing_id": "fc-102",
+    "date": "2026-12-17",
+    "origin": "西松井田駅",
+    "destinations": [
+     {
+      "stop": "松井田病院入口",
+      "activity_min": 90
+     }
+    ],
+    "earliest_departure": "16:00",
+    "return_deadline": "21:00",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-103",
+   "fictional": true,
+   "area": "遠丸・城下",
+   "purpose": "hospital",
+   "outing": {
+    "outing_id": "fc-103",
+    "date": "2026-11-29",
+    "origin": "小間入口",
+    "destinations": [
+     {
+      "stop": "松井田病院入口",
+      "activity_min": 90
+     }
+    ],
+    "earliest_departure": "18:00",
+    "return_deadline": "21:00",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-104",
+   "fictional": true,
+   "area": "みのりが丘",
+   "purpose": "office",
+   "outing": {
+    "outing_id": "fc-104",
+    "date": "2026-12-08",
+    "origin": "みのりが丘集会所前",
+    "destinations": [
+     {
+      "stop": "市役所入口",
+      "activity_min": 45
+     }
+    ],
+    "earliest_departure": "10:30",
+    "return_deadline": "15:30",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-105",
+   "fictional": true,
+   "area": "遠丸・城下",
+   "purpose": "hospital",
+   "outing": {
+    "outing_id": "fc-105",
+    "date": "2026-12-29",
+    "origin": "遠丸団地",
+    "destinations": [
+     {
+      "stop": "松井田病院入口",
+      "activity_min": 90
+     }
+    ],
+    "earliest_departure": "18:00",
+    "return_deadline": "21:00",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-106",
+   "fictional": true,
+   "area": "みのりが丘",
+   "purpose": "office",
+   "outing": {
+    "outing_id": "fc-106",
+    "date": "2026-12-17",
+    "origin": "みのりが丘３番街",
+    "destinations": [
+     {
+      "stop": "市役所入口",
+      "activity_min": 45
+     }
+    ],
+    "earliest_departure": "18:00",
+    "return_deadline": "21:00",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-107",
+   "fictional": true,
+   "area": "松井田",
+   "purpose": "shopping",
+   "outing": {
+    "outing_id": "fc-107",
+    "date": "2026-12-05",
+    "origin": "松井田四つ角",
+    "destinations": [
+     {
+      "stop": "ベイシアモール入口",
+      "activity_min": 60
+     }
+    ],
+    "earliest_departure": "18:00",
+    "return_deadline": "21:00",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-108",
+   "fictional": true,
+   "area": "松井田",
+   "purpose": "leisure",
+   "outing": {
+    "outing_id": "fc-108",
+    "date": "2026-12-06",
+    "origin": "松井田四つ角",
+    "destinations": [
+     {
+      "stop": "磯部温泉",
+      "activity_min": 120
+     }
+    ],
+    "earliest_departure": "09:00",
+    "return_deadline": "14:00",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-109",
+   "fictional": true,
+   "area": "原市",
+   "purpose": "office",
+   "outing": {
+    "outing_id": "fc-109",
+    "date": "2026-12-09",
+    "origin": "原市四丁目",
+    "destinations": [
+     {
+      "stop": "市役所入口",
+      "activity_min": 45
+     }
+    ],
+    "earliest_departure": "14:00",
+    "return_deadline": "19:00",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-110",
+   "fictional": true,
+   "area": "みのりが丘",
+   "purpose": "office",
+   "outing": {
+    "outing_id": "fc-110",
+    "date": "2026-12-06",
+    "origin": "みのりが丘３番街",
+    "destinations": [
+     {
+      "stop": "市役所入口",
+      "activity_min": 45
+     }
+    ],
+    "earliest_departure": "13:00",
+    "return_deadline": "18:00",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-111",
+   "fictional": true,
+   "area": "原市",
+   "purpose": "hospital",
+   "outing": {
+    "outing_id": "fc-111",
+    "date": "2026-12-13",
+    "origin": "原市四丁目",
+    "destinations": [
+     {
+      "stop": "松井田病院入口",
+      "activity_min": 90
+     }
+    ],
+    "earliest_departure": "18:00",
+    "return_deadline": "21:00",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-112",
+   "fictional": true,
+   "area": "松井田",
+   "purpose": "office",
+   "outing": {
+    "outing_id": "fc-112",
+    "date": "2026-12-20",
+    "origin": "郷原東",
+    "destinations": [
+     {
+      "stop": "市役所入口",
+      "activity_min": 45
+     }
+    ],
+    "earliest_departure": "09:00",
+    "return_deadline": "14:00",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-113",
+   "fictional": true,
+   "area": "みのりが丘",
+   "purpose": "hospital",
+   "outing": {
+    "outing_id": "fc-113",
+    "date": "2026-12-20",
+    "origin": "みのりが丘４番街",
+    "destinations": [
+     {
+      "stop": "碓氷病院前",
+      "activity_min": 90
+     }
+    ],
+    "earliest_departure": "07:30",
+    "return_deadline": "12:30",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-114",
+   "fictional": true,
+   "area": "磯部",
+   "purpose": "shopping",
+   "outing": {
+    "outing_id": "fc-114",
+    "date": "2026-12-20",
+    "origin": "磯部公民館",
+    "destinations": [
+     {
+      "stop": "ベイシアモール入口",
+      "activity_min": 60
+     }
+    ],
+    "earliest_departure": "15:00",
+    "return_deadline": "20:00",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-115",
+   "fictional": true,
+   "area": "松井田",
+   "purpose": "office",
+   "outing": {
+    "outing_id": "fc-115",
+    "date": "2026-12-26",
+    "origin": "郷原東",
+    "destinations": [
+     {
+      "stop": "市役所入口",
+      "activity_min": 45
+     }
+    ],
+    "earliest_departure": "18:00",
+    "return_deadline": "21:00",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-116",
+   "fictional": true,
+   "area": "遠丸・城下",
+   "purpose": "leisure",
+   "outing": {
+    "outing_id": "fc-116",
+    "date": "2026-12-19",
+    "origin": "小間入口",
+    "destinations": [
+     {
+      "stop": "磯部温泉",
+      "activity_min": 120
+     }
+    ],
+    "earliest_departure": "13:00",
+    "return_deadline": "18:00",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-117",
+   "fictional": true,
+   "area": "みのりが丘",
+   "purpose": "shopping",
+   "outing": {
+    "outing_id": "fc-117",
+    "date": "2026-12-08",
+    "origin": "みのりが丘集会所前",
+    "destinations": [
+     {
+      "stop": "ベイシアモール入口",
+      "activity_min": 60
+     }
+    ],
+    "earliest_departure": "18:00",
+    "return_deadline": "21:00",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-118",
+   "fictional": true,
+   "area": "秋間",
+   "purpose": "office",
+   "outing": {
+    "outing_id": "fc-118",
+    "date": "2026-12-06",
+    "origin": "秋間公民館前",
+    "destinations": [
+     {
+      "stop": "市役所入口",
+      "activity_min": 45
+     }
+    ],
+    "earliest_departure": "09:00",
+    "return_deadline": "14:00",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-119",
+   "fictional": true,
+   "area": "秋間",
+   "purpose": "leisure",
+   "outing": {
+    "outing_id": "fc-119",
+    "date": "2026-12-22",
+    "origin": "秋間小前",
+    "destinations": [
+     {
+      "stop": "磯部温泉",
+      "activity_min": 120
+     }
+    ],
+    "earliest_departure": "18:00",
+    "return_deadline": "21:00",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  },
+  {
+   "check_id": "fc-120",
+   "fictional": true,
+   "area": "秋間",
+   "purpose": "leisure",
+   "outing": {
+    "outing_id": "fc-120",
+    "date": "2026-12-28",
+    "origin": "秋間小前",
+    "destinations": [
+     {
+      "stop": "磯部温泉",
+      "activity_min": 120
+     }
+    ],
+    "earliest_departure": "09:00",
+    "return_deadline": "14:00",
+    "walk_home_min": 5,
+    "walk_dest_min": 0,
+    "max_transfers": 1
+   }
+  }
+ ]
+}

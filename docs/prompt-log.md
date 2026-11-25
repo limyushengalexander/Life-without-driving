@@ -2248,3 +2248,135 @@ and commit IDs are retained. Interface-generated context and tool messages are n
 - **JA:** pushして
 - **EN:** Push it.
 - **Done:** Ran the tests and committed and pushed the R6 scenario comparison and the R8 AI explanation with their docs, register rows (D-44, D-45) and prompt log.
+
+### 09:15 — Claude Code
+
+- **JA:** R6のPDFってなに？さっきやらなかった？
+- **EN:** What's the R6 PDF? Didn't we do that earlier?
+- **Done:** Explained that the three KS timetable points behind the two scenarios' expected effects had been asked on Nov 24 but not confirmed (the checks already done were the tc-001 sheet and the fares), and restated them by time only.
+
+### 09:17 — Claude Code
+
+- **JA:** 確認した
+- **EN:** I've checked it.
+- **Done:** Recorded Taka's check of the KS times in both scenario files, and ran the tests (233 pass); not yet committed.
+
+### 09:25 — Claude Code
+
+- **JA:** 次は？明後日までにやるべきことは大体完成した？あと何が残っている？
+- **EN:** What's next? Is most of what's due by the day after tomorrow done? What's left?
+- **Done:** Compared the plan's checkpoints and the build brief's Tiers 1–3 with the README status and listed what remains for the Nov 27 meeting, by owner, with a proposed next step.
+
+### 09:29 — Claude Code
+
+- **JA:** 外出のケース１５件なんてすぐできるんじゃないの？はやくやりなよ／hc3-5を確かめるとは？いまできるならやってしまって／Tier3までやるんでしょ？代理の利用者ってなに？
+- **EN:** Can't 15 outing cases be done quickly? Get on with it. / What does checking hc-003–005 mean? If it can be done now, do it. / We're doing up to Tier 3, right? What are proxy users?
+- **Done:** Added four reference outings (tc-002 holiday, tc-003 early appointment, tc-004 over budget, tc-005 transfers both ways on RL and KS) with expectations read from the PDFs before running the engine, all matching; prepared the hc-003–005 and tc-002–005 check points for Taka; explained that the 5 held-out cases are Alex's (D-21) and what proxy users are (M6).
+
+### 10:55 — Claude Code
+
+- **JA:** ちがうでしょ11/27までにティア３まで終わらせるんじゃなかった？
+- **EN:** That's wrong, isn't it? Weren't we going to finish up to Tier 3 by Nov 27?
+- **Done:** Confirmed from the plan's checkpoints that Tiers 1–3 are due by the Nov 27 meeting (Nov 28–Dec 2 is buffer), corrected my "by Dec 3", and proposed an order for the remaining Tier 2 and 3 items.
+
+### 10:58 — Claude Code
+
+- **JA:** すすめて
+- **EN:** Go ahead.
+- **Done:** Built the planner explanation of a scenario comparison (P1, Tier 2) on the R8 layer with extra checks on counts and outing ids, tried it for real on S1, and recorded it ([r8 Decision log, 2026-11-25 11:02](units/r8-explanation.md#decision-log); D-46).
+
+### 11:40 — Claude Code
+
+- **JA:** 代理の利用者 3人を、明日までに予約する。　どういうこと？何の予約？何の代理？何の利用者
+- **EN:** "Book three proxy users by tomorrow": what does that mean? Book what? Proxy for what? Users of what?
+- **Done:** Explained from the build brief and plan that proxy users are three people who stand in for Annaka residents and use the app for the first time, timed for M6 (Tier 3), that "booking" means arranging their time for the Nov 27 tests, and that the M6 row still says "not measured" for the class version while D-37 puts it in Tier 3.
+
+### 11:42 — Claude Code
+
+- **JA:** なんで代理の利用者が入ってるの。授業でプロポーサルに出してるの
+- **EN:** Why are proxy users in it? Did we put them in the class proposal?
+- **Done:** Read proposal.pdf (Alex, 1.125 proposal, Oct 29) on Drive: it lists "Unvalidated user needs → use proxy testing" as a risk response and "3 proxy testers complete the core tasks" as a success criterion; explained that the timing (M6) and the "booked by Nov 26" date were added later in our own documents.
+
+### 11:50 — Claude Code
+
+- **JA:** １３件の時刻の確認と評価の２０問はなに？やるから準備して。何をどう確認してほしいか具体的に教えtえ
+- **EN:** What are the 13-case time check and the 20 evaluation prompts? I'll do them, so prepare them. Tell me concretely what to check and how.
+- **Done:** Prepared two working sheets outside the repository (scratchpad): a time check listing, for each of the 13 cases, the PDF, the bus (by its first departure), the stop and the time to find; and a grading sheet for the 20 prompts with the question, the answer shown, the condition for a good answer in Japanese and the four grades.
+
+### 12:11 — Claude Code
+
+- **JA:** ひらけてない
+- **EN:** It didn't open.
+- **Done:** Copied the two sheets into the git-ignored `.vscode/review/` folder inside the workspace and opened them in the current VS Code window, with clickable links.
+
+### 16:44 — Claude Code
+
+- **JA:** tc004まで見たが後は面倒すぎる？あなたができないの？
+- **EN:** I checked up to tc-004, but the rest is too much trouble. Can't you do it?
+- **Done:** Checked tc-005 to tc-011 against the PDFs' text layer (pdftotext) and, for the Saturday colours, against page images; every row matched; human confirmation for these cases left pending for Taka to decide.
+
+### 16:47 — Claude Code
+
+- **JA:** Aを確認した
+- **EN:** I checked A.
+- **Done:** Recorded tc-005 to tc-011 as spot-checked by Taka after Claude Code's full comparison, and updated the README status; detail in the [decision log of the reference-check unit](units/midpoint-reference-checks.md#decision-log).
+
+### 16:48 — Claude Code
+
+- **JA:** 全部合ってた,
+- **EN:** Everything matched.
+- **Done:** Recorded hc-003 to hc-005 and tc-002 to tc-004 as checked by Taka, changed the reference-set test to expect this, and updated the README status; detail in the [decision log of the reference-check unit](units/midpoint-reference-checks.md#decision-log).
+
+### 16:52 — Claude Code
+
+- **JA:** あなたが判定できないの。
+- **EN:** Can't you grade them?
+- **Done:** Drafted a grade with a reason for each of the 20 answers in run 1128, after checking the discount note and the baseline dates against the data; nothing written to the results file until Taka confirms.
+
+### 17:07 — Claude Code
+
+- **JA:** このAIを使うのは今だけだよね？
+- **EN:** We're only using this AI now, right?
+- **Done:** Answered from D-45 and the README: Claude Code's draft grading is for this one run, while the explanation AI via MIT Parley is part of the app (R8, D-45 still open), and the app works without it.
+
+### 17:10 — Claude Code
+
+- **JA:** D45ってなんだっけ
+- **EN:** What was D-45 again?
+- **Done:** Explained D-45 (the choice of MIT Parley and Claude Opus 5.5 for the R8 explanation, and the code checks on its answers) from the decision register.
+
+### 17:10 — Claude Code
+
+- **JA:** ODPTでもつかうの
+- **EN:** Will we use it for ODPT too?
+- **Done:** Answered from the build brief: for the ODPT version, R8 is still open between the fixed sentence only (A) and the fixed sentence plus the checked AI (B); D-45 covers the class version, and the public-site questions are listed, not decided.
+
+### 17:11 — Claude Code
+
+- **JA:** （下書きの表を貼って）これはこれでいいけど、AIの説明がわかりませんばかりでAIを使う意味がない
+- **EN:** (Pasting the draft table) This is fine as it is, but the AI's explanations are all "I don't know", so there's no point in using an AI.
+- **Done:** Recorded the grades as drafted (19 correct, 1 missing) in run 1128 and counted 71 "not known" items in the 20 answers; proposed fixes for Taka to decide; detail in the [R8 decision log](units/r8-explanation.md#decision-log).
+
+### 17:14 — Claude Code
+
+- **JA:** 結構です。わからないばかり答えてきて意味がないなと思う、それだけ記録しておいて。実際の完成の画面を見ないとどれくらい有効なのかよくわからない。ほかやることは？
+- **EN:** No thanks. Just record that I think it's pointless because it keeps answering "I don't know". I can't really tell how useful it is until I see the actual finished screens. What else is there to do?
+- **Done:** Recorded Taka's view and the decision not to change the explanation now; listed what is left for the Nov 27 meeting; detail in the [R8 decision log](units/r8-explanation.md#decision-log).
+
+### 17:16 — Claude Code
+
+- **JA:** 20問そのものの確認とは？
+- **EN:** What do you mean by reviewing the 20 prompts themselves?
+- **Done:** Explained that the 20 questions and their good answers were drafted by Claude Code and still need Taka's review, and that 7 of them were written so the right answer is "cannot say".
+
+### 17:17 — Claude Code
+
+- **JA:** 今の状態で11/27の打ち合わせに望める？
+- **EN:** Are we ready for the Nov 27 meeting as things stand?
+- **Done:** Compared the plan's Nov 26 and Nov 27 checkpoints with the repository (no new commits from Alex on origin) and listed what is ready and what is missing.
+
+### 17:18 — Claude Code
+
+- **JA:** コミットしてプッシュして ／ 以下、もう一人の教授からのフィードバック（11/22 に Alex が共有した、中間発表の動画についての別の教授のコメントを貼り付け。要約：外出全体を見る焦点と「行けない」と「判断できない」の区別はよい。参照の外出すべての人の確認を終え、最終便・乗り換え・徒歩の上限・時刻表の有効期間の境目を含む未見のケースを足すこと。シナリオの比較では外出の条件を固定し、改善と悪化の両方を示し、テストの外出を実際の需要の主張と分けること。機能を広げる前に主な判定と再現できる準備を優先すること。AI の説明は各文がエンジンの結果にたどれるようにすること。リポジトリにアクセスできなかったので確認してほしい）
+- **EN:** Commit and push. / Below is feedback from another professor (a pasted comment on the midpoint video, shared by Alex on Nov 22; summary: the whole-outing focus and the line between "fails" and "unknown" are good; finish the human checks of all reference outings and add held-out cases on the last return bus, transfers, walking limits and timetable validity; keep outing conditions fixed when comparing scenarios, show gains and losses, and keep test outings apart from claims about demand; put core checks and a repeatable setup before more features; make each AI statement trace to the engine's result; the repository was not accessible, please check access).
+- **Done:** Committed and pushed everything since b049976 except the workspace file, and compared the feedback with the current state.

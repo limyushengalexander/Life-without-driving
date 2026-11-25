@@ -30,7 +30,7 @@ Transfers, fares/budgets, AI explanations, timetable-scenario comparison and R9 
 implemented yet. The December 3 target retains those agreed class features. On-demand integration remains a
 class stretch goal / ODPT feature; the app never books transport. Only the first failing reason is shown.
 
-## Status by unit (Nov 24)
+## Status by unit (Nov 25)
 
 This README is the only place for current status ([build brief](docs/build-brief.md) §0). The units and their
 requirements are in the build brief §4.
@@ -40,12 +40,12 @@ requirements are in the build brief §4.
 | Repository, README, AI tool instructions | In progress | Alex |
 | Timetable import | Done for An-bus (4 routes) | Taka |
 | Journey engine | Direct buses, given walking, one transfer (R3a), appointment times, and fares with a budget and the one-day pass (R3c) done (Nov 24). A database imported before Nov 24 has no fares: run `scripts/fetch_gtfs.py --from-disk` | Taka |
-| Reference outing set and baseline | 6 cases: hc-001, hc-002 and tc-001 (first transfer case, Nov 24) hand-checked; hc-003–005 source-checked by Codex, human check at the Nov 27 meeting (D-21); 15 cases including 5 held out are the Dec 3 target (D-37) | Both |
+| Reference outing set and baseline | 16 cases, all matching the engine: hc-001 to hc-005 and tc-001 to tc-004 checked by a person in every row (hc-003–005 and tc-002–004 by Taka, Nov 25); tc-005–011 spot-checked by Taka after Claude Code compared every row (Nov 25); Alex's 5 held-out cases not yet received (D-21); the stored demo baseline still has the 5 midpoint cases | Both |
 | Resident and planner workspaces, result card | Midpoint version done; export not started | Alex |
 | Accounts and permissions | Done (fictional, local) | Alex |
 | Scenario comparison (R6) | Engine and command done with 2 scenarios (Nov 24; `scripts/compare_scenario.py`); Alex's agreement on the scenarios not recorded (D-44); screens not started | Engine Taka; screens Alex |
-| Explanation and evaluation (R8) | Resident explanation and follow-up questions done via MIT Parley, with code checks and the fixed-sentence fallback (Nov 24; `scripts/explain_outing.py`); Alex's agreement not recorded (D-45); evaluation and screens not started | Explanation Taka; screens Alex |
-| Grouped fictional resident checks (R9) | Not started | To assign |
+| Explanation and evaluation (R8) | Resident explanation and follow-up questions done via MIT Parley, with code checks and the fixed-sentence fallback (Nov 24; `scripts/explain_outing.py`); planner explanation of a scenario comparison (P1) done (Nov 25; `compare_scenario.py --explain`); planner questions on the baseline (P2) done (Nov 25; `scripts/ask_planner.py`); evaluation harness with 20 draft prompts (Nov 25; `scripts/run_r8_eval.py`); graded run `evals/results/r8-20261125-1128.json`: 19 correct, 1 missing, 0 invented, 0 wrong (Claude Code drafted, Taka confirmed; Nov 25), Taka's view: too many answers say "not known"; usefulness to be judged on the finished screens; Alex's agreement not recorded (D-45 to D-47, D-49); screens not started | Explanation Taka; screens Alex |
+| Grouped fictional resident checks (R9) | Counting done (Nov 25; `scripts/group_checks.py`): 120 generated fictional checks, grouped by area, time band or purpose, groups under 5 hidden; Alex's agreement not recorded (D-48); screen not started | Counting Taka; screen Alex |
 | ODPT public version | Not started | To assign |
 | Report and change search (ODPT) | Not started (open: D-31–D-34) | To assign |
 
@@ -119,6 +119,13 @@ LWD_AI_MODEL=claude-opus-5-5
 uv sync --extra ai
 uv run --extra ai python scripts/explain_outing.py outings/tc-001.json
 uv run --extra ai python scripts/explain_outing.py outings/tc-001.json --question "..." --lang en
+```
+
+For the planner, `--explain` on the scenario command explains what the change does to the reference outings (P1;
+D-46); without the AI it prints a fixed summary:
+
+```
+uv run --extra ai python scripts/compare_scenario.py scenarios/s1-remove-ks-1135.json --explain
 ```
 
 ## Data snapshot and repeatability
@@ -222,7 +229,7 @@ permissions remain final work because those features do not yet exist. Do not us
 合意した授業版の機能は12月3日の目標に残ります。オンデマンドは授業では余裕があれば、ODPT では対象です。
 予約はしません。失敗した外出は最初の理由だけを示します。
 
-## 単位ごとの状態（11/24）
+## 単位ごとの状態（11/25）
 
 今の状態を書くのはこの README だけです（[開発の方針](docs/build-brief.md) 0節）。単位とその要件は開発の方針の4節にあります。
 
@@ -231,12 +238,12 @@ permissions remain final work because those features do not yet exist. Do not us
 | リポジトリ、README、AI ツールへの指示 | 作業中 | Alex |
 | 時刻表の取り込み | あんバス（4路線）は完了 | Taka |
 | 判定エンジン | 直通の便、与えた徒歩、乗り換え1回（R3a）、予約の時刻、運賃と予算と1日券（R3c）は完了（11/24）。11/24 より前に取り込んだデータベースには運賃がないので、`scripts/fetch_gtfs.py --from-disk` を実行する | Taka |
-| 参照の外出セットと基準 | 6件：hc-001、hc-002、tc-001（最初の乗り換えのケース、11/24）は手で確認済み。hc-003〜005 は Codex が出典と照合し、人の確認は 11/27 の定例（D-21）。12/3 の目標は未見の5件を含む15件（D-37） | ふたり |
+| 参照の外出セットと基準 | 16件、すべてエンジンと一致：hc-001〜005 と tc-001〜004 は人が全行を確認（hc-003〜005 と tc-002〜004 は Taka、11/25）。tc-005〜011 は Claude Code が全行を照らしたうえで Taka が抜き取りで確認（11/25）。Alex の未見の5件はまだ受け取っていない（D-21）。デモの保存した基準は中間発表の5件のまま | ふたり |
 | 住民と担当者の画面、結果カード | 中間版は完了。出力は未着手 | Alex |
 | アカウントと権限 | 完了（架空、手元） | Alex |
 | シナリオ比較（R6） | エンジンとコマンドは2つのシナリオで完了（11/24、`scripts/compare_scenario.py`）。シナリオへの Alex の合意は記録なし（D-44）。画面は未着手 | エンジン Taka、画面 Alex |
-| 説明と評価（R8） | 住民向けの説明と続けての質問は、MIT Parley 経由で、コードの確認と決まった文への切り替えつきで完了（11/24、`scripts/explain_outing.py`）。Alex の合意は記録なし（D-45）。評価と画面は未着手 | 説明 Taka、画面 Alex |
-| 架空の住民の判定のまとめ（R9） | 未着手 | 未定 |
+| 説明と評価（R8） | 住民向けの説明と続けての質問は、MIT Parley 経由で、コードの確認と決まった文への切り替えつきで完了（11/24、`scripts/explain_outing.py`）。担当者向けのシナリオ比較の説明（P1）も完了（11/25、`compare_scenario.py --explain`）。基準への担当者の質問（P2）も完了（11/25、`scripts/ask_planner.py`）。評価の仕組みと下書きの20問（11/25、`scripts/run_r8_eval.py`）。採点した実行 `evals/results/r8-20261125-1128.json`：correct 19、missing 1、invented 0、wrong 0（Claude Code が下書き、Taka が確認。11/25）。Taka の見方：「分からない」が多すぎる。有効さは完成した画面で判断する。Alex の合意は記録なし（D-45〜D-47、D-49）。画面は未着手 | 説明 Taka、画面 Alex |
+| 架空の住民の判定のまとめ（R9） | 数える部分は完了（11/25、`scripts/group_checks.py`）：作った架空の判定 120件を、地域・時間帯・用事でまとめ、5件未満は隠す。Alex の合意は記録なし（D-48）。画面は未着手 | 数える部分 Taka、画面 Alex |
 | ODPT の公開版 | 未着手 | 未定 |
 | 知らせる機能と変更の探索（ODPT） | 未着手（未決：D-31〜D-34） | 未定 |
 
@@ -271,6 +278,7 @@ Temp全体を指定してはいけません。一時保存先を新しくし、�
 説明には MIT の Parley API を使います（MIT の大学院生は月ごとの無料クレジットあり。D-45）。使わなくても、結果と決まった理由の文は必ず出ます。使うときは、
 https://parley.mit.edu/ の「Parley API」でキーを作り、リポジトリの直下の `.env`（Git に入らない。キーはコミットも共有もしない）に上の英語版の3行を書き、
 `uv sync --extra ai` で追加分を入れてから、英語版のコマンドで動かします。
+担当者向けには、シナリオのコマンドに `--explain` を付けると、変更が参照の外出にどう効くかを説明します（P1、D-46）。AI がなければ決まった要約を出します。
 
 ## 再現と出典
 

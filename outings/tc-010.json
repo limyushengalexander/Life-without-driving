@@ -1,0 +1,92 @@
+{
+  "outing_id": "tc-010",
+  "date": "2026-12-01",
+  "origin": "原市団地",
+  "walk_home_min": 10,
+  "walk_dest_min": 5,
+  "max_transfers": 0,
+  "destinations": [
+    {
+      "stop": "安中駅",
+      "activity_min": 60
+    }
+  ],
+  "earliest_departure": "09:00",
+  "return_deadline": "14:00",
+  "expected": {
+    "status": "works_by_timetable",
+    "reason_code": "ok",
+    "outward": {
+      "leave_home": "09:06",
+      "depart": "09:16",
+      "arrive": "09:35"
+    },
+    "activity": {
+      "start": "09:40",
+      "end": "10:40"
+    },
+    "return": {
+      "depart": "10:45",
+      "arrive": "11:15",
+      "home": "11:25"
+    },
+    "fare": {
+      "outward_yen": 300,
+      "return_yen": 300,
+      "total_yen": 600,
+      "day_pass": {
+        "price_yen": 500,
+        "cheaper": true
+      }
+    }
+  },
+  "reference_check": {
+    "method": "ai_full_comparison_with_human_spot_check",
+    "human_confirmation": "spot_checked",
+    "human_check_date": "2026-11-25",
+    "checked_by": "Taka",
+    "check_note": "2026-11-25: Claude Code compared every expected time with the PDFs' text layer (pdftotext; the first reading used the page images) and the Saturday colours with page images; all matched. Taka then spot-checked two deciding rows: tc-008, the MS 7:00 from 松井田庁舎 (21627) is orange; tc-009, the RL 18:35 from 安中駅 (21626) ends at 原市団地. Other rows were not checked by a person.",
+    "sources": [
+      {
+        "url": "https://www.city.annaka.lg.jp/uploaded/attachment/21627.pdf",
+        "title": "MS Matsuida-Annaka Shuttle (towards Annaka Station) timetable",
+        "as_of": "2026-06-01"
+      },
+      {
+        "url": "https://www.city.annaka.lg.jp/uploaded/attachment/21628.pdf",
+        "title": "MS Matsuida-Annaka Shuttle (towards Matsuida office) timetable",
+        "as_of": "2026-06-01"
+      },
+      {
+        "url": "https://www.city.annaka.lg.jp/uploaded/attachment/21625.pdf",
+        "title": "LL South Loop (Usui Hospital first) timetable",
+        "as_of": "2026-06-01"
+      },
+      {
+        "url": "https://www.city.annaka.lg.jp/uploaded/attachment/21626.pdf",
+        "title": "RL South Loop (Isobe Station first) timetable",
+        "as_of": "2026-06-01"
+      },
+      {
+        "url": "https://www.city.annaka.lg.jp/page/2441.html",
+        "title": "An-bus fares (adult ¥300 per boarding; one-day pass ¥500)",
+        "as_of": "read 2026-11-24"
+      }
+    ],
+    "reasoning": "Tuesday. 10 minutes' walk to the stop, so the bus must leave 原市団地 at 9:10 or later. Going: MS 9:16 (the 9:00 from 松井田庁舎) reaches 安中駅 9:35; LL 9:44 reaches 10:15 and RL 10:05 reaches 10:23, later. Leave home 9:06. 5 minutes' walk: activity 9:40-10:40, back at 安中駅 10:45. Coming back: RL 10:45 from 安中駅 (second 安中駅 row of the 10:45 column) reaches 原市団地 11:15; MS 11:30 reaches 11:45, LL 11:50 reaches 12:04; the MS 10:40 has left. Home 11:25 after 10 minutes' walk. ¥600 cash; the ¥500 pass is cheaper.",
+    "feed_snapshot": {
+      "source_url": "https://api.gtfs-data.jp/v2/organizations/annakacity/feeds/annakashi-rosenbus/files/feed.zip",
+      "licence": "CC BY 4.0",
+      "retrieved_at": "2026-11-19T09:01:05+00:00",
+      "sha256": "9977c46c8d03c473f584535df103977f6c2ee25daa6abfe84307a45eb6b171a5",
+      "feed_version": "2026/03/02改正-見える化ver2.6e",
+      "valid_from": "2026-05-15",
+      "valid_to": "2027-03-31"
+    }
+  },
+  "about": {
+    "who": "A resident of Haraichi Danchi, ten minutes' walk from the stop, going to an appointment near Annaka Station.",
+    "why_values": "Walking at both ends, and three routes to choose from; the RL is the earliest way back.",
+    "hand_checked": "Times read from the city's timetable PDFs (text and page images for orange cells) by Claude Code on 2026-11-25, before running the engine; awaiting a person's check."
+  }
+}
