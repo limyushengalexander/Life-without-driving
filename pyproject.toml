@@ -5,6 +5,11 @@ description = "Life Without Driving: can someone without a car complete an outin
 requires-python = ">=3.9"
 dependencies = []
 
+[project.optional-dependencies]
+ai = [
+    "anthropic>=0.125.0",
+]
+
 [dependency-groups]
 dev = ["pytest>=8"]
 

@@ -2198,3 +2198,53 @@ and commit IDs are retained. Interface-generated context and tool messages are n
 - **JA:** こみぷしゅして。次は
 - **EN:** Commit and push. What's next?
 - **Done:** Committed and pushed fares and budget (R3c, D-43) with the fare data file and tests, and proposed the next step (R6 engine or resident AI).
+
+### 14:06 — Claude Code
+
+- **JA:** それでいい、すすめて
+- **EN:** That's fine; go ahead.
+- **Done:** Built the R6 engine tests first (scenario changes, labels, two frozen scenarios, a command; 208 tests pass) and recorded it in a new unit doc and D-44 ([r6 Decision log, 2026-11-24 14:09](units/r6-scenario-comparison.md#decision-log)).
+
+### 14:29 — Claude Code
+
+- **JA:** このエンジンはどうやって使うの
+- **EN:** How do you use this engine?
+- **Done:** Explained the three ways to use the R6 engine (the command, writing a scenario file, and the planner screen still to be built by Alex).
+
+### 14:43 — Claude Code
+
+- **JA:** OK,つぎ
+- **EN:** OK, next.
+- **Done:** Checked the current Claude API guidance and proposed the resident AI (R8a–c) design with the decisions it needs (provider, model and cost, dependency, API key, language).
+
+### 14:44 — Claude Code
+
+- **JA:** 費用がかからないものにしてほしい。MITのパーリーは？
+- **EN:** I want something that costs nothing. What about MIT's Parley?
+- **Done:** Checked MIT's public pages on the Parley API ($30 a month of free credits for graduate students; low/medium-risk data only; the technical docs need an MIT sign-in) and proposed building R8 against a fake AI first, then connecting Parley once its endpoint details are known.
+
+### 15:10 — Claude Code
+
+- **JA:** APIを取りに行って。ブラウザ操作していいから。センシティブなときは私が操作するからいって
+- **EN:** Go and get the API key. You may operate the browser; tell me when it's sensitive and I'll do that part.
+- **Done:** No browser-control tool was available in this session, so opened parley.mit.edu and the Parley docs in Taka's browser and created an empty, git-ignored `.env` for the key; asked Taka to sign in, create the key and report the endpoint, format and model names.
+
+### 15:16 — Claude Code
+
+- **JA:** APIはった。（Parley API の説明書の目次を貼り付け。要約）
+- **EN:** I've pasted the API key. (Pasted the table of contents of the Parley API docs; summarised.)
+- **Done:** Without displaying the key, confirmed it in `.env`, listed the models (nine Claude models via Bedrock) and made one test call to Claude Opus 5.5 through Parley's Anthropic-format endpoint (HTTP 200).
+
+### 15:18 — Claude Code
+
+- **JA:** すすめて。
+- **EN:** Go ahead.
+- **Done:** Built the resident explanation (R8a–c) tests first against a fake AI, connected it to MIT Parley (Claude Opus 5.5), tried it three times for real, and recorded it in a new unit doc and D-45 ([r8 Decision log, 2026-11-24 15:22](units/r8-explanation.md#decision-log)).
+
+## 2026-11-25
+
+### 09:01 — Claude Code
+
+- **JA:** pushして
+- **EN:** Push it.
+- **Done:** Ran the tests and committed and pushed the R6 scenario comparison and the R8 AI explanation with their docs, register rows (D-44, D-45) and prompt log.

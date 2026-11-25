@@ -43,8 +43,8 @@ requirements are in the build brief §4.
 | Reference outing set and baseline | 6 cases: hc-001, hc-002 and tc-001 (first transfer case, Nov 24) hand-checked; hc-003–005 source-checked by Codex, human check at the Nov 27 meeting (D-21); 15 cases including 5 held out are the Dec 3 target (D-37) | Both |
 | Resident and planner workspaces, result card | Midpoint version done; export not started | Alex |
 | Accounts and permissions | Done (fictional, local) | Alex |
-| Scenario comparison (R6) | Not started | To assign |
-| Explanation and evaluation (R8) | Not started | To assign |
+| Scenario comparison (R6) | Engine and command done with 2 scenarios (Nov 24; `scripts/compare_scenario.py`); Alex's agreement on the scenarios not recorded (D-44); screens not started | Engine Taka; screens Alex |
+| Explanation and evaluation (R8) | Resident explanation and follow-up questions done via MIT Parley, with code checks and the fixed-sentence fallback (Nov 24; `scripts/explain_outing.py`); Alex's agreement not recorded (D-45); evaluation and screens not started | Explanation Taka; screens Alex |
 | Grouped fictional resident checks (R9) | Not started | To assign |
 | ODPT public version | Not started | To assign |
 | Report and change search (ODPT) | Not started (open: D-31–D-34) | To assign |
@@ -101,6 +101,25 @@ use, so keep this unique temporary path; never substitute the project, `data`, o
 This uses fresh fixture storage and disables pytest's result cache for this run, since `.pytest_cache` may
 also belong to the other account. All tests still run. Keep the app server running in its separate terminal.
 If errors remain, inspect the first traceback rather than treating the summary count as separate defects.
+
+### AI explanation (optional, R8)
+
+The explanation uses the MIT Parley API (free monthly credit for MIT graduate students; D-45). Without it, every
+result still shows its fixed reason. To turn it on: create a key at https://parley.mit.edu/ ("Parley API"), put these
+three lines in a `.env` file at the repository root (it is git-ignored; never commit or share the key), and install
+the optional extra:
+
+```
+LWD_AI_API_KEY=sk-parley-v1-...
+LWD_AI_BASE_URL=https://parley.api.mit.edu
+LWD_AI_MODEL=claude-opus-5-5
+```
+
+```
+uv sync --extra ai
+uv run --extra ai python scripts/explain_outing.py outings/tc-001.json
+uv run --extra ai python scripts/explain_outing.py outings/tc-001.json --question "..." --lang en
+```
 
 ## Data snapshot and repeatability
 
@@ -167,6 +186,8 @@ permissions remain final work because those features do not yet exist. Do not us
   the price.
 - The selected feed has four routes; it excludes the Annaka Station–City Hall line and Usui line. A failed check
   is about this selected fixed-route service, not every possible car-free option in Annaka.
+- AI explanation (optional): the MIT Parley API (https://parley.mit.edu/, MIT-managed; Claude models on Amazon
+  Bedrock) through the official `anthropic` Python package (Apache 2.0 licence), installed only with `--extra ai`.
 - Runtime: Python standard library and SQLite; development: pytest and Hatchling packaging. Claude Code and Codex
   have assisted development; the [prompt log](docs/prompt-log.md) records the collaboration history.
 - [Build brief](docs/build-brief.md): needs, requirements, class and ODPT scope, and the decision register.
@@ -213,8 +234,8 @@ permissions remain final work because those features do not yet exist. Do not us
 | 参照の外出セットと基準 | 6件：hc-001、hc-002、tc-001（最初の乗り換えのケース、11/24）は手で確認済み。hc-003〜005 は Codex が出典と照合し、人の確認は 11/27 の定例（D-21）。12/3 の目標は未見の5件を含む15件（D-37） | ふたり |
 | 住民と担当者の画面、結果カード | 中間版は完了。出力は未着手 | Alex |
 | アカウントと権限 | 完了（架空、手元） | Alex |
-| シナリオ比較（R6） | 未着手 | 未定 |
-| 説明と評価（R8） | 未着手 | 未定 |
+| シナリオ比較（R6） | エンジンとコマンドは2つのシナリオで完了（11/24、`scripts/compare_scenario.py`）。シナリオへの Alex の合意は記録なし（D-44）。画面は未着手 | エンジン Taka、画面 Alex |
+| 説明と評価（R8） | 住民向けの説明と続けての質問は、MIT Parley 経由で、コードの確認と決まった文への切り替えつきで完了（11/24、`scripts/explain_outing.py`）。Alex の合意は記録なし（D-45）。評価と画面は未着手 | 説明 Taka、画面 Alex |
 | 架空の住民の判定のまとめ（R9） | 未着手 | 未定 |
 | ODPT の公開版 | 未着手 | 未定 |
 | 知らせる機能と変更の探索（ODPT） | 未着手（未決：D-31〜D-34） | 未定 |
@@ -244,6 +265,12 @@ Windowsで多数の準備エラーが出て、最初の例外が`pytest-of-...`�
 Temp全体を指定してはいけません。一時保存先を新しくし、別アカウントが所有し得る`.pytest_cache`も避けるため、
 その実行ではpytestの結果キャッシュを無効にします。すべてのテストは引き続き実行されます。アプリのサーバーは
 別ターミナルで動かしたままにし、続く場合は件数だけでなく最初の例外を確認します。
+
+### AI の説明（任意、R8）
+
+説明には MIT の Parley API を使います（MIT の大学院生は月ごとの無料クレジットあり。D-45）。使わなくても、結果と決まった理由の文は必ず出ます。使うときは、
+https://parley.mit.edu/ の「Parley API」でキーを作り、リポジトリの直下の `.env`（Git に入らない。キーはコミットも共有もしない）に上の英語版の3行を書き、
+`uv sync --extra ai` で追加分を入れてから、英語版のコマンドで動かします。
 
 ## 再現と出典
 

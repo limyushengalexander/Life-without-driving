@@ -1,0 +1,18 @@
+{
+  "scenario_id": "s2-saturday-ks-1805",
+  "title": "Run the 18:05 North Shuttle (KS) on Saturdays too",
+  "description": "An addition a planner might consider: the KS trip leaving Annaka-Haruna Station at 18:05, which today runs on weekdays only (orange in the city's timetable), also runs on Saturdays. Fictional; not a city proposal.",
+  "changes": [
+    { "op": "add_copy", "trip_id": "1平日_18時05分_系統1102", "new_trip_id": "s2-saturday-1805", "minutes": 0, "on": ["saturday"] }
+  ],
+  "source": "City KS timetable https://www.city.annaka.lg.jp/uploaded/attachment/21624.pdf (as of 2026-06-01), column 10 (18:05, orange = no Saturday service): ベイシアモール入口 18:37, みのりが丘３番街 18:58.",
+  "expected_effects": {
+    "hc-001": { "label": "unchanged", "why": "Tuesday; the added trip runs on Saturdays only." },
+    "hc-002": { "label": "improved", "why": "Saturday: the activity ends 17:27; the added trip leaves ベイシアモール入口 18:37 and reaches みのりが丘３番街 18:58, before 20:00." },
+    "hc-003": { "label": "unchanged", "why": "Tuesday." },
+    "hc-004": { "label": "unchanged", "why": "Sunday: no service either way." },
+    "hc-005": { "label": "unresolved", "why": "April 1, 2027 is outside the timetable's dates either way." },
+    "tc-001": { "label": "unchanged", "why": "Wednesday." }
+  },
+  "expected_check": "Reasoned from the PDF by Claude Code on 2026-11-24; awaiting Taka's check."
+}

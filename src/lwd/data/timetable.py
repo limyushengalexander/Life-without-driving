@@ -214,3 +214,26 @@ def stop_readings(conn: sqlite3.Connection, feed_id: str) -> dict[str, str]:
         (feed_id,),
     )
     return {name: reading for name, reading in rows if name}
+
+
+def load_trips(conn: sqlite3.Connection, feed_id: str) -> dict[str, Trip]:
+    """Every trip in the feed, whatever day it runs, by trip_id (R6: the source for adding a copied trip).
+
+    Scenario changes are applied by the engine to a loaded DayTimetable; this only reads.
+    """
+    rows = conn.execute(
+        """SELECT t.trip_id, t.route_id, st.stop_sequence, st.stop_id, s.stop_name,
+                  st.arrival_time, st.departure_time
+           FROM trips t
+           JOIN stop_times st ON st.feed_id = t.feed_id AND st.trip_id = t.trip_id
+           JOIN stops s ON s.feed_id = st.feed_id AND s.stop_id = st.stop_id
+           WHERE t.feed_id = ?""",
+        (feed_id,),
+    ).fetchall()
+    by_trip: dict[str, tuple[str, list[StopTime]]] = {}
+    for trip_id, route_id, seq, stop_id, name, arr, dep in rows:
+        by_trip.setdefault(trip_id, (route_id, []))[1].append(
+            StopTime(int(seq), stop_id, name, gtfs_time_to_min(arr), gtfs_time_to_min(dep))
+        )
+    return {trip_id: Trip(trip_id, route_id, tuple(sorted(stops, key=lambda s: s.seq)))
+            for trip_id, (route_id, stops) in by_trip.items()}

@@ -23,3 +23,8 @@ def load_outing(path: Path | str) -> dict:
 def list_outings(folder: Path | str) -> list[dict]:
     """Every outing file in a folder, in file-name order."""
     return [load_outing(p) for p in sorted(Path(folder).glob("*.json"))]
+
+
+def load_scenario(path: Path | str) -> dict:
+    """One timetable-change scenario file (R6). The engine checks its shape (lwd.engine.scenarios)."""
+    return json.loads(Path(path).read_text(encoding="utf-8"))

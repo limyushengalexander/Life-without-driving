@@ -1,0 +1,16 @@
+{
+  "scenario_id": "s1-remove-ks-1135",
+  "title": "Cut the 11:35 North Shuttle (KS) trip",
+  "description": "A cut a planner might consider: the KS trip leaving Annaka-Haruna Station at 11:35 (Annaka Station 11:58, Beisia Mall 12:07, Annaka Station 12:10, Tomaru Danchi 12:13) no longer runs. Fictional; not a city proposal.",
+  "changes": [{ "op": "remove_trip", "trip_id": "2平日土曜_11時35分_系統1102" }],
+  "source": "City KS timetable https://www.city.annaka.lg.jp/uploaded/attachment/21624.pdf (as of 2026-06-01), column 5 (11:35) and column 6 (13:35).",
+  "expected_effects": {
+    "hc-001": { "label": "worsened", "why": "The return was 12:07 → 12:28 on this trip. The next KS from ベイシアモール入口 is 14:07 → みのりが丘３番街 14:28, after 13:00." },
+    "hc-002": { "label": "unchanged", "why": "Saturday; the outward bus is the 15:55 trip and there is still no Saturday bus back after 17:27." },
+    "hc-003": { "label": "unchanged", "why": "Uses the 9:15 trip (秋間公民館前 9:22 and 10:04)." },
+    "hc-004": { "label": "unchanged", "why": "Sunday: no service either way." },
+    "hc-005": { "label": "unresolved", "why": "April 1, 2027 is outside the timetable's dates either way." },
+    "tc-001": { "label": "worsened", "why": "The return KS 12:10 → 12:13 is this trip. The next KS from 安中駅 is 14:10 → 遠丸団地 14:13, after 13:00." }
+  },
+  "expected_check": "Reasoned from the PDF by Claude Code on 2026-11-24; awaiting Taka's check."
+}
