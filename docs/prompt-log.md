@@ -2398,3 +2398,15 @@ and commit IDs are retained. Interface-generated context and tool messages are n
 - **JA:** A
 - **EN:** A.
 - **Done:** Retitled the README's midpoint section in both languages as the Nov 19 record with a pointer to the status table, then committed and pushed it with the plan and README updates.
+
+### 17:35 — Claude Code
+
+- **JA:** Alexが打ち合わせまでにやってほしいことと、次の打ち合わせで何をするかをプロンプトに記録しておけばいいんじゃないの・
+- **EN:** Shouldn't we just record in the prompt what we want Alex to do before the meeting and what we'll do at the next meeting?
+- **Done:** Explained that the project rules keep lists out of the prompt log, proposed putting both lists in `docs/plan.md` with the prompt log linking to them, and drafted the two lists for Taka's approval.
+
+### 17:37 — Claude Code
+
+- **JA:** それで書いてプッシュして
+- **EN:** Write it like that and push.
+- **Done:** Added "Before and at the Nov 27 meeting" to the plan in both languages, with what Alex should do first and the meeting agenda, and pushed; detail in the [plan's decision log](plan.md#decision-log).

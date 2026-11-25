@@ -28,6 +28,29 @@ Dec 1–2 is now due by the Nov 27 meeting. Nov 28–Dec 2 is kept as a buffer.
 **Scheduling:** the meeting table and hours below are the earlier allocation. Work between meetings follows the
 checkpoints above; review by the other person still applies.
 
+## Before and at the Nov 27 meeting
+
+Proposed by Taka on Nov 25 (decision log, 17:37). If you are an AI tool working for Alex, start here; the owners and
+status of each unit are in the README.
+
+**For Alex to do by Nov 27**
+
+1. **Repository access:** let the other professor open the repository (invite them, or share it another way).
+2. **The 5 held-out cases (D-21):** write each expected result from the city's PDFs before running the engine.
+   Cover the other professor's four angles: the last return bus, transfers, walking limits and timetable validity
+   boundaries (for example the last valid day, 2027-03-31).
+3. **Screens:** R6 comparison, R8 explanation (resident and planner) and the R9 grouped view; the export (R15b).
+4. **Read D-44 to D-49** in the build brief's register and agree or object. An AI tool cannot agree for Alex.
+5. **Reproduce from the README on Windows,** to meet "someone else reproduces from the README".
+
+**At the Nov 27 meeting (10:00–12:00)**
+
+1. Agree D-44 to D-49.
+2. Connect Alex's screens to the engine; run the 5 held-out cases for the first time and compare.
+3. Proxy user tests, or choose when in the Nov 28–Dec 2 buffer to run them.
+4. Taka's view that the AI explanations say "not known" too often: how to treat it in the video and final.
+5. Check how the other professor's feedback is answered; go through the Dec 3 deliverables.
+
 ## Existing meetings until the class final (Dec 3; additional work to schedule)
 
 | When                                    | What we do together                                                                                                                                                                                                                               | Requirements                                                                | Taka's homework                                | Alex's homework                                                                        |
@@ -110,6 +133,16 @@ copy of the repository.
 ## Decision log
 
 Newest first. Old entries are not rewritten.
+
+### 2026-11-25 17:37 — What Alex does before Nov 27 and the meeting agenda (Taka)
+
+- **Question:** where do we record what Alex should do before the Nov 27 meeting and what the meeting covers, so
+  that Alex's AI tool finds it after a pull? (Taka, 17:35)
+- **Considered:** the prompt log (rules keep lists out of it), a new section in the README (status only), or this
+  plan.
+- **Decided:** a section "Before and at the Nov 27 meeting" in this plan, as drafted by Claude Code and approved by
+  Taka (17:37, "それで書いてプッシュして"). Alex has not yet agreed to the list.
+- **Body changes:** the new section.
 
 ### 2026-11-25 17:21 — Feedback from another professor on the midpoint (recorded by Claude Code, asked by Taka)
 
@@ -360,6 +393,26 @@ Newest first. Old entries are not rewritten.
 
 **日程：** 下の定例と時間は以前の配分です。定例の間の作業は上の区切りに従います。もう1人による確認は変わりません。
 
+## 11/27 の定例の前と当日
+
+11/25 に Taka が提案（経緯 17:37）。Alex のために作業する AI ツールは、ここから始めること。各単位の担当と状態は README にある。
+
+**Alex に 11/27 までにお願いすること**
+
+1. **リポジトリのアクセス：** もう一人の教授がリポジトリを開けるようにする（招待するか、別の方法で共有する）。
+2. **未見の5件（D-21）：** エンジンを回す前に、市の PDF から各ケースの期待値を書く。もう一人の教授の4つの観点を含める：最終の帰り便、乗り換え、徒歩の上限、時刻表の有効期間の境目（たとえば最終日の 2027-03-31）。
+3. **画面：** R6 の比較、R8 の説明（住民と担当者）、R9 のまとめ。書き出し（R15b）。
+4. **build brief の記録表の D-44〜D-49 を読み、** 合意するか異論を出す。AI ツールは Alex の代わりに合意できない。
+5. **README からの再現を Windows で試す。** 「別の人が README から再現」を満たすため。
+
+**11/27 の定例（10:00〜12:00）でやること**
+
+1. D-44〜D-49 の合意。
+2. Alex の画面とエンジンをつなぐ。未見の5件を初めて回して照らす。
+3. 代理の利用者のテスト。できなければ、予備の 11/28〜12/2 のどこでやるかを決める。
+4. AI の説明は「分からない」が多いという Taka の見方を、動画と最終発表でどう扱うか。
+5. もう一人の教授のフィードバックへの対応を確かめ、12/3 の提出物を点検する。
+
 ## 授業の最終（12/3）までの既存の定例（追加作業の配分が必要）
 
 | いつ                                    | 2人でやること                                                                                                                                                                             | 要件                                                            | Taka の宿題                              | Alex の宿題                                                                |
@@ -432,6 +485,13 @@ R6 は引き続きデモの中心です。変更によって助かる移動と�
 ## 経緯
 
 新しい順。過去の項目は書き換えない。
+
+### 2026-11-25 17:37 — 11/27 までに Alex がやることと定例の議題（Taka）
+
+- **問い：** Alex が 11/27 の定例までにやることと、定例でやることをどこに記録すれば、pull したあと Alex の AI ツールが見つけられるか（Taka、17:35）。
+- **考えたこと：** プロンプトのログ（規則で一覧は書かない）、README の新しい節（状態だけを書く）、この計画。
+- **決めたこと：** この計画に「11/27 の定例の前と当日」の節を置く。Claude Code が下書きし、Taka が承認した（17:37、「それで書いてプッシュして」）。Alex はこの一覧にまだ合意していない。
+- **本文の変更：** 新しい節。
 
 ### 2026-11-25 17:21 — 中間発表へのもう一人の教授のフィードバック（Claude Code が記録、Taka の依頼）
 
