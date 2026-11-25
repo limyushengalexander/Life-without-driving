@@ -2380,3 +2380,21 @@ and commit IDs are retained. Interface-generated context and tool messages are n
 - **JA:** コミットしてプッシュして ／ 以下、もう一人の教授からのフィードバック（11/22 に Alex が共有した、中間発表の動画についての別の教授のコメントを貼り付け。要約：外出全体を見る焦点と「行けない」と「判断できない」の区別はよい。参照の外出すべての人の確認を終え、最終便・乗り換え・徒歩の上限・時刻表の有効期間の境目を含む未見のケースを足すこと。シナリオの比較では外出の条件を固定し、改善と悪化の両方を示し、テストの外出を実際の需要の主張と分けること。機能を広げる前に主な判定と再現できる準備を優先すること。AI の説明は各文がエンジンの結果にたどれるようにすること。リポジトリにアクセスできなかったので確認してほしい）
 - **EN:** Commit and push. / Below is feedback from another professor (a pasted comment on the midpoint video, shared by Alex on Nov 22; summary: the whole-outing focus and the line between "fails" and "unknown" are good; finish the human checks of all reference outings and add held-out cases on the last return bus, transfers, walking limits and timetable validity; keep outing conditions fixed when comparing scenarios, show gains and losses, and keep test outings apart from claims about demand; put core checks and a repeatable setup before more features; make each AI statement trace to the engine's result; the repository was not accessible, please check access).
 - **Done:** Committed and pushed everything since b049976 except the workspace file, and compared the feedback with the current state.
+
+### 17:21 — Claude Code
+
+- **JA:** 1,3はやって。AlexがPullしてAIに何をすればいいか尋ねたら自動的に進められるようになってる？
+- **EN:** Do 1 and 3. If Alex pulls and asks the AI what to do, is it set up so the work can proceed automatically?
+- **Done:** Reproduced the README steps on a fresh clone (299 passed, 1 skipped without the AI extra; the server starts), recorded the professor's feedback in the [plan's decision log](plan.md#decision-log), and checked what Alex's AI would find in the repository.
+
+### 17:29 — Claude Code
+
+- **JA:** ReadMeにすでに役割分担かいてない？
+- **EN:** Isn't the division of roles already in the README?
+- **Done:** Confirmed that the README status table already gives each unit's owner and what is not started, so no new section is needed; pointed out that the "Current midpoint prototype" section still describes the Nov 19 state.
+
+### 17:32 — Claude Code
+
+- **JA:** A
+- **EN:** A.
+- **Done:** Retitled the README's midpoint section in both languages as the Nov 19 record with a pointer to the status table, then committed and pushed it with the plan and README updates.

@@ -11,7 +11,9 @@ are separate: see the [build brief](docs/build-brief.md) and [plan](docs/plan.md
 (MP4, 4:21, approximately 65 MiB). The [risks slide](<Midpoint risks and limitations.pptx>) and
 [recording script](docs/midpoint-video.md) are also included.
 
-## Current midpoint prototype
+## The midpoint version (as of Nov 19)
+
+This section records what the midpoint showed. For the current state, see [Status by unit](#status-by-unit-nov-25) below.
 
 - Import the selected An-bus GTFS feed into SQLite, retaining source, retrieval time, SHA256, version and validity.
 - Fictional local resident/planner accounts, server-side roles, eight-hour sessions, and resident-owned saved
@@ -37,7 +39,7 @@ requirements are in the build brief §4.
 
 | Unit | Status | Owner |
 |---|---|---|
-| Repository, README, AI tool instructions | In progress | Alex |
+| Repository, README, AI tool instructions | In progress; README steps reproduced on a fresh clone on macOS by Claude Code (Nov 25: 299 passed, 1 skipped without the AI extra; demo server starts); not yet tried on Windows or by another person | Alex |
 | Timetable import | Done for An-bus (4 routes) | Taka |
 | Journey engine | Direct buses, given walking, one transfer (R3a), appointment times, and fares with a budget and the one-day pass (R3c) done (Nov 24). A database imported before Nov 24 has no fares: run `scripts/fetch_gtfs.py --from-disk` | Taka |
 | Reference outing set and baseline | 16 cases, all matching the engine: hc-001 to hc-005 and tc-001 to tc-004 checked by a person in every row (hc-003–005 and tc-002–004 by Taka, Nov 25); tc-005–011 spot-checked by Taka after Claude Code compared every row (Nov 25); Alex's 5 held-out cases not yet received (D-21); the stored demo baseline still has the 5 midpoint cases | Both |
@@ -213,7 +215,9 @@ permissions remain final work because those features do not yet exist. Do not us
 （MP4、4分21秒、約65 MiB）。[リスクのスライド](<Midpoint risks and limitations.pptx>)と
 [録画用原稿](docs/midpoint-video.md)も含みます。
 
-## 現在の中間版
+## 中間発表の時点の版（11/19）
+
+この節は中間発表で見せたものの記録です。今の状態は、下の[単位ごとの状態](#単位ごとの状態1125)を見てください。
 
 - あんバスの GTFS を、出典・取得日時・SHA256・版・有効期間とともに SQLite に取り込みます。
 - 架空の住民と担当者のローカルアカウント、サーバー側の権限確認、8時間のセッションがあります。
@@ -235,7 +239,7 @@ permissions remain final work because those features do not yet exist. Do not us
 
 | 単位 | 状態 | 担当 |
 |---|---|---|
-| リポジトリ、README、AI ツールへの指示 | 作業中 | Alex |
+| リポジトリ、README、AI ツールへの指示 | 作業中。README の手順を、Claude Code が macOS の新しい clone で再現（11/25：299 件通過、AI の追加分なしで 1 件スキップ。デモのサーバーも起動）。Windows と別の人ではまだ試していない | Alex |
 | 時刻表の取り込み | あんバス（4路線）は完了 | Taka |
 | 判定エンジン | 直通の便、与えた徒歩、乗り換え1回（R3a）、予約の時刻、運賃と予算と1日券（R3c）は完了（11/24）。11/24 より前に取り込んだデータベースには運賃がないので、`scripts/fetch_gtfs.py --from-disk` を実行する | Taka |
 | 参照の外出セットと基準 | 16件、すべてエンジンと一致：hc-001〜005 と tc-001〜004 は人が全行を確認（hc-003〜005 と tc-002〜004 は Taka、11/25）。tc-005〜011 は Claude Code が全行を照らしたうえで Taka が抜き取りで確認（11/25）。Alex の未見の5件はまだ受け取っていない（D-21）。デモの保存した基準は中間発表の5件のまま | ふたり |

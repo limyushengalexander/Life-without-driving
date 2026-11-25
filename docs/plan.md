@@ -100,13 +100,34 @@ copy of the repository.
   (promotion interview), Dec 19–25 (travel) or Jan 8–10 (conference in Washington), so the ODPT entry should be
   finished by Jan 7; the deadline is Jan 11, 09:59 Boston time. Alex is away Dec 14–21 (Canada) and works remotely
   from Singapore Dec 23–Jan 15 (13 hours ahead of Boston). Thomas is busy this term.
-- **Human check of hc-003–005:** at the Nov 27 meeting; either of us can do it (D-21).
+- **Repository access for the professors:** the other professor could not open the repository (it is private).
+  Alex owns it and decides whether to invite them or how to share it before Dec 3.
+- **Held-out cases (D-21):** the other professor asks for cases on the last return bus, transfers, walking limits
+  and timetable validity boundaries; no case yet uses the last valid day (2027-03-31).
 - **Publishing:** if the repository has to be public, publish a clean copy rather than this one, because removed
   files stay in the git history.
 
 ## Decision log
 
 Newest first. Old entries are not rewritten.
+
+### 2026-11-25 17:21 — Feedback from another professor on the midpoint (recorded by Claude Code, asked by Taka)
+
+- **Question:** what does the other professor's feedback (shared by Alex on Nov 22, based on the midpoint video
+  transcript) ask for, and how far does the current work meet it?
+- **Feedback, in short:** the whole-outing focus and the line between a failed trip and an unknown result are good,
+  as is keeping resident records apart from the planner's fixed baseline. Finish the human checks on all reference
+  outings, then add held-out cases on the last return bus, transfers, walking limits and timetable validity
+  boundaries. Keep outing conditions fixed when comparing scenarios, show gains and losses, and keep test outings
+  apart from claims about demand. Put the core checks and a repeatable setup before more features. Make each AI
+  statement trace to the engine's result. The repository could not be opened.
+- **Against the current state (Nov 25):** human checks done for all 16 cases (tc-005 to tc-011 by spot check);
+  R6 already compares the same outings and counts gains and losses; outings and R9 checks are labelled fictional;
+  the AI's answers are checked against the data (D-45, D-47). Open: the held-out cases (Alex), repository access
+  (the repository is private; Alex), and reproduction from the README by someone else.
+- **Decided:** nothing; the two open points are added to "Still to confirm" and the hc-003–005 point removed
+  (done Nov 25).
+- **Body changes:** "Still to confirm".
 
 ### 2026-11-24 12:55 — Appointment times moved to Tier 1 (D-41)
 
@@ -404,12 +425,21 @@ R6 は引き続きデモの中心です。変更によって助かる移動と�
   誰が提出するか。Taka は 12/2（昇格試験の面接）、12/19〜25（旅行）、1/8〜10（ワシントンの会議）は作業できないので、ODPT は
   1/7 までに仕上げる。締切は 1/11 09:59（ボストン時間）。Alex は 12/14〜21（カナダ）は不在、12/23〜1/15 はシンガポールから
   リモートで作業する（ボストンより13時間進んでいる）。Thomas は今学期は忙しい。
-- **hc-003〜005 を人が確かめる：** 11/27 の定例で。どちらが確かめてもよい（D-21）。
+- **教授がリポジトリを見られるようにする：** もう一人の教授はリポジトリを開けなかった（非公開のため）。持ち主の Alex が、12/3 までに招待するか、どう共有するかを決める。
+- **未見のケース（D-21）：** もう一人の教授は、最終の帰り便、乗り換え、徒歩の上限、時刻表の有効期間の境目のケースを求めている。有効期間の最終日（2027-03-31）を使うケースはまだない。
 - **公開：** リポジトリの公開が必要なら、このリポジトリではなくきれいな写しを公開する（消したファイルも git の履歴に残るため）。
 
 ## 経緯
 
 新しい順。過去の項目は書き換えない。
+
+### 2026-11-25 17:21 — 中間発表へのもう一人の教授のフィードバック（Claude Code が記録、Taka の依頼）
+
+- **問い：** もう一人の教授のフィードバック（11/22 に Alex が共有。中間発表の動画の書き起こしにもとづく）は何を求めていて、今の作業はどこまで応えているか。
+- **フィードバックの要点：** 外出全体（行き・用事・帰り）を見る焦点と、「行けない」と「判断できない」の区別はよい。住民の記録と担当者の固定した基準を分けている点もよい。参照の外出すべての人の確認を終え、最終の帰り便・乗り換え・徒歩の上限・時刻表の有効期間の境目を含む未見のケースを足すこと。シナリオの比較では外出の条件を固定し、改善と悪化の両方を示し、テストの外出を実際の需要の主張と分けること。機能を広げる前に主な判定と再現できる準備を優先すること。AI の各文をエンジンの結果にたどれるようにすること。リポジトリは開けなかった。
+- **今の状態と照らして（11/25）：** 16件すべて人が確認した（tc-005〜tc-011 は抜き取り）。R6 は同じ外出で前後を比べ、改善と悪化を数えている。外出と R9 の判定は架空と明示している。AI の答えはデータと照らしている（D-45、D-47）。残り：未見のケース（Alex）、リポジトリのアクセス（非公開。Alex）、別の人による README からの再現。
+- **決めたこと：** なし。残る2点を「まだ確認が要ること」に足し、hc-003〜005 の点は消した（11/25 に済み）。
+- **本文の変更：** 「まだ確認が要ること」。
 
 ### 2026-11-24 12:55 — 予約の時刻を Tier 1 へ（D-41）
 
