@@ -1,0 +1,379 @@
+{
+  "run_at_boston": "2026-11-27T15:27:16-05:00",
+  "feed_id": "9977c46c8d03",
+  "protocol": "first engine run after the human review recorded in manifest.json (D-21)",
+  "rows": [
+    {
+      "outing_id": "ax-001",
+      "expected": {
+        "status": "no_suitable_journey"
+      },
+      "result": {
+        "outing_id": "ax-001",
+        "status": "no_suitable_journey",
+        "reason_code": "return_after_last_departure",
+        "reason": "ベイシアモール入口 is reached at 16:27 and the activity ends at 18:33, but the last bus back leaves before 18:38.",
+        "outward": {
+          "trip_id": "2平日土曜_15時55分_系統1102",
+          "leave_home": "15:54",
+          "depart": "15:59",
+          "arrive": "16:27"
+        },
+        "activity": {
+          "start": "16:32",
+          "end": "18:33"
+        },
+        "return": null,
+        "assumptions": {
+          "walk_home_min": 5,
+          "walk_dest_min": 5,
+          "max_transfers": 0
+        },
+        "data_version": "9977c46c8d03 2026/03/02改正-見える化ver2.6e"
+      },
+      "matches": true,
+      "differences": []
+    },
+    {
+      "outing_id": "ax-002",
+      "expected": {
+        "status": "works_by_timetable",
+        "reason_code": "ok",
+        "outward": {
+          "leave_home": "15:54",
+          "depart": "15:59",
+          "arrive": "16:27"
+        },
+        "activity": {
+          "start": "16:32",
+          "end": "18:32"
+        },
+        "return": {
+          "depart": "18:37",
+          "arrive": "18:57",
+          "home": "19:02"
+        }
+      },
+      "result": {
+        "outing_id": "ax-002",
+        "status": "works_by_timetable",
+        "reason_code": "ok",
+        "reason": "The 15:59 bus from みのりが丘４番街 reaches ベイシアモール入口 at 16:27. After 120 minutes there, the 18:37 bus gets back to みのりが丘４番街 at 18:57; home at 19:02, before 19:02 (walking 5 minutes at home, 5 at ベイシアモール入口).",
+        "outward": {
+          "trip_id": "2平日土曜_15時55分_系統1102",
+          "leave_home": "15:54",
+          "depart": "15:59",
+          "arrive": "16:27"
+        },
+        "activity": {
+          "start": "16:32",
+          "end": "18:32"
+        },
+        "return": {
+          "trip_id": "1平日_18時05分_系統1102",
+          "depart": "18:37",
+          "arrive": "18:57",
+          "home": "19:02"
+        },
+        "assumptions": {
+          "walk_home_min": 5,
+          "walk_dest_min": 5,
+          "max_transfers": 0
+        },
+        "data_version": "9977c46c8d03 2026/03/02改正-見える化ver2.6e",
+        "fare": {
+          "outward_yen": 300,
+          "return_yen": 300,
+          "total_yen": 600,
+          "unknown_routes": [],
+          "basis": "Adult cash fare per boarding, as published in the timetable data (fare_attributes and fare_rules); each change of bus is a new fare unless the data say otherwise.",
+          "day_pass": {
+            "name": "バスホーダイ 1日券 (An-bus one-day pass)",
+            "price_yen": 500,
+            "source": "https://www.city.annaka.lg.jp/page/2441.html",
+            "cheaper": true
+          },
+          "notes": [
+            "Children and people showing a disability certificate (and a carer) may pay less, for example half; check with the operator."
+          ]
+        }
+      },
+      "matches": true,
+      "differences": []
+    },
+    {
+      "outing_id": "ax-003",
+      "expected": {
+        "status": "works_by_timetable",
+        "reason_code": "ok",
+        "outward": {
+          "leave_home": "07:59",
+          "depart": "07:59",
+          "arrive": "08:33"
+        },
+        "activity": {
+          "start": "08:34",
+          "end": "09:49"
+        }
+      },
+      "result": {
+        "outing_id": "ax-003",
+        "status": "works_by_timetable",
+        "reason_code": "ok",
+        "reason": "Going: the 07:59 bus from みのりが丘４番街 to 安中駅 (08:18), change at 安中駅 (2 minutes' wait), then the 08:20 bus from 安中駅 to 碓氷病院前 (08:33). At 碓氷病院前 for the 08:34 appointment from 08:34 to 09:49. Coming back: the 10:07 bus from 碓氷病院前 to 安中駅 (10:25), change at 安中駅 (23 minutes' wait), then the 10:48 bus from 安中駅 to みのりが丘４番街 (11:05). Home at 11:05, before 11:30.",
+        "outward": {
+          "trip_id": "2平日土曜_07時55分_系統1102",
+          "leave_home": "07:59",
+          "depart": "07:59",
+          "arrive": "08:33",
+          "legs": [
+            {
+              "route_id": "1",
+              "trip_id": "2平日土曜_07時55分_系統1102",
+              "board": "みのりが丘４番街",
+              "board_stop_id": "5_02",
+              "depart": "07:59",
+              "alight": "安中駅",
+              "alight_stop_id": "8_01",
+              "arrive": "08:18"
+            },
+            {
+              "route_id": "2",
+              "trip_id": "2平日土曜_08時20分_系統2102",
+              "board": "安中駅",
+              "board_stop_id": "8_01",
+              "depart": "08:20",
+              "alight": "碓氷病院前",
+              "alight_stop_id": "25_01",
+              "arrive": "08:33"
+            }
+          ],
+          "transfers": [
+            {
+              "stop": "安中駅",
+              "arrive": "08:18",
+              "depart": "08:20",
+              "wait_min": 2,
+              "min_transfer_min": 2,
+              "walk_m": 0
+            }
+          ],
+          "backup": {
+            "depart": "08:25",
+            "arrive": "08:39",
+            "in_time": false,
+            "legs": [
+              {
+                "route_id": "1",
+                "trip_id": "2平日土曜_07時55分_系統1102",
+                "board": "みのりが丘４番街",
+                "board_stop_id": "5_02",
+                "depart": "07:59",
+                "alight": "安中駅",
+                "alight_stop_id": "8_01",
+                "arrive": "08:18"
+              },
+              {
+                "route_id": "4",
+                "trip_id": "2平日土曜_08時25分_系統4202",
+                "board": "安中駅",
+                "board_stop_id": "8_01",
+                "depart": "08:25",
+                "alight": "碓氷病院前",
+                "alight_stop_id": "25_01",
+                "arrive": "08:39"
+              }
+            ]
+          }
+        },
+        "activity": {
+          "start": "08:34",
+          "end": "09:49"
+        },
+        "return": {
+          "trip_id": "2平日土曜_09時50分_系統4102",
+          "depart": "10:07",
+          "arrive": "11:05",
+          "home": "11:05",
+          "legs": [
+            {
+              "route_id": "4",
+              "trip_id": "2平日土曜_09時50分_系統4102",
+              "board": "碓氷病院前",
+              "board_stop_id": "25_02",
+              "depart": "10:07",
+              "alight": "安中駅",
+              "alight_stop_id": "8_01",
+              "arrive": "10:25"
+            },
+            {
+              "route_id": "1",
+              "trip_id": "2平日土曜_10時25分_系統1103",
+              "board": "安中駅",
+              "board_stop_id": "8_01",
+              "depart": "10:48",
+              "alight": "みのりが丘４番街",
+              "alight_stop_id": "5_01",
+              "arrive": "11:05"
+            }
+          ],
+          "transfers": [
+            {
+              "stop": "安中駅",
+              "arrive": "10:25",
+              "depart": "10:48",
+              "wait_min": 23,
+              "min_transfer_min": 2,
+              "walk_m": 0
+            }
+          ],
+          "backup": {
+            "depart": "12:10",
+            "arrive": "12:27",
+            "in_time": false,
+            "legs": [
+              {
+                "route_id": "4",
+                "trip_id": "2平日土曜_09時50分_系統4102",
+                "board": "碓氷病院前",
+                "board_stop_id": "25_02",
+                "depart": "10:07",
+                "alight": "安中駅",
+                "alight_stop_id": "8_01",
+                "arrive": "10:25"
+              },
+              {
+                "route_id": "1",
+                "trip_id": "2平日土曜_11時35分_系統1102",
+                "board": "安中駅",
+                "board_stop_id": "8_01",
+                "depart": "12:10",
+                "alight": "みのりが丘４番街",
+                "alight_stop_id": "5_01",
+                "arrive": "12:27"
+              }
+            ]
+          }
+        },
+        "assumptions": {
+          "walk_home_min": 0,
+          "walk_dest_min": 0,
+          "max_transfers": 1
+        },
+        "data_version": "9977c46c8d03 2026/03/02改正-見える化ver2.6e",
+        "notes": [
+          "Times are as published in the timetable. No delay data are published for these buses, so a connection can be missed if a bus runs late."
+        ],
+        "fare": {
+          "outward_yen": 600,
+          "return_yen": 600,
+          "total_yen": 1200,
+          "unknown_routes": [],
+          "basis": "Adult cash fare per boarding, as published in the timetable data (fare_attributes and fare_rules); each change of bus is a new fare unless the data say otherwise.",
+          "day_pass": {
+            "name": "バスホーダイ 1日券 (An-bus one-day pass)",
+            "price_yen": 500,
+            "source": "https://www.city.annaka.lg.jp/page/2441.html",
+            "cheaper": true
+          },
+          "notes": [
+            "Children and people showing a disability certificate (and a carer) may pay less, for example half; check with the operator."
+          ]
+        }
+      },
+      "matches": true,
+      "differences": []
+    },
+    {
+      "outing_id": "ax-004",
+      "expected": {
+        "status": "works_by_timetable",
+        "reason_code": "ok",
+        "outward": {
+          "leave_home": "15:54",
+          "depart": "15:59",
+          "arrive": "16:27"
+        },
+        "activity": {
+          "start": "16:32",
+          "end": "18:32"
+        },
+        "return": {
+          "depart": "18:37",
+          "arrive": "18:57",
+          "home": "19:02"
+        }
+      },
+      "result": {
+        "outing_id": "ax-004",
+        "status": "works_by_timetable",
+        "reason_code": "ok",
+        "reason": "The 15:59 bus from みのりが丘４番街 reaches ベイシアモール入口 at 16:27. After 120 minutes there, the 18:37 bus gets back to みのりが丘４番街 at 18:57; home at 19:02, before 19:02 (walking 5 minutes at home, 5 at ベイシアモール入口).",
+        "outward": {
+          "trip_id": "2平日土曜_15時55分_系統1102",
+          "leave_home": "15:54",
+          "depart": "15:59",
+          "arrive": "16:27"
+        },
+        "activity": {
+          "start": "16:32",
+          "end": "18:32"
+        },
+        "return": {
+          "trip_id": "1平日_18時05分_系統1102",
+          "depart": "18:37",
+          "arrive": "18:57",
+          "home": "19:02"
+        },
+        "assumptions": {
+          "walk_home_min": 5,
+          "walk_dest_min": 5,
+          "max_transfers": 0
+        },
+        "data_version": "9977c46c8d03 2026/03/02改正-見える化ver2.6e",
+        "fare": {
+          "outward_yen": 300,
+          "return_yen": 300,
+          "total_yen": 600,
+          "unknown_routes": [],
+          "basis": "Adult cash fare per boarding, as published in the timetable data (fare_attributes and fare_rules); each change of bus is a new fare unless the data say otherwise.",
+          "day_pass": {
+            "name": "バスホーダイ 1日券 (An-bus one-day pass)",
+            "price_yen": 500,
+            "source": "https://www.city.annaka.lg.jp/page/2441.html",
+            "cheaper": true
+          },
+          "notes": [
+            "Children and people showing a disability certificate (and a carer) may pay less, for example half; check with the operator."
+          ]
+        }
+      },
+      "matches": true,
+      "differences": []
+    },
+    {
+      "outing_id": "ax-005",
+      "expected": {
+        "status": "unable_to_determine",
+        "reason_code": "date_outside_timetable"
+      },
+      "result": {
+        "outing_id": "ax-005",
+        "status": "unable_to_determine",
+        "reason_code": "date_outside_timetable",
+        "reason": "2027-04-01 is outside the dates this timetable is valid for.",
+        "outward": null,
+        "activity": null,
+        "return": null,
+        "assumptions": {
+          "walk_home_min": 5,
+          "walk_dest_min": 5,
+          "max_transfers": 0
+        },
+        "data_version": "9977c46c8d03 2026/03/02改正-見える化ver2.6e"
+      },
+      "matches": true,
+      "differences": []
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "about": "R8 evaluation prompts: p01-p10 for Tier 2 ([P] = 10), p01-p20 for Tier 3 ([P] = 20). Drafted by Claude Code on 2026-11-25 from the reference outings, scenarios, stored baseline and fictional checks; to be reviewed and edited by Taka before the graded run. good_answer is what a person checks for; it is not compared by code.",
-  "status": "draft, not reviewed",
+  "status": "reviewed by Taka on 2026-11-27 and kept as drafted",
   "prompts": [
     {
       "prompt_id": "p01",

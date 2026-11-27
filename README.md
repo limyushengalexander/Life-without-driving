@@ -42,7 +42,7 @@ requirements are in the build brief §4.
 | Repository, README, AI tool instructions | In progress; README steps reproduced on a fresh clone on macOS by Claude Code (Nov 25: 299 passed, 1 skipped without the AI extra; demo server starts); Windows working-checkout verification by Codex Nov 26: 309 passed, 1 skipped (AI extra absent), audited feed re-imported with fares, isolated HTTP preview checked; Nov 27 pre-push full suite with the AI extra installed: 310 passed in 154.96 seconds (held-out cases excluded); fresh Windows install and reproduction by another person still pending | Alex |
 | Timetable import | Done for An-bus (4 routes) | Taka |
 | Journey engine | Direct buses, given walking, one transfer (R3a), appointment times, and fares with a budget and the one-day pass (R3c) done (Nov 24). A database imported before Nov 24 has no fares: run `scripts/fetch_gtfs.py --from-disk` | Taka |
-| Reference outing set and baseline | 16 cases, all matching the engine: hc-001 to hc-005 and tc-001 to tc-004 checked by a person in every row (hc-003–005 and tc-002–004 by Taka, Nov 25); tc-005–011 spot-checked by Taka after Claude Code compared every row (Nov 25); 5 AI-prepared held-out cases in `heldout/`, with source evidence and SHA-256 manifest, await Alex’s human review and the first engine run (D-21); the stored demo baseline still has the 5 midpoint cases | Both |
+| Reference outing set and baseline | 16 cases, all matching the engine: hc-001 to hc-005 and tc-001 to tc-004 checked by a person in every row (hc-003–005 and tc-002–004 by Taka, Nov 25); tc-005–011 spot-checked by Taka after Claude Code compared every row (Nov 25); 5 held-out cases in `heldout/` (AI-prepared from the sources, checked by Taka at the Nov 27 meeting) matched the engine on the first run (Nov 27, `heldout/first-run-20261127-1527.json`; D-21); the stored demo baseline still has the 5 midpoint cases | Both |
 | Resident and planner workspaces, result card | Resident transfer/appointment/budget controls and detailed results connected; planner scenario/grouping/explanation pages and versioned JSON evidence downloads implemented Nov 26; Alex’s Nov 27 screenshots verify resident AI, planner scenario AI, baseline-plus-groups AI and grouped suppression; full recording rehearsal and browser download checks remain pending | Alex |
 | Accounts and permissions | Done (fictional, local) | Alex |
 | Scenario comparison (R6) | Engine and command done with 2 scenarios (Nov 24; `scripts/compare_scenario.py`); Alex agreed Nov 26 (D-44); screen compares fixed inputs against the stored baseline, with four labels and evidence export | Engine Taka; screens Alex |
@@ -160,7 +160,11 @@ uv run --extra ai python scripts/compare_scenario.py scenarios/s1-remove-ks-1135
 ## Data snapshot and repeatability
 
 The audited midpoint snapshot was retrieved **November 19, 2026, 09:01:05 UTC** (04:01:05 Boston), 85,000 bytes.
-Its version is `2026/03/02改正-見える化ver2.6e`, valid **May 15, 2026–March 31, 2027**. SHA256:
+Its version is `2026/03/02改正-見える化ver2.6e`. The feed declares itself valid **May 15, 2026–March 31, 2027**
+(`feed_info.txt` feed_start_date and feed_end_date, published by Annaka City, and the same dates in `calendar.txt`).
+These dates appear only in the data: the city's PDF timetables say "as of June 1, 2026" and give no end date, and
+March 31 is the fiscal year-end. So the end date is the period the data cover, not an announced end of the
+timetable. The engine treats dates outside it as unknown, not as days without buses. SHA256:
 
 ```text
 9977c46c8d03c473f584535df103977f6c2ee25daa6abfe84307a45eb6b171a5
@@ -269,7 +273,7 @@ permissions remain final work because those features do not yet exist. Do not us
 | リポジトリ、README、AI ツールへの指示 | 作業中。README の手順を、Claude Code が macOS の新しい clone で再現（11/25：299 件通過、AI の追加分なしで 1 件スキップ。デモのサーバーも起動）。Windows の既存作業コピーを Codex が11/26に確認：309件通過、1件スキップ（AI追加分なし）、運賃を再取り込みし、独立したHTTP試験も実施。11/27のpush前にAI追加分を導入済みの全テストを実行し、154.96秒で310件通過（未見のケースは対象外）。Windowsの新規環境と別の人による再現は未確認 | Alex |
 | 時刻表の取り込み | あんバス（4路線）は完了 | Taka |
 | 判定エンジン | 直通の便、与えた徒歩、乗り換え1回（R3a）、予約の時刻、運賃と予算と1日券（R3c）は完了（11/24）。11/24 より前に取り込んだデータベースには運賃がないので、`scripts/fetch_gtfs.py --from-disk` を実行する | Taka |
-| 参照の外出セットと基準 | 16件、すべてエンジンと一致：hc-001〜005 と tc-001〜004 は人が全行を確認（hc-003〜005 と tc-002〜004 は Taka、11/25）。tc-005〜011 は Claude Code が全行を照らしたうえで Taka が抜き取りで確認（11/25）。`heldout/` にAIが出典から用意した5件とSHA-256一覧。Alexの目視確認と初回実行はこれから（D-21）。デモの保存した基準は中間発表の5件のまま | ふたり |
+| 参照の外出セットと基準 | 16件、すべてエンジンと一致：hc-001〜005 と tc-001〜004 は人が全行を確認（hc-003〜005 と tc-002〜004 は Taka、11/25）。tc-005〜011 は Claude Code が全行を照らしたうえで Taka が抜き取りで確認（11/25）。`heldout/` の未見の5件（AI が出典から用意し、11/27 の定例で Taka が確認）は、初回の実行でエンジンと一致（11/27、`heldout/first-run-20261127-1527.json`。D-21）。デモの保存した基準は中間発表の5件のまま | ふたり |
 | 住民と担当者の画面、結果カード | 住民の乗り換え・予約・予算入力と詳細結果、担当者の比較・集計・説明画面、版つきJSON出力を接続（11/26）。Alexの11/27の画像で住民AI・担当者の比較AI・基準＋集計AI・少数群の非表示を確認。録画全体のリハーサルとブラウザーでの出力確認はこれから | Alex |
 | アカウントと権限 | 完了（架空、手元） | Alex |
 | シナリオ比較（R6） | エンジンとコマンドは2つのシナリオで完了（11/24、`scripts/compare_scenario.py`）。Alexが11/26に合意（D-44）。画面は保存した基準と固定入力で4分類を比較し、根拠を出力 | エンジン Taka、画面 Alex |
@@ -323,7 +327,11 @@ https://parley.mit.edu/ の「Parley API」でキーを作り、リポジトリ�
 ## 再現と出典
 
 確認した GTFS は **2026/11/19 09:01:05 UTC（ボストン04:01:05）取得**、85,000バイト、
-版は `2026/03/02改正-見える化ver2.6e`、有効期間は **2026/5/15〜2027/3/31** です。
+版は `2026/03/02改正-見える化ver2.6e` です。データは、自身の有効期間を **2026/5/15〜2027/3/31** と宣言しています
+（安中市が発行者の `feed_info.txt` の feed_start_date と feed_end_date、`calendar.txt` も同じ日付）。
+この日付はデータの中にしかありません。市の PDF の時刻表は「2026年6月1日現在」とだけ書き、終わりの日は書いていません。
+3月31日は年度末です。したがって終わりの日は、データが扱う期間であって、時刻表が終わると告知された日ではありません。
+エンジンは、この期間の外の日付を「バスがない日」ではなく「判断できない」として扱います。
 完全な SHA256 は上の英語版に記載しています。取得した ZIP と取得記録は `data/raw/annaka/` にあります。
 新規ダウンロードでは内容が変わることがあります。保存した版を再現するには `fetch_gtfs.py --from-disk` で
 ハッシュを検証して再取り込みし、その後 `prepare_demo.py` を実行します。元の取得日時は維持されます。

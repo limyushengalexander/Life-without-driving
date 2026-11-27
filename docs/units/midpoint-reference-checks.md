@@ -69,6 +69,21 @@ software test result are separate evidence.
 
 ## Decision log
 
+### 2026-11-27 15:27 — Held-out cases checked and run for the first time (Taka, at the meeting)
+
+- **Question:** are the expected values of ax-001 to ax-005 right, and does the engine agree on its first run?
+- **Considered:** Taka checked each case against the PDFs on a sheet (15:26, "check held out 5は確認済み"). Taka
+  pointed out (15:23) that no PDF or web page states an end date: 2027-03-31 is only in the GTFS data
+  (`feed_info.txt`, `calendar.txt`), so ax-004 and ax-005 test the edge of the period the data declare, not a
+  published timetable end.
+- **Decided:** the review is recorded in `heldout/manifest.json`, not in the case files, so their hashes still
+  prove the expectations were not changed. The manifest's hashes are of CRLF files (Windows checkout); the content
+  was verified unchanged. First run at 15:27: all five match (ax-001 fails by one minute for the last bus; ax-002
+  and ax-004 work with home exactly at 19:02; ax-003 works with the 2-minute transfer and returns home 11:05, the
+  same return the sheet gave; ax-005 is unknown). Noted, not corrected: ax-003's first source entry repeats
+  ax-001's KS columns.
+- **Body changes:** none.
+
 ### 2026-11-25 16:48 — hc-003 to hc-005 and tc-002 to tc-004 checked by Taka
 
 - **Question:** did the rows Taka checked on the sheet (dates, notices, the timetable page and every time up to
@@ -196,6 +211,13 @@ Alex の未見の5件（D-21）は別に持つ。hc-003〜hc-005 と tc-002〜tc
 実データのテストはスキップします。人の確認とソフトウェアのテスト結果は別の証拠です。
 
 ## 経緯
+
+### 2026-11-27 15:27 — 未見のケースを確認し、初めて回した（Taka、定例で）
+
+- **問い：** ax-001〜ax-005 の期待値は正しいか。初めて回したエンジンは一致するか。
+- **考えたこと：** Taka がシートで各ケースを PDF と照らした（15:26、「check held out 5は確認済み」）。Taka の指摘（15:23）：終わりの日はどの PDF にもページにも書いていない。2027-03-31 は GTFS データ（`feed_info.txt`、`calendar.txt`）にだけある。したがって ax-004 と ax-005 は、データが宣言した期間の境目を試すもので、告知された時刻表の終わりを確かめるものではない。
+- **決めたこと：** 確認はケースのファイルではなく `heldout/manifest.json` に記録した。ファイルのハッシュで、期待値を変えていないことを示し続けるため。manifest のハッシュは CRLF のファイル（Windows で取り出したもの）のもので、中身が変わっていないことは確かめた。15:27 に初めて回し、5件すべて一致した（ax-001 は最終便に1分遅れて行けない。ax-002 と ax-004 は 19:02 ちょうどに帰宅して行ける。ax-003 は2分の乗り換えで行け、帰りはシートの例と同じ便で 11:05 帰宅。ax-005 は判断できない）。気づいたが直していない点：ax-003 の出典の1つめが ax-001 の KS の列を写している。
+- **本文の変更：** なし。
 
 ### 2026-11-25 16:48 — hc-003〜hc-005 と tc-002〜tc-004 を Taka が確認
 

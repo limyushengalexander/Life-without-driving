@@ -112,6 +112,13 @@ The 20-prompt evaluation (Tier 3), screens
 
 Newest first. Old entries are not rewritten.
 
+### 2026-11-27 14:55 — D-47 approved; the 20 prompts kept as drafted (Taka)
+
+- **Question:** does Taka approve D-47, and are the 20 prompts and their good answers acceptable?
+- **Decided:** yes to both (Taka, 14:55, "1,2,3は承認で"). D-47 is accepted (Alex agreed Nov 26). The prompt file
+  says "reviewed by Taka on 2026-11-27 and kept as drafted". Taka also approved D-50 (Alex's approval not recorded).
+- **Body changes:** none.
+
 ### 2026-11-25 17:14 — No change to the explanation for now (Taka)
 
 - **Question:** send more computed facts and shorten the uncertain list (the open point of 17:11)?
@@ -279,6 +286,12 @@ ID は基準の中、件数はデータの中の数のどれか、挙げる欄�
 ## 経緯
 
 新しい順。過去の項目は書き換えない。
+
+### 2026-11-27 14:55 — D-47 を承認。20問は下書きのまま（Taka）
+
+- **問い：** Taka は D-47 を承認するか。20問と正解例はこのままでよいか。
+- **決めたこと：** どちらもよい（Taka、14:55、「1,2,3は承認で」）。D-47 は採用（Alex は11/26に合意）。問いのファイルは「2026-11-27 に Taka が見て、下書きのまま採用」とした。Taka は D-50 も承認した（Alex の承認は未記録）。
+- **本文の変更：** なし。
 
 ### 2026-11-25 17:14 — 説明は今は変えない（Taka）
 

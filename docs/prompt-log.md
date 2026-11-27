@@ -2620,3 +2620,75 @@ and commit IDs are retained. Interface-generated context and tool messages are n
 
   作る予定のものではなく、実際に作ったものに焦点を当てる。動画は簡潔にし、映像制作の質より分かりやすさと中身を重視する。必要以上に複雑にする必要はなく、野心的で未完成なものより、よくできたプロジェクトのほうがよい。意味のあるものを作り、動くことを実演し、設計の判断を説明することが目的。
 - **Done:** Recorded the professor’s final-delivery guidance and template link in the plan and prepared the project changes for the requested push to main, keeping the held-out review pending.
+
+### 13:56 — Claude Code
+
+- **JA:** pullして
+- **EN:** Pull.
+- **Done:** Pulled one commit from Alex (771c978, Nov 25 21:56): three Codex prompt-log entries about syncing main and a trailing-space removal in an old entry; no code, screens or held-out cases yet.
+
+### 14:03 — Claude Code
+
+- **JA:** 今からミーティング、今日は何をすべき？
+- **EN:** We're meeting now. What should we do today?
+- **Done:** Proposed a time-boxed agenda from the plan's Nov 27 section, adjusted for nothing from Alex being in the repository yet, with one-line summaries of D-44 to D-49 to agree.
+
+### 14:37 — Claude Code
+
+- **JA:** pull
+- **EN:** Pull.
+- **Done:** Pulled; nothing new on GitHub since Alex's 771c978 (Nov 25).
+
+### 14:44 — Claude Code
+
+- **JA:** pull
+- **EN:** Pull.
+- **Done:** Pulled Alex's 79d5e4f (connected resident and planner screens, five held-out cases, docs), kept both sides' prompt-log entries where they overlapped, and ran the tests.
+
+### 14:47 — Claude Code
+
+- **JA:** いまミーティングで５件の確認を私が進めることになってる。他に私が承認すべき事があれば先に進めたい、何がある？
+- **EN:** At the meeting, I'm going to do the check of the 5 cases. If there's anything else I need to approve, I want to do it first. What is there?
+- **Done:** Listed the register rows still open (D-47 and D-50 for the class; older and ODPT rows later) and the 20-prompt review, with what each approval would mean.
+
+### 14:51 — Claude Code
+
+- **JA:** ５つの確認と２番はどう違うの、
+- **EN:** How is checking the 5 different from item 2?
+- **Done:** Explained that the 5 held-out cases test the engine's timetable answers against the PDFs, while the 20 prompts test the AI's explanations of those answers.
+
+### 14:55 — Claude Code
+
+- **JA:** 1,2,3は承認で。５問の確認から始める。
+- **EN:** Approve 1, 2 and 3. I'll start with checking the five.
+- **Done:** Recorded Taka's approval of D-47 (now accepted) and D-50 (Alex's approval not recorded) and the 20 prompts kept as drafted; detail in the [R8 decision log](units/r8-explanation.md#decision-log).
+
+### 15:07 — Claude Code
+
+- **JA:** これ一緒にやるから英語で併記して。条件はもっと丁寧に書いて。何時にとこからでるかとか。
+- **EN:** We'll do this together, so add English alongside. Write the conditions more carefully, such as what time you leave and from where.
+- **Done:** Rewrote the held-out check sheet in Japanese and English with each case's full conditions (date, home stop, walking, earliest leaving time, destination, appointment, activity length, deadline, transfers).
+
+### 15:23 — Claude Code
+
+- **JA:** 時刻表の有効期間の最終日って公式にどこにも書いていないのでは
+- **EN:** Isn't the last valid day of the timetable not officially stated anywhere?
+- **Done:** Confirmed that 2027-03-31 appears only as the end date in the city's GTFS data (feed_info.txt and calendar.txt), not in the PDFs or on a web page, and reworded the ax-004 and ax-005 rows of the check sheet to say so.
+
+### 15:25 — Claude Code
+
+- **EN:** make sense. rewrite it
+- **JA:** なるほど。書き直して。
+- **Done:** Rewrote the README's data-snapshot paragraph in both languages to say that May 15, 2026–March 31, 2027 is the validity the GTFS data declare, found only in the data and not in the PDFs, and that dates outside it are treated as unknown.
+
+### 15:26 — Claude Code
+
+- **JA:** check held out 5は確認済み
+- **EN:** The check of the 5 held-out cases is done.
+- **Done:** Recorded Taka's review in `heldout/manifest.json`, confirmed the files were unchanged, ran the engine on them for the first time (all five match), and updated the README status; detail in the [reference-check decision log](units/midpoint-reference-checks.md#decision-log).
+
+### 15:29 — Claude Code
+
+- **EN:** push it
+- **JA:** プッシュして。
+- **Done:** Committed and pushed the day's changes: D-47 accepted and D-50 approved by Taka, the 20 prompts kept, the README's validity wording, and the held-out review with its first run.
