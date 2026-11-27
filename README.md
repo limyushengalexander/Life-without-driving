@@ -11,6 +11,8 @@ are separate: see the [build brief](docs/build-brief.md) and [plan](docs/plan.md
 (MP4, 4:21, approximately 65 MiB). The [risks slide](<Midpoint risks and limitations.pptx>) and
 [recording script](docs/midpoint-video.md) are also included.
 
+**Final recording guide:** [3.5-minute script and screen rundown](docs/final-video.md).
+
 ## The midpoint version (as of Nov 19)
 
 This section records what the midpoint showed. For the current state, see [Status by unit](#status-by-unit-nov-27) below.
@@ -314,6 +316,8 @@ test condition. Do not use real personal data.
 **中間の録画（11月19日）：** [動画を再生・ダウンロード](<1.125 Midpoint Video.mp4>)
 （MP4、4分21秒、約65 MiB）。[リスクのスライド](<Midpoint risks and limitations.pptx>)と
 [録画用原稿](docs/midpoint-video.md)も含みます。
+
+**最終動画のガイド：** [約3分半の原稿と画面構成](docs/final-video.md)。
 
 ## 中間発表の時点の版（11/19）
 

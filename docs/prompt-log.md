@@ -3081,3 +3081,43 @@ and commit IDs are retained. Interface-generated context and tool messages are n
 - **EN:** ok before my 3 testers start testing, push tog ithub
 - **JA:** では、3人のテスターがテストを始める前にGitHubへプッシュしてください。
 - **Done:** Checked GitHub for newer work and prepared the testing-documentation updates on main for the requested push.
+
+### 18:23:08.790 — Codex
+
+- **EN:**
+  > 4. **Prepare and record the approximately 3.5-minute final video:** problem, technology, code, working demonstration and important limitations. - for this, what script should I use and what should I showcase. I need a rundown
+  >
+  >
+  >
+  >
+  >
+  > "The final video should focus on your strongest results: the problem, technology, code, working demonstration, and important risks or limitations.
+  >
+  >
+  >
+  > **A few reminders:**
+  >
+  > - Focus on what you have actually built, not just what you intend to build.
+  > - Keep your videos concise. We value clarity and substance over production quality.
+  > - Your project does not need to be overly complex. A well-executed project is better than an ambitious but incomplete one.
+  >
+  > The objective is simple: **Build something meaningful, demonstrate that it works, and explain your engineering decisions."**
+- **JA:**
+  > 4. **約3分半の最終動画を準備・録画する：** 課題、技術、コード、動く実演、重要な限界。これにはどの原稿を使い、何を見せればいいですか。進行表が必要です。
+  >
+  > 「最終動画では、最も強い成果、つまり課題、技術、コード、動く実演、重要なリスクや限界に焦点を当ててください。
+  >
+  > **注意事項：**
+  >
+  > - 作る予定のものだけでなく、実際に作ったものに焦点を当ててください。
+  > - 動画は簡潔に。制作の品質より、分かりやすさと内容を重視します。
+  > - 過度に複雑である必要はありません。意欲的だが未完成のものより、よく実行されたプロジェクトを評価します。
+  >
+  > 目的は単純です。**意味のあるものを作り、動くことを示し、設計上の判断を説明してください。**」
+- **Done:** Created the bilingual [final video guide](final-video.md) with a timed 403-word script, exact screen/code shots and evidence qualifications, preserving the midpoint recording guide.
+
+### 18:32:06.847 — Codex
+
+- **EN:** push to github and then show me what the 3 testers need to do
+- **JA:** GitHubへプッシュしてから、3人のテスターが何をすればよいか教えてください。
+- **Done:** Prepared the reviewed final-video documentation for synchronization to main and provided the existing resident/planner tester tasks with an observation template.
