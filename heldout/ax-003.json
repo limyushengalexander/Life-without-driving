@@ -1,0 +1,58 @@
+{
+  "date": "2026-11-27",
+  "origin": "みのりが丘４番街",
+  "destinations": [
+    {
+      "stop": "碓氷病院前",
+      "activity_min": 75,
+      "appointment": "08:34"
+    }
+  ],
+  "earliest_departure": "07:50",
+  "return_deadline": "11:30",
+  "walk_home_min": 0,
+  "walk_dest_min": 0,
+  "max_transfers": 1,
+  "outing_id": "ax-003",
+  "expected": {
+    "status": "works_by_timetable",
+    "reason_code": "ok",
+    "outward": {
+      "leave_home": "07:59",
+      "depart": "07:59",
+      "arrive": "08:33"
+    },
+    "activity": {
+      "start": "08:34",
+      "end": "09:49"
+    }
+  },
+  "reference_check": {
+    "method": "Codex read official PDF tables and calculated by hand before any engine run",
+    "prepared_date": "2026-11-26",
+    "human_confirmation": "pending Alex review",
+    "engine_run": "not run",
+    "sources": [
+      {
+        "url": "https://www.city.annaka.lg.jp/uploaded/attachment/21624.pdf",
+        "page": 1,
+        "rows": "みのりが丘４番街; ベイシアモール入口; return みのりが丘４番街",
+        "columns": "KS1 departing 安中榛名駅 at 15:55 and 18:05",
+        "sha256": "765b2191f48dbcaf507ac01a4a428a948101f5456be775f6afefbb7f6a788747"
+      },
+      {
+        "url": "https://www.city.annaka.lg.jp/uploaded/attachment/21625.pdf",
+        "page": 1,
+        "rows_and_columns": "LL hospital-first: 安中駅 08:20 to first 碓氷病院前 08:33; full return rows checked",
+        "sha256": "276d847944f1213e6cc837e39dfaeaba78fb58559553fcd95f3f40c9efaf6ffc"
+      },
+      {
+        "url": "https://www.city.annaka.lg.jp/uploaded/attachment/21627.pdf",
+        "page": 1,
+        "rows_and_columns": "MS toward Annaka: second 碓氷病院前 10:07 to 安中駅 10:25",
+        "sha256": "5628ee2311bd70b789200500f7df4d268b45243c2101a62a616752e32cc5599e"
+      }
+    ],
+    "reasoning": "KS 07:55 column: origin 07:59 to Annaka 08:18. LL 08:20 to hospital 08:33 gives a feasible 2-minute transfer at the shared station pole (D-38). Appointment 08:34, 75 minutes, ends 09:49. One feasible return is MS second hospital row 10:07 to station 10:25, then KS 10:48 to origin 11:05, before 11:30. This establishes a feasible return witness; the exact selected return is deliberately not frozen because all alternative loop directions have not been ranked by hand. Human review is required."
+  }
+}

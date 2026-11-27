@@ -1,0 +1,42 @@
+{
+  "date": "2027-04-01",
+  "origin": "みのりが丘４番街",
+  "destinations": [
+    {
+      "stop": "ベイシアモール入口",
+      "activity_min": 120
+    }
+  ],
+  "earliest_departure": "15:50",
+  "return_deadline": "19:02",
+  "walk_home_min": 5,
+  "walk_dest_min": 5,
+  "max_transfers": 0,
+  "outing_id": "ax-005",
+  "expected": {
+    "status": "unable_to_determine",
+    "reason_code": "date_outside_timetable"
+  },
+  "reference_check": {
+    "method": "Codex read official PDF tables and calculated by hand before any engine run",
+    "prepared_date": "2026-11-26",
+    "human_confirmation": "pending Alex review",
+    "engine_run": "not run",
+    "sources": [
+      {
+        "url": "https://www.city.annaka.lg.jp/uploaded/attachment/21624.pdf",
+        "page": 1,
+        "rows": "みのりが丘４番街; ベイシアモール入口; return みのりが丘４番街",
+        "columns": "KS1 departing 安中榛名駅 at 15:55 and 18:05",
+        "sha256": "765b2191f48dbcaf507ac01a4a428a948101f5456be775f6afefbb7f6a788747"
+      },
+      {
+        "source": "audited feed 9977c46c8d03, feed_info.txt and docs/units/midpoint-reference-checks.md",
+        "valid_from": "2026-05-15",
+        "valid_to": "2027-03-31",
+        "note": "PDF revision date is not the feed validity interval."
+      }
+    ],
+    "reasoning": "Thursday 2027-04-01 is one day beyond the audited feed valid_to. Expected unknown, not no service. Do not extrapolate the PDF schedule outside the selected feed interval."
+  }
+}

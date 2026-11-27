@@ -1,0 +1,12 @@
+{
+  "protocol": "D-21: review these source-derived expectations before the first engine run at the Nov 27 meeting; never load this folder in prepare_demo.py or ordinary pytest discovery. Any later correction must preserve the prior expectation and reason.",
+  "human_review": "pending Alex; these are AI-prepared expectations, not human-validated cases",
+  "engine_runs": 0,
+  "files": {
+    "ax-001.json": "841d0277ae72c04c8cbd3f6ade1ad0f0dda66526a03d024bb7b0fd85c8633515",
+    "ax-002.json": "4e6c78a95dc24ed0178b92e2032dec0be697f4fb8913ff29c0cb0f996d1b4ac4",
+    "ax-003.json": "b8eee4d53fae832f37e2ae4f833a82636e15a99b4486e10fa8f4883353d417d4",
+    "ax-004.json": "2f06993682a74a0c9437be3f9d30af6f0b6015789a63cfb4537e2acec77142db",
+    "ax-005.json": "4e77cbc87b370d8f3ef5a5b5f0d1ed9d42f4b1cf7d63fe50c9481b6d889c2720"
+  }
+}

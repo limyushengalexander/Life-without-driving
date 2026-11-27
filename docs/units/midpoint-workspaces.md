@@ -1,6 +1,6 @@
 # Unit: midpoint workspaces, access and baseline
 
-Current contract, 2026-11-19. Related requirements: R2–R5 and R7; accounts cross both workspaces.
+Current contract: midpoint workflow plus the D-42/D-43 input extensions and D-50 screen integration proposal. Related requirements: R2–R5 and R7; accounts cross both workspaces.
 Reference evidence and the feed audit are in [midpoint-reference-checks.md](midpoint-reference-checks.md).
 
 ## Input and output
@@ -10,12 +10,11 @@ The frozen midpoint contract is version `1` in `engine/inputs.py`: `outing_id`, 
 `walk_home_min`, `walk_dest_min`, and `max_transfers`. Times are `HH:MM` on the same Japan-local day. Activity
 is 1–1440 whole minutes; each supplied walking duration is 0–240 whole minutes. The form offers 0/5/10/15
 minutes per end. Missing walking values default to zero explicitly; missing timetable data does not.
-Transfers must be zero for a determined result. Unknown stops and dates outside the feed reach the engine
+The form offers zero or one transfer each way (D-42), an optional destination `appointment` and optional `budget_yen` (D-43). Blank appointment/budget fields are omitted; a zero budget remains zero. Unknown stops and dates outside the feed reach the engine
 and return `unable_to_determine`. Invalid structure, dates or negative durations are validation errors.
 
 Walking durations are assumptions, used in both directions, not calculated distances or verified paths.
-This contract freezes the midpoint slice; appointment windows, checked walking connections, transfers and
-fares/budget are not in it (see build brief §2.5). Unrecognized condition fields (including appointment windows and budgets) are rejected rather than ignored.
+The accepted extensions preserve midpoint fields. Fixed appointments, one transfer per direction and published fares/budget use the existing engine; checked street walking is outside this contract. Unrecognized or misspelled condition fields are rejected rather than ignored.
 Explicit reference metadata containers are retained alongside fixture inputs and never used as calculated answers.
 
 The engine returns one of the three existing outcomes with a reason, outward/activity/return details and
@@ -70,7 +69,32 @@ map output; sessions, expiry, forged tokens, CSRF, role restrictions and saved-r
 full confirm → calculate → save → planner read path. Real-feed reference checks cover the five documented
 outings in the [reference unit](midpoint-reference-checks.md). None of these five is claimed as held out. See README for the reproducible run commands.
 
+## Integrated screens and evidence (D-44–D-50)
+
+Planner scenarios use the stored baseline’s inputs and before-results, apply the selected predefined change to
+an in-memory timetable copy, and compute after-results. POSTs carry the baseline ID; a changed baseline requires
+reloading. The four labels retain the R6 engine meaning. Downloads are JSON containing the baseline ID, contract,
+feed provenance, fixed inputs, scenario definition and hash, and complete before/after results.
+
+The R9 screen groups only the generated fictional dataset with k=5. Exports contain shown groups, the count of
+hidden groups, feed provenance and a source hash, never the suppressed groups or raw records. Private resident
+saves do not update these demonstration counts. Group selectors permit the existing dimension combinations.
+
+Resident explanation requests carry the same signed confirmed input as calculation. Planner explanation requests
+use either the computed comparison or the stored baseline plus optional grouped results with small groups suppressed. All require session
+roles and CSRF. AI runs on explicit POST only; code-calculated results remain visible with fixed text on failure.
+Raw provider errors and rejected answers are not rendered. Evidence field paths are shown for accepted answers;
+no claim is made that these checks prove the whole explanation correct. Questions do not persist chat history.
+
 ## Decision log
+
+### 2026-11-26 13:39:01.651 — Connect agreed engines to screens (D-42–D-50)
+
+- **Question:** how should Alex’s screens expose Taka’s implemented contracts?
+- **Considered:** existing input validation, signed confirmation, immutable baseline, scenario engine, explanation checks and grouped suppression.
+- **Implementation for review:** preserve those contracts through web forms and evidence downloads; D-50 records the concrete integration proposal without inventing joint approval.
+- **Body changes:** expanded inputs and result details, explicit explanation requests, scenario/group routes and JSON evidence contract. Current verification results belong in README only.
+
 
 ### 2026-11-20 17:13 — Status moved out of the body (D-35)
 
@@ -149,7 +173,7 @@ outings in the [reference unit](midpoint-reference-checks.md). None of these fiv
 
 # 単位：中間の住民・担当者画面、権限、基準
 
-現行の契約（2026-11-19）。R2〜R5・R7 と両画面の権限に対応します。出典と外出の照合は
+現行の契約：中間の流れにD-42/D-43の入力とD-50の画面接続案を加えます。R2〜R5・R7 と両画面の権限に対応します。出典と外出の照合は
 [midpoint-reference-checks.md](midpoint-reference-checks.md) を参照してください。
 
 ## 入出力
@@ -158,11 +182,10 @@ outings in the [reference unit](midpoint-reference-checks.md). None of these fiv
 `destinations`（`stop`、`activity_min`）、`earliest_departure`、`return_deadline`、
 `walk_home_min`、`walk_dest_min`、`max_transfers` です。日付は `YYYY-MM-DD`、時刻は同じ日本の
 暦日の `HH:MM`。用事は整数1〜1440分、各端の徒歩は整数0〜240分で、画面の選択肢は0/5/10/15分です。
-省略した徒歩は明示的に0分としますが、時刻表の欠損は0にはしません。乗り換えは0回だけを判定でき、
+省略した徒歩は明示的に0分としますが、時刻表の欠損は0にはしません。乗り換えは片道0または1回（D-42）、予約時刻と予算は任意（D-43）です。
 未知の停留所や有効期間外はエンジンが「判定できない」を返します。不正な日付や負の分数は入力エラーです。
 
-徒歩は往復に使う仮定であり、計算した距離や確認済み経路ではありません。これは中間の契約です。
-予約時間帯、確認済み徒歩接続、乗り換え、運賃・予算はこの契約に入っていません（build brief の 2.5）。
+徒歩は往復に使う仮定であり、計算した距離や確認済み経路ではありません。予約時刻・乗り換え・運賃と予算は既存のエンジンに渡します。予約と予算の空欄は省略し、0円の予算は保持します。
 未対応や不明な条件項目は無視せず拒否し、明示した照合用メタデータだけを保持します。期待結果を計算には使いません。
 エンジンの3種類の結果・理由・行き／用事／帰り・前提に、画面と基準の結果では `data` として
 出典・利用条件・取得日時・有効期間・フィードID／版・SHA-256 を付けます。エンジンは保存領域を読みません。
@@ -268,3 +291,12 @@ Cookie はHttpOnly・SameSite=Strict（HTTPSならSecure）。状態を変える
 - **決定：** ローカルの中間の流れを実装し、入力と出典を固定、5件の確認状況を正確に記録する。
   `main` のローカル変更に留め、コミット・push は行わない。12/3 の全体目標は維持する。
 - **本文変更：** 入出力・所有者制限・基準の準備・地図の意味・検証範囲を記載。追加3件の人による確認は残る。
+
+## 画面接続と根拠（D-44〜D-50）
+
+担当者の比較は保存した基準と同じ入力を使い、メモリー上の時刻表だけを変更します。基準IDが変わったPOSTは拒否します。
+JSON出力には基準・入力契約・フィード・シナリオとハッシュ・変更前後の結果を含めます。
+R9は別の架空データだけをk=5で集計し、隠した群の中身や生の記録は出力しません。
+説明は明示的なPOSTだけで行い、権限・CSRF・住民の入力署名を確認します。AIの失敗時も計算結果と定型文が残ります。
+生のAPIエラーや捨てた返答は画面に出さず、採用した説明には根拠フィールドを表示します。会話履歴は保存しません。
+この接続方法はD-50に共同確認用の案として記録し、AIが人の承認を代行しません。検証結果はREADMEにだけ記載します。

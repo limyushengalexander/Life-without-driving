@@ -2,7 +2,7 @@
 
 A local web prototype that checks whether someone without a car can make an outing and return the same day:
 outward journey, time at the destination, and return journey. The first study area is Annaka, Japan.
-**Code calculates. AI may explain later. A result means “works by the published timetable,” not a guarantee.**
+**Code calculates. AI explains calculated results on request. A result means “works by the published timetable,” not a guarantee.**
 
 English first; Japanese below. The class final is December 3. The current implementation and the final target
 are separate: see the [build brief](docs/build-brief.md) and [plan](docs/plan.md).
@@ -13,7 +13,7 @@ are separate: see the [build brief](docs/build-brief.md) and [plan](docs/plan.md
 
 ## The midpoint version (as of Nov 19)
 
-This section records what the midpoint showed. For the current state, see [Status by unit](#status-by-unit-nov-25) below.
+This section records what the midpoint showed. For the current state, see [Status by unit](#status-by-unit-nov-27) below.
 
 - Import the selected An-bus GTFS feed into SQLite, retaining source, retrieval time, SHA256, version and validity.
 - Fictional local resident/planner accounts, server-side roles, eight-hour sessions, and resident-owned saved
@@ -28,28 +28,55 @@ This section records what the midpoint showed. For the current state, see [Statu
   independently checked against source material by Codex and still await human confirmation.** They are development
   references, not held-out cases. See the [reference audit](docs/units/midpoint-reference-checks.md).
 
-Transfers, fares/budgets, AI explanations, timetable-scenario comparison and R9 resident aggregation are not
-implemented yet. The December 3 target retains those agreed class features. On-demand integration remains a
+At the midpoint, transfers, fares/budgets, AI explanations, timetable-scenario comparison and R9 aggregation were not
+implemented. The December 3 target retains those agreed class features. On-demand integration remains a
 class stretch goal / ODPT feature; the app never books transport. Only the first failing reason is shown.
 
-## Status by unit (Nov 25)
+## Status by unit (Nov 27)
 
 This README is the only place for current status ([build brief](docs/build-brief.md) §0). The units and their
 requirements are in the build brief §4.
 
 | Unit | Status | Owner |
 |---|---|---|
-| Repository, README, AI tool instructions | In progress; README steps reproduced on a fresh clone on macOS by Claude Code (Nov 25: 299 passed, 1 skipped without the AI extra; demo server starts); not yet tried on Windows or by another person | Alex |
+| Repository, README, AI tool instructions | In progress; README steps reproduced on a fresh clone on macOS by Claude Code (Nov 25: 299 passed, 1 skipped without the AI extra; demo server starts); Windows working-checkout verification by Codex Nov 26: 309 passed, 1 skipped (AI extra absent), audited feed re-imported with fares, isolated HTTP preview checked; Nov 27 pre-push full suite with the AI extra installed: 310 passed in 154.96 seconds (held-out cases excluded); fresh Windows install and reproduction by another person still pending | Alex |
 | Timetable import | Done for An-bus (4 routes) | Taka |
 | Journey engine | Direct buses, given walking, one transfer (R3a), appointment times, and fares with a budget and the one-day pass (R3c) done (Nov 24). A database imported before Nov 24 has no fares: run `scripts/fetch_gtfs.py --from-disk` | Taka |
-| Reference outing set and baseline | 16 cases, all matching the engine: hc-001 to hc-005 and tc-001 to tc-004 checked by a person in every row (hc-003–005 and tc-002–004 by Taka, Nov 25); tc-005–011 spot-checked by Taka after Claude Code compared every row (Nov 25); Alex's 5 held-out cases not yet received (D-21); the stored demo baseline still has the 5 midpoint cases | Both |
-| Resident and planner workspaces, result card | Midpoint version done; export not started | Alex |
+| Reference outing set and baseline | 16 cases, all matching the engine: hc-001 to hc-005 and tc-001 to tc-004 checked by a person in every row (hc-003–005 and tc-002–004 by Taka, Nov 25); tc-005–011 spot-checked by Taka after Claude Code compared every row (Nov 25); 5 AI-prepared held-out cases in `heldout/`, with source evidence and SHA-256 manifest, await Alex’s human review and the first engine run (D-21); the stored demo baseline still has the 5 midpoint cases | Both |
+| Resident and planner workspaces, result card | Resident transfer/appointment/budget controls and detailed results connected; planner scenario/grouping/explanation pages and versioned JSON evidence downloads implemented Nov 26; Alex’s Nov 27 screenshots verify resident AI, planner scenario AI, baseline-plus-groups AI and grouped suppression; full recording rehearsal and browser download checks remain pending | Alex |
 | Accounts and permissions | Done (fictional, local) | Alex |
-| Scenario comparison (R6) | Engine and command done with 2 scenarios (Nov 24; `scripts/compare_scenario.py`); Alex's agreement on the scenarios not recorded (D-44); screens not started | Engine Taka; screens Alex |
-| Explanation and evaluation (R8) | Resident explanation and follow-up questions done via MIT Parley, with code checks and the fixed-sentence fallback (Nov 24; `scripts/explain_outing.py`); planner explanation of a scenario comparison (P1) done (Nov 25; `compare_scenario.py --explain`); planner questions on the baseline (P2) done (Nov 25; `scripts/ask_planner.py`); evaluation harness with 20 draft prompts (Nov 25; `scripts/run_r8_eval.py`); graded run `evals/results/r8-20261125-1128.json`: 19 correct, 1 missing, 0 invented, 0 wrong (Claude Code drafted, Taka confirmed; Nov 25), Taka's view: too many answers say "not known"; usefulness to be judged on the finished screens; Alex's agreement not recorded (D-45 to D-47, D-49); screens not started | Explanation Taka; screens Alex |
-| Grouped fictional resident checks (R9) | Counting done (Nov 25; `scripts/group_checks.py`): 120 generated fictional checks, grouped by area, time band or purpose, groups under 5 hidden; Alex's agreement not recorded (D-48); screen not started | Counting Taka; screen Alex |
+| Scenario comparison (R6) | Engine and command done with 2 scenarios (Nov 24; `scripts/compare_scenario.py`); Alex agreed Nov 26 (D-44); screen compares fixed inputs against the stored baseline, with four labels and evidence export | Engine Taka; screens Alex |
+| Explanation and evaluation (R8) | Resident explanation and follow-up questions done via MIT Parley, with code checks and the fixed-sentence fallback (Nov 24; `scripts/explain_outing.py`); planner explanation of a scenario comparison (P1) done (Nov 25; `compare_scenario.py --explain`); planner questions on the baseline (P2) done (Nov 25; `scripts/ask_planner.py`); evaluation harness with 20 draft prompts (Nov 25; `scripts/run_r8_eval.py`); graded run `evals/results/r8-20261125-1128.json`: 19 correct, 1 missing, 0 invented, 0 wrong (Claude Code drafted, Taka confirmed; Nov 25), Taka's view: too many answers say "not known"; usefulness to be judged on the finished screens; Alex agreed Nov 26 (D-45–D-47, D-49; D-47 still needs recorded Taka approval); resident/P1/P2 screens connected, including optional grouped evidence for P2; Nov 27: optional AI package installed (`anthropic` 2.14.0), 32 targeted AI/workspace tests passed; own key saved in ignored `.env`; live resident explanation for development case `tc-001` returned source `ai` and passed evidence checks, including transfer/backup/fare details; local server started with these settings and `/login` returned HTTP 200; Alex’s Nov 27 screenshot confirms a live resident AI explanation in the browser for an over-budget outing (¥400 budget, ¥600 cash or ¥500 pass); Alex’s next screenshot confirms live planner scenario explanation (P1): 1 worsened (hc-001), 0 improved, 3 unchanged, 1 unresolved, matching a read-only recomputation; explicit scenario changes are not yet included in the AI comparison payload, causing avoidable uncertainty about the removed trip; Alex’s Nov 27 screenshot also verifies baseline-plus-groups AI (P2), identifying Matsuida’s 22 of 31 separately from the two unsuccessful reference outings (hc-002 and hc-004); all three live AI paths observed in-browser, while full visual rehearsal and broader accuracy/usefulness review remain pending, fixed fallback verified | Explanation Taka; screens Alex |
+| Grouped fictional resident checks (R9) | Counting done (Nov 25; `scripts/group_checks.py`): 120 generated fictional checks, grouped by area, time band or purpose, groups under 5 hidden; Alex agreed Nov 26 (D-48); screen and export connected, with fixed k=5 and suppressed groups excluded; Alex’s Nov 27 browser screenshots verify area grouping (120 shown, 0 hidden groups) and all three dimensions (0 shown, 66 hidden groups); private resident saves remain separate | Counting Taka; screen Alex |
 | ODPT public version | Not started | To assign |
 | Report and change search (ODPT) | Not started (open: D-31–D-34) | To assign |
+
+## Review the integrated screens (Nov 26)
+
+Restart the local server after code changes. Keep the existing accounts; do not rerun account setup.
+Resident: `/resident` → review → calculate → optional explanation/question or private save.
+Planner: `/planner` for the saved baseline, `/planner/scenarios` for the two agreed changes, and
+`/planner/groups` for the generated fictional checks. Each planner page offers a JSON evidence download.
+AI runs only when **Explain / ask** is submitted. `serve.py` reads the same optional `LWD_AI_*` settings as the
+CLI; without the optional dependency or settings, deterministic results and fixed explanations still work.
+Questions are about the displayed evidence; conversation history is not persisted.
+
+The main local store still holds the five-case midpoint baseline. To deliberately prepare a new snapshot of the
+16 development outings (old snapshots are retained), run:
+
+```powershell
+.\.venv\Scripts\python.exe scripts/prepare_demo.py --db data/lwd.sqlite --store data/app.sqlite
+```
+
+Do **not** point preparation or check commands at `heldout/` before the agreed first evaluation. Review
+`heldout/ax-001.json` through `ax-005.json` against their official PDF sources first; they are AI-prepared,
+not yet human-confirmed. The walking cases test supplied minutes; the accepted class scope has no walking-limit
+setting. UI wiring/export choices are recorded for joint review as D-50. Professor access is deferred at Alex’s request.
+
+HTTP smoke checks on an isolated 16-case baseline reproduced the scenario effects: s1 gave 0 improved,
+2 worsened, 13 unchanged and 1 unresolved; s2 gave 1 improved, 0 worsened, 14 unchanged and 1 unresolved.
+The source baseline stayed identical. Area/time/purpose grouping each showed 120 checks; combining all three
+suppressed all 66 small groups, correctly showing zero checks rather than exposing their sizes.
 
 ## Install and run locally (PowerShell)
 
@@ -109,7 +136,7 @@ If errors remain, inspect the first traceback rather than treating the summary c
 The explanation uses the MIT Parley API (free monthly credit for MIT graduate students; D-45). Without it, every
 result still shows its fixed reason. To turn it on: create a key at https://parley.mit.edu/ ("Parley API"), put these
 three lines in a `.env` file at the repository root (it is git-ignored; never commit or share the key), and install
-the optional extra:
+the optional extra. For this Windows PowerShell environment, use `.\.venv\Scripts\python.exe -m pip install -e ".[ai]"`; the `uv` commands below are an alternative:
 
 ```
 LWD_AI_API_KEY=sk-parley-v1-...
@@ -162,7 +189,7 @@ Resident confirmation → result / own saved outing     Stored planner baseline 
 ```
 
 Only the data layer reads or writes storage. The resident, command-line checker and baseline preparation call
-the same journey engine. The UI displays its structured result and Python-written reasons; no LLM runs today.
+the same journey engine. The UI displays structured results and code-written reasons; explicit explanation requests use the optional MIT Parley client with a fixed-text fallback.
 
 The planner map is SVG rendered locally from GTFS stop coordinates and published `shapes.txt` geometry. It uses
 no external map tiles or routing service and needs no network after data import. Published shapes appear as solid
@@ -217,7 +244,7 @@ permissions remain final work because those features do not yet exist. Do not us
 
 ## 中間発表の時点の版（11/19）
 
-この節は中間発表で見せたものの記録です。今の状態は、下の[単位ごとの状態](#単位ごとの状態1125)を見てください。
+この節は中間発表で見せたものの記録です。今の状態は、下の[単位ごとの状態](#単位ごとの状態1127)を見てください。
 
 - あんバスの GTFS を、出典・取得日時・SHA256・版・有効期間とともに SQLite に取り込みます。
 - 架空の住民と担当者のローカルアカウント、サーバー側の権限確認、8時間のセッションがあります。
@@ -229,27 +256,36 @@ permissions remain final work because those features do not yet exist. Do not us
 - **人の確認記録がある外出は2件です。追加3件は Codex が出典と独立に照合し、人の確認は未了です。**
   未見の評価用セットではありません。[確認記録](docs/units/midpoint-reference-checks.md)に根拠があります。
 
-乗り換え、運賃・予算、AI の説明、時刻表の変更比較、R9 の住民の架空データの集計はまだありません。
+中間発表の時点では、乗り換え、運賃・予算、AI の説明、時刻表の変更比較、R9 の住民の架空データの集計はありませんでした。
 合意した授業版の機能は12月3日の目標に残ります。オンデマンドは授業では余裕があれば、ODPT では対象です。
 予約はしません。失敗した外出は最初の理由だけを示します。
 
-## 単位ごとの状態（11/25）
+## 単位ごとの状態（11/27）
 
 今の状態を書くのはこの README だけです（[開発の方針](docs/build-brief.md) 0節）。単位とその要件は開発の方針の4節にあります。
 
 | 単位 | 状態 | 担当 |
 |---|---|---|
-| リポジトリ、README、AI ツールへの指示 | 作業中。README の手順を、Claude Code が macOS の新しい clone で再現（11/25：299 件通過、AI の追加分なしで 1 件スキップ。デモのサーバーも起動）。Windows と別の人ではまだ試していない | Alex |
+| リポジトリ、README、AI ツールへの指示 | 作業中。README の手順を、Claude Code が macOS の新しい clone で再現（11/25：299 件通過、AI の追加分なしで 1 件スキップ。デモのサーバーも起動）。Windows の既存作業コピーを Codex が11/26に確認：309件通過、1件スキップ（AI追加分なし）、運賃を再取り込みし、独立したHTTP試験も実施。11/27のpush前にAI追加分を導入済みの全テストを実行し、154.96秒で310件通過（未見のケースは対象外）。Windowsの新規環境と別の人による再現は未確認 | Alex |
 | 時刻表の取り込み | あんバス（4路線）は完了 | Taka |
 | 判定エンジン | 直通の便、与えた徒歩、乗り換え1回（R3a）、予約の時刻、運賃と予算と1日券（R3c）は完了（11/24）。11/24 より前に取り込んだデータベースには運賃がないので、`scripts/fetch_gtfs.py --from-disk` を実行する | Taka |
-| 参照の外出セットと基準 | 16件、すべてエンジンと一致：hc-001〜005 と tc-001〜004 は人が全行を確認（hc-003〜005 と tc-002〜004 は Taka、11/25）。tc-005〜011 は Claude Code が全行を照らしたうえで Taka が抜き取りで確認（11/25）。Alex の未見の5件はまだ受け取っていない（D-21）。デモの保存した基準は中間発表の5件のまま | ふたり |
-| 住民と担当者の画面、結果カード | 中間版は完了。出力は未着手 | Alex |
+| 参照の外出セットと基準 | 16件、すべてエンジンと一致：hc-001〜005 と tc-001〜004 は人が全行を確認（hc-003〜005 と tc-002〜004 は Taka、11/25）。tc-005〜011 は Claude Code が全行を照らしたうえで Taka が抜き取りで確認（11/25）。`heldout/` にAIが出典から用意した5件とSHA-256一覧。Alexの目視確認と初回実行はこれから（D-21）。デモの保存した基準は中間発表の5件のまま | ふたり |
+| 住民と担当者の画面、結果カード | 住民の乗り換え・予約・予算入力と詳細結果、担当者の比較・集計・説明画面、版つきJSON出力を接続（11/26）。Alexの11/27の画像で住民AI・担当者の比較AI・基準＋集計AI・少数群の非表示を確認。録画全体のリハーサルとブラウザーでの出力確認はこれから | Alex |
 | アカウントと権限 | 完了（架空、手元） | Alex |
-| シナリオ比較（R6） | エンジンとコマンドは2つのシナリオで完了（11/24、`scripts/compare_scenario.py`）。シナリオへの Alex の合意は記録なし（D-44）。画面は未着手 | エンジン Taka、画面 Alex |
-| 説明と評価（R8） | 住民向けの説明と続けての質問は、MIT Parley 経由で、コードの確認と決まった文への切り替えつきで完了（11/24、`scripts/explain_outing.py`）。担当者向けのシナリオ比較の説明（P1）も完了（11/25、`compare_scenario.py --explain`）。基準への担当者の質問（P2）も完了（11/25、`scripts/ask_planner.py`）。評価の仕組みと下書きの20問（11/25、`scripts/run_r8_eval.py`）。採点した実行 `evals/results/r8-20261125-1128.json`：correct 19、missing 1、invented 0、wrong 0（Claude Code が下書き、Taka が確認。11/25）。Taka の見方：「分からない」が多すぎる。有効さは完成した画面で判断する。Alex の合意は記録なし（D-45〜D-47、D-49）。画面は未着手 | 説明 Taka、画面 Alex |
-| 架空の住民の判定のまとめ（R9） | 数える部分は完了（11/25、`scripts/group_checks.py`）：作った架空の判定 120件を、地域・時間帯・用事でまとめ、5件未満は隠す。Alex の合意は記録なし（D-48）。画面は未着手 | 数える部分 Taka、画面 Alex |
+| シナリオ比較（R6） | エンジンとコマンドは2つのシナリオで完了（11/24、`scripts/compare_scenario.py`）。Alexが11/26に合意（D-44）。画面は保存した基準と固定入力で4分類を比較し、根拠を出力 | エンジン Taka、画面 Alex |
+| 説明と評価（R8） | 住民向けの説明と続けての質問は、MIT Parley 経由で、コードの確認と決まった文への切り替えつきで完了（11/24、`scripts/explain_outing.py`）。担当者向けのシナリオ比較の説明（P1）も完了（11/25、`compare_scenario.py --explain`）。基準への担当者の質問（P2）も完了（11/25、`scripts/ask_planner.py`）。評価の仕組みと下書きの20問（11/25、`scripts/run_r8_eval.py`）。採点した実行 `evals/results/r8-20261125-1128.json`：correct 19、missing 1、invented 0、wrong 0（Claude Code が下書き、Taka が確認。11/25）。Taka の見方：「分からない」が多すぎる。有効さは完成した画面で判断する。Alexが11/26に合意（D-45〜D-47、D-49。D-47はTakaの正式承認が未記録）。住民・P1・P2の画面を接続。11/27：追加パッケージ（`anthropic` 2.14.0）を導入し、関連テスト32件が通過。自分のキーをGit対象外の`.env`へ保存。開発用`tc-001`の実接続は`ai`を返し、乗り換え・代替便・運賃の根拠確認を通過。設定を読み込んだローカルサーバーを起動し、`/login`がHTTP 200を返すことを確認。Alexの11/27の画像で、予算超過（予算400円、現金600円または1日券500円）の住民AI説明をブラウザー上で確認。続く画像で担当者のシナリオ説明（P1）を確認：悪化1件（hc-001）・改善0件・不変3件・未解決1件で、読取り専用の再計算と一致。AIへの比較データに変更の定義がなく、削除便への不確実さが残る。続く11/27の画像で基準＋集計への質問（P2）も確認：松井田31件中22件と、参照外出の不成立2件（hc-002・hc-004）を区別。3つの実AI経路をブラウザーで確認したが、全体のリハーサルと幅広い正確さ・有効さの評価はこれから。定型文への切り替えは確認済み | 説明 Taka、画面 Alex |
+| 架空の住民の判定のまとめ（R9） | 数える部分は完了（11/25、`scripts/group_checks.py`）：作った架空の判定 120件を、地域・時間帯・用事でまとめ、5件未満は隠す。Alexが11/26に合意（D-48）。画面と出力を接続。Alexの11/27のブラウザー画像で、地域別は120件表示・非表示0群、3軸の組合せは0件表示・非表示66群を確認。k=5で少数群を隠し、私的な住民履歴は混ぜない | 数える部分 Taka、画面 Alex |
 | ODPT の公開版 | 未着手 | 未定 |
 | 知らせる機能と変更の探索（ODPT） | 未着手（未決：D-31〜D-34） | 未定 |
+
+画面の確認：コード変更後にサーバーを再起動します。既存のアカウント設定はやり直しません。
+住民は`/resident`、担当者は`/planner`・`/planner/scenarios`・`/planner/groups`を使います。
+説明ボタンだけがAIを呼び、設定や追加パッケージがない場合は定型文が出ます。履歴を保存するチャットではありません。
+現在の通常ストアの基準は中間の5件です。16件の開発用外出へ更新するときだけ上の`prepare_demo.py`を実行します。
+`heldout/`を準備コマンドやエンジンに渡す前に、5件の期待値をPDFと人が照合してください。
+D-50は画面と出力方法の共同確認用の案です。教授の招待はAlexの指示で後回しにします。
+独立したHTTP試験の16件ではs1が悪化2・不変13・未解決1、s2が改善1・不変14・未解決1となり、基準は変わりませんでした。
+
 
 ## インストールと起動
 
@@ -297,7 +333,7 @@ https://parley.mit.edu/ の「Parley API」でキーを作り、リポジトリ�
 ソフトウェアのテスト数は手で確認した外出数ではありません。
 
 データ層だけが保存領域を扱い、住民・コマンド・基準結果の作成は同じ判定エンジンを使います。
-説明文は現在 Python が作り、LLM は呼びません。地図は GTFS の停留所座標と `shapes.txt` をローカルで SVG にしたもので、
+説明ボタンは任意のMIT Parleyを使い、使えない場合はコードの定型文を出します。地図は GTFS の停留所座標と `shapes.txt` をローカルで SVG にしたもので、
 外部の地図タイルや経路検索は使いません。公開された形状は実線で描き、使える形状がない場合は、座標のある停留所を
 掲載順に結ぶ破線を「停留所の模式的な接続であり、道路形状ではない」と明記します。座標が欠けたところは線を切り、
 その間をつないだり位置0にしたりしません。地図に置けない結果も表で確認できます。線は運行日をまたいだ収録路線の範囲であり、

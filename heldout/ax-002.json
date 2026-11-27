@@ -1,0 +1,50 @@
+{
+  "date": "2026-11-27",
+  "origin": "みのりが丘４番街",
+  "destinations": [
+    {
+      "stop": "ベイシアモール入口",
+      "activity_min": 120
+    }
+  ],
+  "earliest_departure": "15:50",
+  "return_deadline": "19:02",
+  "walk_home_min": 5,
+  "walk_dest_min": 5,
+  "max_transfers": 0,
+  "outing_id": "ax-002",
+  "expected": {
+    "status": "works_by_timetable",
+    "reason_code": "ok",
+    "outward": {
+      "leave_home": "15:54",
+      "depart": "15:59",
+      "arrive": "16:27"
+    },
+    "activity": {
+      "start": "16:32",
+      "end": "18:32"
+    },
+    "return": {
+      "depart": "18:37",
+      "arrive": "18:57",
+      "home": "19:02"
+    }
+  },
+  "reference_check": {
+    "method": "Codex read official PDF tables and calculated by hand before any engine run",
+    "prepared_date": "2026-11-26",
+    "human_confirmation": "pending Alex review",
+    "engine_run": "not run",
+    "sources": [
+      {
+        "url": "https://www.city.annaka.lg.jp/uploaded/attachment/21624.pdf",
+        "page": 1,
+        "rows": "みのりが丘４番街; ベイシアモール入口; return みのりが丘４番街",
+        "columns": "KS1 departing 安中榛名駅 at 15:55 and 18:05",
+        "sha256": "765b2191f48dbcaf507ac01a4a428a948101f5456be775f6afefbb7f6a788747"
+      }
+    ],
+    "reasoning": "Same weekday last-bus test, with 120 activity minutes: leave home 15:54, board 15:59, alight 16:27, walk 5, activity 16:32–18:32, walk 5, board exactly 18:37, alight 18:57, home exactly 19:02. Supplied walking consumes time at both ends; no physical walking-limit or accessible-route claim. The 18:05 KS column is weekday-only (orange)."
+  }
+}

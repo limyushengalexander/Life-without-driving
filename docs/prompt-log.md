@@ -2428,3 +2428,195 @@ and commit IDs are retained. Interface-generated context and tool messages are n
 - **EN:** ok sure lets follow the steps
 - **JA:** はい、その手順で進めましょう。
 - **Done:** Recorded approval to commit the local prompt-log changes, integrate GitHub updates and push the combined result on main.
+
+### 22:18:21.469 — Codex
+
+- **EN:** what was done in the 7 committs
+- **JA:** その7件のコミットでは何をしたのですか？
+- **Done:** Reviewed the seven pulled commits and summarized implemented engine and command-line features, documentation changes and remaining interface and validation work.
+
+### 22:52:47.775 — Codex
+
+- **EN:** ok what are taka's tasks for me for nov 27  and lets also do a status/progess check what is left to do
+- **JA:** 11月27日に向けてTakaが私に依頼している作業は何ですか？進捗も確認して、残る作業を整理しましょう。
+- **Done:** Reviewed Taka's task list against the README, decision register, web code and local timetable database, and identified remaining integration, validation, agreement and setup work.
+
+### 22:58:26.021 — Codex
+
+- **EN:** ok lets go
+- **JA:** はい、進めましょう。
+- **Done:** Started the Windows reproduction, resident/planner integration and source-first held-out preparation, with details in the [workspace unit](units/midpoint-workspaces.md).
+
+## 2026-11-26
+
+### 13:39:01.651 — Codex
+
+- **EN:** Agree to these scenarios
+- **JA:** これらのシナリオに同意します。
+- **Done:** Recorded Alex’s agreement to the two fixed-input scenarios in D-44.
+
+### 13:39:01.651 — Codex
+
+- **EN:** Agree to this approach
+- **JA:** この進め方に同意します。
+- **Done:** Recorded Alex’s agreement to D-45–D-47 and D-49, retaining the unrecorded Taka approval of D-47 as open.
+
+### 13:39:01.651 — Codex
+
+- **EN:** Agree to this grouping approach
+- **JA:** この集計方法に同意します。
+- **Done:** Recorded Alex’s agreement to the separate 120 fictional checks and k=5 grouping in D-48.
+
+### 13:40:29.074 — Codex
+
+- **EN:** for now skip this step do not invite my professor we can do that at the end if we decide to
+- **JA:** 今はこの手順を飛ばして、教授を招待しないでください。最後に招待すると決めた場合に行いましょう。
+- **Done:** Deferred professor access and sent no invitation.
+
+### 23:06:12.848 — Codex
+
+- **EN:** Parley setup, visual rehearsal and user testing - explain
+- **JA:** Parleyの設定、画面でのリハーサル、ユーザーテストについて説明してください。
+- **Done:** Explained AI connection setup, browser rehearsal and three proxy-user tests, distinguishing them from automated checks and independent README reproduction.
+
+## 2026-11-27
+
+### 01:35:14.724 — Codex
+
+- **EN:** what did we finish and not finish
+- **JA:** 完了したことと、まだ完了していないことは何ですか？
+- **Done:** Checked the five-step sequence against repository records and distinguished implemented and verified work from pending human review, live AI setup, rehearsal and testing.
+
+### 01:39:24.380 — Codex
+
+- **EN:** ok so what can I do now
+- **JA:** では、今私は何をすればよいですか？
+- **Done:** Recommended starting with human review of the held-out expectations and provided the first case’s source pointers and timing arithmetic without running the engine.
+
+### 01:46:37.741 — Codex
+
+- **EN:** ok hang on, can I do parley set up first to enable live AI explanations.
+- **JA:** 少し待ってください。先にParleyを設定して、実際のAIによる説明を有効にしてもよいですか？
+- **Done:** Installed the optional AI dependencies and prepared the ignored local configuration, leaving key creation and a live connection check pending.
+
+### 01:52:02.045 — Codex
+
+- **EN:** Not yet—I need to create one
+- **JA:** まだです。自分のキーを作成する必要があります。
+- **Done:** Provided MIT’s Parley key-creation instructions and private local entry steps without requesting or exposing a key.
+
+### 01:57:51.143 — Codex
+
+- **EN:** am I in the correct location
+- **JA:** 正しい場所にいますか？
+- **Done:** Clarified the required Project directory and how to check the terminal location without inspecting the API key.
+
+### 01:59:22.388 — Codex
+
+- **EN:** [Image-only prompt; description: Parley “Issue a new API key” dialog showing a zero monthly budget cap validation error.]
+- **JA:** [画像のみのプロンプトの説明：ParleyのAPIキー発行画面で、月額予算上限が0のため入力エラーが表示されている。]
+- **Done:** Explained the displayed key settings and positive budget requirement, keeping account-tool access disabled and the generated secret out of chat.
+
+### 03:13:05.314 — Codex
+
+- **EN:** saved
+- **JA:** 保存しました。
+- **Done:** Verified the ignored Parley configuration without exposing the key, confirmed a live evidence-checked explanation for development case tc-001, and started the local server with its login page responding successfully.
+
+### 11:05:35.753 — Codex
+
+- **EN:** [Image-only prompt; description: the resident screen displays an English AI explanation for an outing whose timetable fits but whose ¥600 cash fare and ¥500 day pass exceed a ¥400 budget.]
+- **JA:** [画像のみのプロンプトの説明：住民画面に英語のAI説明が表示され、時刻表上は行けるが、現金600円と1日券500円はいずれも予算400円を超える外出を説明している。]
+- **Done:** Confirmed user-supplied evidence of the live resident explanation in the browser and distinguished timetable feasibility from the unmet budget constraint.
+
+### 11:07:19.962 — Codex
+
+- **EN:** ok sweet whats next
+- **JA:** いいですね。次は何をすればよいですか？
+- **Done:** Checked the stored baseline and outlined the next planner comparison and live-explanation walkthrough, keeping held-out cases separate.
+
+### 11:45:00.177 — Codex
+
+- **EN:** [Image-only prompt; description: planner AI explanation of removing the 11:35 KS trip, reporting one worsened, zero improved, three unchanged and one unresolved outing, with evidence fields and unknowns.]
+- **JA:** [画像のみのプロンプトの説明：11時35分のKS便をなくすシナリオについて、担当者向けAI説明が悪化1件・改善0件・不変3件・未解決1件と、根拠フィールドおよび不明点を表示している。]
+- **Done:** Verified the screenshot’s counts and hc-001 failure against the stored five-case comparison, confirmed the baseline stayed unchanged, and noted the missing explicit scenario definition in the AI input.
+
+### 11:48:50.058 — Codex
+
+- **EN:** [Image-only prompt; description: two planner grouped-check screenshots, showing 120 checks and zero hidden groups by area, then zero shown checks and 66 hidden groups by area plus time band plus purpose.]
+- **JA:** [画像のみのプロンプトの説明：担当者の集計画面2枚。地域別では120件を表示し非表示群は0。地域・時間帯・用事の組合せでは表示0件、非表示66群。]
+- **Done:** Confirmed the displayed grouping and small-group suppression, recorded browser verification, and outlined the remaining baseline-plus-groups AI check.
+
+### 13:07:15.622 — Codex
+
+- **EN:** [Image-only prompt; description: planner baseline-plus-groups AI explanation identifies Matsuida with 22 no-suitable-journey results among 31 fictional checks and distinguishes these from the five reference outings, including hc-002 and hc-004.]
+- **JA:** [画像のみのプロンプトの説明：基準と地域別集計についての担当者AI説明が、松井田の架空判定31件中22件を外出不成立とし、hc-002とhc-004を含む5件の参照外出と区別している。]
+- **Done:** Confirmed the displayed grouped figures and baseline separation, recorded the third live AI browser path, and kept human held-out review and broader evaluation pending.
+
+### 14:10:25.739 — Codex
+
+- **EN:** ok what do we have left to do
+- **JA:** では、残っている作業は何ですか？
+- **Done:** Reviewed the remaining validation, baseline preparation, AI quality, user testing, reproducibility, decisions and final-delivery tasks after the successful live browser checks.
+
+### 14:19:55.935 — Codex
+
+- **EN:** Can I confirm this was also compared with what we compied in plan.md?
+- **JA:** これもplan.mdにまとめた内容と照らし合わせて確認したという理解でよいですか？
+- **Done:** Rechecked the remaining-work list against the plan's Nov 27 checklist and Dec 3 deliverables, distinguishing scheduled targets from current evidence and additional polish suggestions.
+
+### 14:22:51.402 — Codex
+
+- **EN:** Check if the 5 held out cases have been done. Taka says he did it already. pleae confirm based on prompt-log.md and other relevant documents.
+
+  Check if I am on main in github
+- **JA:** 未見の5件のケースが完了しているか確認してください。Takaはすでに済ませたと言っています。prompt-log.mdとその他の関連文書に基づいて確認してください。
+
+  GitHubでmainブランチにいるかも確認してください。
+- **Done:** Fetched GitHub and confirmed local main matches remote main at 771c978, while the records document Taka's completed development-case checks but leave the separate five held-out cases unconfirmed; preserved all working changes.
+
+### 14:28:14.623 — Codex
+
+- **EN:** OK noted. So I need to work on the 5 held out cases. See below on submission for the class. Take note. After that push everything to github
+
+
+
+
+
+  FYI from my professor for the class project
+
+
+
+  **Final Project**
+
+  Submit:
+
+  - **Completed project:** A working, polished implementation.
+  - **GitHub repository:** Complete source code and a README explaining how to install, run, and understand your project.
+  - **Final video (approximately 3.5 minutes):** Present your finished work.
+
+  The final video should focus on your strongest results: the problem, technology, code, working demonstration, and important risks or limitations.
+
+  **Video Templates**
+
+  I'm sharing a link to the video templates for video deliverables:
+
+  [Templates Link](https://drive.google.com/drive/folders/1yDLCaEDst3Ea3OC3vXn0kaRalhwCXSeP?usp=share_link "https://drive.google.com/drive/folders/1yDLCaEDst3Ea3OC3vXn0kaRalhwCXSeP?usp=share_link")
+
+  These templates provide a suggested structure and timing for your presentations. Use them as a guide.
+
+  **A few reminders:**
+
+  - Focus on what you have actually built, not just what you intend to build.
+  - Keep your videos concise. We value clarity and substance over production quality.
+  - Your project does not need to be overly complex. A well-executed project is better than an ambitious but incomplete one.
+
+  The objective is simple: **Build something meaningful, demonstrate that it works, and explain your engineering decisions.**
+- **JA:** 了解しました。未見の5件のケースは私が取り組む必要があります。以下の授業の提出要領を記録し、その後すべてをGitHubにpushしてください。
+
+  教授からの最終課題の案内：動いて仕上がった実装、完全なソースと導入・実行・プロジェクトの理解に必要なREADMEを含むGitHubリポジトリ、完成した成果を示す約3.5分の動画を提出する。動画は最も良い成果に焦点を当て、問題、技術、コード、動く実演、重要なリスクや限界を扱う。
+
+  動画テンプレート：https://drive.google.com/drive/folders/1yDLCaEDst3Ea3OC3vXn0kaRalhwCXSeP?usp=share_link 。構成と時間配分の提案として参考にする。
+
+  作る予定のものではなく、実際に作ったものに焦点を当てる。動画は簡潔にし、映像制作の質より分かりやすさと中身を重視する。必要以上に複雑にする必要はなく、野心的で未完成なものより、よくできたプロジェクトのほうがよい。意味のあるものを作り、動くことを実演し、設計の判断を説明することが目的。
+- **Done:** Recorded the professor’s final-delivery guidance and template link in the plan and prepared the project changes for the requested push to main, keeping the held-out review pending.

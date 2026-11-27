@@ -1,0 +1,35 @@
+{
+  "date": "2026-11-27",
+  "origin": "みのりが丘４番街",
+  "destinations": [
+    {
+      "stop": "ベイシアモール入口",
+      "activity_min": 121
+    }
+  ],
+  "earliest_departure": "15:50",
+  "return_deadline": "19:02",
+  "walk_home_min": 5,
+  "walk_dest_min": 5,
+  "max_transfers": 0,
+  "outing_id": "ax-001",
+  "expected": {
+    "status": "no_suitable_journey"
+  },
+  "reference_check": {
+    "method": "Codex read official PDF tables and calculated by hand before any engine run",
+    "prepared_date": "2026-11-26",
+    "human_confirmation": "pending Alex review",
+    "engine_run": "not run",
+    "sources": [
+      {
+        "url": "https://www.city.annaka.lg.jp/uploaded/attachment/21624.pdf",
+        "page": 1,
+        "rows": "みのりが丘４番街; ベイシアモール入口; return みのりが丘４番街",
+        "columns": "KS1 departing 安中榛名駅 at 15:55 and 18:05",
+        "sha256": "765b2191f48dbcaf507ac01a4a428a948101f5456be775f6afefbb7f6a788747"
+      }
+    ],
+    "reasoning": "Weekday: KS1 15:55 column boards 15:59 and reaches the mall 16:27. Walk 5, activity 121, walk 5: ready 18:38. The final KS return serving this origin leaves the mall 18:37, one minute too early. No later direct return is in the full KS table. Other feed routes do not serve this origin. Home walk is 5 minutes. Only the status is frozen; the engine first-failure reason code is not inferred from its implementation."
+  }
+}

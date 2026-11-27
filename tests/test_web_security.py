@@ -52,7 +52,7 @@ def test_invalid_unicode_and_excessively_nested_json_are_client_errors(demo, raw
     assert raw_api(client, raw, csrf)["status"] == 400
 
 
-@pytest.mark.parametrize("field,value", [("appointment_time", "10:00"), ("budget", "500"), ("max_transfers", "1")])
+@pytest.mark.parametrize("field,value", [("appointment_time", "10:00"), ("budget", "500"), ("max_changes", "1")])
 def test_resident_form_does_not_discard_unsupported_conditions(demo, field, value):
     client = Client(demo[0])
     client.login("resident-a")

@@ -35,7 +35,7 @@ status of each unit are in the README.
 
 **For Alex to do by Nov 27**
 
-1. **Repository access:** let the other professor open the repository (invite them, or share it another way).
+1. **Repository access:** defer any invitation until Alex decides at the end whether to share access (Alex, Nov 26 13:40:29.074).
 2. **The 5 held-out cases (D-21):** write each expected result from the city's PDFs before running the engine.
    Cover the other professor's four angles: the last return bus, transfers, walking limits and timetable validity
    boundaries (for example the last valid day, 2027-03-31).
@@ -109,8 +109,14 @@ Submitted on Nov 19 (repository link and a 4:21 video, by Alex). What it showed 
   risks or limitations
 
 **What the professor asks us to keep in mind:** focus on what we have actually built, not what we intend to build.
-A well-executed project is better than an ambitious but incomplete one. Explain our engineering decisions: the
-decision logs in `docs/units/` are the source for this.
+Show the strongest results and keep the video concise: clarity and substance matter more than production quality.
+The project need not be overly complex; a well-executed project is better than an ambitious but incomplete one.
+Build something meaningful, demonstrate that it works, and explain our engineering decisions: the decision logs in
+`docs/units/` are the source for this.
+
+**Video templates:** the professor's [template folder](https://drive.google.com/drive/folders/1yDLCaEDst3Ea3OC3vXn0kaRalhwCXSeP?usp=share_link)
+provides suggested structure and timing; use it as a guide. These submission instructions and the link were
+re-shared by Alex on Nov 27; they do not change the agreed feature scope or count unfinished checks as complete.
 
 **Done when:** someone other than the person who wrote the README can follow its install and run steps on a fresh
 copy of the repository.
@@ -133,6 +139,16 @@ copy of the repository.
 ## Decision log
 
 Newest first. Old entries are not rewritten.
+
+### 2026-11-27 14:28:14.623 — Final submission guidance re-shared by Alex
+
+- **Question:** record the professor's final-project instructions before publishing the local work.
+- **Recorded:** a polished implementation, complete GitHub source and an install/run/project README, and an
+  approximately 3.5-minute video of the strongest finished results: problem, technology, code, working demonstration,
+  and important risks or limitations. Use the supplied video templates as a guide; prioritise clarity and substance
+  over production quality, avoid needless complexity, and explain engineering decisions.
+- **Body changes:** expanded the reminders and added the template-folder link under "Ready for the final";
+  no scope change or validation approval.
 
 ### 2026-11-25 17:37 — What Alex does before Nov 27 and the meeting agenda (Taka)
 
@@ -399,7 +415,7 @@ Newest first. Old entries are not rewritten.
 
 **Alex に 11/27 までにお願いすること**
 
-1. **リポジトリのアクセス：** もう一人の教授がリポジトリを開けるようにする（招待するか、別の方法で共有する）。
+1. **リポジトリのアクセス：** 最後にAlexが共有するか決めるまで招待しない（Alex、11/26 13:40:29.074）。
 2. **未見の5件（D-21）：** エンジンを回す前に、市の PDF から各ケースの期待値を書く。もう一人の教授の4つの観点を含める：最終の帰り便、乗り換え、徒歩の上限、時刻表の有効期間の境目（たとえば最終日の 2027-03-31）。
 3. **画面：** R6 の比較、R8 の説明（住民と担当者）、R9 のまとめ。書き出し（R15b）。
 4. **build brief の記録表の D-44〜D-49 を読み、** 合意するか異論を出す。AI ツールは Alex の代わりに合意できない。
@@ -466,8 +482,13 @@ R6 は引き続きデモの中心です。変更によって助かる移動と�
 - GitHub リポジトリ：完全なソースと、install・run・中身の説明を書いた README
 - 約3.5分の動画：問題、技術、コード、動く実演、大事なリスクや限界
 
-**先生が言っていること：** 作るつもりのものではなく、実際に作ったものに絞る。野心的で未完成なものより、よくできたものの
-ほうがよい。設計の判断を説明する（材料は `docs/units/` の Decision log）。
+**先生が言っていること：** 作るつもりのものではなく、実際に作ったものに絞り、最も良い成果を見せる。動画は簡潔にし、
+映像制作の質より分かりやすさと中身を優先する。必要以上に複雑にせず、野心的で未完成なものより、よくできたものを目指す。
+意味のあるものを作り、動くことを実演し、設計の判断を説明する（材料は `docs/units/` の Decision log）。
+
+**動画テンプレート：** 先生の[テンプレートフォルダー](https://drive.google.com/drive/folders/1yDLCaEDst3Ea3OC3vXn0kaRalhwCXSeP?usp=share_link)
+にある構成と時間配分の提案を手引きにする。提出要領とリンクは11/27にAlexが再共有したもので、合意済みの機能範囲を変えたり、
+未完了の確認を完了扱いにしたりするものではない。
 
 **完了の条件：** README を書いた人以外が、まっさらなリポジトリの写しで、README の install と run の手順をたどれる。
 
@@ -485,6 +506,14 @@ R6 は引き続きデモの中心です。変更によって助かる移動と�
 ## 経緯
 
 新しい順。過去の項目は書き換えない。
+
+### 2026-11-27 14:28:14.623 — Alexが最終提出要領を再共有
+
+- **問い：** ローカルの作業を公開する前に、先生の最終課題の提出要領を記録する。
+- **記録：** 動いて仕上がった実装、完全なソースと導入・実行・プロジェクトの説明を含むREADMEを備えたGitHubリポジトリ、
+  約3.5分の動画。動画は完成した成果のうち、問題・技術・コード・動く実演・重要なリスクや限界を示す。共有されたテンプレートを
+  手引きにし、映像制作の質より分かりやすさと中身を優先し、不要な複雑さを避けて設計の判断を説明する。
+- **本文の変更：** 「最終に向けて」の注意点を補い、テンプレートフォルダーへのリンクを追加。範囲変更や検証の承認はない。
 
 ### 2026-11-25 17:37 — 11/27 までに Alex がやることと定例の議題（Taka）
 

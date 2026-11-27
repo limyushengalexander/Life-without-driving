@@ -18,7 +18,7 @@ from lwd.data.baseline import feed_metadata, read_baseline, write_baseline
 from lwd.data.gtfs_import import import_feed
 from lwd.data.timetable import load_day
 from lwd.engine.journey import check_outing
-from lwd.web.app import make_app
+from lwd.web.app import make_app, result_card
 
 
 class Client:
@@ -156,6 +156,64 @@ def test_confirmation_tamper_csrf_and_bad_input(demo):
     assert c.request('POST', '/api/check', payload=OUTING)['status'] == 403
     checked = c.request('POST', '/api/check', payload=OUTING, headers={'HTTP_X_CSRF_TOKEN': csrf})
     assert checked['status'] == 200 and json.loads(checked['text'])['status'] == 'works_by_timetable'
+
+
+def test_resident_extended_inputs_survive_review_save_and_cannot_be_tampered(demo):
+    c = Client(demo[0])
+    c.login('resident-a')
+    screen = c.request('GET', '/resident')['text']
+    for field in ('max_transfers', 'appointment', 'budget_yen'):
+        assert f"name='{field}'" in screen
+    form = {**FORM, 'csrf': hidden(screen, 'csrf'), 'action': 'review',
+            'max_transfers': '1', 'appointment': '09:30', 'budget_yen': '500'}
+    review = c.request('POST', '/resident', form)
+    assert review['status'] == 200
+    for field in ('max_transfers', 'appointment', 'budget_yen'):
+        assert hidden(review['text'], field) == form[field]
+    form.update(action='calculate', confirmation=hidden(review['text'], 'confirmation'))
+    for field, changed in [('max_transfers', '0'), ('appointment', '09:31'), ('budget_yen', '501')]:
+        assert c.request('POST', '/resident', {**form, field: changed})['status'] == 400
+    calculated = c.request('POST', '/resident', form)
+    assert calculated['status'] == 200
+    assert '09:30' in calculated['text'] and 'Adult cash fare' in calculated['text']
+    saved = c.request('POST', '/resident', {**form, 'action': 'save'})
+    assert saved['status'] == 303
+    record_id = dict(saved['headers'])['Location'].rsplit('/', 1)[1]
+    record = json.loads(c.request('GET', '/api/saved/' + record_id)['text'])
+    assert record['outing']['max_transfers'] == 1
+    assert record['outing']['destinations'][0]['appointment'] == '09:30'
+    assert record['outing']['budget_yen'] == 500
+
+
+@pytest.mark.parametrize('extra', [{'appointment': '25:00'}, {'budget_yen': '-1'}, {'max_transfers': 'many'}])
+def test_resident_extended_inputs_are_validated(demo, extra):
+    c = Client(demo[0])
+    c.login('resident-a')
+    csrf = hidden(c.request('GET', '/resident')['text'], 'csrf')
+    response = c.request('POST', '/resident', {**FORM, 'csrf': csrf, 'action': 'review', **extra})
+    assert response['status'] == 400
+    assert 'Unsupported form fields' not in response['text']
+
+
+def test_result_card_shows_engine_transfer_fare_and_unknowns_without_html_injection():
+    result = {'status': 'works_by_timetable', 'reason': 'Published journey', 'reason_code': 'ok',
+              'outward': {'depart': '08:00', 'arrive': '09:00',
+                          'legs': [{'board': '<script>x</script>', 'alight': 'Hospital',
+                                    'depart': '08:00', 'arrive': '09:00', 'route_id': 'A'}],
+                          'transfers': [{'stop': 'Hub', 'wait_min': 12, 'min_transfer_min': 3, 'walk_m': 80}],
+                          'backup': {'depart': '08:50', 'arrive': '09:30', 'in_time': False}},
+              'fare': {'total_yen': 600, 'outward_yen': 300, 'return_yen': 300,
+                       'basis': 'Adult cash fare', 'unknown_routes': [], 'notes': ['Fictional fare note'],
+                       'day_pass': {'name': 'Day pass', 'price_yen': 500, 'cheaper': True, 'source': 'https://example.org/fares'}},
+              'notes': ['No delay data.']}
+    card = result_card(result, {})
+    for text in ('Hub', '12 min', '3 min', '80 m', '08:50', '09:30', 'too late', '¥600', '¥500', 'https://example.org/fares', 'No delay data.'):
+        assert text in card
+    assert '<script>' not in card and '&lt;script&gt;' in card
+    result['fare']['total_yen'] = None
+    result['fare']['unknown_routes'] = ['A']
+    card = result_card(result, {})
+    assert 'Total: Unknown' in card and 'Unknown routes: A' in card
 
 
 def test_planner_baseline_map_is_versioned_and_not_resident_history(demo):

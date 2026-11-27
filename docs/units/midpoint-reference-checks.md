@@ -253,3 +253,20 @@ Alex の未見の5件（D-21）は別に持つ。hc-003〜hc-005 と tc-002〜tc
 - **決めたこと：** hc-003〜005の期待値を出典から求め、人の確認が未了であることを明示する。開発用の参照ケースとし、
   最終用の未見の評価セットは別の作業とする。
 - **本文の変更：** 上のケース表、出典と版、検証の手順。
+
+## Held-out preparation protocol (D-21)
+
+Keep `heldout/ax-001.json` through `ax-005.json` separate from development `outings/` and baseline preparation.
+Review each expected value against its linked official PDF row/column before the first engine run. The manifest
+records file hashes; preserve the original expectation and a reason for any later correction. The five cases
+cover a one-minute last-bus miss, exact walking/deadline equality, a transfer/appointment witness, the last valid
+feed day and the day after. PDF revision dates and feed validity dates are distinct evidence. No maximum-walking
+feature is implied: the walking cases use D-08’s supplied durations. For the transfer case, the expected subset
+uses a feasible return witness rather than claiming a fully ranked hand-check of all return alternatives.
+Current preparation/review/run status is in README.
+
+### 未見のケースの手順（D-21）
+
+`heldout/`の5件は開発用`outings/`から分け、初回実行前にPDFの行・列と期待値を人が確認します。
+manifestのハッシュで元の期待値を残し、修正時は理由も記録します。最終便、徒歩の時間、乗り換えと予約、有効期限の最終日と翌日を扱います。
+徒歩上限の新機能は仮定しません。乗り換えの帰りは実行可能な例で、すべての候補の順位を手で確かめたとは主張しません。状態はREADMEに記載します。

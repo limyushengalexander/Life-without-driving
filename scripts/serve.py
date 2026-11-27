@@ -7,6 +7,7 @@ Local use only: it listens on 127.0.0.1. Stop it with Ctrl+C.
 from __future__ import annotations
 
 import argparse
+import os
 import sys
 from pathlib import Path
 from wsgiref.simple_server import make_server
@@ -15,6 +16,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
 from lwd.web.app import make_app
+from lwd.explain import client_from_env, read_env_file
 
 
 def main() -> None:
@@ -26,8 +28,10 @@ def main() -> None:
     parser.add_argument("--romaji", action="store_true", help="show romanized stop readings (class demo)")
     args = parser.parse_args()
 
+    settings = {**read_env_file(ROOT / '.env'), **{k: v for k, v in os.environ.items() if k.startswith('LWD_AI_')}}
+    ai, _ = client_from_env(settings)
     app = make_app(Path(args.db), ROOT / "outings", romaji=args.romaji,
-                   store_path=Path(args.store), feed_id=args.feed_id)
+                   store_path=Path(args.store), feed_id=args.feed_id, ai=ai)
     with make_server("127.0.0.1", args.port, app) as server:
         print(f"Open http://localhost:{args.port}/resident or /planner  (Ctrl+C to stop)")
         server.serve_forever()

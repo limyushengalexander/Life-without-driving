@@ -6,6 +6,7 @@ secrets/
 
 # Downloaded data and local databases
 data/raw/
+data/reference-pdfs/
 *.sqlite
 *.sqlite3
 *.db
