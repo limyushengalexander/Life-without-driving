@@ -66,7 +66,7 @@ The other proposal slide 6 checks, reviewed Nov 27:
 | Scenario integrity | Met for the two agreed changes on the current 16-case baseline. Repeated runs produce identical evidence: s1 worsens hc-001 and tc-001 (0 improved, 2 worsened, 13 unchanged, 1 unresolved); s2 improves hc-002 (1 improved, 0 worsened, 14 unchanged, 1 unresolved). The stored baseline stays identical. Alex confirmed both browser comparisons and downloaded the evidence; both files exactly match recomputation. |
 | AI reliability | The historical 20-prompt evaluation remains 19 correct, 1 missing, 0 invented and 0 wrong displayed answers. All 19 AI replies cite evidence and state uncertainty. The general question fallback now explicitly says it cannot provide a verified answer, cites its deterministic summary and states uncertainty; 12 new regression cases and a separate p16 replay verify the fix. Alex explicitly accepted the revised fallback Nov 27 at 17:47:43.963 Boston; this records acceptance of the corrected behavior, not a new per-row grade, a change to the old p16 grade or a fresh 20-prompt live evaluation. Excessive uncertainty remains a usefulness concern. |
 | Access control | UI/API role and record-ownership tests cover private records; integrated tests cover scenario/explanation/export/group route roles and scenario/explanation CSRF checks. The app exposes no AI action tools, so the proposal's literal AI-tool test portion has not been demonstrated and must be qualified as not applicable to the implemented architecture; do not claim AI-tool tests passed. |
-| Usability + repeatability | Alex confirmed three testers are available on Nov 27 at 17:59:54.402 Boston. Their sessions and another student's same-snapshot README reproduction remain pending; use the [participant/facilitator protocol](docs/units/midpoint-workspaces.md#proxy-user-sessions-and-independent-reproduction). AI-assisted checks and the builder's rehearsal do not satisfy these human checks. |
+| Usability + repeatability | Alex confirmed three testers are available on Nov 27 at 17:59:54.402 Boston. Their sessions and another student's same-snapshot README reproduction remain pending; Taka will facilitate the separate reproduction exercise (Alex, Nov 27 at 18:09:19.049 Boston). Use the [participant/facilitator protocol](docs/units/midpoint-workspaces.md#proxy-user-sessions-and-independent-reproduction). AI-assisted checks and the builder's rehearsal do not satisfy these human checks. |
 
 Nov 27 guided browser rehearsal: Alex confirmed the 16-case baseline (8/7/1), both scenario comparisons, and
 area grouping (120 shown, 0 hidden) plus the combined grouping (0 shown, 66 hidden). All five actual browser
@@ -114,7 +114,7 @@ Final validation figures on the audited snapshot (Nov 27):
   additional development cases have no frozen human scenario labels; do not claim 16/16 manually checked labels.
 - M5: 0/18 directional journey fares are unknown across nine complete priced round trips, including the
   over-budget tc-004. Seven outings have no complete priced round trip and are excluded, not counted as free.
-- M7: another student's same-snapshot reproduction remains pending; AI-assisted checks are not a substitute.
+- M7: another student's same-snapshot reproduction remains pending, to be facilitated by Taka; AI-assisted checks are not a substitute.
 
 ## Review the integrated screens (Nov 26)
 
@@ -365,7 +365,7 @@ test condition. Do not use real personal data.
 | シナリオの整合性 | 現在の16件の基準で合意した2変更について達成。繰り返し実行で同一の証拠となり、s1はhc-001・tc-001が悪化（改善0・悪化2・不変13・未解決1）、s2はhc-002が改善（改善1・悪化0・不変14・未解決1）。保存済み基準は不変。Alexがブラウザーの両比較とダウンロードを確認し、2ファイルとも再計算と完全一致しました。 |
 | AIの信頼性 | 過去の20問評価の表示回答は正しい19・不足1・捏造0・誤り0のまま。AIの19回答は引用と不確実性を示します。質問に対する汎用の定型文を修正し、確認済みの回答を返せない旨、既存計算の引用、不確実性を明示します。新規回帰12件と別のp16再生記録で修正を検証。Alexが11/27 17:47:43.963ボストンに修正した定型文を明示的に受け入れました。修正した動作の受け入れであり、各行の新しい採点、過去のp16採点の変更、新しい20問の実AI評価ではありません。不明点の多さは有用性の課題です。 |
 | アクセス制御 | UI/APIで役割と記録の所有者をテストし、統合テストでシナリオ・説明・出力・集計の役割制限と、シナリオ・説明のCSRF確認を行います。AIが操作するツールは実装していないため、提案書にあるAIツール権限テストの部分は実証していません。現構成では対象外と明記し、「AIツールのテストが通過」とは言いません。 |
-| 使いやすさと再現性 | Alexが11/27 17:59:54.402ボストンにテスター3人を確保できていると回答。実際のセッションと、別の学生による同じデータ版からのREADME再現は未完了。[参加者・進行役の手順](docs/units/midpoint-workspaces.md#proxy-user-sessions-and-independent-reproduction)を使う。AIや開発者のリハーサルは、この人による確認の代わりにはなりません。 |
+| 使いやすさと再現性 | Alexが11/27 17:59:54.402ボストンにテスター3人を確保できていると回答。実際のセッションと、別の学生による同じデータ版からのREADME再現は未完了。独立した再現の進行はTakaが担当します（Alex、11/27 18:09:19.049ボストン）。[参加者・進行役の手順](docs/units/midpoint-workspaces.md#proxy-user-sessions-and-independent-reproduction)を使う。AIや開発者のリハーサルは、この人による確認の代わりにはなりません。 |
 
 11/27の案内付きブラウザー確認で、Alexが16件の基準（8/7/1）、両シナリオ、地域別（表示120・非表示0）と
 3軸の組合せ（表示0・非表示66）を確認。Projectフォルダーへ実際にダウンロードした5ファイルは保存・再計算した証拠と
@@ -402,7 +402,7 @@ Alexが17:22:27.081ボストンに住民のtc-006確認を完了：12/3の通院
   シナリオラベルがないため、「16/16を手作業で確認」とは言いません。
 - M5：往復が揃って運賃を計算した9件（予算超過のtc-004を含む）の片道18便で、不明運賃0/18。
   完全な運賃付き往復のない7件は分母から除外し、無料とは数えません。
-- M7：別の学生による同じデータ版からの再現は未完了。AIによる確認は代わりになりません。
+- M7：別の学生による同じデータ版からの再現は未完了で、Takaが進行を担当します。AIによる確認は代わりになりません。
 
 画面の確認：コード変更後にサーバーを再起動します。既存のアカウント設定はやり直しません。
 住民は`/resident`、担当者は`/planner`・`/planner/scenarios`・`/planner/groups`を使います。

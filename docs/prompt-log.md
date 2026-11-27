@@ -3061,3 +3061,23 @@ and commit IDs are retained. Interface-generated context and tool messages are n
 - **EN:** Yes, I have three testers
 - **JA:** はい、テスターは3人います。
 - **Done:** Recorded that three testers are available without claiming their sessions are complete, and provided separate participant tasks and facilitator checks.
+
+### 18:09:19.049 — Codex
+
+- **EN:**
+  > "Separately, one student needs to follow the README from a fresh checkout on their own computer using the retained data snapshot. That can be one of these testers, recorded as a separate exercise." ok this will be facilitated by Taka.
+  >
+  > Meanwhile, for the 3 testers they can use my computer?
+  > The testers will be testing both residents and planner side?
+- **JA:**
+  > 「別途、学生1人が自分のパソコン上の新しいチェックアウトで、保存済みのデータ版を使い、READMEの手順を実行する必要があります。3人のテスターのうち1人でも構いませんが、別の確認として記録します。」わかりました。これはTakaが進行を担当します。
+  >
+  > 一方、3人のテスターは私のパソコンを使ってもいいですか？
+  > テスターは住民側と交通計画担当者側の両方をテストするのですか？
+- **Done:** Recorded Taka as the reproduction facilitator and clarified that each proxy tester may use Alex's computer to test both roles in a separate session.
+
+### 18:11:58.637 — Codex
+
+- **EN:** ok before my 3 testers start testing, push tog ithub
+- **JA:** では、3人のテスターがテストを始める前にGitHubへプッシュしてください。
+- **Done:** Checked GitHub for newer work and prepared the testing-documentation updates on main for the requested push.
