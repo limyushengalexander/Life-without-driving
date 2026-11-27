@@ -27,8 +27,10 @@ says what it tests and `reference_check.reasoning` gives the PDF reading: a holi
 budget, transfers both ways, a bus calling at the same stop twice, the MS, a weekday-only trip on a Saturday, the
 last bus gone, walking at both ends, and no direct bus. With hc-001 to hc-005 that is 16 cases; Alex's 5 held-out
 cases (D-21) are kept separately. Taka checked every row of hc-003 to hc-005 and tc-002 to tc-004 on Nov 25
-(`recorded`). tc-005 to tc-011 are marked `spot_checked`, not `recorded`: Claude Code compared
-every row with the PDFs and Taka checked two deciding rows (`reference_check.check_note` names them).
+(`recorded`). On Nov 25, tc-005 to tc-011 were initially marked `spot_checked`, not `recorded`: Claude Code
+compared every row with the PDFs and Taka checked two deciding rows. Subsequent individual human reviews are
+recorded in each case's `reference_check`; earlier review notes are preserved in `review_history` when updated.
+Current review totals are in README.
 
 ## Sources and independent reasoning
 
@@ -68,6 +70,64 @@ answers from the engine. Real-data checks skip when the local database is absent
 software test result are separate evidence.
 
 ## Decision log
+
+### 2026-11-27 16:16:00.139 — Alex confirms the full tc-011 review (R5)
+
+- **Evidence:** Alex replied "match" to the tc-011 checklist of full stop lists for KS, LL, RL and both MS
+  directions, the no-transfer condition and the missing direct outward journey.
+- **Recorded:** tc-011 is human-confirmed by Alex; the prior review is retained in `review_history`. The two MS
+  source references were added to reflect the complete four-route check. Inputs and expected values are unchanged.
+  This confirmation applies only to tc-011; the earlier six confirmations retain their own timestamps.
+- **Body changes:** none.
+
+### 2026-11-27 16:13:35.004 — Alex confirms the full tc-010 review (R5)
+
+- **Evidence:** Alex replied "match" to the tc-010 checklist covering weekday service, both walking allowances,
+  MS outward and RL2 return rows, activity/ready/home arithmetic, competing departures and standard fares.
+- **Recorded:** tc-010 is human-confirmed by Alex; the prior review is preserved in `review_history`.
+  Inputs and expected values are unchanged. This confirmation applies only to tc-010.
+- **Body changes:** none.
+
+### 2026-11-27 16:11:19.257 — Alex confirms the full tc-009 review (R5)
+
+- **Evidence:** Alex replied "match" to the tc-009 checklist covering weekday service, outward alternatives,
+  activity arithmetic, the last buses that return to Annaka Station and the later RL3 terminating at Haraichi Danchi.
+- **Recorded:** tc-009 is human-confirmed by Alex, including the missing return; the previous review is retained
+  in `review_history`. Inputs and expected values are unchanged. This confirmation applies only to tc-009.
+- **Body changes:** none.
+
+### 2026-11-27 16:09:02.352 — Alex confirms the full tc-008 review (R5)
+
+- **Evidence:** Alex replied "match" to the tc-008 checklist covering Saturday colours and excluded services,
+  the partial MS3 origin, both journey legs, activity/deadline arithmetic, the earlier return and fares.
+- **Recorded:** tc-008 is human-confirmed by Alex; its Nov 25 review is preserved in `review_history`.
+  Inputs and expected values are unchanged. This confirmation applies only to tc-008.
+- **Body changes:** none.
+
+### 2026-11-27 16:06:51.841 — Alex confirms the full tc-007 review (R5)
+
+- **Evidence:** Alex replied "match" to the tc-007 checklist covering Friday service, outward and return times,
+  the 45-minute activity, home deadline, earlier/later buses and standard cash/day-pass fares.
+- **Recorded:** tc-007 is human-confirmed by Alex, with its previous review retained in `review_history`.
+  Inputs and expected values are unchanged; this confirmation applies only to tc-007.
+- **Body changes:** none.
+
+### 2026-11-27 16:01:11.000 — Alex confirms the full tc-006 review (R5)
+
+- **Evidence:** Alex replied "match" to the tc-006 checklist: service day, both directions and repeated hospital
+  calls, appointment and deadline arithmetic, earlier/later alternatives and the cash/day-pass comparison.
+- **Recorded:** tc-006 is human-confirmed by Alex; its previous review is retained in `review_history`.
+  Inputs and expected values are unchanged. This confirmation applies only to tc-006.
+- **Body changes:** none.
+
+### 2026-11-27 15:56:08.361 — Alex confirms the full tc-005 review (R5)
+
+- **Evidence:** Alex replied "match" to the tc-005 source-based worksheet covering the four bus legs, service
+  day, waits, activity/deadline arithmetic, repeated station calls, earlier/later alternatives and fares.
+- **Recorded:** tc-005's human confirmation is `recorded`, reviewer Alex; the Nov 25 AI comparison and Taka's
+  spot-check note are preserved in `review_history`. Inputs and expected values are unchanged. This reply applies
+  only to tc-005, not to the other six cases in the worksheet.
+- **Body changes:** clarified how successive individual reviews retain the earlier review method.
 
 ### 2026-11-27 15:27 — Held-out cases checked and run for the first time (Taka, at the meeting)
 
@@ -181,7 +241,7 @@ software test result are separate evidence.
 **足したケース（tc-001〜tc-011）。** tc-001（最初の乗り換えのケース、11/24 に手で確認）は `tests/test_transfers.py`、tc-002〜tc-011（11/25 に足した）は
 `tests/test_added_outings.py` で確かめる。各ファイルの `about` に何を確かめるか、`reference_check.reasoning` に PDF の読み方を書いた：祝日、早すぎる予約、
 予算オーバー、行き帰りとも乗り換え、同じ停留所に2回止まる便、MS、平日だけの便と土曜、最終便のあと、両端の徒歩、直通がない。hc-001〜hc-005 と合わせて16件。
-Alex の未見の5件（D-21）は別に持つ。hc-003〜hc-005 と tc-002〜tc-004 は Taka が 11/25 に全行を確かめた（`recorded`）。tc-005〜tc-011 は `recorded` ではなく `spot_checked`：Claude Code が全行を PDF と照らし、Taka が結論を決める2行を確かめた（どの行かは `reference_check.check_note`）。
+Alex の未見の5件（D-21）は別に持つ。hc-003〜hc-005 と tc-002〜tc-004 は Taka が 11/25 に全行を確かめた（`recorded`）。tc-005〜tc-011 は11/25時点では `spot_checked`：Claude Code が全行を PDF と照らし、Taka が結論を決める2行を確かめた。その後の個別の人の確認は各ケースの `reference_check` に記録し、更新時には以前の記録を `review_history` に残す。現在の件数はREADMEに記載する。
 
 ## 出典と判断の根拠
 
@@ -211,6 +271,50 @@ Alex の未見の5件（D-21）は別に持つ。hc-003〜hc-005 と tc-002〜tc
 実データのテストはスキップします。人の確認とソフトウェアのテスト結果は別の証拠です。
 
 ## 経緯
+
+### 2026-11-27 16:16:00.139 — Alexがtc-011の全体確認を承認（R5）
+
+- **根拠：** KS・LL・RL・MS両方向の全停留所、乗換禁止の条件、直通の行きがないというtc-011の問いにAlexが「match」と回答した。
+- **記録：** tc-011を確認者Alexの人の確認済みとし、以前の確認を`review_history`に保存した。4路線を確認した根拠としてMS両方向の出典を追加した。入力と期待値は変更していない。この確認はtc-011だけに適用し、先の6件の確認日時はそれぞれ保持した。
+- **本文の変更：** なし。
+
+### 2026-11-27 16:13:35.004 — Alexがtc-010の全体確認を承認（R5）
+
+- **根拠：** 平日の運行、両端の徒歩、行きのMSと帰りのRL2の行、用事・乗車準備・帰宅時刻の計算、他の便と通常運賃を含むtc-010の問いにAlexが「match」と回答した。
+- **記録：** tc-010を確認者Alexの人の確認済みとし、以前の確認を`review_history`に保存した。入力と期待値は変更せず、この確認はtc-010だけに適用した。
+- **本文の変更：** なし。
+
+### 2026-11-27 16:11:19.257 — Alexがtc-009の全体確認を承認（R5）
+
+- **根拠：** 平日の運行、行きの候補、用事の計算、安中駅へ帰れる最終便と原市団地止まりの遅いRL3便を含むtc-009の問いにAlexが「match」と回答した。
+- **記録：** 帰りなしという結果を含め、tc-009を確認者Alexの人の確認済みとした。以前の確認を`review_history`に保存し、入力と期待値は変更していない。この確認はtc-009だけに適用した。
+- **本文の変更：** なし。
+
+### 2026-11-27 16:09:02.352 — Alexがtc-008の全体確認を承認（R5）
+
+- **根拠：** 土曜運休の色と除外便、MS3の始発地、往復時刻、用事と帰宅期限の計算、直前の帰り便と運賃を含むtc-008の問いにAlexが「match」と回答した。
+- **記録：** tc-008を確認者Alexの人の確認済みとし、11/25の確認を`review_history`に保存した。入力と期待値は変更せず、この確認はtc-008だけに適用した。
+- **本文の変更：** なし。
+
+### 2026-11-27 16:06:51.841 — Alexがtc-007の全体確認を承認（R5）
+
+- **根拠：** 金曜日の運行、往復時刻、45分の用事、帰宅期限、前後の便と通常運賃・1日券を含むtc-007の問いにAlexが「match」と回答した。
+- **記録：** tc-007を確認者Alexの人の確認済みとし、以前の確認を`review_history`に保存した。入力と期待値は変更せず、この確認はtc-007だけに適用した。
+- **本文の変更：** なし。
+
+### 2026-11-27 16:01:11.000 — Alexがtc-006の全体確認を承認（R5）
+
+- **根拠：** tc-006の運行日、往復の時刻、病院への複数回の停車、予約と帰宅期限の計算、前後の候補と運賃の確認にAlexが「match」と回答した。
+- **記録：** tc-006を確認者Alexの人の確認済みとし、以前の記録を`review_history`に残した。入力と期待値は変更せず、この確認をtc-006だけに適用した。
+- **本文の変更：** なし。
+
+### 2026-11-27 15:56:08.361 — Alexがtc-005の全体確認を承認（R5）
+
+- **根拠：** バス4区間、運行日、待ち時間、用事と帰宅期限の計算、同じ停留所への複数回の停車、前後の代替便と運賃を
+  含むtc-005の原典照合の問いに、Alexが「match」と回答した。
+- **記録：** tc-005を確認者Alexの`recorded`とし、11/25のAI照合とTakaの抜き取り確認の記録を`review_history`に保存した。
+  入力と期待値は変更していない。この返答はtc-005だけに適用し、残る6件には広げない。
+- **本文の変更：** 個別の追加確認で以前の確認方法を保持する手順を明記した。
 
 ### 2026-11-27 15:27 — 未見のケースを確認し、初めて回した（Taka、定例で）
 
@@ -292,3 +396,231 @@ Current preparation/review/run status is in README.
 `heldout/`の5件は開発用`outings/`から分け、初回実行前にPDFの行・列と期待値を人が確認します。
 manifestのハッシュで元の期待値を残し、修正時は理由も記録します。最終便、徒歩の時間、乗り換えと予約、有効期限の最終日と翌日を扱います。
 徒歩上限の新機能は仮定しません。乗り換えの帰りは実行可能な例で、すべての候補の順位を手で確かめたとは主張しません。状態はREADMEに記載します。
+
+## Human review worksheet: tc-005–tc-011 / 人による確認表
+
+Use this worksheet to check the original sources yourself. The values below are the existing expected values, not new engine output. Confirm each source row, service restriction, calculation and expected result; report a discrepancy instead of approving an unchecked item. Review confirmations belong in the case records and README only after the reviewer responds.
+
+この表は原典を人が照合するためのものです。以下は既存の期待値で、新しいエンジン出力ではありません。出典の各行、運行条件、計算、結果を確認し、違いがあれば記録します。確認前に承認済みとは扱いません。
+
+### Shared sources and assumptions / 共通の出典と前提
+
+- **KS**: [North Shuttle / 北シャトル (21624, page 1)](https://www.city.annaka.lg.jp/uploaded/attachment/21624.pdf)
+- **LL**: [South Loop, hospital first / 南ループ・病院先回り (21625, page 1)](https://www.city.annaka.lg.jp/uploaded/attachment/21625.pdf)
+- **RL**: [South Loop, Isobe first / 南ループ・磯部先回り (21626, page 1)](https://www.city.annaka.lg.jp/uploaded/attachment/21626.pdf)
+- **MS to Annaka**: [Matsuida–Annaka Shuttle, towards Annaka / 安中駅方面 (21627, page 1)](https://www.city.annaka.lg.jp/uploaded/attachment/21627.pdf)
+- **MS to Matsuida**: [Matsuida–Annaka Shuttle, towards Matsuida / 松井田庁舎方面 (21628, page 1)](https://www.city.annaka.lg.jp/uploaded/attachment/21628.pdf)
+- **Fare / 運賃:** [official fare and pass page / 公式案内](https://www.city.annaka.lg.jp/page/2441.html): standard adult fare 300 yen per boarding; one-day pass 500 yen. Use the standard fare assumptions in the case, without assuming discount eligibility. / 通常の大人運賃と1日券を確認し、割引資格は仮定しない。
+- **Date / 日付:** all times are Japan local time. Check the weekday and the timetable notice excluding Sundays, Japanese holidays and Dec 30–Jan 3; orange cells do not run on Saturdays. All seven dates fall within the audited GTFS-declared period (2026-05-15–2027-03-31), which is feed metadata, not a PDF expiry date. / 時刻は日本時間。曜日・運休日・土曜運休の色を確認。有効期間はGTFSの宣言で、PDFの期限ではない。
+- **Model assumptions / モデルの前提:** walking minutes are supplied inputs; they are not measured routes. At Annaka Station the case uses a same-stop transfer with a 2-minute minimum. If a bus calls twice and both choices give the same destination arrival, D-40 chooses the later boarding. Check these as stated assumptions, not proof of actual travel conditions. / 徒歩は入力値、安中駅の同一停留所での乗換余裕は2分。同じ便の2回の乗車候補が同じ到着になる場合は遅い乗車を選ぶ。実際の移動条件を保証するものではない。
+
+### tc-005
+
+| Input / 入力 | Value / 値 |
+|---|---|
+| Date / 日付 | 2026-11-26 (Thursday) |
+| Origin → destination / 出発地→目的地 | 秋間公民館前 → 磯部温泉 |
+| Earliest leave home / 最も早い出発 | 08:30 |
+| Home deadline / 帰宅期限 | 15:00 |
+| Activity / 用事 | 120 minutes; appointment / 予約 none / なし |
+| Walking each way / 各方向の徒歩 | home / 自宅 0 min; destination / 目的地 0 min |
+| Transfers allowed each way / 各方向の乗換上限 | 1 |
+
+**Expected / 期待値:** `works_by_timetable` / `ok`.
+
+| Stage / 段階 | Existing expected values / 既存の期待値 |
+|---|---|
+| outward / 行き | 09:22 → 11:03 |
+| activity / 用事 | 11:03–13:03 |
+| return / 帰り | 13:06 → 14:24; home / 帰宅 14:24 |
+| Fare / 運賃 | outward / 行き 600 yen; return / 帰り 600 yen; total / 合計 1200 yen; pass / 1日券 500 yen (cheaper / より安い) |
+
+**Read and calculate / 読み取りと計算:**
+
+1. KS 21624: in the column starting at 安中榛名駅 09:15, find 秋間公民館前 09:22 and the first 安中駅 09:38. The preceding origin time 08:02 is before the earliest departure 08:30.
+2. LL 21625: the 安中駅 10:40 column gives 磯部温泉 11:03. LL 09:30 and RL 09:35 have already left at 09:38; RL 10:45 reaches 磯部温泉 11:06, later than LL. The next KS from the origin, 10:32, reaches the station 10:48 and misses both 10:40/10:45 departures.
+3. RL 21626: use the column whose first 安中駅 departure is 12:40 (second station call 12:45). Find 磯部温泉 13:06 and the final 安中駅 13:33.
+4. KS 21624: use the column starting 安中榛名駅 13:35. The station appears at 13:58 and 14:10 before 秋間公民館前 14:24. Both boardings reach the same destination time; D-40 selects the later boarding, 14:10.
+5. Check waits: 09:38→10:40 = 62 minutes; 13:33→14:10 = 37. Both exceed the stated 2-minute same-stop transfer allowance. Activity 11:03 + 120 minutes = 13:03, before the 13:06 return. Home 14:24 ≤ 15:00. Four paid boardings give 600 yen each way, 1,200 yen total; the 500-yen pass is cheaper.
+6. Check the next return alternative: LL from 磯部温泉 14:13 arrives 安中駅 14:35; KS 15:08 reaches 秋間公民館前 15:22, after the deadline.
+
+**日本語の確認点：** KSの09:15発列で09:22→09:38、LLの10:40発列で10:40→11:03、RLの最初の安中駅12:40発列で13:06→13:33、KSの13:35発列で安中駅14:10→秋間14:24を確認。帰りのKSは安中駅13:58と14:10を比べ、到着が同じなので遅い乗車を選ぶ。待ち時間62分と37分、用事11:03〜13:03、帰宅14:24、現金往復1,200円と1日券500円を照合。行きの直前・次の便と、帰りの次の候補15:22着も確認する。
+
+### tc-006
+
+| Input / 入力 | Value / 値 |
+|---|---|
+| Date / 日付 | 2026-12-03 (Thursday) |
+| Origin → destination / 出発地→目的地 | 松井田四つ角 → 碓氷病院前 |
+| Earliest leave home / 最も早い出発 | 08:30 |
+| Home deadline / 帰宅期限 | 13:00 |
+| Activity / 用事 | 60 minutes; appointment / 予約 10:00 |
+| Walking each way / 各方向の徒歩 | home / 自宅 0 min; destination / 目的地 0 min |
+| Transfers allowed each way / 各方向の乗換上限 | 0 |
+
+**Expected / 期待値:** `works_by_timetable` / `ok`.
+
+| Stage / 段階 | Existing expected values / 既存の期待値 |
+|---|---|
+| outward / 行き | 09:03 → 09:15 |
+| activity / 用事 | 10:00–11:00 |
+| return / 帰り | 11:46 → 11:57; home / 帰宅 11:57 |
+| Fare / 運賃 | outward / 行き 300 yen; return / 帰り 300 yen; total / 合計 600 yen; pass / 1日券 500 yen (cheaper / より安い) |
+
+**Read and calculate / 読み取りと計算:**
+
+1. MS towards Annaka 21627: the 松井田庁舎 09:00 column gives 松井田四つ角 09:03 and two hospital calls, 碓氷病院前 09:15 and 09:17. Use the earlier arrival 09:15. The preceding origin departure 08:03 is before 08:30. The next column starts 09:50, boards at 09:53 and reaches the hospital 10:05, too late for 10:00.
+2. The appointment fixes the activity at 10:00–11:00; arrival at 09:15 means waiting, not starting the activity early.
+3. MS towards Matsuida 21628: the 安中駅 11:30 column gives hospital calls 11:44 and 11:46, then 松井田四つ角 11:57. Same destination arrival, so select the later boarding 11:46. The 10:40 column calls at 10:54/10:56, before the activity ends.
+4. Home 11:57 ≤ 13:00. Two boardings: 300 yen each way, 600 total; the 500-yen pass is cheaper.
+
+**日本語の確認点：** MS安中駅方面の09:00発列で四つ角09:03、病院09:15・09:17を確認し、早い到着09:15を選ぶ。直前の四つ角08:03発は08:30より早すぎる。09:50発の次便は病院10:05で予約に遅れる。用事は予約どおり10:00〜11:00。松井田方面の11:30発列で病院11:44・11:46、四つ角11:57を確認し、同じ到着なので11:46乗車を選ぶ。直前便10:54・10:56は用事終了前。帰宅期限13:00と運賃600円／1日券500円を確認。
+
+### tc-007
+
+| Input / 入力 | Value / 値 |
+|---|---|
+| Date / 日付 | 2026-12-04 (Friday) |
+| Origin → destination / 出発地→目的地 | 安中駅 → 松井田庁舎 |
+| Earliest leave home / 最も早い出発 | 09:00 |
+| Home deadline / 帰宅期限 | 12:00 |
+| Activity / 用事 | 45 minutes; appointment / 予約 none / なし |
+| Walking each way / 各方向の徒歩 | home / 自宅 0 min; destination / 目的地 0 min |
+| Transfers allowed each way / 各方向の乗換上限 | 0 |
+
+**Expected / 期待値:** `works_by_timetable` / `ok`.
+
+| Stage / 段階 | Existing expected values / 既存の期待値 |
+|---|---|
+| outward / 行き | 09:00 → 09:35 |
+| activity / 用事 | 09:35–10:20 |
+| return / 帰り | 10:40 → 11:15; home / 帰宅 11:15 |
+| Fare / 運賃 | outward / 行き 300 yen; return / 帰り 300 yen; total / 合計 600 yen; pass / 1日券 500 yen (cheaper / より安い) |
+
+**Read and calculate / 読み取りと計算:**
+
+1. MS towards Matsuida 21628: 安中駅 09:00 → 松井田庁舎 09:35. The earlier 08:25 departure is outside the input window.
+2. Activity 09:35 + 45 minutes = 10:20. MS towards Annaka 21627: 松井田庁舎 10:40 → 安中駅 11:15. The preceding 09:50 departure leaves before the activity ends. The following 11:30 departure arrives 12:05, after the deadline.
+3. Home 11:15 ≤ 12:00. No transfer or walking. Two boardings: 300 yen each way, 600 total; the 500-yen pass is cheaper.
+
+**日本語の確認点：** MS松井田方面09:00→09:35、用事09:35〜10:20、安中駅方面10:40→11:15を確認。行き08:25は早すぎ、帰り09:50は用事終了前、次の帰り11:30→12:05は期限12:00に遅い。徒歩・乗換なし、現金600円と1日券500円を確認。
+
+### tc-008
+
+| Input / 入力 | Value / 値 |
+|---|---|
+| Date / 日付 | 2026-12-05 (Saturday) |
+| Origin → destination / 出発地→目的地 | 松井田四つ角 → 安中駅 |
+| Earliest leave home / 最も早い出発 | 06:30 |
+| Home deadline / 帰宅期限 | 12:00 |
+| Activity / 用事 | 60 minutes; appointment / 予約 none / なし |
+| Walking each way / 各方向の徒歩 | home / 自宅 0 min; destination / 目的地 0 min |
+| Transfers allowed each way / 各方向の乗換上限 | 0 |
+
+**Expected / 期待値:** `works_by_timetable` / `ok`.
+
+| Stage / 段階 | Existing expected values / 既存の期待値 |
+|---|---|
+| outward / 行き | 08:03 → 08:35 |
+| activity / 用事 | 08:35–09:35 |
+| return / 帰り | 09:50 → 10:17; home / 帰宅 10:17 |
+| Fare / 運賃 | outward / 行き 300 yen; return / 帰り 300 yen; total / 合計 600 yen; pass / 1日券 500 yen (cheaper / より安い) |
+
+**Read and calculate / 読み取りと計算:**
+
+1. This is Saturday. Read the orange-cell legend on the PDF image, not just extracted text: orange means no Saturday service.
+2. MS towards Annaka 21627: the 松井田庁舎 07:00 column (origin 07:03, station 07:35) is orange and must be excluded. The earlier MS3 partial trip starts at 原市団地 and does not serve the origin. Check that the 08:00 column runs on Saturday: 松井田四つ角 08:03 → 安中駅 08:35.
+3. Activity 08:35–09:35. MS towards Matsuida 21628: confirm that the 09:50 column is not orange; 安中駅 09:50 → 松井田四つ角 10:17.
+4. Home 10:17 ≤ 12:00. Two boardings: 300 yen each way, 600 total; the 500-yen pass is cheaper.
+
+**日本語の確認点：** 土曜日。画像のオレンジ色は土曜運休という凡例を確認し、MS07:00発列の07:03→07:35を除外。それ以前のMS3は原市団地始発で出発地を通らない。08:00発列の08:03→08:35と帰り09:50→10:17が土曜日に運行する色であることを確認。用事08:35〜09:35、期限12:00、現金600円／1日券500円を確認。
+
+### tc-009
+
+| Input / 入力 | Value / 値 |
+|---|---|
+| Date / 日付 | 2026-12-02 (Wednesday) |
+| Origin → destination / 出発地→目的地 | 安中駅 → 磯部温泉 |
+| Earliest leave home / 最も早い出発 | 16:00 |
+| Home deadline / 帰宅期限 | 19:30 |
+| Activity / 用事 | 120 minutes; appointment / 予約 none / なし |
+| Walking each way / 各方向の徒歩 | home / 自宅 0 min; destination / 目的地 0 min |
+| Transfers allowed each way / 各方向の乗換上限 | 0 |
+
+**Expected / 期待値:** `no_suitable_journey` / `return_after_last_departure`.
+
+| Stage / 段階 | Existing expected values / 既存の期待値 |
+|---|---|
+| outward / 行き | 16:10 → 16:33 |
+| activity / 用事 | 16:33–18:33 |
+| return / 帰り | null / 該当する行程なし |
+
+**Read and calculate / 読み取りと計算:**
+
+1. LL 21625: 安中駅 16:10 → 磯部温泉 16:33. RL 21626 leaves the station at 16:10/16:15 but reaches the destination at 16:36, later.
+2. Activity 16:33 + 120 minutes = 18:33. Check the complete destination rows: the last LL return leaves 17:33; the last RL reaching 安中駅 is in the 17:20/17:25 station-departure column: it leaves 磯部温泉 17:46 and arrives 18:13. Both leave before the activity ends.
+3. Do not mistake RL3 for a return to the origin: the RL 18:35 column reaches 磯部温泉 18:56, but ends at 原市団地 19:05. Its later rows, including the final 安中駅, are blank. Transfers are not allowed.
+4. Expected result: no_suitable_journey / return_after_last_departure. Outward and activity are present; return is null. This claim is limited to the selected fixed-route feed and supplied conditions.
+
+**日本語の確認点：** LL16:10→16:33がRL16:10・16:15→16:36より早い。用事は18:33まで。安中駅に帰れる最終便はLL17:33とRL17:46（18:13着）で、用事終了前。RL18:35発列の温泉18:56は原市団地19:05止まりで、それより下の安中駅の欄が空白なのを確認。乗換禁止なので帰りなし、return_after_last_departure。
+
+### tc-010
+
+| Input / 入力 | Value / 値 |
+|---|---|
+| Date / 日付 | 2026-12-01 (Tuesday) |
+| Origin → destination / 出発地→目的地 | 原市団地 → 安中駅 |
+| Earliest leave home / 最も早い出発 | 09:00 |
+| Home deadline / 帰宅期限 | 14:00 |
+| Activity / 用事 | 60 minutes; appointment / 予約 none / なし |
+| Walking each way / 各方向の徒歩 | home / 自宅 10 min; destination / 目的地 5 min |
+| Transfers allowed each way / 各方向の乗換上限 | 0 |
+
+**Expected / 期待値:** `works_by_timetable` / `ok`.
+
+| Stage / 段階 | Existing expected values / 既存の期待値 |
+|---|---|
+| outward / 行き | 09:16 → 09:35; leave home / 自宅発 09:06 |
+| activity / 用事 | 09:40–10:40 |
+| return / 帰り | 10:45 → 11:15; home / 帰宅 11:25 |
+| Fare / 運賃 | outward / 行き 300 yen; return / 帰り 300 yen; total / 合計 600 yen; pass / 1日券 500 yen (cheaper / より安い) |
+
+**Read and calculate / 読み取りと計算:**
+
+1. Leaving home no earlier than 09:00 plus 10 minutes walking means a bus from 原市団地 must leave at 09:10 or later.
+2. MS towards Annaka 21627, column starting 松井田庁舎 09:00: 原市団地 09:16 → 安中駅 09:35. Leave home at 09:06. Compare LL 21625 at 09:44→10:15 and RL 21626 at 10:05→10:23, both later arrivals.
+3. Walk 5 minutes: activity 09:40–10:40. Walk 5 minutes back: ready at the station exactly 10:45.
+4. RL 21626: use the RL2 10:45 column. Its first 安中駅 row is blank; its second 安中駅 row is 10:45. That trip reaches 原市団地 11:15. This is a row-location check, not choosing between two calls by that same trip.
+5. Compare MS 21628 at 11:30→11:45 and LL 21625 at 11:50→12:04; both MS 10:40 and LL 10:40 have already left. Walk home 10 minutes: 11:25 ≤ 14:00. Two boardings: 300 yen each way, 600 total; the 500-yen pass is cheaper.
+
+**日本語の確認点：** 09:00以降に家を出て10分歩くため09:10以降の便。MS09:00発列の原市09:16→安中09:35を確認し、出発09:06、5分歩いて用事09:40〜10:40、帰りの停留所10:45を計算。RL2の10:45列は最初の安中駅が空白、2番目が10:45で原市11:15着。MS11:30→11:45、LL11:50→12:04より早く、MS・LLの10:40には乗れない。10分歩いて帰宅11:25、期限14:00、現金600円／1日券500円。
+
+### tc-011
+
+| Input / 入力 | Value / 値 |
+|---|---|
+| Date / 日付 | 2026-12-03 (Thursday) |
+| Origin → destination / 出発地→目的地 | 秋間公民館前 → 磯部温泉 |
+| Earliest leave home / 最も早い出発 | 08:30 |
+| Home deadline / 帰宅期限 | 15:00 |
+| Activity / 用事 | 120 minutes; appointment / 予約 none / なし |
+| Walking each way / 各方向の徒歩 | home / 自宅 0 min; destination / 目的地 0 min |
+| Transfers allowed each way / 各方向の乗換上限 | 0 |
+
+**Expected / 期待値:** `no_suitable_journey` / `no_outward_trip`.
+
+| Stage / 段階 | Existing expected values / 既存の期待値 |
+|---|---|
+| outward / 行き | null / 該当する行程なし |
+| activity / 用事 | null / 該当する行程なし |
+| return / 帰り | null / 該当する行程なし |
+
+**Read and calculate / 読み取りと計算:**
+
+1. Same origin/destination, activity and time window as tc-005, on Thursday Dec 3, but maximum transfers is zero.
+2. Check full stop lists, not one bus time: KS 21624 includes 秋間公民館前 but not 磯部温泉. LL 21625 and RL 21626 include 磯部温泉 but not 秋間公民館前. Check both MS directions (21627/21628) as well to exclude a fourth-route direct connection.
+3. Therefore no permitted direct outward journey connects the two stops within the four-route feed. Expected result: no_suitable_journey / no_outward_trip; outward, activity and return are all null. Do not interpret this as no possible journey by other transport modes.
+
+**日本語の確認点：** tc-005と同じ出発地・目的地・用事・時間帯で、12/3木曜日、乗換0回。KSには秋間があるが磯部温泉がなく、LL・RLには磯部温泉があるが秋間がないことを全停留所で確認。MS両方向も確認して4路線内の直通を除外。no_outward_tripで行き・用事・帰りはすべてnull。他の交通手段まで否定するものではない。
+
+**Reply format / 返答の例:** “tc-005: I checked the source rows, service day, arithmetic and fare; all match” or name each item that differs or remains unchecked. Confirm cases individually; confirming one case does not confirm the others. / ケースごとに、確認した項目と一致・不一致・未確認を回答してください。1件の確認を他のケースに広げません。

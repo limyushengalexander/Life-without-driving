@@ -37,8 +37,14 @@ The check was done by code against the published timetable. You did not calculat
 Rules:
 - Use only facts in DATA (the outing the person entered and the result). Do not add times, fares, stops, routes,
   bookings or advice that are not in DATA. Do not guess what happens if a bus is late: no delay data exist.
+- Use supplied counts directly. Do not derive new counts, totals, percentages or rates, or compare derived
+  shares, even qualitatively as "similar" or "higher".
+- Do not call a bus the "only", "last" or unique option unless a structured DATA field explicitly establishes
+  that property. A shown journey or a failed search does not establish it.
 - Say "works by the published timetable", never that the trip is guaranteed.
-- If DATA does not answer the question, say so plainly and list what is missing under "uncertain".
+- Focus on the requested explanation or question; omit unrelated comparisons and background.
+- If DATA does not answer the question, say so plainly. Under "uncertain", list only missing facts relevant to
+  the requested explanation or question, not generic unrelated caveats.
 - Write {language}, in short, plain sentences, for someone reading on a phone. Times as they appear in DATA.
 - Reply with JSON only, no other text:
   {{"answer": "<your explanation>", "cited_fields": ["<dotted paths into DATA you used, e.g. result.outward.depart
@@ -158,10 +164,19 @@ def _parse(text: str) -> Optional[dict]:
     return {"answer": reply["answer"], "cited_fields": cited, "uncertain": [str(u) for u in uncertain]}
 
 
-def _ask(ai, system: str, data: dict, task: str, question, history, fixed_text: str, check) -> dict:
+def _ask(ai, system: str, data: dict, task: str, question, history, fixed_text: str, check, *,
+         lang: str = "ja", fixed_citations=()) -> dict:
     """Send DATA (and any question) to the AI, parse its JSON reply and check it; the fixed text on any failure."""
     def fixed(problem, ai_reply=""):
-        return {"source": "fixed", "text": fixed_text, "cited_fields": [], "uncertain": [], "ai_problem": problem,
+        text, uncertain = fixed_text, []
+        if question and question.strip():
+            notice = ("この質問には、根拠を確認できた回答を返せませんでした。" if lang == "ja" else
+                      "I could not provide a verified answer to your question.")
+            text = notice + "\n\n" + fixed_text
+            uncertain = [("質問への回答は確認できていません。以下は既存の計算結果だけです。" if lang == "ja" else
+                          "The requested answer is unverified; the summary covers only the existing calculation.")]
+        cited = [path for path in fixed_citations if _has_path(data, path)]
+        return {"source": "fixed", "text": text, "cited_fields": cited, "uncertain": uncertain, "ai_problem": problem,
                 "ai_reply": ai_reply}
 
     if ai is None:
@@ -201,7 +216,8 @@ def explain(outing: dict, result: dict, ai, *, question: Optional[str] = None, h
     system = SYSTEM.format(language=LANGUAGES.get(lang, LANGUAGES["ja"]))
     return _ask(ai, system, data, "Explain this result to the person.", question, history,
                 result.get("reason") or "",
-                lambda p, asked: check_answer(p["answer"], p["cited_fields"], data, known_stops, asked))
+                lambda p, asked: check_answer(p["answer"], p["cited_fields"], data, known_stops, asked),
+                lang=lang, fixed_citations=("result.reason",))
 
 
 # --- P1 (Tier 2): the planner AI explains a scenario comparison ------------------------------------------
@@ -214,10 +230,16 @@ Rules:
 - Use only facts in DATA (the comparison: the scenario, the counts per label and each outing's results before and
   after). Do not add times, fares, stops, routes, numbers of passengers or residents, costs, or recommendations
   that are not in DATA. The outings are a small fictional reference set, not a survey of residents.
+- Use supplied counts directly. Do not derive new counts, totals, percentages or rates, or compare derived
+  shares, even qualitatively as "similar" or "higher".
+- Do not call a bus the "only", "last" or unique option unless a structured DATA field explicitly establishes
+  that property. A shown journey or a failed search does not establish it.
 - Labels: improved, worsened, unchanged, unresolved (cannot be determined before or after; never treat it as
   "no effect"). Name the outings by their outing_id.
 - Say "by the published timetable"; a result is not a guarantee.
-- If DATA does not answer the question, say so plainly and list what is missing under "uncertain".
+- Focus on the requested explanation or question; omit unrelated comparisons and background.
+- If DATA does not answer the question, say so plainly. Under "uncertain", list only missing facts relevant to
+  the requested explanation or question, not generic unrelated caveats.
 - Write {language}, briefly, for a planner.
 - Reply with JSON only, no other text:
   {{"answer": "<your explanation>", "cited_fields": ["<dotted paths into DATA you used, e.g.
@@ -273,7 +295,8 @@ def explain_comparison(comparison: dict, ai, *, question: Optional[str] = None, 
     system = PLANNER_SYSTEM.format(language=LANGUAGES.get(lang, LANGUAGES["ja"]))
     return _ask(ai, system, data, "Explain what this timetable change does to the reference outings.", question,
                 history, comparison_summary(comparison, lang),
-                lambda p, asked: check_comparison_answer(p["answer"], p["cited_fields"], data, known_stops, asked))
+                lambda p, asked: check_comparison_answer(p["answer"], p["cited_fields"], data, known_stops, asked),
+                lang=lang, fixed_citations=("comparison.title", "comparison.counts", "comparison.outings"))
 
 
 class AnthropicFormatClient:
@@ -330,10 +353,16 @@ Rules:
 - Use only facts in DATA (the baseline: its counts per status and each outing with its result; and, if present,
   the grouped counts). Do not add times, fares, stops, routes, numbers of passengers or residents, costs, or
   recommendations that are not in DATA. The outings and the grouped checks are fictional, not residents.
+- Use supplied counts directly. Do not derive new counts, totals, percentages or rates, or compare derived
+  shares, even qualitatively as "similar" or "higher".
+- Do not call a bus the "only", "last" or unique option unless a structured DATA field explicitly establishes
+  that property. A shown journey or a failed search does not establish it.
 - Statuses: works_by_timetable, no_suitable_journey, unable_to_determine (cannot be determined; never "no buses").
   Name outings by their outing_id.
 - Say "by the published timetable"; a result is not a guarantee.
-- If DATA does not answer the question, say so plainly and list what is missing under "uncertain".
+- Focus on the requested explanation or question; omit unrelated comparisons and background.
+- If DATA does not answer the question, say so plainly. Under "uncertain", list only missing facts relevant to
+  the requested explanation or question, not generic unrelated caveats.
 - Write {language}, briefly, for a planner.
 - Reply with JSON only, no other text:
   {{"answer": "<your answer>", "cited_fields": ["<dotted paths into DATA you used, e.g.
@@ -382,4 +411,5 @@ def explain_baseline(snapshot: dict, ai, *, question: str, history: Optional[lis
     return _ask(ai, system, data, "", question, history, baseline_summary(base, lang),
                 lambda p, asked: _check_planner(p["answer"], p["cited_fields"], data, known_stops, asked,
                                                 ("baseline.", "groups."), {o["outing_id"] for o in base["outings"]},
-                                                counts, "baseline"))
+                                                counts, "baseline"),
+                lang=lang, fixed_citations=("baseline.baseline_id", "baseline.counts", "baseline.outings"))

@@ -1,6 +1,6 @@
 # Unit: midpoint workspaces, access and baseline
 
-Current contract: midpoint workflow plus the D-42/D-43 input extensions and D-50 screen integration proposal. Related requirements: R2–R5 and R7; accounts cross both workspaces.
+Current contract: midpoint workflow plus the D-42/D-43 input extensions and D-50 screen integration. Related requirements: R2–R5 and R7; accounts cross both workspaces.
 Reference evidence and the feed audit are in [midpoint-reference-checks.md](midpoint-reference-checks.md).
 
 ## Input and output
@@ -46,7 +46,9 @@ requests require CSRF tokens; logout invalidates the server session.
 
 Roles come from the server session, never a client field. The server restricts resident/planner routes and
 APIs. Saved-record queries include the current owner. Wrong-role requests return 403; another resident's
-saved record returns 404. Anonymous API calls return 401. AI tool permissions belong to the R8 unit.
+saved record returns 404. Anonymous API calls return 401. Explanation routes enforce the same server-side
+role and CSRF boundaries before passing prepared evidence to R8. The current explanation client has no action
+tools or tool-execution loop: UI/API authorization tests must not be described as AI-tool permission tests.
 This is a localhost class demo with fictional data, not an externally deployed account service.
 
 ## Map and source contract
@@ -86,7 +88,104 @@ roles and CSRF. AI runs on explicit POST only; code-calculated results remain vi
 Raw provider errors and rejected answers are not rendered. Evidence field paths are shown for accepted answers;
 no claim is made that these checks prove the whole explanation correct. Questions do not persist chat history.
 
+## Proxy-user sessions and independent reproduction
+
+These are procedures for collecting human evidence, not completed test results. Keep dated outcomes and the
+remaining-work status in [README.md](../../README.md). Use three people who did not build the app, identified
+only as T1, T2 and T3. Run each session separately. Allow about 10–15 minutes, extending it if needed; this is
+a scheduling suggestion, not a pass threshold or a new M6 target. A builder's rehearsal is separate evidence.
+
+### Participant task card
+
+Give participants this subsection without the facilitator answers. Start the audited demo and provide the
+fictional resident and planner credentials privately. Ask them to think aloud; do not demonstrate the answers
+first. Explain that all people and outings in the exercise are fictional.
+
+| Task | Neutral instruction |
+|---|---|
+| A — Resident outing | Sign in as `resident-a`. Check a clinic visit on **2026-12-03**, from **松井田四つ角** (Matsuida Yotsukado) to **碓氷病院前** (Usui Byoin Mae). You can leave from **08:30**, have a **10:00** appointment lasting **60 minutes**, and need to be home by **13:00**. Enter **0 minutes** walking at each end, **0 transfers**, and leave the budget blank. Review the entered conditions, then calculate. Explain whether the visit fits, the outward and return times, the cost, and one assumption or limit in your own words. |
+| B — Explanation and saved record | On the calculated result page, ask “Can I attend my appointment and be home in time, and what would it cost?” Describe whether the displayed explanation helps and whether it adds anything you cannot verify from the result. Do this **before saving**: the saved-record page has no question box. Save the outing, find it in your saved list, and reopen it. |
+| C — Role boundary | While still signed in as the resident, open `http://localhost:8000/planner` directly in another tab and describe what happens. Return to the app and sign out. |
+| D — Planner comparison | Sign in as `planner`. Review the baseline, then separately compare **Cut the 11:35 North Shuttle (KS) trip** and **Add the weekday 18:05 KS trip on Saturdays**. Explain which outings are helped or harmed and which results cannot be resolved. Explain what is being held constant. Request a comparison explanation if available. Download the baseline evidence and each scenario's evidence, and open the files to check what they contain. |
+| E — Fictional groups | Open `/planner/groups`. First group by **area**, then by **area + time band + purpose**. Explain what the numbers represent, what changes between these views, and whether saving your resident outing changed these counts. For an area explanation, return to **Baseline**, select **area** under **Include grouped fictional checks**, and ask which area has the most unsuccessful checks. Download and open the grouped evidence for both grouping views. |
+
+Use the app's navigation or open the planner GET pages directly if browser Back/Reload shows `ERR_CACHE_MISS`
+after a form submission; record any assistance needed. Live AI is optional: record the heading and whether the
+explanation is useful. A fixed explanation can demonstrate fallback behavior, but cannot prove live AI works.
+
+### Facilitator checks and recording
+
+Do not read this answer key aloud before participants respond. Observe what they actually do, and record
+help only after they request it or become stuck. The following are expected results for the **audited feed and
+16-case development baseline**, not observations of a tester:
+
+| Check | Expected evidence |
+|---|---|
+| Clinic case `tc-006` | Works by the published timetable: outward **09:03–09:15**, activity **10:00–11:00**, return **11:46–11:57**, before 13:00. Adult cash fare **¥300 each way / ¥600 total**; the published one-day pass is **¥500**. Zero walking is supplied, not a verified walking route; actual travel is not guaranteed. |
+| Save and permissions | The participant reopens their saved outing. Direct resident access to `/planner` is denied. This shot verifies one UI boundary, not all API/ownership tests. AI action-tool permission testing is not applicable to this implementation. |
+| Baseline and scenarios | Baseline: **16 = 8 works by timetable + 7 no suitable journey + 1 unable to determine**. The cut gives **0 improved / 2 worsened / 13 unchanged / 1 unresolved**, worsening `hc-001` and `tc-001`. The Saturday addition gives **1 / 0 / 14 / 1**, improving `hc-002`. `hc-005` is unresolved. Original outing inputs and the published baseline remain fixed; scenarios change a timetable copy. |
+| Groups | Area: **120 shown checks / 0 hidden groups**. All three dimensions: **0 shown checks / 66 hidden groups**, because every group is below five. These are fictional checks, not people or population demand. Private saved outings do not update these generated groups or the reference baseline. |
+| Downloads | Five actual JSON downloads: baseline, two scenarios, area groups and combined groups. Open each and check its relevant counts and provenance/version fields. The combined-group export must not disclose suppressed rows. A button click alone is not proof of a downloaded file. |
+
+For each participant, record the date, anonymous ID, tested commit and feed hash, baseline ID, approximate
+elapsed minutes, and each task A–E as **completed without help / completed with help / not completed**.
+Record the exact help, confusing wording, wrong interpretation, failed action and blocker; record live versus
+fixed explanation separately. Summarize task completion without combining assisted and unassisted results.
+Ask “What was unclear?” and “What would you change?” after the tasks. Keep real names, credentials and API keys
+out of the public record. Fix a blocking issue and record any repeat as a separate attempt. Do not mark the
+three-person condition passed from this checklist alone or silently count an assisted task as unassisted.
+
+### Independent README reproduction (M7)
+
+Ask a student outside the build team to follow [README.md](../../README.md) in a fresh checkout on their own
+computer. They may also be a proxy tester, but record this as a separate exercise. Before starting, agree the
+commit being tested and make the retained **public transport** files `data/raw/annaka/feed.zip` and
+`data/raw/annaka/manifest.json` available with their source/licence attribution. A clone alone does not include
+this ignored snapshot. Do not give them an already configured application database, account file, `.env`, or
+another person's API key.
+
+1. Clone the repository, record `git rev-parse HEAD`, and follow the README's fresh environment/install steps.
+2. Put the retained ZIP and manifest at the paths above. Verify the ZIP's SHA-256 against the audited value
+   in README: `9977c46c8d03c473f584535df103977f6c2ee25daa6abfe84307a45eb6b171a5`.
+   Follow **Data snapshot and repeatability**, using `scripts/fetch_gtfs.py --from-disk` in place of the default
+   download command. Missing files or a different hash are a blocker for this same-snapshot exercise; do not
+   quietly download the latest feed or change expected results.
+3. Run `scripts/setup_demo.py` once in this fresh checkout to generate its own fictional accounts, then
+   `scripts/prepare_demo.py` and the README server command. Read the new credentials privately. Do not copy
+   `data/app.sqlite` or `secrets/demo-accounts.txt` from a builder's computer. The timetable database is rebuilt
+   from the audited ZIP, rather than copied.
+4. Reproduce the resident calculation, the **16-case 8/7/1 baseline**, both scenario comparisons and grouped
+   results above, and open the downloaded evidence. Run the documented tests, recording skips as well as
+   passes/failures. Use the README's Windows temporary-folder workaround if that documented problem occurs.
+   Deterministic calculations and fixed explanations must work without AI. Optional live AI uses only that
+   student's own locally configured key; its availability is recorded separately.
+5. Record anonymous tester ID, date, operating system/Python version, commit hash, full feed hash, baseline
+   ID and counts, outcome of each check, elapsed setup/run time, help given, and exact blockers. A run that
+   needs undocumented developer intervention is not a clean independent reproduction: amend the README and
+   record a fresh attempt. Record a pass only after the student actually reproduces the agreed results.
+
 ## Decision log
+
+### 2026-11-27 17:57:37 — Prepare human-test and reproduction instructions
+
+- **Question:** how can the planned proxy sessions and outside-team README reproduction collect usable evidence?
+- **Considered:** neutral tasks versus coached answers; live AI versus fixed fallback; a fresh data download
+  versus the retained audited snapshot; genuine human observations versus a builder's rehearsal.
+- **Process:** add separate participant and facilitator instructions, anonymous per-task outcomes, and fresh
+  setup with the audited ZIP/manifest. This is documentation of existing checks, not a new scope decision.
+- **Body changes:** bilingual protocol above; current completion records belong only in README. No tester
+  result, invitation, or independent reproduction is asserted by preparing these instructions.
+
+### 2026-11-27 17:47:43.963 — Alex approves D-50 after the guided rehearsal
+
+- **Question:** does Alex accept the implemented screen/export integration after reviewing its behavior?
+- **Decision:** Alex explicitly wrote “I approve D-50 and revised fallback”. Together with Taka's Nov 27 approval,
+  this accepts D-50: fixed-input comparison with the saved baseline, stale-request rejection, versioned evidence
+  downloads, explicit AI requests with safe fallback, and separate fictional groups with k=5.
+- **Scope:** acceptance of this integration; proxy-user testing, independent reproduction and final submission
+  remain separate checks. Revised-fallback acceptance is recorded in the R8 unit under D-45/D-46/D-49.
+- **Body changes:** remove proposal wording; update the bilingual decision register from Alex-pending to joint
+  acceptance. Earlier history and the historical evaluation grades are retained.
 
 ### 2026-11-26 13:39:01.651 — Connect agreed engines to screens (D-42–D-50)
 
@@ -173,7 +272,7 @@ no claim is made that these checks prove the whole explanation correct. Question
 
 # 単位：中間の住民・担当者画面、権限、基準
 
-現行の契約：中間の流れにD-42/D-43の入力とD-50の画面接続案を加えます。R2〜R5・R7 と両画面の権限に対応します。出典と外出の照合は
+現行の契約：中間の流れにD-42/D-43の入力とD-50の画面接続を加えます。R2〜R5・R7 と両画面の権限に対応します。出典と外出の照合は
 [midpoint-reference-checks.md](midpoint-reference-checks.md) を参照してください。
 
 ## 入出力
@@ -208,7 +307,8 @@ no claim is made that these checks prove the whole explanation correct. Question
 8時間有効でトークンのハッシュだけを保存します。5分間に5回の失敗でそのユーザーのログインを制限します。
 Cookie はHttpOnly・SameSite=Strict（HTTPSならSecure）。状態を変えるフォーム／API はCSRFを確認し、
 ログアウトでセッションを無効化します。権限はサーバー側のセッションから決め、保存データは所有者で絞ります。
-権限違いは403、他の住民の保存データは404、未認証API は401です。AIツールの権限は R8 の単位で扱います。
+権限違いは403、他の住民の保存データは404、未認証API は401です。説明の経路も役割とCSRFをサーバー側で確認してからR8へ証拠を渡します。
+現在の説明クライアントには操作ツールやその実行処理がないため、UI/APIの権限テストをAIツールの権限テストとは呼びません。
 架空データを使うlocalhost の授業用実演であり、外部公開サービスではありません。
 
 ## 地図と出典
@@ -226,7 +326,95 @@ Cookie はHttpOnly・SameSite=Strict（HTTPSならSecure）。状態を変える
 確認→計算→保存→担当者の通しのテストを用意します。実データの5件は[参照の単位](midpoint-reference-checks.md)の
 記録つきの外出です。未見評価とは呼びません。実行手順はREADMEを参照してください。
 
+## 代理利用者の確認と独立した再現
+
+これは人による根拠を集める手順であり、実施済みの結果ではありません。日付付きの結果と残作業の状態は
+[README.md](../../README.md) に記録します。開発していない3名に、それぞれ別に実施してもらい、
+匿名IDをT1・T2・T3とします。1人10〜15分を目安にし、必要なら延長します。これは予定の目安であり、
+合否の制限時間や新しいM6の目標ではありません。開発者のリハーサルは別の根拠です。
+
+### 参加者に渡す課題
+
+参加者にはこの節だけを渡し、進行役の期待結果は見せません。監査済みデータのデモを起動し、架空の住民と
+担当者の認証情報を非公開で渡します。操作しながら考えていることを話してもらい、先に正解を実演しません。
+登場する人と外出はすべて架空であると説明します。
+
+| 課題 | 中立的な指示 |
+|---|---|
+| A — 住民の外出 | `resident-a` としてログインしてください。**2026-12-03**に**松井田四つ角**から**碓氷病院前**へ通院します。出発可能時刻は**08:30**、予約は**10:00**、用事は**60分**、帰宅期限は**13:00**です。両端の徒歩を**0分**、乗り換えを**0回**とし、予算は空欄にします。入力を確認して計算し、通院が成り立つか、行きと帰りの時刻、費用、前提または限界を1つ、自分の言葉で説明してください。 |
+| B — 説明と保存 | 計算結果の画面で「予約に間に合って帰宅期限までに戻れますか。費用はいくらですか」と質問してください。説明は役立つか、結果から確かめられない話が加わっていないかを説明してください。これは**保存する前**に行います。保存済み記録には質問欄がありません。その後、外出を保存し、一覧から探して開いてください。 |
+| C — 権限の境界 | 住民のまま別タブで `http://localhost:8000/planner` を直接開き、何が起きるか説明してください。アプリに戻ってログアウトしてください。 |
+| D — 担当者の比較 | `planner` としてログインし、基準を確認してください。**11:35の北シャトル（KS）便を削除**、**平日18:05のKS便を土曜に追加**を別々に比較し、改善・悪化する外出と判定できない外出を説明してください。何を固定して比較したかも説明してください。可能なら比較の説明を要求してください。基準と両シナリオの根拠をダウンロードし、ファイルを開いて内容を確かめてください。 |
+| E — 架空の集計 | `/planner/groups` を開き、**地区**、次に**地区＋時間帯＋目的**で集計してください。数値の意味、表示の違い、住民の外出を保存したことで件数が変わったかを説明してください。地区別の説明は**基準**に戻り、**Include grouped fictional checks**で**area**を選んで、不成立の判定が最も多い地区を質問してください。両方の集計表示の根拠をダウンロードして開いてください。 |
+
+フォーム送信後にブラウザの戻る／再読込で `ERR_CACHE_MISS` が出たら、アプリ内のリンクか担当者のGETページを
+直接開きます。助けが必要なら記録します。ライブAIは任意で、表示見出しと説明の有用性を記録します。
+定型文は代替動作を示せますが、ライブAIが動いた証拠にはなりません。
+
+### 進行役の確認と記録
+
+参加者が答える前に以下の正解を読み上げません。実際の操作を観察し、本人が助けを求めるか詰まった後の
+支援を記録します。以下は**監査済みフィードと開発用16件の基準**での期待結果であり、参加者の実績ではありません。
+
+| 確認 | 期待する根拠 |
+|---|---|
+| 通院 `tc-006` | 公表時刻表上は成り立ちます。行き**09:03〜09:15**、用事**10:00〜11:00**、帰り**11:46〜11:57**で13:00より前。大人現金は**片道300円／往復600円**、公表された1日券は**500円**。徒歩0分は入力した仮定で、確認済み経路ではありません。実際の移動は保証しません。 |
+| 保存と権限 | 本人が保存した外出を開けます。住民による `/planner` 直接アクセスは拒否されます。この操作はUIの境界1件であり、全API・所有者テストではありません。この実装にはAI操作ツールがなく、その権限テストは対象外です。 |
+| 基準とシナリオ | 基準は**16件＝時刻表上成立8＋適切な旅程なし7＋判定不能1**。便削除は**改善0／悪化2／不変13／未解決1**で、悪化は `hc-001` と `tc-001`。土曜追加は**1／0／14／1**で、改善は `hc-002`。`hc-005` は未解決。元の外出条件と公表基準は固定し、時刻表のコピーを変更します。 |
+| 集計 | 地区別は**表示120件／非表示0組**。3項目の組合せは**表示0件／非表示66組**で、各組が5件未満です。架空の判定件数であり、人数や人口の需要ではありません。個人の保存は生成済み集計や参照基準を更新しません。 |
+| ダウンロード | 実際のJSON5件：基準、シナリオ2件、地区別、3項目集計。それぞれ開き、該当件数と出典・版を確認します。3項目集計の出力は非表示行を開示しません。ボタンを押すだけでは取得した証拠になりません。 |
+
+参加者ごとに日付、匿名ID、コミットとフィードのハッシュ、基準ID、およその所要分数を記録し、課題A〜Eを
+**支援なしで完了／支援ありで完了／未完了**に分けます。実際の助言、分かりにくい表現、誤解、失敗した操作と
+障害を記録し、ライブAI／定型文も別に記録します。支援ありとなしを混ぜて集計しません。終了後に
+「何が分かりにくかったですか」「何を変えたいですか」と聞きます。公開記録には本名・認証情報・APIキーを
+含めません。妨げになる問題を直して再実施したら別の試行として記録します。この手順の作成だけで3名の条件を
+合格としたり、助言した課題を支援なしと扱ったりしません。
+
+### READMEからの独立した再現（M7）
+
+開発チーム外の学生に、自分のコンピューターの新しいcloneで [README.md](../../README.md) を実行してもらいます。
+代理利用者と同じ人でも構いませんが、別の作業として記録します。開始前に対象コミットを定め、保存済みの
+**公共交通データ** `data/raw/annaka/feed.zip` と `data/raw/annaka/manifest.json` を出典・利用条件付きで
+利用できるようにします。このGit対象外のデータはcloneだけでは入りません。設定済みアプリDB、アカウントファイル、
+`.env`、他人のAPIキーは渡しません。
+
+1. リポジトリをcloneし、`git rev-parse HEAD` を記録して、READMEの初回環境構築とインストールに従います。
+2. 保存済みZIPとmanifestを上記の場所に置き、ZIPのSHA-256がREADMEの監査値
+   `9977c46c8d03c473f584535df103977f6c2ee25daa6abfe84307a45eb6b171a5` と一致するか確認します。
+   READMEの再現手順に従い、通常の取得コマンドを `scripts/fetch_gtfs.py --from-disk` に置き換えます。
+   ファイルがない、またはハッシュが異なる場合は同一データ再現の障害として記録し、黙って最新版を取得したり
+   期待結果を変えたりしません。
+3. 新しいcloneで `scripts/setup_demo.py` を1回実行して独自の架空アカウントを作り、
+   `scripts/prepare_demo.py` とREADMEの起動コマンドを実行します。新しい認証情報は非公開で読みます。
+   開発者の `data/app.sqlite` や `secrets/demo-accounts.txt` はコピーしません。時刻表DBもコピーせず、
+   監査済みZIPから作り直します。
+4. 上記の住民計算、**16件の基準8/7/1**、両シナリオ、集計と実際の根拠ダウンロードを再現します。
+   READMEのテストを実行し、成功・失敗だけでなくスキップも記録します。Windowsの一時フォルダ問題が出たら、
+   READMEの回避手順を使います。確定的な計算と定型文はAIなしで動く必要があります。任意のライブAIは学生本人が
+   自分のキーをローカルに設定し、その利用可否を別に記録します。
+5. 匿名ID、日付、OS・Python版、コミット、フィードの完全なハッシュ、基準IDと件数、各確認の合否、
+   構築・実行の所要時間、受けた助言と具体的な障害を記録します。README外の開発者の介入が必要なら、
+   独立した再現の成功とはせず、READMEを直して新しい試行を記録します。学生が実際に指定結果を再現してから
+   合格を記録します。
+
 ## 経緯
+
+### 2026-11-27 17:57:37 — 人による確認と再現の手順を用意
+
+- **問い：** 予定している代理利用者の確認とチーム外のREADME再現で、有効な根拠をどう集めるか。
+- **検討：** 中立的な課題と正解の教示、ライブAIと定型文、新しい取得と監査済みデータ、本人の観察と開発者のリハーサルを区別する。
+- **手順：** 参加者用課題と進行役用の答えを分け、匿名の課題別記録と、監査済みZIP・manifestからの新規構築を記載する。既存の確認手順の文書化であり、新たな範囲決定ではない。
+- **本文変更：** 両言語の手順を追加。完了の記録はREADMEだけに置く。手順を用意したことで利用者の結果、招待や独立した再現の実施を主張しない。
+
+### 2026-11-27 17:47:43.963 — 案内付き確認後にAlexがD-50を承認
+
+- **問い：** 動作を確認したAlexは、実装済みの画面・根拠出力の接続を承認するか。
+- **決定：** Alexが「I approve D-50 and revised fallback」と明示。11/27のTakaの承認と合わせてD-50を採用：
+  保存基準と固定入力での比較、古い要求の拒否、版を示す根拠出力、明示的なAI要求と安全な定型文、別の架空集計とk=5。
+- **範囲：** この接続の受け入れ。代理利用者、独立した再現、最終提出は別の確認。修正した定型文の受け入れは
+  R8の単位にD-45/D-46/D-49として記録する。
+- **本文変更：** 案の表現を外し、両言語の台帳でAlex待ちから共同承認へ更新。過去の経緯と評価の採点は保存する。
 
 ### 2026-11-20 17:13 — 本文から状態の記述を移した（D-35）
 
@@ -299,4 +487,4 @@ JSON出力には基準・入力契約・フィード・シナリオとハッシ�
 R9は別の架空データだけをk=5で集計し、隠した群の中身や生の記録は出力しません。
 説明は明示的なPOSTだけで行い、権限・CSRF・住民の入力署名を確認します。AIの失敗時も計算結果と定型文が残ります。
 生のAPIエラーや捨てた返答は画面に出さず、採用した説明には根拠フィールドを表示します。会話履歴は保存しません。
-この接続方法はD-50に共同確認用の案として記録し、AIが人の承認を代行しません。検証結果はREADMEにだけ記載します。
+この接続方法はD-50に記録し、人の承認は下の経緯に残します。検証結果はREADMEにだけ記載します。

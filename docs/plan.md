@@ -131,14 +131,22 @@ copy of the repository.
   from Singapore Dec 23–Jan 15 (13 hours ahead of Boston). Thomas is busy this term.
 - **Repository access for the professors:** the other professor could not open the repository (it is private).
   Alex owns it and decides whether to invite them or how to share it before Dec 3.
-- **Held-out cases (D-21):** the other professor asks for cases on the last return bus, transfers, walking limits
-  and timetable validity boundaries; no case yet uses the last valid day (2027-03-31).
+- **Held-out evidence (D-21):** use the frozen cases and first-run record when explaining the last return bus,
+  transfers, supplied walking and validity boundaries; current completion and coverage are in README.
 - **Publishing:** if the repository has to be public, publish a clean copy rather than this one, because removed
   files stay in the git history.
 
 ## Decision log
 
 Newest first. Old entries are not rewritten.
+
+### 2026-11-27 17:51:12.566 — Remaining class-final work after the rehearsal
+
+- **Question:** Alex asked what remains after approving D-50 and the revised fallback.
+- **Review:** the README supplies current status; an old checkpoint here still said no case covered the last
+  valid day, although ax-004's frozen input covers 2027-03-31.
+- **Wording change:** replace that outdated checkpoint with a reference to frozen evidence and README; retain
+  dated history. This does not add cases, features, approval requirements or a new scope decision.
 
 ### 2026-11-27 14:28:14.623 — Final submission guidance re-shared by Alex
 
@@ -500,12 +508,20 @@ R6 は引き続きデモの中心です。変更によって助かる移動と�
   1/7 までに仕上げる。締切は 1/11 09:59（ボストン時間）。Alex は 12/14〜21（カナダ）は不在、12/23〜1/15 はシンガポールから
   リモートで作業する（ボストンより13時間進んでいる）。Thomas は今学期は忙しい。
 - **教授がリポジトリを見られるようにする：** もう一人の教授はリポジトリを開けなかった（非公開のため）。持ち主の Alex が、12/3 までに招待するか、どう共有するかを決める。
-- **未見のケース（D-21）：** もう一人の教授は、最終の帰り便、乗り換え、徒歩の上限、時刻表の有効期間の境目のケースを求めている。有効期間の最終日（2027-03-31）を使うケースはまだない。
+- **未見の証拠（D-21）：** 最終の帰り便、乗り換え、入力した徒歩、有効期間の境目を説明するときは、凍結したケースと初回の実行記録を使う。現在の完了状況と範囲はREADMEを参照する。
 - **公開：** リポジトリの公開が必要なら、このリポジトリではなくきれいな写しを公開する（消したファイルも git の履歴に残るため）。
 
 ## 経緯
 
 新しい順。過去の項目は書き換えない。
+
+### 2026-11-27 17:51:12.566 — リハーサル後の授業最終提出までの作業
+
+- **問い：** D-50と修正した定型文を承認したAlexが、残る作業を尋ねた。
+- **確認：** 現状の正本はREADME。この計画には最終有効日のケースがないという古い確認事項が残っていたが、
+  ax-004の凍結した入力は2027-03-31を扱っている。
+- **表現の変更：** 古い確認事項を凍結した証拠とREADMEへの参照に置き換え、日付つきの履歴は保存。
+  ケース・機能・承認要件や新たな範囲の判断は追加しない。
 
 ### 2026-11-27 14:28:14.623 — Alexが最終提出要領を再共有
 

@@ -79,7 +79,7 @@ def invalid_constant(value):
     raise ValueError(f"Invalid JSON number: {value}.")
 
 
-def page(title, body, session=None, eyebrow="Midpoint prototype", note=None):
+def page(title, body, session=None, eyebrow="Class project prototype", note=None):
     nav = "<a href='/login'>Sign in</a>"
     if session:
         nav = ("<a href='/resident'>Check an outing</a><a href='/resident/saved'>My saved outings</a>" if session["role"] == "resident"
@@ -92,7 +92,7 @@ def page(title, body, session=None, eyebrow="Midpoint prototype", note=None):
             "<header class='topbar'><div class='topbar-inner'><a class='brand' href='/'><span class='brand-mark' aria-hidden='true'>↗</span>"
             f"<span>Life Without Driving<small>Time for the whole outing</small></span></a><nav>{nav}</nav></div></header>"
             f"<main>{heading}{body}" + (f"<p class='note'>{esc(note)}</p>" if note else "")
-            + "</main><footer><span>Life Without Driving · Class midpoint prototype</span><span>Fictional accounts and outings only · Timetable times in Japan local time</span></footer></body></html>").encode()
+            + "</main><footer><span>Life Without Driving · Class project prototype</span><span>Fictional accounts and outings only · Timetable times in Japan local time</span></footer></body></html>").encode()
 
 
 def provenance(meta):

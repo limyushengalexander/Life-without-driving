@@ -8,8 +8,10 @@ shown. Fake AI; no network.
 
 import json
 
+import pytest
+
 from lwd.engine.scenarios import compare
-from lwd.explain import explain_comparison
+from lwd.explain import check_comparison_answer, comparison_summary, explain_comparison
 
 SCENARIO = {"scenario_id": "s1", "title": "Cut the 11:35 KS trip",
             "changes": [{"op": "remove_trip", "trip_id": "KS-1135"}]}
@@ -78,6 +80,33 @@ def test_fixed_summary_in_japanese():
 def test_ai_error_gives_the_fixed_summary():
     e = explain_comparison(COMPARISON, FakeAI(error=RuntimeError("timeout")))
     assert e["source"] == "fixed" and "timeout" in e["ai_problem"]
+
+
+@pytest.mark.parametrize("lang,notice", [
+    ("en", "I could not provide a verified answer to your question."),
+    ("ja", "この質問には、根拠を確認できた回答を返せませんでした。"),
+])
+@pytest.mark.parametrize("failure", ["unconfigured", "error", "malformed", "unsupported"])
+def test_question_fallback_admits_the_unanswered_question_and_cites_the_calculation(lang, notice, failure):
+    raw = "999 outings are restored by an alternative bus."
+    clients = {
+        "unconfigured": None,
+        "error": FakeAI(error=RuntimeError("private-provider-error")),
+        "malformed": FakeAI({"unexpected": "private-provider-response"}),
+        "unsupported": FakeAI(answer(raw)),
+    }
+    original = json.loads(json.dumps(COMPARISON))
+    e = explain_comparison(COMPARISON, clients[failure], question="What alternative could help?", lang=lang)
+    assert e["source"] == "fixed"
+    assert e["text"].startswith(notice)
+    assert comparison_summary(COMPARISON, lang) in e["text"]
+    assert e["uncertain"]
+    assert {"comparison.title", "comparison.counts", "comparison.outings"} <= set(e["cited_fields"])
+    assert check_comparison_answer(e["text"], e["cited_fields"], {"comparison": COMPARISON}) is None
+    assert raw not in e["text"] and "private-provider" not in e["text"]
+    assert COMPARISON == original
+    if failure == "unsupported":
+        assert e["ai_reply"] == raw and "999" in e["ai_problem"]
 
 
 # --- Grounded answers are shown -----------------------------------------------------------------

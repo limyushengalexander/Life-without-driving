@@ -2657,6 +2657,12 @@ and commit IDs are retained. Interface-generated context and tool messages are n
 - **EN:** How is checking the 5 different from item 2?
 - **Done:** Explained that the 5 held-out cases test the engine's timetable answers against the PDFs, while the 20 prompts test the AI's explanations of those answers.
 
+### 14:51:02.326 — Codex
+
+- **EN:** ok what should I do next
+- **JA:** では、次に私は何をすればよいですか？
+- **Done:** Guided Alex to review the first held-out case against its official timetable and check the last-bus arithmetic before any engine run.
+
 ### 14:55 — Claude Code
 
 - **JA:** 1,2,3は承認で。５問の確認から始める。
@@ -2692,3 +2698,366 @@ and commit IDs are retained. Interface-generated context and tool messages are n
 - **EN:** push it
 - **JA:** プッシュして。
 - **Done:** Committed and pushed the day's changes: D-47 accepted and D-50 approved by Taka, the 20 prompts kept, the README's validity wording, and the held-out review with its first run.
+
+### 15:31:45.712 — Codex
+
+- **EN:** ok hang on taka has done it and has pushed it. Pull from github. Ensure we are on the main branch
+- **JA:** 少し待ってください。Takaが完了してpushしました。GitHubからpullし、mainブランチにいることを確認してください。
+- **Done:** Fast-forwarded main to Taka’s f2660f5, preserved both prompt logs, and verified the recorded human review and first-run matches for all five held-out cases without rerunning the engine.
+
+### 15:37:08.499 — Codex
+
+- **EN:** ok what is left to do
+- **JA:** では、残っている作業は何ですか？
+- **Done:** Reconciled the remaining class-final tasks with Taka’s completion records and corrected stale held-out and D-47 status wording in both README languages.
+
+### 15:45:18.595 — Codex
+
+- **EN:** See slide deck "proposal.pdf" Slide 6 of 7.
+
+  I want to check the proposed pass conditions.
+
+  Check: Journey correctness
+  Proposed pass condition: 20-30 manually checked cases agree, including a held-out subset.
+
+  so we have 16 + 5= 21. Passed?
+- **JA:** スライド資料「proposal.pdf」の全7枚中6枚目を見てください。
+
+  提案した合格条件を確認したいです。
+
+  確認項目：移動判定の正しさ
+  提案した合格条件：未見の一部を含む、手作業で確認した20〜30件の結果が一致すること。
+
+  16＋5＝21件あるので、合格ですか？
+- **Done:** Checked proposal slide 6 against the case records and clarified in README that all 21 match recorded expectations but only 14 have recorded human review, so the full manual-review condition remains partly met.
+
+### 15:48:06.893 — Codex
+
+- **EN:** I want to fully review **the** seven cases to reach 20.
+- **JA:** 20件に達するために、その7件をすべて詳しく確認したいです。
+- **Done:** Prepared a bilingual source-linked worksheet for all seven cases and guided the first case, keeping human-review status unchanged until Alex confirms the checks.
+
+### 15:56:08.361 — Codex
+
+- **EN:** match
+- **JA:** 一致しています。
+- **Done:** Recorded Alex’s full tc-005 confirmation with the prior review preserved, updated the total to 15 human-reviewed cases, and passed the two relevant existing checks before guiding tc-006.
+
+### 16:01:11.000 — Codex
+
+- **EN:** match
+- **JA:** 一致しています。
+- **Done:** Recorded Alex’s full tc-006 confirmation with the prior review preserved, updated the total to 16 human-reviewed cases, and passed its existing journey comparison test before guiding tc-007.
+
+### 16:06:51.841 — Codex
+
+- **EN:** match
+- **JA:** 一致しています。
+- **Done:** Recorded Alex’s full tc-007 confirmation with the prior review preserved, updated the total to 17 human-reviewed cases, and passed its existing journey comparison test before guiding tc-008.
+
+### 16:09:02.352 — Codex
+
+- **EN:** match
+- **JA:** 一致しています。
+- **Done:** Recorded Alex’s full tc-008 confirmation with the prior review preserved, updated the total to 18 human-reviewed cases, and passed its existing journey comparison test before guiding tc-009.
+
+### 16:11:19.257 — Codex
+
+- **EN:** match
+- **JA:** 一致しています。
+- **Done:** Recorded Alex’s full tc-009 confirmation with the prior review preserved, updated the total to 19 human-reviewed cases, and passed its existing journey comparison test before guiding tc-010.
+
+### 16:13:35.004 — Codex
+
+- **EN:** match
+- **JA:** 一致しています。
+- **Done:** Recorded Alex’s full tc-010 confirmation with its prior review preserved and existing journey test passing, documented that the 20-case minimum is met, and kept tc-011 for the final requested review.
+
+### 16:16:00.139 — Codex
+
+- **EN:** match
+- **JA:** 一致しています。
+- **Done:** Recorded Alex’s full tc-011 confirmation, completed all seven reviews without changing inputs or expectations, and marked the 21-case journey-correctness condition met after all seven existing journey checks passed together.
+
+### 16:20:05.239 — Codex
+
+- **EN:** what else
+- **JA:** ほかに何が残っていますか。
+- **Done:** Reviewed the remaining proposal acceptance checks, verified repeatable scenario results without changing the baseline, and updated the README with the AI/access-control qualifications and remaining human usability and reproduction evidence.
+
+
+### 16:31:51.678 — Codex
+
+- **EN:**
+
+> I want to work on these. Check if they need to be worked on.&#x20;
+>
+>
+> **Prepare the demo baseline&#x20;**&#x59;our saved baseline still contains five cases. Decide whether to use the existing 16-case development set for the final demonstration. &#x20;
+>
+> **AI reliability One gap:** 20 prompts evaluated—19 correct, 1 missing, **0 invented, 0 wrong**. The missing answer, **p16**, uses a generic fallback without citations or an explicit explanation of what it cannot answer. Fix and recheck this before claiming the full condition passed.
+>
+> **Access controlUI/API checks covered**, including private records and scenario permissions. The app has no AI action tools, so describe that portion as **not applicable to this implementation**, rather than claiming AI-tool tests passed. &#x20;
+>
+> **Full demo rehearsal**Walk through the resident and planner flows, both scenarios, AI explanations, grouped results and actual evidence downloads. &#x20;
+>
+> **Final review and documentation**Review AI usefulness on the finished screens, record final validation figures and limitations, and record your D-50 decision on the screen/export integration. Taka has approved it.
+- **JA:**
+
+> これらに取り組みたいです。作業が必要か確認してください。
+>
+> デモの基準を準備する：保存済みの基準はまだ5件です。最終デモで既存の開発用16件を使うか決めます。
+>
+> AIの信頼性の不足1件：20問を評価し、正しい19、不足1、捏造0、誤り0。p16の定型文には引用や答えられない点の明示がありません。条件を完全に満たしたと言う前に修正して再確認します。
+>
+> アクセス制御：私的な記録とシナリオ権限を含むUI/APIの確認はあります。AIが操作するツールはないため、AIツールのテストが通ったのではなく、現実装では対象外と説明します。
+>
+> デモ全体のリハーサル：住民と担当者の流れ、両シナリオ、AI説明、集計結果、実際の根拠ファイルのダウンロードを確認します。
+>
+> 最終確認と文書：完成した画面でAIの有用性を評価し、最終の検証数値と限界を記録し、画面・出力の接続に関するD-50の判断を記録します。Takaは承認済みです。
+- **Done:** Prepared the sixteen-case demo baseline, clarified and tested the question fallback, verified browser downloads and documented validation while continuing the guided rehearsal.
+
+
+### 16:34:37.015 — Codex
+
+- **EN:** Yes, guide me through it
+- **JA:** はい、手順を案内してください。
+- **Done:** Continued with a guided manual browser rehearsal after browser automation stopped because it could not verify the current URL.
+
+
+### 16:36:45.358 — Codex
+
+- **EN:** Yes—counts match and file downloaded
+- **JA:** はい、件数は一致し、ファイルをダウンロードしました。
+- **Done:** Recorded Alex's baseline confirmation and verified that the actual downloaded file exactly matches the saved sixteen-case snapshot.
+
+
+### 16:38:25.967 — Codex
+
+- **EN:** Yes—both match and both downloaded
+- **JA:** はい、両方とも一致し、両方をダウンロードしました。
+- **Done:** Recorded both scenario confirmations and verified both downloaded evidence files against recomputation.
+
+
+### 16:39:55.442 — Codex
+
+- **EN:**
+
+> Failed to Load Page
+> ERR_CACHE_MISS (-400)
+> URL: http://localhost:8000/planner/scenarios
+- **JA:** ページを読み込めません。ERR_CACHE_MISS (-400)。URL: http://localhost:8000/planner/scenarios
+- **Done:** Guided Alex to open the grouped-check GET URL directly after the browser failed to reopen the scenario POST page.
+
+
+### 16:43:48.950 — Codex
+
+- **EN:** Page loads—both match and both downloaded
+- **JA:** ページが開き、両方とも一致し、両方をダウンロードしました。
+- **Done:** Recorded the grouped-screen recovery and verified both downloaded exports, including the absence of suppressed group rows.
+
+
+### 16:50:01.129 — Codex
+
+- **EN:**
+
+> Scenario:
+>
+> Fixed explanation
+> I could not provide a verified answer to your question. Scenario 'Cut the 11:35 North Shuttle (KS) trip': improved 0, worsened 2 (hc-001, tc-001), unchanged 13, unresolved 1 (hc-005) (by the published timetable).
+> AI was unavailable or its answer did not pass the checks. The calculated result remains available.
+> Not known: The requested answer is unverified; the summary covers only the existing calculation.
+> Evidence fields: comparison.title, comparison.counts, comparison.outings
+>
+>
+> Baseline:
+> Fixed explanation
+> I could not provide a verified answer to your question. The AI could not answer. Baseline aa62bad080cbb5a2f1fc675e9d864998774551c7ad939e0b0c860da0eb65ad74, 16 reference outings: works by the timetable 8, no suitable journey 7 (hc-002, hc-004, tc-002, tc-003, tc-004, tc-009, tc-011), unable to determine 1 (hc-005).
+> AI was unavailable or its answer did not pass the checks. The calculated result remains available.
+> Not known: The requested answer is unverified; the summary covers only the existing calculation.
+> Evidence fields: baseline.baseline_id, baseline.counts, baseline.outings
+- **JA:**
+
+> シナリオ：
+>
+> 定型の説明
+> この質問には、根拠を確認できた回答を返せませんでした。シナリオ「11:35のNorth Shuttle (KS)便を廃止」：改善0、悪化2（hc-001、tc-001）、不変13、未解決1（hc-005）（公表時刻表による）。
+> AIが利用できないか、回答が確認を通過しませんでした。計算結果は引き続き表示されます。
+> 不明：質問への回答は未確認で、要約は既存の計算だけを扱います。
+> 根拠の項目：comparison.title、comparison.counts、comparison.outings
+>
+> 基準：
+>
+> 定型の説明
+> この質問には、根拠を確認できた回答を返せませんでした。AIは回答できませんでした。基準aa62bad080cbb5a2f1fc675e9d864998774551c7ad939e0b0c860da0eb65ad74、参照外出16件：時刻表上成立8、適切な往復なし7（hc-002、hc-004、tc-002、tc-003、tc-004、tc-009、tc-011）、判定不能1（hc-005）。
+> AIが利用できないか、回答が確認を通過しませんでした。計算結果は引き続き表示されます。
+> 不明：質問への回答は未確認で、要約は既存の計算だけを扱います。
+> 根拠の項目：baseline.baseline_id、baseline.counts、baseline.outings
+- **Done:** Verified the displayed scenario and baseline fallbacks, isolated the Parley connection failure to the restricted server process and restarted the demo with working network access.
+
+
+### 16:55:41.015 — Codex
+
+- **EN:**
+
+> scenario: Fixed explanation
+> I could not provide a verified answer to your question. Scenario 'Cut the 11:35 North Shuttle (KS) trip': improved 0, worsened 2 (hc-001, tc-001), unchanged 13, unresolved 1 (hc-005) (by the published timetable).
+> AI was unavailable or its answer did not pass the checks. The calculated result remains available.
+> Not known: The requested answer is unverified; the summary covers only the existing calculation.
+> Evidence fields: comparison.title, comparison.counts, comparison.outings
+>
+> Baseline:AI explanation
+> In the grouped counts of fictional checks (demonstration data, not residents), 松井田 has the most unsuccessful checks: 22 of its 31 checks are no_suitable_journey by the published timetable, and 0 are unable_to_determine. The next highest are 秋間 (13 of 20) and みのりが丘 (13 of 18). みのりが丘 has fewer checks in total, so its share of unsuccessful checks is close to 松井田's. No area has any unable_to_determine checks. These grouped counts are separate from the reference baseline outings (hc-/tc- outings), and I have not combined the two.
+> Not known: The grouped counts do not give reasons (reason codes) for the unsuccessful checks in each area.; DATA does not say which dates, destinations or times the grouped checks covered, so the areas may not be directly comparable.
+> Evidence fields: groups.label, groups.groups.5.area, groups.groups.5.checks, groups.groups.5.no_suitable_journey, groups.groups.5.unable_to_determine, groups.groups.0.area, groups.groups.0.checks, groups.groups.0.no_suitable_journey, groups.groups.1.area, groups.groups.1.checks, groups.groups.1.no_suitable_journey, groups.groups.2.no_suitable_journey, groups.groups.3.no_suitable_journey, groups.groups.4.no_suitable_journey
+
+- **JA:**
+
+> シナリオ：定型の説明
+> この質問には、根拠を確認できた回答を返せませんでした。シナリオ「11:35のNorth Shuttle (KS)便を廃止」：改善0、悪化2（hc-001、tc-001）、不変13、未解決1（hc-005）（公表時刻表による）。
+> AIが利用できないか、回答が確認を通過しませんでした。計算結果は引き続き表示されます。
+> 不明：質問への回答は未確認で、要約は既存の計算だけを扱います。
+> 根拠：comparison.title、comparison.counts、comparison.outings
+>
+> 基準：AIの説明
+> 架空の判定の集計（実演用データであり、住民ではない）では、松井田が不成立の判定を最も多く持ち、31件中22件が公表時刻表によるno_suitable_journey、unable_to_determineは0です。次は秋間（20件中13件）とみのりが丘（18件中13件）。みのりが丘は総数が少ないため、不成立の割合は松井田に近いです。どの地域も判定不能はありません。この集計は参照基準のhc-/tc-外出とは別で、混ぜていません。
+> 不明：集計は各地域の失敗理由コードを示していません。DATAには対象の日付・目的地・時刻がなく、地域同士を直接比較できるとは限りません。
+> 根拠の項目：groups.label、groups.groups.5.area、groups.groups.5.checks、groups.groups.5.no_suitable_journey、groups.groups.5.unable_to_determine、groups.groups.0.area、groups.groups.0.checks、groups.groups.0.no_suitable_journey、groups.groups.1.area、groups.groups.1.checks、groups.groups.1.no_suitable_journey、groups.groups.2.no_suitable_journey、groups.groups.3.no_suitable_journey、groups.groups.4.no_suitable_journey
+
+- **Done:** Verified the supplied counts, identified an extra derived-share comparison, and clarified the explanation prompts without weakening fact checks, as recorded in the R8 unit's 16:59:07 entry.
+
+### 17:18:04.575 — Codex
+
+- **EN:** lets continue. I was supposed to sign in o resident using resident a?
+- **JA:** 続けましょう。住民としてresident-aでサインインする予定でしたか？
+- **Done:** Confirmed the resident-a account, restarted the local server with the tested explanation instructions and resumed the resident rehearsal without exposing credentials.
+
+### 17:22:27.081 — Codex
+
+- **EN:** done, everything works
+- **JA:** 完了しました。すべて動きます。
+- **Done:** Recorded Alex’s confirmation of the resident tc-006 calculation and save/reopen flow, then continued with the resident AI explanation review.
+
+
+### 17:28:23.107 — Codex
+
+- **EN:**
+
+> ## AI explanation
+>
+> Your trip on 2026-12-03 works by the published timetable. It is not guaranteed. Getting there: Take the 09:03 bus from 松井田四つ角. It reaches 碓氷病院前 at 09:15. That is before your 10:00 appointment. There is no walking at either end. Your visit: The check allows 60 minutes, from 10:00 to 11:00. Coming home: Take the 11:46 bus from 碓氷病院前. It gets back to 松井田四つ角 at 11:57. That is before your 13:00 deadline. Neither bus needs a change. Fare: The adult cash fare is 300 yen each way, 600 yen in total. The timetable data list the バスホーダイ 1日券 (An-bus one-day pass) at 500 yen and mark it as cheaper for this trip. Children, and people showing a disability certificate (and a carer), may pay less, for example half. Please check this with the operator.
+>
+>
+>
+> Not known: No delay data exist, so the data cannot say what happens if a bus runs late.; The data do not say what happens if your appointment runs past 11:00.; The data do not say where or how to buy the one-day pass.; The exact reduced fare for children or disability certificate holders is not given.
+>
+>
+>
+> Evidence fields: outing.date, outing.destinations.0.appointment, outing.destinations.0.activity_min, outing.return_deadline, outing.walk_dest_min, outing.walk_home_min, result.status, result.outward.depart, result.outward.arrive, result.activity.start, result.activity.end, result.return.depart, result.return.arrive, result.return.home, result.assumptions.max_transfers, result.fare.outward_yen, result.fare.return_yen, result.fare.total_yen, result.fare.day_pass.name, result.fare.day_pass.price_yen, result.fare.day_pass.cheaper, result.fare.notes.0
+>
+>
+>
+> Also, while signed in as `resident-a`, open [**http://localhost:8000/planner**](http://localhost:8000/planner) in another tab. It should deny access. Let me know whether it does: **Class project prototype&#x20;**&#x46;orbidden This action is not available to your account role.
+
+- **JA:**
+
+> AIの説明
+>
+> 2026-12-03の外出は公表時刻表の上で成立します。保証ではありません。行き：松井田四つ角を09:03に出るバスで碓氷病院前へ09:15着。10:00の予約より前です。両端の徒歩はありません。診察：10:00〜11:00の60分を見込んでいます。帰り：碓氷病院前を11:46に出るバスで松井田四つ角へ11:57着。13:00の期限より前です。どちらも乗り換えなし。運賃：大人現金片道300円、合計600円。データにはバスホーダイ1日券500円があり、この外出では安いと示しています。子ども、障害者手帳を提示する人と介助者は、例えば半額など安くなる場合があります。事業者に確認してください。
+>
+> 不明：遅延データはなく遅れた場合は分かりません。診察が11:00を過ぎた場合は分かりません。1日券の購入場所や方法は分かりません。子どもや手帳所持者の具体的な割引運賃は示されていません。
+>
+> 根拠の項目：outing.date, outing.destinations.0.appointment, outing.destinations.0.activity_min, outing.return_deadline, outing.walk_dest_min, outing.walk_home_min, result.status, result.outward.depart, result.outward.arrive, result.activity.start, result.activity.end, result.return.depart, result.return.arrive, result.return.home, result.assumptions.max_transfers, result.fare.outward_yen, result.fare.return_yen, result.fare.total_yen, result.fare.day_pass.name, result.fare.day_pass.price_yen, result.fare.day_pass.cheaper, result.fare.notes.0
+>
+> また、resident-aでサインインしたまま別タブでhttp://localhost:8000/plannerを開くと、拒否されるか確認する指示に対する結果：
+> Class project prototype — Forbidden。この操作はあなたのアカウントの役割では利用できません。
+
+- **Done:** Verified the resident explanation's timing, fare and cited fields against tc-006, recorded Alex's observed planner-route denial and continued the final AI usefulness review.
+
+
+### 17:36:01.483 — Codex
+
+- **EN:**
+
+> ## AI explanation
+>
+> Scenario s1-remove-ks-1135 ("Cut the 11:35 North Shuttle (KS) trip") leaves 2 outings worse, by the published timetable: hc-001 and tc-001. In both, the outward journey is the same before and after. The change is on the way home. - hc-001: Before, it worked. The 12:07 bus (trip 2平日土曜_11時35分_系統1102) got back to みのりが丘３番街 at 12:28, before the 13:00 deadline. After, there is no suitable journey (return_after_deadline): a bus back leaves after the 10:47 activity end, but it gets home after 13:00. - tc-001: Before, it worked. The return was the 11:47 bus from 碓氷病院前 to 安中駅, then the 12:10 bus to 遠丸団地 (trip 2平日土曜_11時35分_系統1102), home at 12:13, before 13:00. After, there is no suitable journey (return_after_deadline): a bus back leaves after 10:30, but it gets home after 13:00. In both outings the return trip that worked before has an 11:35 trip_id, matching the scenario title. DATA does not explicitly confirm it is the removed trip.
+>
+>
+>
+> Not known: DATA does not explicitly state that trip 2平日土曜_11時35分_系統1102 is the trip removed by the scenario; the link rests on the matching time in the trip_id and the title.; DATA does not give the departure or home-arrival times of the later return buses after the change, only that they get home after 13:00.
+>
+>
+>
+> Evidence fields: comparison.scenario_id, comparison.title, comparison.counts.worsened, comparison.outings.0.label, comparison.outings.0.why, comparison.outings.0.before.reason, comparison.outings.0.before.return.trip_id, comparison.outings.0.before.outward, comparison.outings.0.after.outward, comparison.outings.0.after.reason, comparison.outings.0.after.reason_code, comparison.outings.5.label, comparison.outings.5.why, comparison.outings.5.before.reason, comparison.outings.5.before.return.legs.1.trip_id, comparison.outings.5.before.outward, comparison.outings.5.after.outward, comparison.outings.5.after.reason, comparison.outings.5.after.reason_code
+>
+>
+>
+> ## AI explanation
+>
+> In the grouped counts of checks of fictional outings (demonstration data, not residents, and separate from the reference baseline), 松井田 has the most checks with no_suitable_journey by the published timetable: 22 of its 31 checks. Every area shows 0 unable_to_determine. These are counts of checks, so they do not show how many people are affected.
+>
+>
+>
+> Not known: The grouped counts do not give reason codes, so DATA does not say why the 松井田 checks found no suitable journey (for example, no service on the date, arriving after an appointment, or being over budget).
+>
+>
+>
+> Evidence fields: groups.label, groups.groups.5.area, groups.groups.5.no_suitable_journey, groups.groups.5.checks, groups.groups.5.unable_to_determine
+
+- **JA:**
+
+> AIの説明
+>
+> シナリオs1-remove-ks-1135（11:35のNorth Shuttle (KS)便の廃止）では、公表時刻表によるとhc-001とtc-001の2件が悪化します。両方とも行きは同じで、帰りが変わります。
+> hc-001：変更前は成立し、12:07のバス（2平日土曜_11時35分_系統1102）でみのりが丘３番街へ12:28着、13:00の期限前でした。変更後はreturn_after_deadlineで適切な往復がなく、活動終了10:47より後の帰りのバスは13:00を過ぎて帰宅します。
+> tc-001：変更前は成立し、碓氷病院前11:47発で安中駅へ、12:10発で遠丸団地へ（2平日土曜_11時35分_系統1102）、12:13に帰宅して13:00より前でした。変更後はreturn_after_deadlineで、10:30より後の帰りの便は13:00を過ぎて帰宅します。
+> 両方の以前の帰路にシナリオの題名と同じ11:35を含むtrip_idがありますが、DATAはそれが削除した便と明示していません。
+>
+> 不明：DATAに削除した便の明示がなく、trip_idと題名の一致による関連です。変更後の遅い帰りの便について、13:00を過ぎるという点以外の出発・帰宅時刻は示されていません。
+>
+> 根拠の項目：comparison.scenario_id, comparison.title, comparison.counts.worsened, comparison.outings.0.label, comparison.outings.0.why, comparison.outings.0.before.reason, comparison.outings.0.before.return.trip_id, comparison.outings.0.before.outward, comparison.outings.0.after.outward, comparison.outings.0.after.reason, comparison.outings.0.after.reason_code, comparison.outings.5.label, comparison.outings.5.why, comparison.outings.5.before.reason, comparison.outings.5.before.return.legs.1.trip_id, comparison.outings.5.before.outward, comparison.outings.5.after.outward, comparison.outings.5.after.reason, comparison.outings.5.after.reason_code
+>
+> AIの説明
+>
+> 架空の外出の判定の集計（実演用データであり住民ではなく、参照基準とは別）では、松井田が公表時刻表でno_suitable_journeyとなる件数が最も多く、31件中22件です。全地域でunable_to_determineは0。判定の件数なので、影響を受ける人数を示してはいません。
+>
+> 不明：集計に理由コードがないため、松井田で適切な往復がなかった理由（日付に運行がない、予約に遅れる、予算超過など）はDATAからは分かりません。
+>
+> 根拠の項目：groups.label, groups.groups.5.area, groups.groups.5.no_suitable_journey, groups.groups.5.checks, groups.groups.5.unable_to_determine
+
+- **Done:** Verified the updated planner explanations and all cited paths, documented the known scenario-payload limitation and completed the guided functional rehearsal while leaving human approvals unrecorded.
+
+
+### 17:39:37.868 — Codex
+
+- **EN:** Please answer the sign-off question for **D-50 and the revised fallback**.  - let me review
+- **JA:** 「D-50と修正した定型文の承認の質問に答えてください」について、まず内容を確認させてください。
+- **Done:** Kept Alex's sign-offs pending and presented the concrete D-50 behavior and revised fallback for separate review.
+
+
+### 17:47:43.963 — Codex
+
+- **EN:** I approve D-50 and revised fallback
+- **JA:** D-50と修正した定型文を承認します。
+- **Done:** Recorded Alex's explicit approval in the bilingual D-50 register, unit histories, README and supplemental fallback acceptance while preserving the original evaluation and all unset replay grades.
+
+
+### 17:51:12.566 — Codex
+
+- **EN:** ok what do I have left to do
+- **JA:** では、私にはあと何が残っていますか？
+- **Done:** Checked the remaining human testing, independent reproduction and final-submission tasks against the README and plan, and replaced an outdated held-out checkpoint with the current evidence reference.
+
+
+### 17:54:55.019 — Codex
+
+- **EN:** ok sure
+- **JA:** はい、そうしましょう。
+- **Done:** Prepared the proxy-test and reproduction protocol and finalized the verified main-branch changes for GitHub synchronization.
+
+### 17:59:54.402 — Codex
+
+- **EN:** Yes, I have three testers
+- **JA:** はい、テスターは3人います。
+- **Done:** Recorded that three testers are available without claiming their sessions are complete, and provided separate participant tasks and facilitator checks.

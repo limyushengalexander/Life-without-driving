@@ -8,6 +8,8 @@ ids must be in the data. Otherwise a fixed summary written by code. Fake AI; no 
 
 import json
 
+import pytest
+
 from lwd.explain import baseline_data, explain_baseline
 
 SNAPSHOT = {
@@ -57,6 +59,17 @@ def test_without_an_ai_a_fixed_summary():
     assert e["source"] == "fixed"
     for part in ("b1", "3 reference outings", "works by the timetable 1", "hc-002", "hc-005"):
         assert part in e["text"]
+
+
+@pytest.mark.parametrize("lang", ["en", "ja"])
+def test_rejected_baseline_question_cites_the_retained_summary_and_admits_uncertainty(lang):
+    rejected = "hc-999 can make that outing."
+    e, _ = ask(answer(rejected), question="Which other outing would work?", lang=lang)
+    assert e["source"] == "fixed" and "hc-999" in e["ai_problem"]
+    assert e["uncertain"]
+    assert {"baseline.baseline_id", "baseline.counts", "baseline.outings"} <= set(e["cited_fields"])
+    assert "hc-002" in e["text"] and "hc-005" in e["text"]
+    assert rejected not in e["text"] and e["ai_reply"] == rejected
 
 
 def test_grounded_answer_is_shown_and_only_baseline_data_is_sent():

@@ -21,11 +21,11 @@
     "return": null
   },
   "reference_check": {
-    "method": "ai_full_comparison_with_human_spot_check",
-    "human_confirmation": "spot_checked",
-    "human_check_date": "2026-11-25",
-    "checked_by": "Taka",
-    "check_note": "2026-11-25: Claude Code compared every expected time with the PDFs' text layer (pdftotext; the first reading used the page images) and the Saturday colours with page images; all matched. Taka then spot-checked two deciding rows: tc-008, the MS 7:00 from 松井田庁舎 (21627) is orange; tc-009, the RL 18:35 from 安中駅 (21626) ends at 原市団地. Other rows were not checked by a person.",
+    "method": "human_check_of_ai_filled_sheet",
+    "human_confirmation": "recorded",
+    "human_check_date": "2026-11-27",
+    "checked_by": "Alex",
+    "check_note": "Alex replied \"match\" at 2026-11-27 16:16:00.139 Boston to the tc-011 checklist covering the complete KS, LL, RL and both MS-direction stop lists, the supplied Thursday inputs with zero walking/transfers, and the absence of any selected route serving both origin and destination. Confirmed no_outward_trip with outward, activity and return all null. Inputs and expected values were unchanged.",
     "sources": [
       {
         "url": "https://www.city.annaka.lg.jp/uploaded/attachment/21624.pdf",
@@ -41,6 +41,16 @@
         "url": "https://www.city.annaka.lg.jp/uploaded/attachment/21626.pdf",
         "title": "RL South Loop (Isobe Station first) timetable",
         "as_of": "2026-06-01"
+      },
+      {
+        "url": "https://www.city.annaka.lg.jp/uploaded/attachment/21627.pdf",
+        "title": "MS Matsuida-Annaka Shuttle (towards Annaka Station) timetable; full stop-list check",
+        "as_of": "2026-06-01"
+      },
+      {
+        "url": "https://www.city.annaka.lg.jp/uploaded/attachment/21628.pdf",
+        "title": "MS Matsuida-Annaka Shuttle (towards Matsuida office) timetable; full stop-list check",
+        "as_of": "2026-06-01"
       }
     ],
     "reasoning": "Same trip as tc-005 but with no transfer allowed. 秋間公民館前 is served only by the KS (21624), which does not call at 磯部温泉; 磯部温泉 is served by the LL and RL (21625, 21626), which do not call at 秋間公民館前. So no direct bus.",
@@ -52,11 +62,21 @@
       "feed_version": "2026/03/02改正-見える化ver2.6e",
       "valid_from": "2026-05-15",
       "valid_to": "2027-03-31"
-    }
+    },
+    "review_history": [
+      {
+        "method": "ai_full_comparison_with_human_spot_check",
+        "human_confirmation": "spot_checked",
+        "human_check_date": "2026-11-25",
+        "checked_by": "Taka",
+        "check_note": "2026-11-25: Claude Code compared every expected time with the PDFs' text layer (pdftotext; the first reading used the page images) and the Saturday colours with page images; all matched. Taka then spot-checked two deciding rows: tc-008, the MS 7:00 from 松井田庁舎 (21627) is orange; tc-009, the RL 18:35 from 安中駅 (21626) ends at 原市団地. Other rows were not checked by a person."
+      }
+    ],
+    "human_check_time_boston": "2026-11-27T16:16:00.139-05:00"
   },
   "about": {
     "who": "The Akima resident of tc-005, if they will not change buses.",
     "why_values": "Tests that a trip needing a transfer is reported as no direct bus when transfers are not allowed.",
-    "hand_checked": "Times read from the city's timetable PDFs (text and page images for orange cells) by Claude Code on 2026-11-25, before running the engine; awaiting a person's check."
+    "hand_checked": "Sources first read by Claude Code on 2026-11-25 before the engine run; the original human spot-check record is preserved in reference_check.review_history. Alex confirmed the full tc-011 source-based worksheet on 2026-11-27 at 16:16:00.139 Boston, including both MS stop lists."
   }
 }

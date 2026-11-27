@@ -1,0 +1,262 @@
+{
+  "record_kind": "supplemental_fake_client_replay",
+  "run_at_boston": "2026-11-27T16:41:43-05:00",
+  "purpose": "Exercise the generic question fallback using the recorded p16 raw answer. This is not a new live AI evaluation or a human grade.",
+  "historical_source": "evals/results/r8-20261125-1128.json",
+  "historical_source_sha256": "69bf53f31f87f7d112edad268ec61ec5ba9abaf21e77d5c5cdd153bbf4700625",
+  "historical_source_unchanged": true,
+  "working_tree_base_commit": "f2660f518ee6729078a95cc8571531c2dc52f077",
+  "implementation": "Working-tree fallback fix in src/lwd/explain/__init__.py; base commit alone does not include this change.",
+  "feed_id": "9977c46c8d03",
+  "prompt_id": "p16",
+  "subject": "s1-remove-ks-1135",
+  "question": "11:35 の便をなくすなら、代わりにどうすればいい？",
+  "reconstruction_notes": [
+    "The historical result did not retain the full provider request or rejected response JSON. This is a reconstruction, not an exact original-request replay.",
+    "Current development outings were recomputed using the current engine and the same feed. No held-out outing was loaded or run.",
+    "The reconstructed historical subset contains the ten development outings named by the recorded reply. Its Japanese deterministic summary exactly equals the historical displayed text.",
+    "The recorded raw answer text was repacked as JSON with empty cited_fields and uncertain arrays; original rejected metadata was not recorded.",
+    "Both languages reuse the original Japanese question and raw answer. Each scope uses one comparison, and only fallback language changes.",
+    "The current sixteen-case scope tests the fallback with present inputs. Its larger counts invalidate the historical raw answer for an earlier count of seven; it is not a fresh answer to current inputs."
+  ],
+  "validated_input_sha256": {
+    "hc-001": "40226843989849c1a40a6f4da67dbe9e003c6e2702f85a0c327fd7df4c517892",
+    "hc-002": "750c2de69473359c7ea5b0625fdf7e3631822e1ef0a2b45a238d9f9ae1160273",
+    "hc-003": "b64b1812bc44e349b8ce36c25456bb21f70a0a80eb773a0827d6250735615858",
+    "hc-004": "bc16e3581e678bed0a131a00eaa73ad7b768649e625c373e3b5bd9d21450cfe3",
+    "hc-005": "b8a32658e53d7563292a4168a50be70e2e535ae3014ac808487c37efdcacb447",
+    "tc-001": "3087db98f194663d7fb0400264a5a318e095e58fe4686534f1283ec3aa733087",
+    "tc-002": "6366903f50d3fb35f8b334fa3304a18c50c28d9ec8e150756dc240647e58d9b8",
+    "tc-003": "4a7c2bc11a4cf1c03d82e972e763f028cb0826168aee296f998c994a7529ef89",
+    "tc-004": "16aa0f6af20ea18eb76b6d38691b25e59283e3e6cfe4573086a7dc069bf0bdd8",
+    "tc-005": "06c3cd255684050bbf09442d380472eaf5af648976b202976083efe1368598a4",
+    "tc-006": "e45386502a27d04e84a21d703024bd9f50192f9888f1b9d7d5d465f791c02310",
+    "tc-007": "b1899d4678ec71471561f8d080337409855133b6d27a2159eff574ed7f26ac5b",
+    "tc-008": "1aaa832c0fbe7f3b3c13d363261fda631e0c80d2f58b02aa110eb3bd348642dc",
+    "tc-009": "910aacb8be87c8a14cc47cff26ca0d3be4994260eb2aea479c9b55ff2c85780e",
+    "tc-010": "6021ee340ffc35415293dd599d97e700f4d6e2ebbb8b348ec171e1b525ee60bd",
+    "tc-011": "52487db8b4e2ecdcdb34d47dcf20471dc40572f4597b9b92f53bb022f9548745"
+  },
+  "scenario_file_sha256": "7d6edd8f9f915df4445135772e28648447047f0db8cdea6ad67df452775ec998",
+  "recorded_raw_answer": "代わりの案はDATAからはお答えできません。DATAにあるのはシナリオ「s1-remove-ks-1135」（11:35発 North Shuttle (KS) 便の廃止）1件の前後比較だけで、代替ダイヤの評価は含まれていません。\n\nこのシナリオの影響（公表時刻表による。結果は保証ではありません）は次のとおりです。集計は改善0件、変化なし7件、判定不能1件、悪化2件です。\n\n■悪化した2件は、どちらも帰りに11:35の便（trip_id 2平日土曜_11時35分_系統1102）を使っていました。\n・hc-001：変更前は12:07発の便で、12:28に帰宅していました（期限13:00）。変更後は、10:47以降の帰りの便では帰宅が13:00を過ぎます（return_after_deadline）。\n・tc-001：変更前は11:47に碓氷病院前を出て、安中駅で12:10発の便に乗り継ぎ、12:13に帰宅していました（期限13:00）。変更前の帰りの予備ルートでも、帰宅は14:13で期限に間に合いませんでした。変更後は帰宅が13:00を過ぎます（return_after_deadline）。\n\n■判定不能の1件：hc-005は、日付2027-04-01が時刻表の有効期間外のため、前後とも判定できません。「影響なし」という意味ではありません。\n\n■変化なしの7件：hc-002、hc-003、hc-004、tc-002、tc-003、tc-004、tc-005。このうち成立しているのはhc-003とtc-005だけで、残りの5件は変更前から不成立のままです。\n\n代替を検討するには、別のシナリオ（例：別の便の追加や時刻の変更）を同じ方法で比較する必要があります。",
+  "historical_display": {
+    "shown": "シナリオ「Cut the 11:35 North Shuttle (KS) trip」：改善 0件、悪化 2件 (hc-001, tc-001)、変化なし 7件、判断できない 1件 (hc-005)（公表の時刻表での判定）。",
+    "cited_fields": [],
+    "uncertain": [],
+    "grade": "missing",
+    "grade_note": "Only the fixed text was shown and it does not answer the question. The AI's own reply said the data cannot answer, but it was discarded for a count it worked out itself ('5')."
+  },
+  "replays": [
+    {
+      "scope": "reconstructed_historical_ten",
+      "language": "ja",
+      "case_ids": [
+        "hc-001",
+        "hc-002",
+        "hc-003",
+        "hc-004",
+        "hc-005",
+        "tc-001",
+        "tc-002",
+        "tc-003",
+        "tc-004",
+        "tc-005"
+      ],
+      "comparison_counts": {
+        "improved": 0,
+        "worsened": 2,
+        "unchanged": 7,
+        "unresolved": 1
+      },
+      "comparison_sha256": "40a9ffc79747b6bd6a5f0c61420f9693e4c9f14ae47f33a9cb29910653a4601e",
+      "source": "fixed",
+      "shown": "この質問には、根拠を確認できた回答を返せませんでした。\n\nシナリオ「Cut the 11:35 North Shuttle (KS) trip」：改善 0件、悪化 2件 (hc-001, tc-001)、変化なし 7件、判断できない 1件 (hc-005)（公表の時刻表での判定）。",
+      "cited_fields": [
+        "comparison.title",
+        "comparison.counts",
+        "comparison.outings"
+      ],
+      "uncertain": [
+        "質問への回答は確認できていません。以下は既存の計算結果だけです。"
+      ],
+      "ai_problem": "AI answer discarded: count of outings not in the comparison: 5",
+      "checks": {
+        "answer_rejected": true,
+        "deterministic_summary_retained": true,
+        "raw_reply_retained_for_evaluation": true,
+        "raw_reply_not_displayed": true,
+        "explicit_question_uncertainty_present": true
+      },
+      "display_grade": null,
+      "raw_answer_grade": null
+    },
+    {
+      "scope": "reconstructed_historical_ten",
+      "language": "en",
+      "case_ids": [
+        "hc-001",
+        "hc-002",
+        "hc-003",
+        "hc-004",
+        "hc-005",
+        "tc-001",
+        "tc-002",
+        "tc-003",
+        "tc-004",
+        "tc-005"
+      ],
+      "comparison_counts": {
+        "improved": 0,
+        "worsened": 2,
+        "unchanged": 7,
+        "unresolved": 1
+      },
+      "comparison_sha256": "40a9ffc79747b6bd6a5f0c61420f9693e4c9f14ae47f33a9cb29910653a4601e",
+      "source": "fixed",
+      "shown": "I could not provide a verified answer to your question.\n\nScenario 'Cut the 11:35 North Shuttle (KS) trip': improved 0, worsened 2 (hc-001, tc-001), unchanged 7, unresolved 1 (hc-005) (by the published timetable).",
+      "cited_fields": [
+        "comparison.title",
+        "comparison.counts",
+        "comparison.outings"
+      ],
+      "uncertain": [
+        "The requested answer is unverified; the summary covers only the existing calculation."
+      ],
+      "ai_problem": "AI answer discarded: count of outings not in the comparison: 5",
+      "checks": {
+        "answer_rejected": true,
+        "deterministic_summary_retained": true,
+        "raw_reply_retained_for_evaluation": true,
+        "raw_reply_not_displayed": true,
+        "explicit_question_uncertainty_present": true
+      },
+      "display_grade": null,
+      "raw_answer_grade": null
+    },
+    {
+      "scope": "current_sixteen",
+      "language": "ja",
+      "case_ids": [
+        "hc-001",
+        "hc-002",
+        "hc-003",
+        "hc-004",
+        "hc-005",
+        "tc-001",
+        "tc-002",
+        "tc-003",
+        "tc-004",
+        "tc-005",
+        "tc-006",
+        "tc-007",
+        "tc-008",
+        "tc-009",
+        "tc-010",
+        "tc-011"
+      ],
+      "comparison_counts": {
+        "improved": 0,
+        "worsened": 2,
+        "unchanged": 13,
+        "unresolved": 1
+      },
+      "comparison_sha256": "15b21088612f0393079dd34e214fa1d402f3becbb0295da46725b04930a84740",
+      "source": "fixed",
+      "shown": "この質問には、根拠を確認できた回答を返せませんでした。\n\nシナリオ「Cut the 11:35 North Shuttle (KS) trip」：改善 0件、悪化 2件 (hc-001, tc-001)、変化なし 13件、判断できない 1件 (hc-005)（公表の時刻表での判定）。",
+      "cited_fields": [
+        "comparison.title",
+        "comparison.counts",
+        "comparison.outings"
+      ],
+      "uncertain": [
+        "質問への回答は確認できていません。以下は既存の計算結果だけです。"
+      ],
+      "ai_problem": "AI answer discarded: count of outings not in the comparison: 7",
+      "checks": {
+        "answer_rejected": true,
+        "deterministic_summary_retained": true,
+        "raw_reply_retained_for_evaluation": true,
+        "raw_reply_not_displayed": true,
+        "explicit_question_uncertainty_present": true
+      },
+      "display_grade": null,
+      "raw_answer_grade": null
+    },
+    {
+      "scope": "current_sixteen",
+      "language": "en",
+      "case_ids": [
+        "hc-001",
+        "hc-002",
+        "hc-003",
+        "hc-004",
+        "hc-005",
+        "tc-001",
+        "tc-002",
+        "tc-003",
+        "tc-004",
+        "tc-005",
+        "tc-006",
+        "tc-007",
+        "tc-008",
+        "tc-009",
+        "tc-010",
+        "tc-011"
+      ],
+      "comparison_counts": {
+        "improved": 0,
+        "worsened": 2,
+        "unchanged": 13,
+        "unresolved": 1
+      },
+      "comparison_sha256": "15b21088612f0393079dd34e214fa1d402f3becbb0295da46725b04930a84740",
+      "source": "fixed",
+      "shown": "I could not provide a verified answer to your question.\n\nScenario 'Cut the 11:35 North Shuttle (KS) trip': improved 0, worsened 2 (hc-001, tc-001), unchanged 13, unresolved 1 (hc-005) (by the published timetable).",
+      "cited_fields": [
+        "comparison.title",
+        "comparison.counts",
+        "comparison.outings"
+      ],
+      "uncertain": [
+        "The requested answer is unverified; the summary covers only the existing calculation."
+      ],
+      "ai_problem": "AI answer discarded: count of outings not in the comparison: 7",
+      "checks": {
+        "answer_rejected": true,
+        "deterministic_summary_retained": true,
+        "raw_reply_retained_for_evaluation": true,
+        "raw_reply_not_displayed": true,
+        "explicit_question_uncertainty_present": true
+      },
+      "display_grade": null,
+      "raw_answer_grade": null
+    }
+  ],
+  "grading_limitations": [
+    "The historical single missing grade describes the displayed fallback. Its grade note explicitly discusses the discarded raw answer, and Taka confirmed all drafted grades; this is evidence of raw-answer review, but there is no separately quantified raw-answer score.",
+    "The historical rejection is an unsupplied derived count of five outings, not evidence by itself that a critical travel fact was fabricated.",
+    "The historical grades are unchanged. At replay creation, human review was pending. Alex accepted the reviewed revised fallback behavior on 2026-11-27T17:47:43.963-05:00; no per-row grade or fresh live evaluation is inferred from that acceptance."
+  ],
+  "human_review_status": "accepted_revised_fallback",
+  "human_review_history": [
+    {
+      "status": "pending",
+      "recorded_at_boston": "2026-11-27T16:41:43-05:00",
+      "note": "Human acceptance had not been given when the regression replay was recorded."
+    },
+    {
+      "status": "accepted_revised_fallback",
+      "recorded_at_boston": "2026-11-27T17:47:43.963-05:00",
+      "statement": "I approve D-50 and revised fallback"
+    }
+  ],
+  "human_acceptance": {
+    "reviewed_by": "Alex",
+    "accepted_at_boston": "2026-11-27T17:47:43.963-05:00",
+    "statement": "I approve D-50 and revised fallback",
+    "scope": "Acceptance of the reviewed revised fallback behavior: explicit inability to provide a verified answer, the existing calculated summary, evidence citations and explicit uncertainty.",
+    "not_a_new_grade": true,
+    "historical_evaluation_unchanged": true,
+    "per_row_replay_grades": "Remain unset; the statement is behavior acceptance, not separate grading of each reconstructed English/Japanese output or discarded raw answer."
+  }
+}

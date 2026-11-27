@@ -13,8 +13,9 @@ does to the reference outings, and answer questions about it. Code calculates; t
 ## Input and output
 
 `explain(outing, result, ai, question=None, history=None, lang="ja", known_stops=())` in `src/lwd/explain/`.
-Returns `source` (`ai` or `fixed`), `text`, `cited_fields`, `uncertain` and `ai_problem` (why the fixed sentence was
-used, or empty). Command:
+Returns `source` (`ai` or `fixed`), `text`, `cited_fields`, `uncertain`, `ai_problem` (why the fixed sentence was
+used, or empty) and `ai_reply` (the original answer retained for evaluation, including discarded answers). The web
+screen shows the checked answer or fixed text, never raw provider errors or discarded answers. Command:
 
 ```
 uv run --extra ai python scripts/explain_outing.py outings/tc-001.json [--question "..."] [--lang en]
@@ -30,11 +31,22 @@ scenarios/s1-remove-ks-1135.json --explain [--question "..."] [--lang en]`.
 1. The AI receives only `{"outing", "result"}` as JSON (fictional outings and results computed from the public
    timetable; no personal data), with rules: use only facts in the data, say "works by the published timetable",
    say what is missing, reply in JSON (`answer`, `cited_fields`, `uncertain`).
+   Resident, scenario and baseline prompts also forbid deriving counts, totals, percentages, rates or even
+   qualitative comparisons of derived shares. A supplied journey does not establish that a bus is the only,
+   last or unique option; that claim requires an explicit structured fact. Answers and uncertainty should
+   address the requested question. These are instructions to the model, not additional semantic proof from
+   the code checks, so live answers still need review.
 2. Code checks the reply before showing it. Every clock time (`8:13`, `8時13分`, `9時半`), yen amount (`1,200円`,
    `¥500`), number of minutes and known stop name in the answer must be in the data or in the person's own
    questions, and every cited field must exist in the data. Otherwise the answer is discarded.
-3. Fixed sentence (R8b): with no AI configured, an AI error, a refusal, a reply that is not the expected JSON, or a
-   discarded answer, the result's own `reason` (always written by the engine) is shown, with the problem.
+3. Fixed sentence (R8b, D-45/D-46/D-49): with no AI configured, an AI error, a refusal, a reply that is not the
+   expected JSON, or a discarded answer, show the result's own `reason` (resident) or the code-written summary
+   (planner). For a nonblank question, prepend an English or Japanese notice that a verified answer could not be
+   provided, and add an `uncertain` item saying the summary covers only the existing calculation. This does not
+   answer a proposed new condition or rerun the engine. Fixed citations are deterministic paths into that same
+   data, retained only if the paths exist: `result.reason`; `comparison.title`, `comparison.counts` and
+   `comparison.outings`; or `baseline.baseline_id`, `baseline.counts` and `baseline.outings`. The calculated result
+   stays unchanged. Raw errors and discarded replies remain evaluation diagnostics, not screen content.
 4. Connection (D-45): the MIT Parley API in the Anthropic Messages format (`https://parley.api.mit.edu`, Bearer
    key), through the official `anthropic` package, an optional extra (`uv sync --extra ai`). Model
    `claude-opus-5-5`, effort `low`. Settings `LWD_AI_API_KEY`, `LWD_AI_BASE_URL`, `LWD_AI_MODEL` in the environment
@@ -50,7 +62,7 @@ scenarios/s1-remove-ks-1135.json --explain [--question "..."] [--lang en]`.
 
 ## Tests
 
-`tests/test_explain.py` (25 tests, a fake AI, no network): without an AI, AI error, refusal and non-JSON fall back to
+`tests/test_explain.py` (a fake AI, no network): without an AI, AI error, refusal and non-JSON fall back to
 the fixed sentence; a fenced JSON reply is read; a grounded answer is shown with its citations and uncertainty;
 answers with a time, yen amount, minutes or known stop not in the data are discarded; a cited field that does not
 exist is discarded; facts from the outing itself and from the person's question are allowed; follow-up questions
@@ -59,12 +71,17 @@ configuration without key, endpoint or model gives no AI. Real calls (Nov 24, 3)
 (shown); a follow-up "what if the hospital ends at 12:00" first discarded for repeating 12:00 from the question,
 then, after allowing the person's own facts, answered that the data do not say; hc-002 explained in English (shown).
 
-`tests/test_explain_comparison.py` (13 tests): fixed summary in English and Japanese; AI error; a grounded answer is
+`tests/test_explain_comparison.py`: fixed summary in English and Japanese; AI error; a grounded answer is
 shown; only the comparison and the planner rules are sent; follow-up question; wrong counts (Japanese and English),
 an outing id not in the comparison, a time not in it and a cited field outside it are discarded; a yen amount in a
 reason's text is data; `compare` counts the labels. Real call (Nov 25): S1 in Japanese, first discarded for "¥400"
 (tc-004's budget, only in a reason's text), then, after the fix, shown: worsened hc-001 and tc-001, unchanged 7,
 unresolved hc-005, with the uncertain points (no home time after the change, no delay data, fictional outings).
+
+Question-fallback regressions check the English/Japanese notice, explicit uncertainty, valid deterministic
+citations and unchanged calculations across resident, comparison and baseline explanations. The comparison
+tests cover unconfigured AI, provider failure, malformed output and unsupported claims. A replay of a recorded
+discarded answer verifies fallback behavior without a new model call; it is not a new human-graded evaluation.
 
 ## Planner questions on the baseline (P2, Tier 3; D-49)
 
@@ -74,10 +91,12 @@ counts. The AI gets `{"baseline"}` (its id, feed, counts per status and each out
 `{"groups"}`. Checks as for P1: outing ids must be in the baseline; counts must be among the counts in the data;
 cited fields start with `baseline.` or `groups.`. Fixed text: a summary of the baseline by status, written by code.
 Command: `uv run --extra ai python scripts/ask_planner.py --question "..." [--groups area] [--lang en]`. Tests:
-`tests/test_explain_baseline.py` (6). Real call (Nov 25, with groups by area): named hc-002 and hc-004 as failing
+`tests/test_explain_baseline.py`. Real call (Nov 25, with groups by area): named hc-002 and hc-004 as failing
 with their reasons, hc-005 as unresolved (not "no buses"), and 松井田 as the area with most failing checks. The AI
 also compared shares by area itself (13 of 18 against 22 of 31), arithmetic not in the data that the checks cannot
-see. The stored demo baseline is still the midpoint one (hc-001 to hc-005); `prepare_demo.py` rewrites it.
+see. `prepare_demo.py` creates a new immutable baseline when inputs, results or provenance change; it retains
+older snapshots and leaves accounts untouched. Identical content returns the same snapshot. P2 uses the stored
+snapshot selected by the application, not a live recomputation. The active demo baseline is reported in README.
 
 ## Evaluation ([P] = 10 for Tier 2, 20 for Tier 3; D-47)
 
@@ -89,28 +108,70 @@ Tier 2 set, p01–p20 the Tier 3 set. `uv run --extra ai python scripts/run_r8_e
 shown, why it was discarded, and an empty `grade`. A person grades each one `correct`, `invented`, `missing` or
 `wrong`, with a note; `--summary FILE` prints the counts. Code never marks an answer correct; it only flags a
 `must_admit_unknown` prompt whose answer lists nothing as uncertain. Logic in `src/lwd/explain/evaluate.py`;
-`tests/test_r8_eval.py` (14 tests, fake AI).
+`tests/test_r8_eval.py` (fake AI). Taka reviewed and retained the 20 prompts on Nov 27 when approving D-47;
+the dated approval record is below. A later code fix does not rewrite that prompt approval or a prior run's grades.
 
 **The AI never sees expected answers or notes.** `input_only` removes `expected`, `reference_check`, `about` and the
 other metadata fields from an outing (and its destination) before anything is sent; the reference outing files
 carry them, so without this the AI would be given the answer.
 
-**Graded run: `evals/results/r8-20261125-1128.json`** (20 prompts, Opus 5.5 via Parley, prompts not yet reviewed
-by Taka): 19 shown, 1 discarded (p16: the AI worked out "the remaining 5" itself, a number not in the data), 0
-flagged. Graded Nov 25 (Claude Code drafted every grade, Taka confirmed them as drafted): 19 correct, 1 missing
-(p16, the fixed text shown does not answer the question), 0 invented, 0 wrong. Taka's reading: the answers are
-accurate but say "not known" too often to be worth an AI (71 uncertain items in 20 answers); no change for now; to be judged on the finished screens (decision log, 17:14). The earlier runs (11:07, 11:18, 11:23) are not to be graded: in them the resident prompts
-were sent the outing files' expected answers and notes, and 11:18 also had the "2時間" bug. Points for the grader:
-p18 compares shares by area itself (arithmetic not in the data); p02 and p12 give the backup buses from the result.
+**Preserve evaluation evidence.** `evals/results/r8-20261125-1128.json` is the historical 20-prompt run graded by
+Taka on Nov 25 after Claude Code drafted the grades (decision log, 17:11). It includes the p16 discarded answer
+and the old fixed summary; a fallback correction must not retroactively change its `missing` grade. Record a
+regression replay separately, identify the original run, and distinguish displayed answers from discarded model
+output. Current validation figures and remaining human review belong in README. Taka's usefulness concern is
+preserved in the Nov 25 17:14 entry. The earlier runs (11:07, 11:18, 11:23) are not to be graded: resident prompts
+were sent the outing files' expected answers and notes, and 11:18 also had the "2時間" bug. Graders should also
+inspect arithmetic not supplied by code, such as p18 comparing area shares, rather than treating passing code
+checks as semantic proof.
 
 ## Not in this unit
 
-The 20-prompt evaluation (Tier 3), screens
-(Alex), re-checking the outing with new conditions from a question (the engine would have to run again).
+Screen layout and route authorization (Alex; [workspace unit](midpoint-workspaces.md)), and re-checking the
+outing with new conditions from a question (the engine would have to run again). The 20-prompt evaluation is
+part of this unit. The explanation client exposes no action tools or tool-execution loop.
 
 ## Decision log
 
 Newest first. Old entries are not rewritten.
+
+### 2026-11-27 17:47:43.963 — Alex accepts the revised fallback (D-45/D-46/D-49)
+
+- **Question:** does the revised fallback clearly distinguish an unverified answer from the existing calculation?
+- **Decision:** after reviewing the displayed notice, calculated summary, citations and uncertainty statement,
+  Alex wrote “I approve D-50 and revised fallback”. Record acceptance of this behavior in the supplemental
+  p16 replay; this is not a new design scope or a new human grade for each reconstructed row.
+- **Evidence boundary:** keep the original 20-prompt run and its 19 correct / 1 missing / 0 invented / 0 wrong
+  grades unchanged. The replay remains a fake-client regression, not a new live 20-prompt evaluation.
+  Per-row display/raw-answer grades remain unset; acceptance is stored separately with the exact user statement.
+- **Body changes:** no further implementation change; add this acceptance record and link its current status from README.
+
+### 2026-11-27 16:59:07 — Keep live explanations within calculated evidence (D-45/D-46/D-49)
+
+- **Question:** how should the prompts address an extra comparison of area failure shares and a claim about
+  the only return bus, neither supplied as a calculated fact in the displayed evidence?
+- **Considered:** derive more statistics in code, relax checks, or clarify the existing evidence-only contract.
+- **Implementation:** clarify the three prompts to prohibit derived statistics and unsupported uniqueness
+  claims, focus on the question, and list only relevant missing facts. The engine, supplied evidence, fact
+  checks and fallback remain unchanged; no new scope decision is introduced.
+- **Body changes:** explicit instruction boundaries above. Historical evaluation grades remain intact;
+  the README distinguishes focused regression checks from fresh live review.
+
+### 2026-11-27 16:42:20 — Clarify unanswered-question fallbacks (D-45/D-46/D-49)
+
+- **Question:** can the fixed summary be mistaken for an answer to a question when the model output was rejected,
+  as in p16 of the Nov 25 evaluation?
+- **Considered:** retain the generic summary alone, or explicitly distinguish the unverified answer from the
+  existing code-calculated evidence without inventing a new scenario or accepting the rejected model text.
+- **Implementation:** under the existing fallback contracts, all failure paths add a localized notice and
+  uncertainty item for a nonblank question, and cite only existing deterministic summary fields. Calculations
+  remain unchanged; raw errors and discarded replies are not rendered. This is a clarification of the agreed
+  behavior, not a new scope decision or a human approval recorded by the AI.
+- **Evidence handling:** preserve the historical run and its grades; keep the
+  [p16 regression replay](../../evals/results/r8-p16-fallback-replay-20261127-164143.json) separate from live-model
+  evaluation and human grading. Current outcomes and remaining review stay in README.
+- **Body changes:** fallback behavior and regression coverage, immutable baseline contract, approved prompt-set
+  provenance, and evaluation boundaries; removed stale test counts and the exclusion of the 20-prompt evaluation.
 
 ### 2026-11-27 14:55 — D-47 approved; the 20 prompts kept as drafted (Taka)
 
@@ -207,7 +268,7 @@ Newest first. Old entries are not rewritten.
 
 ---
 
-# 単位：説明と続けての質問（R8a〜R8c、担当者の P1）
+# 単位：説明と続けての質問（R8a〜R8c、担当者の P1 と P2）
 
 関連：[判定の単位](r3-journey-check.md)（説明する結果）、build brief 2節（R8a〜R8c、D-45）。今の状態は README だけに書く。
 
@@ -220,7 +281,8 @@ Newest first. Old entries are not rewritten.
 ## 入力と出力
 
 `src/lwd/explain/` の `explain(outing, result, ai, question=None, history=None, lang="ja", known_stops=())`。`source`（`ai` か `fixed`）、`text`、
-`cited_fields`、`uncertain`、`ai_problem`（決まった文にした理由。なければ空）を返す。コマンドは英語版のとおり。
+`cited_fields`、`uncertain`、`ai_problem`（決まった文にした理由。なければ空）、`ai_reply`（捨てた場合も評価のために残す元の回答）を返す。
+画面には確認済みの答えか定型文を出し、生のプロバイダーエラーや捨てた回答は出さない。コマンドは英語版のとおり。
 
 担当者（P1）：`explain_comparison(comparison, ai, question=None, history=None, lang="ja", known_stops=())`。`comparison` は
 `lwd.engine.scenarios.compare` の出力（シナリオ、ラベルごとの件数、外出ごとの変更前と後の結果）。返す形は同じ。コマンドは `compare_scenario.py` に
@@ -230,9 +292,16 @@ Newest first. Old entries are not rewritten.
 
 1. AI に渡すのは `{"outing", "result"}` の JSON だけ（架空の外出と、公開された時刻表から計算した結果。個人情報はない）。決まり：データにあることだけを使う、
    「時刻表のうえでは行ける」と言う、足りないことは言う、JSON（`answer`、`cited_fields`、`uncertain`）で答える
+   住民・比較・基準の指示は、件数・合計・割合・率の計算や、計算していない割合の定性的な比較も禁止する。表示された経路だけで
+   「唯一」「最終」の便とは言えず、構造化されたデータにその事実が必要。説明と不明点は質問に関係するものに絞る。
+   これはモデルへの指示であり、コードが意味全体を証明するものではないため、実際の回答の確認は必要
 2. 答えを出す前にコードが確かめる。答えに出てくる時刻（`8:13`、`8時13分`、`9時半`）、金額（`1,200円`、`¥500`）、分数、知っている停留所名は、データか本人の
    質問の中になければならない。挙げた欄はデータになければならない。そうでなければ答えを捨てる
-3. 決まった文（R8b）：AI の設定がない、AI のエラー、拒否、決まった JSON でない、答えを捨てた、のどれでも、エンジンが必ず書く `reason` を、その問題と一緒に出す
+3. 決まった文（R8b、D-45/D-46/D-49）：AI の設定がない、AI のエラー、拒否、決まった JSON でない、答えを捨てた、のどれでも、住民にはエンジンが書く
+   `reason`、担当者にはコードが書く要約を出す。空白でない質問があれば、根拠を確認できた回答を返せなかったことを英語または日本語で先に示し、
+   要約は既存の計算結果だけであると `uncertain` にも記す。新しい条件への答えやエンジンの再実行ではない。定型文の引用先は同じデータ内に実在する
+   項目だけにする：`result.reason`、比較では `comparison.title`・`comparison.counts`・`comparison.outings`、基準では
+   `baseline.baseline_id`・`baseline.counts`・`baseline.outings`。計算した結果は変えない。生のエラーや捨てた答えは評価用の診断情報で、画面には出さない
 4. 接続（D-45）：MIT の Parley API を Anthropic 形式で使う（`https://parley.api.mit.edu`、Bearer のキー）。公式の `anthropic` ライブラリは追加分
    （`uv sync --extra ai`）。モデルは `claude-opus-5-5`、effort は `low`。設定 `LWD_AI_API_KEY`、`LWD_AI_BASE_URL`、`LWD_AI_MODEL` は環境変数か、
    コミットしない `.env` に置き、キーは表示しない。Parley が Claude を動かす Bedrock では、答えの形の指定は守られる保証がなく、拒否されたときの自動の
@@ -244,25 +313,30 @@ Newest first. Old entries are not rewritten.
 
 ## テスト
 
-`tests/test_explain.py`（25件。偽の AI で、ネットにはつながない）：AI なし・エラー・拒否・JSON でない答えは決まった文になる。```で囲んだ JSON も読む。データに
+`tests/test_explain.py`（偽の AI で、ネットにはつながない）：AI なし・エラー・拒否・JSON でない答えは決まった文になる。```で囲んだ JSON も読む。データに
 基づく答えは根拠と不確かな点と一緒に出す。データにない時刻・金額・分数・停留所を含む答えは捨てる。ない欄を挙げた答えは捨てる。外出そのものと本人の質問に
 ある事実は使ってよい。続けての質問には同じデータと前のやりとりを付ける。AI に渡すのは外出と結果と決まりだけ。日本語か英語。キー・接続先・モデルが
 なければ AI なし。本物での確認（11/24、3回）：tc-001 を日本語で説明（表示された）。「病院が12時に終わったら」という質問は、最初は質問にある 12:00 を
 繰り返したので捨てられ、本人の事実を認めたあとは「データでは分からない」と答えた。hc-002 を英語で説明（表示された）。
 
-`tests/test_explain_comparison.py`（13件）：決まった要約（英語と日本語）、AI のエラー、データに基づく答えは出す、渡すのは比較と担当者向けの決まりだけ、
+`tests/test_explain_comparison.py`：決まった要約（英語と日本語）、AI のエラー、データに基づく答えは出す、渡すのは比較と担当者向けの決まりだけ、
 続けての質問、間違った件数（日本語と英語）・比較にない外出の ID・比較にない時刻・比較の外の欄は捨てる、理由の文の中の金額はデータ、`compare` が
 ラベルを数える。本物での確認（11/25）：S1 を日本語で。最初は「¥400」（tc-004 の予算で、理由の文の中にだけある）で捨てられ、直したあとは表示された：
 悪化 hc-001 と tc-001、変化なし 7件、判断できない hc-005、不確かな点（変更後の帰宅時刻はない、遅れのデータはない、外出は架空）。
+
+質問への定型文の回帰テストでは、住民・比較・基準の説明について、英語と日本語の注意文、明示的な不確実性、実在する項目への引用、計算結果の不変を確かめる。
+比較のテストは、AI未設定・プロバイダー障害・形式の不正・根拠のない主張を含む。記録済みの捨てた回答を再生すれば、新しいモデル呼び出しなしで
+定型文の動作を確認できるが、新しい人による採点済み評価にはならない。
 
 ## 基準への担当者の質問（P2、Tier 3。D-49）
 
 `explain_baseline(snapshot, ai, question=..., groups=None, lang="ja")` は、保存した基準（版のついた参照の外出と結果、`lwd.data.baseline`）について、担当者の
 質問に答える。R9 のまとめも渡せる。AI に渡すのは `{"baseline"}`（ID、フィード、結果ごとの数、外出と結果）と、あれば `{"groups"}`。確認は P1 と同じ：外出の
 ID は基準の中、件数はデータの中の数のどれか、挙げる欄は `baseline.` か `groups.` で始まる。だめなときはコードが書く結果ごとの要約。コマンドは英語版のとおり。
-テストは `tests/test_explain_baseline.py`（6件）。本物での確認（11/25、地域ごとのまとめつき）：行けないのは hc-002 と hc-004 で理由つき、hc-005 は判断できない
+テストは `tests/test_explain_baseline.py`。本物での確認（11/25、地域ごとのまとめつき）：行けないのは hc-002 と hc-004 で理由つき、hc-005 は判断できない
 （「バスがない」ではない）、行けない判定がいちばん多い地域は松井田、と答えた。AI は地域ごとの割合（18件中13件と31件中22件）も自分で比べた。データにない計算で、
-確認では見えない。デモの保存した基準はまだ中間発表のもの（hc-001〜005）。`prepare_demo.py` で書き直せる。
+確認では見えない。`prepare_demo.py` は入力・結果・出典が変わると新しい変更不可の基準を作り、以前の基準を保存し、アカウントは変えない。
+同じ内容なら同じ基準を返す。P2はアプリが選んだ保存済みの基準を使い、その場で再計算しない。使用中のデモ基準はREADMEに記載する。
 
 ## 評価（Tier 2 は [P] = 10、Tier 3 は 20。D-47）
 
@@ -270,22 +344,53 @@ ID は基準の中、件数はデータの中の数のどれか、挙げる欄�
 よい答えがすべきこと（`good_answer`、採点する人のため）、データでは答えられない問いには `must_admit_unknown`。p01〜p10 が Tier 2、p01〜p20 が Tier 3。
 `scripts/run_r8_eval.py` で流すと、問いごとに AI が言ったこと（`ai_reply`、捨てたときも残す）、表示したもの、捨てた理由、空の `grade` を
 `evals/results/r8-<時刻>.json` に保存する。人が `correct`・`invented`・`missing`・`wrong` で採点し、メモを書く。`--summary` で数を出す。コードは正解をつけない。
-`must_admit_unknown` の問いで不確かな点が空の答えに印をつけるだけ。テストは `tests/test_r8_eval.py`（14件）。
+`must_admit_unknown` の問いで不確かな点が空の答えに印をつけるだけ。テストは `tests/test_r8_eval.py`（偽のAI）。Takaは11/27にD-47を承認するとき、
+20問を確認して下書きのまま採用した（下の経緯）。後のコード修正で、その承認や過去の実行の採点を書き換えない。
 
 **AI には期待値やメモを見せない。** `input_only` が、送る前に外出（と行き先）から `expected`、`reference_check`、`about` などのメタデータを取り除く。
 参照の外出のファイルにはそれが入っているので、これがないと AI に答えを渡してしまう。
 
-**採点した実行：`evals/results/r8-20261125-1128.json`**（20問、Parley の Opus 5.5、Taka が見る前の問い）：表示 19、捨てた 1（p16：AI が自分で「残りの5件」と
-計算した。データにない数）、印 0。11/25 に採点（Claude Code が全問を下書きし、Taka が下書きどおりで確認）：correct 19、missing 1（p16。出た決まった文が問いに答えていない）、invented 0、wrong 0。Taka の見方：答えは正確だが「分からない」が多すぎて AI を使う意味が薄い（20問で「分からないこと」が71項目）。今は変えず、完成した画面で判断する（経緯の 17:14）。それより前の実行（11:07、11:18、11:23）は採点しない：住民の問いに、外出のファイルの期待値とメモが送られていた。
-11:18 は「2時間」の不具合もあった。採点する人への点：p18 は地域ごとの割合を自分で比べている（データにない計算）。p02 と p12 は結果にある予備の便を挙げる。
+**評価の証拠を保存する。** `evals/results/r8-20261125-1128.json` は、Claude Codeの下書きを受けてTakaが11/25に採点した20問の過去の実行
+（経緯17:11）。p16の捨てた回答と当時の定型文を含み、定型文を直しても過去の `missing` の採点は変えない。回帰確認の再生は元の実行を示して別に保存し、
+表示した答えと捨てたモデルの出力を区別する。現在の検証値と人の確認の残りはREADMEに記す。有用性についてのTakaの指摘は11/25 17:14の項目に残す。
+それより前の実行（11:07・11:18・11:23）は採点しない：住民の問いに外出のファイルの期待値とメモが送られ、11:18には「2時間」の不具合もあった。
+採点では、p18の地域ごとの割合比較など、コードが渡していない計算も調べる。コードの確認を通ったことを意味内容の正しさの証明にしない。
 
 ## この単位でやらないこと
 
-20問の評価（Tier 3）、画面（Alex）、質問の新しい条件で外出を判定し直すこと（エンジンをもう一度動かす必要がある）。
+画面の配置と経路の権限制御（Alex、[画面の単位](midpoint-workspaces.md)）、質問の新しい条件で外出を判定し直すこと（エンジンをもう一度動かす必要がある）。
+20問の評価はこの単位に含む。説明クライアントには操作ツールやツール実行処理はない。
 
 ## 経緯
 
 新しい順。過去の項目は書き換えない。
+
+### 2026-11-27 17:47:43.963 — Alexが修正した定型文を受け入れる（D-45/D-46/D-49）
+
+- **問い：** 修正した定型文は、未確認の回答と既存の計算を明確に区別できているか。
+- **決定：** 表示した注意・計算の要約・引用・不確実性の文を確認し、Alexが「I approve D-50 and revised fallback」と明示。
+  この動作の受け入れをp16の補足再生に記録する。新たな設計範囲や、再構成した各行への新しい採点ではない。
+- **証拠の境界：** 元の20問と、正しい19・不足1・捏造0・誤り0の採点は変更しない。再生は偽クライアントの回帰確認であり、
+  新しい実AI20問評価ではない。各行の表示・生の回答の採点は未設定のままとし、受け入れは本人の発言と時刻を別に記録する。
+- **本文変更：** 追加の実装変更はなく、この承認の経緯を追加し、現状はREADMEから参照する。
+
+### 2026-11-27 16:59:07 — 実AIの説明を計算済みの証拠に限定する（D-45/D-46/D-49）
+
+- **問い：** 証拠に計算済みの事実としてない、地域の失敗割合の比較や「唯一の帰りの便」という主張をどう扱うか。
+- **検討：** コードで統計を追加する、確認を緩める、または既存の「証拠だけ」の契約を明確にする。
+- **実装：** 3つの指示に、統計の導出と裏付けのない唯一性の主張の禁止、質問への集中、関係する不足情報だけを挙げることを明記。
+  エンジン・渡す証拠・事実の確認・定型文は変更せず、新たな範囲の判断は行わない。
+- **本文変更：** 上記の指示の境界。過去の採点は保存し、READMEで対象を絞った回帰確認と新たな実AIの確認を区別する。
+
+### 2026-11-27 16:42:20 — 答えられなかった質問の定型文を明確にする（D-45/D-46/D-49）
+
+- **問い：** 11/25の評価のp16のようにモデルの答えを捨てた場合、定型の要約が質問への答えと誤解されないか。
+- **考えたこと：** 一般的な要約だけを残すか、新しいシナリオを作ったり捨てた回答を採用したりせず、未確認の答えと既存の計算結果を明示的に分けるか。
+- **実装：** 合意済みの定型文の契約に沿い、すべての失敗経路で、空白でない質問があれば言語に応じた注意文と不確実性の項目を加え、実在する要約の根拠だけを引用する。
+  計算結果は変えず、生のエラーや捨てた回答は画面に出さない。合意した動作の明確化であり、新しい範囲の決定やAIによる人の承認の代行ではない。
+- **証拠の扱い：** 過去の実行と採点を保存し、[p16の回帰再生](../../evals/results/r8-p16-fallback-replay-20261127-164143.json)を、モデルを呼ぶ評価や人の採点とは分ける。
+  現在の結果と確認の残りはREADMEに記す。
+- **本文の変更：** 定型文の動作と回帰確認、変更不可の基準、承認済みの問いの出典、評価の境界を明記。古いテスト件数と「20問の評価は対象外」という記載を削除。
 
 ### 2026-11-27 14:55 — D-47 を承認。20問は下書きのまま（Taka）
 

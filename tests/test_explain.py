@@ -73,6 +73,17 @@ def test_ai_error_falls_back_to_the_fixed_sentence():
     assert e["source"] == "fixed" and "timeout" in e["ai_problem"]
 
 
+@pytest.mark.parametrize("lang", ["en", "ja"])
+def test_rejected_follow_up_keeps_the_result_with_evidence_and_explicit_uncertainty(lang):
+    rejected = "Take a different bus at 08:45."
+    e, _ = run(answer(rejected), question="What if I leave later?", lang=lang)
+    assert e["source"] == "fixed" and "08:45" in e["ai_problem"]
+    assert e["text"].endswith(RESULT["reason"])
+    assert e["text"] != RESULT["reason"] and e["uncertain"]
+    assert e["cited_fields"] == ["result.reason"]
+    assert rejected not in e["text"] and e["ai_reply"] == rejected
+
+
 def test_refusal_falls_back_to_the_fixed_sentence():
     e, _ = run(answer("..."), ai=FakeAI(answer("x"), stop_reason="refusal"))
     assert e["source"] == "fixed" and "refus" in e["ai_problem"]

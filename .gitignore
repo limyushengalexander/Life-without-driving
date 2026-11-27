@@ -11,6 +11,11 @@ data/reference-pdfs/
 *.sqlite3
 *.db
 
+# Local browser downloads from the demo (validation summaries belong in README)
+/baseline-evidence*.json
+/scenario-evidence*.json
+/grouped-evidence*.json
+
 # Python
 __pycache__/
 *.py[cod]
