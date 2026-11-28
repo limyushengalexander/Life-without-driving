@@ -1,6 +1,6 @@
 # Final video recording guide
 
-Use this guide for the December 3 class video: the problem, implementation, working demonstration, engineering evidence and important limitations. The main result is the planner's comparison of benefits and harm, supported by a complete resident outing. Current validation records live in [README.md](../README.md); the [midpoint recording guide](midpoint-video.md) remains the historical November deliverable.
+Use this guide for the December 3 class video: the problem, implementation, working demonstration, engineering evidence and important limitations. The main result is the planner's comparison of benefits and harm, supported by a complete resident outing. Current validation records live in [plan.md](plan.md#current-status); the [midpoint recording guide](midpoint-video.md) remains the historical November deliverable.
 
 English narration first; Japanese translation below. The English script is **403 words**. At Alex's earlier measured pace (448 words in 3:10), that is approximately **2:51 of speech**, leaving about **39 seconds** within 3:30 for pauses, clicks and cuts. These are editing targets, not measured final timings. Rehearse aloud and time the complete export.
 
@@ -110,7 +110,7 @@ If the first recording is long, cut a second AI answer, long JSON scrolling, ext
 
 # 最終動画の録画ガイド
 
-12月3日の授業の動画用です。課題、実装、動く実演、設計判断と検証、重要な限界を示します。中心は時刻表変更の利益と不利益の比較で、住民の外出全体の実演がそれを支えます。現在の検証記録は[README](../README.md)、中間の記録は[midpoint-video.md](midpoint-video.md)です。
+12月3日の授業の動画用です。課題、実装、動く実演、設計判断と検証、重要な限界を示します。中心は時刻表変更の利益と不利益の比較で、住民の外出全体の実演がそれを支えます。現在の検証記録は[plan.md](plan.md#今の状態)、中間の記録は[midpoint-video.md](midpoint-video.md)です。
 
 英語原稿は403語です。以前の実測448語・3分10秒と同じ速さなら発話は約2分51秒、3分30秒内に操作・間・カット用の約39秒が残ります。下の時間は編集の目安であり、完成動画の実測ではありません。英語で通読し、書き出した動画全体を計測してください。
 

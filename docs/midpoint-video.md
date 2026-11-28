@@ -95,7 +95,7 @@ check software behavior; they are not 145 independently human-checked outings. T
 outings, with the review status above. Keep credentials files closed throughout recording.
 
 If Windows reports setup errors involving permissions on pytest's temporary folder, use the
-[README temporary-folder commands](../README.md#windows-pytest-temporary-folder-permissions), then record
+[temporary-folder commands in plan.md](plan.md#windows-pytest-temporary-folder-permissions), then record
 the result of that run. A passing run in the coding sandbox does not confirm your own terminal's run.
 
 Alex's screenshot shared on November 19 confirms **145 passed in 58.24s** in the normal terminal using the
@@ -308,7 +308,7 @@ VS Codeで`Project`フォルダを開きます。録画前に**Ctrl+P**で各フ
 145件の外出を人が独立に確認したという意味ではありません。参照外出は上記の確認状況の5件です。認証情報のファイルは閉じておきます。
 
 Windowsでpytestの一時フォルダの権限による準備エラーが出る場合は、
-[READMEの一時フォルダ用コマンド](../README.md#windows-pytest-temporary-folder-permissions)を使い、
+[plan.md の一時フォルダ用コマンド](plan.md#windows-pytest-temporary-folder-permissions)を使い、
 その実行結果を録画します。開発用サンドボックスでの成功は本人のターミナルでの成功とは区別します。
 
 11月19日にAlexが共有したスクリーンショットでは、固有の一時保存先と結果キャッシュ無効化を使い、

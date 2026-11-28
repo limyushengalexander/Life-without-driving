@@ -91,7 +91,7 @@ no claim is made that these checks prove the whole explanation correct. Question
 ## Proxy-user sessions and independent reproduction
 
 These are procedures for collecting human evidence, not completed test results. Keep dated outcomes and the
-remaining-work status in [README.md](../../README.md). Use three people who did not build the app, identified
+remaining-work status in [plan.md](../plan.md#current-status). Use three people who did not build the app, identified
 only as T1, T2 and T3. Run each session separately. Allow about 10–15 minutes, extending it if needed; this is
 a scheduling suggestion, not a pass threshold or a new M6 target. A builder's rehearsal is separate evidence.
 
@@ -147,8 +147,8 @@ another person's API key.
 1. Clone the repository, record `git rev-parse HEAD`, and follow the README's fresh environment/install steps.
 2. Put the retained ZIP and manifest at the paths above. Verify the ZIP's SHA-256 against the audited value
    in README: `9977c46c8d03c473f584535df103977f6c2ee25daa6abfe84307a45eb6b171a5`.
-   Follow **Data snapshot and repeatability**, using `scripts/fetch_gtfs.py --from-disk` in place of the default
-   download command. Missing files or a different hash are a blocker for this same-snapshot exercise; do not
+   Follow the README's run steps, using `scripts/fetch_gtfs.py --from-disk` in place of the default download
+   command, as the README describes. Missing files or a different hash are a blocker for this same-snapshot exercise; do not
    quietly download the latest feed or change expected results.
 3. Run `scripts/setup_demo.py` once in this fresh checkout to generate its own fictional accounts, then
    `scripts/prepare_demo.py` and the README server command. Read the new credentials privately. Do not copy
@@ -156,7 +156,8 @@ another person's API key.
    from the audited ZIP, rather than copied.
 4. Reproduce the resident calculation, the **16-case 8/7/1 baseline**, both scenario comparisons and grouped
    results above, and open the downloaded evidence. Run the documented tests, recording skips as well as
-   passes/failures. Use the README's Windows temporary-folder workaround if that documented problem occurs.
+   passes/failures. Use the Windows temporary-folder workaround in the developer notes of [plan.md](../plan.md#current-status) if that
+   documented problem occurs.
    Deterministic calculations and fixed explanations must work without AI. Optional live AI uses only that
    student's own locally configured key; its availability is recorded separately.
 5. Record anonymous tester ID, date, operating system/Python version, commit hash, full feed hash, baseline
@@ -165,6 +166,20 @@ another person's API key.
    record a fresh attempt. Record a pass only after the student actually reproduces the agreed results.
 
 ## Decision log
+
+### 2026-11-27 23:21 — Taka's notes after trying the planner screens
+
+- **Question:** Taka ran the demo and recorded what the planner screens lack. Most points are not for the class final.
+- **Notes:**
+  - *Baseline:* the map is hard to read; the works/fails marker at each start stop may be unnecessary.
+  - *Scenarios:* the AI explanation works but is slow. The comparison does not say how many of how many outings improved, nor what the change would cost. The
+    reason for each change is not given. A planner may need to create changes, not only pick prepared ones.
+  - *Groups:* the purpose of the analysis is unclear, and "area" does not say whether it is the origin or the
+    destination. It may need a map, an AI summary of the patterns with possible timetable changes, and
+    population or flow statistics.
+- **Decided:** nothing yet; recorded as open. Which points, if any, enter the Dec 3 cut line or the ODPT version
+  is for Taka and Alex (no register row until decided).
+- **Body changes:** none.
 
 ### 2026-11-27 17:57:37 — Prepare human-test and reproduction instructions
 
@@ -329,7 +344,7 @@ Cookie はHttpOnly・SameSite=Strict（HTTPSならSecure）。状態を変える
 ## 代理利用者の確認と独立した再現
 
 これは人による根拠を集める手順であり、実施済みの結果ではありません。日付付きの結果と残作業の状態は
-[README.md](../../README.md) に記録します。開発していない3名に、それぞれ別に実施してもらい、
+[plan.md](../plan.md#今の状態) に記録します。開発していない3名に、それぞれ別に実施してもらい、
 匿名IDをT1・T2・T3とします。1人10〜15分を目安にし、必要なら延長します。これは予定の目安であり、
 合否の制限時間や新しいM6の目標ではありません。開発者のリハーサルは別の根拠です。
 
@@ -391,7 +406,7 @@ Cookie はHttpOnly・SameSite=Strict（HTTPSならSecure）。状態を変える
    監査済みZIPから作り直します。
 4. 上記の住民計算、**16件の基準8/7/1**、両シナリオ、集計と実際の根拠ダウンロードを再現します。
    READMEのテストを実行し、成功・失敗だけでなくスキップも記録します。Windowsの一時フォルダ問題が出たら、
-   READMEの回避手順を使います。確定的な計算と定型文はAIなしで動く必要があります。任意のライブAIは学生本人が
+   [plan.md](../plan.md#今の状態)の開発者向けメモにある回避手順を使います。確定的な計算と定型文はAIなしで動く必要があります。任意のライブAIは学生本人が
    自分のキーをローカルに設定し、その利用可否を別に記録します。
 5. 匿名ID、日付、OS・Python版、コミット、フィードの完全なハッシュ、基準IDと件数、各確認の合否、
    構築・実行の所要時間、受けた助言と具体的な障害を記録します。README外の開発者の介入が必要なら、
@@ -399,6 +414,18 @@ Cookie はHttpOnly・SameSite=Strict（HTTPSならSecure）。状態を変える
    合格を記録します。
 
 ## 経緯
+
+### 2026-11-27 23:21 — 担当者の画面を試した Taka のメモ
+
+- **問い：** Taka がデモを動かし、担当者の画面に足りないものを書き留めた。多くは授業の最終で直すものではない。
+- **メモ：**
+  - *基準：* 地図が見にくい。出発地点ごとの成り立つ・成り立たないのアイコンは要らないかもしれない。
+  - *シナリオ：* AI の説明は繋がるが遅い。比較では、何件中何件が良くなったかも、
+    変更にいくらかかるかもわからない。各変更の意図も書かれていない。用意した変更を選ぶだけでなく、担当者が変更を作る機能が要るのでは。
+  - *グループ：* 何を分析したいのかがわからない。「エリア」が出発地か目的地かもわからない。地図での可視化、AI による傾向の説明と
+    考えられるダイヤ改正の提案、人口統計や流動統計を入れることが考えられる。
+- **決めたこと：** まだない。未決として記録。どれを12/3 の線引きか ODPT 版に入れるかは Taka と Alex が決める（決まるまで台帳の行はない）。
+- **本文の変更：** なし。
 
 ### 2026-11-27 17:57:37 — 人による確認と再現の手順を用意
 

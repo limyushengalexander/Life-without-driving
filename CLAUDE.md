@@ -1,7 +1,8 @@
 # Life Without Driving: project instructions
 
 Read `docs/build-brief.md` (what we build and why, and the decision register) and `docs/plan.md` (schedule, owners
-and hours) before starting work. Current status is in `README.md`.
+and hours, and current status) before starting work. `README.md` is written for outside readers such as the
+professors: what the project is, how to run it, evidence and limitations, with no internal status or history.
 
 ## Rules
 
@@ -32,14 +33,15 @@ and hours) before starting work. Current status is in `README.md`.
   what we decided (or left open), and what changed in the body. Never rewrite old entries.
 
 - **One question, one place.** Use the table in `docs/build-brief.md` §0. Do not write current status anywhere
-  except `README.md`.
+  except the "Current status" section of `docs/plan.md`. Keep names, owners, internal history and links to
+  internal documents out of `README.md`.
 - **Decision register.** Every design or scope decision gets one row in `docs/build-brief.md` §5: ID, question,
   choice, status (open / accepted / superseded by D-xx), proposed by, approved by, date. Detailed history may stay
   in the unit doc's Decision log, which names the ID. A decision without a row is not a decision. Wording and
   process choices inside one document (for example, the video script) need no row.
 - **Who decides.** Inside a unit, its owner decides. Anything that changes `docs/build-brief.md` needs both Taka and
   Alex; the row records who proposed and who approved. An AI tool never marks a decision accepted on its own.
-- **End-of-session check.** Before finishing, the AI tool reports (1) status written outside `README.md`, and
+- **End-of-session check.** Before finishing, the AI tool reports (1) status written outside `docs/plan.md` "Current status", and
   (2) decisions made in the session without a register row.
 
 ## Stack

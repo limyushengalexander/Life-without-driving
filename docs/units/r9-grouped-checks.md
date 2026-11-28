@@ -1,7 +1,7 @@
 # Unit: grouped fictional resident checks (R9a–R9b)
 
 Related: the [journey check](r3-journey-check.md) (each check's result) and the build brief §2 (R9a, R9b, R20;
-D-14, D-48). Current status is in the README only.
+D-14, D-48). Current status is in [plan.md](../plan.md#current-status) only.
 
 ## Goal
 
@@ -63,7 +63,7 @@ Newest first. Old entries are not rewritten.
 
 # 単位：架空の住民の判定のまとめ（R9a〜R9b）
 
-関連：[判定の単位](r3-journey-check.md)（判定の結果）、build brief 2節（R9a、R9b、R20。D-14、D-48）。今の状態は README だけに書く。
+関連：[判定の単位](r3-journey-check.md)（判定の結果）、build brief 2節（R9a、R9b、R20。D-14、D-48）。今の状態は [plan.md](../plan.md#今の状態) だけに書く。
 
 ## 目的
 

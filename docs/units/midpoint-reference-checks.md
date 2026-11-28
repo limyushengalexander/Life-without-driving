@@ -2,7 +2,7 @@
 
 Five documented reference outings for the November 19 prototype. They are development references, not a
 held-out evaluation set. Each file's `reference_check` records how it was checked and whether a person has
-confirmed it; the current state is in the README.
+confirmed it; the current state is in [plan.md](../plan.md#current-status).
 
 ## Inputs and expected results
 
@@ -30,7 +30,7 @@ cases (D-21) are kept separately. Taka checked every row of hc-003 to hc-005 and
 (`recorded`). On Nov 25, tc-005 to tc-011 were initially marked `spot_checked`, not `recorded`: Claude Code
 compared every row with the PDFs and Taka checked two deciding rows. Subsequent individual human reviews are
 recorded in each case's `reference_check`; earlier review notes are preserved in `review_history` when updated.
-Current review totals are in README.
+Current review totals are in [plan.md](../plan.md#current-status).
 
 ## Sources and independent reasoning
 
@@ -219,7 +219,7 @@ software test result are separate evidence.
 # 中間用の参照外出（R5）
 
 11月19日の試作を確かめるための、記録つきの外出5件です。開発中の参照用であり、未見の評価用セットではありません。
-各ファイルの `reference_check` に、どう確かめたか、人が確認したかを記録します。今の状態は README にあります。
+各ファイルの `reference_check` に、どう確かめたか、人が確認したかを記録します。今の状態は [plan.md](../plan.md#今の状態) にあります。
 
 ## 入力と期待する結果
 

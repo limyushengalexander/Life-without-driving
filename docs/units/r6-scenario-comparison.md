@@ -1,7 +1,7 @@
 # Unit: scenario comparison (R6)
 
 Related: the [journey check](r3-journey-check.md) (the engine used for every outing) and the build brief §2 (R6,
-scenario S3). Current status is in the README only.
+scenario S3). Current status is in [plan.md](../plan.md#current-status) only.
 
 ## Goal
 
@@ -97,7 +97,7 @@ Newest first. Old entries are not rewritten.
 
 # 単位：シナリオ比較（R6）
 
-関連：[判定の単位](r3-journey-check.md)（すべての外出に使う判定エンジン）、build brief 2節（R6、シナリオ S3）。今の状態は README だけに書く。
+関連：[判定の単位](r3-journey-check.md)（すべての外出に使う判定エンジン）、build brief 2節（R6、シナリオ S3）。今の状態は [plan.md](../plan.md#今の状態) だけに書く。
 
 ## 目的
 

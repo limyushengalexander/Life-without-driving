@@ -1,7 +1,7 @@
 # Unit: explanation and follow-up questions (R8a–R8c, planner P1 and P2)
 
 Related: the [journey check](r3-journey-check.md) (the result being explained) and the build brief §2 (R8a–R8c,
-D-45). Current status is in the README only.
+D-45). Current status is in [plan.md](../plan.md#current-status) only.
 
 ## Goal
 
@@ -119,7 +119,7 @@ carry them, so without this the AI would be given the answer.
 Taka on Nov 25 after Claude Code drafted the grades (decision log, 17:11). It includes the p16 discarded answer
 and the old fixed summary; a fallback correction must not retroactively change its `missing` grade. Record a
 regression replay separately, identify the original run, and distinguish displayed answers from discarded model
-output. Current validation figures and remaining human review belong in README. Taka's usefulness concern is
+output. Current validation figures and remaining human review belong in [plan.md](../plan.md#current-status). Taka's usefulness concern is
 preserved in the Nov 25 17:14 entry. The earlier runs (11:07, 11:18, 11:23) are not to be graded: resident prompts
 were sent the outing files' expected answers and notes, and 11:18 also had the "2時間" bug. Graders should also
 inspect arithmetic not supplied by code, such as p18 comparing area shares, rather than treating passing code
@@ -270,7 +270,7 @@ Newest first. Old entries are not rewritten.
 
 # 単位：説明と続けての質問（R8a〜R8c、担当者の P1 と P2）
 
-関連：[判定の単位](r3-journey-check.md)（説明する結果）、build brief 2節（R8a〜R8c、D-45）。今の状態は README だけに書く。
+関連：[判定の単位](r3-journey-check.md)（説明する結果）、build brief 2節（R8a〜R8c、D-45）。今の状態は [plan.md](../plan.md#今の状態) だけに書く。
 
 ## 目的
 
@@ -352,7 +352,7 @@ ID は基準の中、件数はデータの中の数のどれか、挙げる欄�
 
 **評価の証拠を保存する。** `evals/results/r8-20261125-1128.json` は、Claude Codeの下書きを受けてTakaが11/25に採点した20問の過去の実行
 （経緯17:11）。p16の捨てた回答と当時の定型文を含み、定型文を直しても過去の `missing` の採点は変えない。回帰確認の再生は元の実行を示して別に保存し、
-表示した答えと捨てたモデルの出力を区別する。現在の検証値と人の確認の残りはREADMEに記す。有用性についてのTakaの指摘は11/25 17:14の項目に残す。
+表示した答えと捨てたモデルの出力を区別する。現在の検証値と人の確認の残りは [plan.md](../plan.md#今の状態) に記す。有用性についてのTakaの指摘は11/25 17:14の項目に残す。
 それより前の実行（11:07・11:18・11:23）は採点しない：住民の問いに外出のファイルの期待値とメモが送られ、11:18には「2時間」の不具合もあった。
 採点では、p18の地域ごとの割合比較など、コードが渡していない計算も調べる。コードの確認を通ったことを意味内容の正しさの証明にしない。
 
