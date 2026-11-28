@@ -351,7 +351,21 @@ copy of the repository.
   finished by Jan 7; the deadline is Jan 11, 09:59 Boston time. Alex is away Dec 14–21 (Canada) and works remotely
   from Singapore Dec 23–Jan 15 (13 hours ahead of Boston). Thomas is busy this term.
 - **Repository access for the professors:** the other professor could not open the repository (it is private).
-  Alex owns it and decides whether to invite them or how to share it before Dec 3.
+  Alex owns it and decides whether to invite them or how to share it before Dec 3. A private repository can be
+  cloned by invited collaborators; the choices are to invite people to this repository, or to publish a clean
+  submission copy (see "Publishing").
+- **Task 3, reproduction from the README (M7):** on Nov 27 Taka ran the README's macOS steps in Taka's own working
+  folder, and they worked. M7 requires someone outside the team using a fresh clone, so this does not meet it as
+  defined. Decide whether to ask someone outside the team, or to count it as a team member's manual reproduction
+  (which changes M7 in the build brief and needs both).
+- **Planner screens after Dec 3 (ODPT; not for the class final):** Taka's notes after trying the screens
+  ([workspaces decision log](units/midpoint-workspaces.md#decision-log), Nov 27 23:21): a clearer baseline map
+  without the start-stop markers; scenario results as shares or a chart rather than a small line of counts, with
+  the reason for each change; a way for the planner to create changes; a clear purpose for the groups page, with
+  "area" labelled as the origin district. Proposed by Claude Code (Nov 28): merge the baseline and groups into one
+  map-based planner overview, keeping hand-checked and fictional outings clearly apart; run timetable changes over
+  the 120 fictional checks as well as the 16 outings; add an AI summary of patterns that suggests possible changes,
+  and population or flow statistics. None of this is decided.
 - **Held-out evidence (D-21):** use the frozen cases and first-run record when explaining the last return bus,
   transfers, supplied walking and validity boundaries; current completion and coverage are in [Current status](#current-status).
 - **Publishing:** if the repository has to be public, publish a clean copy rather than this one, because removed
@@ -360,6 +374,14 @@ copy of the repository.
 ## Decision log
 
 Newest first. Old entries are not rewritten.
+
+### 2026-11-28 00:04 — Agenda items from trying the demo (Taka)
+
+- **Question:** Taka asked to add the planner-screen improvement ideas, and the open points on access and Task 3,
+  to the topics for future meetings.
+- **Recorded:** three items under "Still to confirm": repository access options, how to count Task 3 (M7), and
+  planner-screen ideas for after Dec 3. Nothing decided; no register row until decided.
+- **Body changes:** "Still to confirm" in both languages.
 
 ### 2026-11-27 17:51:12.566 — Remaining class-final work after the rehearsal
 
@@ -869,13 +891,29 @@ R6 は引き続きデモの中心です。変更によって助かる移動と�
   誰が提出するか。Taka は 12/2（昇格試験の面接）、12/19〜25（旅行）、1/8〜10（ワシントンの会議）は作業できないので、ODPT は
   1/7 までに仕上げる。締切は 1/11 09:59（ボストン時間）。Alex は 12/14〜21（カナダ）は不在、12/23〜1/15 はシンガポールから
   リモートで作業する（ボストンより13時間進んでいる）。Thomas は今学期は忙しい。
-- **教授がリポジトリを見られるようにする：** もう一人の教授はリポジトリを開けなかった（非公開のため）。持ち主の Alex が、12/3 までに招待するか、どう共有するかを決める。
+- **教授がリポジトリを見られるようにする：** もう一人の教授はリポジトリを開けなかった（非公開のため）。持ち主の Alex が、12/3 までに招待するか、どう共有するかを決める。非公開のリポジトリも、招待した人は clone できる。選べるのは、このリポジトリに招待するか、提出用のきれいな写しを公開するか（「公開」を参照）。
+- **Task 3、README からの再現（M7）：** 11/27 に Taka が自分の作業フォルダで README の macOS の手順を実行し、動いた。M7 は
+  チーム外の人が新しい clone で行うことなので、定義のままでは満たさない。チーム外の人に頼むか、チームメンバーによる手での再現として
+  数えるか（build brief の M7 を変えるので、両者の承認が要る）を決める。
+- **12/3 の後の担当者の画面（ODPT。授業の最終では直さない）：** 画面を試した Taka のメモ（[画面の単位の経緯](units/midpoint-workspaces.md#経緯)、
+  11/27 23:21）：基準の地図を見やすくし、出発地のアイコンをなくす。シナリオの結果を小さな件数の行ではなく割合やグラフで示し、
+  各変更の意図を書く。担当者が変更を作れるようにする。グループの画面の目的をはっきりさせ、「エリア」が出発地の地区だと示す。
+  Claude Code の提案（11/28）：基準とグループを地図ひとつの担当者の画面にまとめ、手で確かめた外出と架空の外出ははっきり分ける。
+  時刻表の変更を16件だけでなく架空の120件にも当てる。傾向を AI がまとめて考えられる変更を示し、人口統計や流動統計を加える。
+  どれも未決。
 - **未見の証拠（D-21）：** 最終の帰り便、乗り換え、入力した徒歩、有効期間の境目を説明するときは、凍結したケースと初回の実行記録を使う。現在の完了状況と範囲は[今の状態](#今の状態)を参照する。
 - **公開：** リポジトリの公開が必要なら、このリポジトリではなくきれいな写しを公開する（消したファイルも git の履歴に残るため）。
 
 ## 経緯
 
 新しい順。過去の項目は書き換えない。
+
+### 2026-11-28 00:04 — デモを試して出た議題（Taka）
+
+- **問い：** 担当者の画面の改善案と、アクセスと Task 3 の未決の点を、今後の議題に入れるよう Taka が求めた。
+- **記録：** 「まだ確認が要ること」に3項目：リポジトリのアクセスの選択肢、Task 3（M7）の数え方、12/3 の後の担当者の画面の案。
+  何も決めていない。決まるまで台帳の行はない。
+- **本文の変更：** 両言語の「まだ確認が要ること」。
 
 ### 2026-11-27 17:51:12.566 — リハーサル後の授業最終提出までの作業
 

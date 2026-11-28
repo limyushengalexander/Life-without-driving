@@ -3290,3 +3290,23 @@ and commit IDs are retained. Interface-generated context and tool messages are n
 - **JA:** pushして
 - **EN:** Push it.
 - **Done:** Committed and pushed the outside-reader README, the move of current status to plan.md (D-51) with its rule and pointer updates, Taka's planner-screen notes and the prompt log.
+
+### 23:53 — Claude Code
+
+- **JA:** そもそもクローンしようとしたら、レポジトリを公開しないといけないよね？提出用の公開レポジトリを作るべきでは？
+- **EN:** To clone it at all, the repository would have to be public, wouldn't it? Shouldn't we create a public repository for submission?
+- **Done:** Explained that a private repository can be cloned by invited collaborators and compared inviting people, making this repository public and making a separate public submission repository; nothing decided or changed (repository access is Alex's open item).
+
+## 2026-11-28
+
+### 00:02 — Claude Code
+
+- **JA:** baselineとgroupは統合したほうがいい？
+- **EN:** Should the baseline and groups pages be merged?
+- **Done:** Gave a view: keep them separate for Dec 3 because they rest on different evidence (16 hand-checked outings and 120 fictional checks), and consider for ODPT one map-based planner overview with the two clearly labelled, plus running scenario comparisons over the 120 checks; nothing decided or changed.
+
+### 00:04 — Claude Code
+
+- **JA:** pushして。さっきの改善案と共に、今後の議題に入れて。
+- **EN:** Push it, and put it on the agenda for future meetings together with the improvement ideas from before.
+- **Done:** Added three agenda items to "Still to confirm" in plan.md (repository access options, how to count Task 3, planner-screen ideas for after Dec 3) with a decision-log entry, then committed and pushed; see the [plan decision log](plan.md#decision-log).
