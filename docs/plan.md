@@ -11,6 +11,14 @@ We do most of the work together in the meetings. Meetings end by 18:00. Dec 11 i
 Moved here from the README on Nov 27 (D-51); the README is now written for outside readers. This section is the
 only place for current status (build brief §0). The latest December 2 reporting and final-video updates follow the second-round feedback, map and human-validation assessments. Earlier acceptance results apply to their recorded versions and scope; dated history is retained.
 
+### GitHub synchronization and video in progress — December 2, 2026
+
+At **17:02:57.286 Boston**, Alex reported that video work is underway and requested a push. Fetched origin and confirmed **main**, with no incoming commits. Implementation checkpoint **82f30b5** was committed and pushed to `origin/main`: the resident/reporting and planner changes, map assets, evaluation records, tests and documentation. The previously completed **476-test** run and retained-data/browser checks recorded below apply; no code changed during this push. Secrets, local databases, downloaded raw feeds and ignored QA artifacts were excluded.
+
+Alex's edited `final-video.md` was preserved unchanged. Its expanded introduction makes the narration **453 words**; the guide's old 389-word note and section timings still need to be aligned during the user's video work. No final recording or submission completion has been reported. Remaining: finish/rehearse and record/edit/watch the video, synchronize any subsequent edits, add the final video link, confirm submission access and submit. No new design decision was made during synchronization, and current status remains only in this section and its Japanese counterpart.
+
+**Local exceptions:** `3 testers.docx` and `3 testers round 2.docx` remain untracked and were not published in this push. The first document's text was reviewed, but its screenshot review was incomplete; reading the second returned a permission error and the elevated retry was canceled. Both originals were preserved. Their implemented changes and the previously recorded findings are included in the published code and Markdown documents.
+
 ### Resident purpose, explicit reporting and final-video walkthrough — December 2, 2026
 
 **Implemented under D-58**, following Alex's **12:16:28.133 Boston** request: the resident form has six optional purpose choices, preserved through confirmation, next-day checks and private saves. The calculated result previews a coarse report and offers **Share with planner** separately from saving. The server verifies the resident, CSRF and signed inputs, recalculates the result, then stores only coarse report fields with feed identity and internal duplicate-control fields. Repeating the same checked input for the same account/feed adds no second check. Planner **Area patterns** defaults to **Resident-shared checks**, with the generated sample available as a separate source. Groups below five stay hidden in screens, downloads and AI evidence; unmapped origins remain **Other / unassigned**. Reports do not change the sample file, private saves or the fixed 16-outing scenario baseline. The planner AI instructions now respect the selected source. Taka's D-58 confirmation is unrecorded.
@@ -983,6 +991,14 @@ Newest first. Old entries are not rewritten.
 
 11/27 に README から移した（D-51）。README は外の読み手向けに書き直した。今の状態を書くのはこの節だけ（build brief 0節）。
 以下の最新の12月2日の報告機能・最終動画更新は、2回目の意見・統合地図・人による検証の後のものです。過去の受入結果は記録した版と範囲についての根拠であり、日付付きの履歴を保持します。
+
+### GitHub同期と動画の作業中 — 2026年12月2日
+
+Alexは**ボストン17:02:57.286**に動画を作業中と報告し、pushを依頼しました。originを取得し、**main**で取り込みが必要なコミットはないと確認。実装の区切り**82f30b5**をコミットして`origin/main`へpushしました。住民の目的・報告、担当者の機能、地図素材、評価記録、テスト、文書を含みます。前に完了した**476件**のテストと保持データ・ブラウザー検査が対応し、このpush中にコードは変更していません。秘密情報、ローカルDB、取得した生フィード、無視対象のQA素材は含めていません。
+
+Alexが編集した`final-video.md`は変更せず保持しました。長くした導入によりナレーションは**453語**で、古い389語の注記と節ごとの時間は動画作業中に整合させる必要があります。最終録画・提出の完了は未報告です。残る作業は原稿の仕上げと練習、録画・編集・書き出し確認、以後の変更の同期、最終動画リンクの追加、提出先アクセス確認と提出です。同期で新しい設計判断は行わず、現在の状況はこの節と英語の対応節だけに記録します。
+
+**ローカルに残したもの：** `3 testers.docx`と`3 testers round 2.docx`は未追跡のまま、今回のpushに含めていません。1つ目は本文を確認しましたが画像確認は未完了、2つ目は読み取り権限エラーとなり、権限を上げた再試行はキャンセルされました。両原本は保持しています。実装した変更と以前に記録した所見は、公開したコードとMarkdown文書に含まれます。
 
 ### 住民の目的・明示的報告と最終動画の画面確認 — 2026年12月2日
 
