@@ -1,0 +1,104 @@
+{
+  "run_at_boston": "2026-11-29T15:16:37-05:00",
+  "prompts_file": "r8-p15-live-20261129-151612-prompts.json",
+  "model": "claude-opus-5-5",
+  "ai": "configured",
+  "feed_id": "9977c46c8d03",
+  "summary": {
+    "prompts": 1,
+    "shown": 1,
+    "discarded": 0,
+    "other_fallback": 0,
+    "flagged": 0,
+    "grades": {
+      "correct": 1,
+      "invented": 0,
+      "missing": 0,
+      "wrong": 0
+    },
+    "ungraded": 0
+  },
+  "rows": [
+    {
+      "prompt_id": "p15",
+      "kind": "planner",
+      "subject": "s2-saturday-ks-1805",
+      "question": null,
+      "lang": "en",
+      "good_answer": "Improved 1 (hc-002, home 18:58 instead of no way back); worsened 0; hc-005 unresolved; the rest unchanged; a small fictional set.",
+      "source": "ai",
+      "ai_problem": "",
+      "ai_reply": "Scenario \"Run the 18:05 North Shuttle (KS) on Saturdays too\" (s2-saturday-ks-1805) was checked against a small set of reference outings. The data contain no resident or passenger counts. Results by the published timetable: 1 improved, 0 worsened, 14 unchanged and 1 unresolved.\n\nImproved, hc-002: before the change it did not work, because the activity at ベイシアモール入口 ends at 17:27 but the last bus back leaves before 17:27. After the change it works by the published timetable. The 15:58 bus from みのりが丘３番街 reaches ベイシアモール入口 at 16:27, and the 18:37 bus gets back at 18:58, before 20:00. The adult cash fare is ¥600, or ¥500 with the one-day pass.\n\nUnresolved, hc-005: its date, 2027-04-01, is outside the dates this timetable is valid for, both before and after. Its result cannot be determined, so this does not mean the change has no effect on it.\n\nNo outing worsened. The other 14 outings have the same result before and after. For example, tc-009 still has no suitable journey: 磯部温泉 is reached at 16:33 and the activity ends at 18:33, but the last bus back leaves before 18:33. A result by the published timetable is not a guarantee.",
+      "shown": "Scenario \"Run the 18:05 North Shuttle (KS) on Saturdays too\" (s2-saturday-ks-1805) was checked against a small set of reference outings. The data contain no resident or passenger counts. Results by the published timetable: 1 improved, 0 worsened, 14 unchanged and 1 unresolved.\n\nImproved, hc-002: before the change it did not work, because the activity at ベイシアモール入口 ends at 17:27 but the last bus back leaves before 17:27. After the change it works by the published timetable. The 15:58 bus from みのりが丘３番街 reaches ベイシアモール入口 at 16:27, and the 18:37 bus gets back at 18:58, before 20:00. The adult cash fare is ¥600, or ¥500 with the one-day pass.\n\nUnresolved, hc-005: its date, 2027-04-01, is outside the dates this timetable is valid for, both before and after. Its result cannot be determined, so this does not mean the change has no effect on it.\n\nNo outing worsened. The other 14 outings have the same result before and after. For example, tc-009 still has no suitable journey: 磯部温泉 is reached at 16:33 and the activity ends at 18:33, but the last bus back leaves before 18:33. A result by the published timetable is not a guarantee.",
+      "uncertain": [
+        "DATA does not state the travel date or day of week for hc-002.",
+        "DATA does not explicitly state that the 18:37 return used by hc-002 is the bus added by this scenario.",
+        "The effect of the change on hc-005 cannot be determined, because its date is outside the timetable's validity."
+      ],
+      "cited_fields": [
+        "comparison.title",
+        "comparison.scenario_id",
+        "comparison.counts.improved",
+        "comparison.counts.worsened",
+        "comparison.counts.unchanged",
+        "comparison.counts.unresolved",
+        "comparison.outings.1.label",
+        "comparison.outings.1.before.reason",
+        "comparison.outings.1.after.reason",
+        "comparison.outings.1.after.return.depart",
+        "comparison.outings.1.after.return.home",
+        "comparison.outings.1.after.fare.total_yen",
+        "comparison.outings.1.after.fare.day_pass.price_yen",
+        "comparison.outings.4.label",
+        "comparison.outings.4.after.reason",
+        "comparison.outings.13.label",
+        "comparison.outings.13.after.reason"
+      ],
+      "flag": "",
+      "grade": "correct",
+      "grade_note": "Alex approved this new live p15 answer on 2026-11-29 at 15:28:22.486 Boston after reviewing the displayed answer and all uncertainty statements. The missing-date statement is scoped to hc-002. Original p15 from the completed evaluation is retained separately and is not approved by this event."
+    }
+  ],
+  "provenance": {
+    "run_started_at_boston": "2026-11-29T15:16:12-05:00",
+    "code_commit": "8399fca307c589719fd73c9344497eb467660c89",
+    "code_sha256": {
+      "src/lwd/explain/__init__.py": "2ea64d0c06f918619f01ea7f4591781aea6070cb92ed2bef9296c60aa8c293dc",
+      "src/lwd/explain/evaluate.py": "2771fa8278c3340f57d3888821a446b45a1e7f54bf794a1588b14264aebdcfcf",
+      "scripts/run_r8_eval.py": "b7ada86dd5f45c63d99fb2bf35f7541dd52cebe7d0ee8330ccb62d11057bc75a"
+    },
+    "approved_prompts_sha256": "82bfa1e8e83ecdc421d8b131b03b45403321a2d7458d3c2c18ab809e717c5f7c",
+    "historical_eval_sha256": "69bf53f31f87f7d112edad268ec61ec5ba9abaf21e77d5c5cdd153bbf4700625",
+    "only": "p15",
+    "prompt_ids": [
+      "p15"
+    ],
+    "review_status": "human reviewed: new live p15 approved correct by Alex",
+    "provider_request_audit": ".vscode/review/r8-p15-live-20261129-151612-requests.json",
+    "expected_answers_sent_to_ai": false,
+    "grading_record_for": "evals/results/r8-p15-live-20261129-151612.json",
+    "source_row_sha256": "914e527dfba78e5f43d77761fe5a7af460ace1b06cb913c4c1af7ed8ffda0e38"
+  },
+  "human_review": {
+    "source_evaluation": "evals/results/r8-p15-live-20261129-151612.json",
+    "source_evaluation_sha256": "5035a3af9a63639dc2d21550bbd37c1dff19a1b02169e7529e4541747b15c00c",
+    "scope": "single-prompt p15 recheck only",
+    "confirmation_events": [
+      {
+        "reviewer": "Alex",
+        "confirmed_at_boston": "2026-11-29T15:28:22.486-05:00",
+        "prompt_verbatim": "Yes",
+        "prompt_ids": [
+          "p15"
+        ],
+        "grade": "correct",
+        "review_basis": "Explicit approval of the new live p15 answer from r8-p15-live-20261129-151612 after the actual response and uncertainty were shown in English with Japanese stop names translated. This event does not grade the original p15 or p16-p20."
+      }
+    ],
+    "reviewed_prompt_ids": [
+      "p15"
+    ],
+    "remaining_prompt_ids": [],
+    "complete": true
+  }
+}

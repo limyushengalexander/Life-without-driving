@@ -11,27 +11,33 @@ import html
 import json
 import secrets
 import time
-from contextlib import closing
-from datetime import date
+from contextlib import closing, nullcontext
+from datetime import date, timedelta
 from http.cookies import CookieError, SimpleCookie
 from pathlib import Path
 from urllib.parse import parse_qs
 
 from lwd.data import access
+from lwd.data.reports import get_grouped_reports, submit_report
 from lwd.data.baseline import feed_metadata, read_baseline, route_geometry, stop_locations
 from lwd.data.timetable import feed_ids, load_day, open_database, stop_name_list, stop_readings
 from lwd.engine.inputs import CONTRACT_VERSION, validate_outing
 from lwd.engine.journey import check_outing
-from lwd.text.romaji import label, relabel
-from lwd.web.map_view import render_map
+from lwd.engine.reporting import PURPOSE_LABELS, report_summary
+from lwd.text.romaji import group_readings, label, relabel
+from lwd.web.map_view import render_combined_map
+from lwd.data.context import load_context
+from lwd.data.web_assets import read_web_asset
+from lwd.web.planner_actions import trip_choices, custom_scenario, compare_defined, recommend_options
+from lwd.web.planner_views import context_card, custom_form, options_form, options_results
 from lwd.explain import explain, explain_baseline, explain_comparison
-from lwd.web.workflows import (SCENARIOS, GROUPINGS, compare_snapshot, grouped_evidence, explanation_card,
-                               question_fields, question_options, comparison_table, groups_table)
+from lwd.web.workflows import (SCENARIOS, GROUPINGS, GROUPING_LABELS, compare_snapshot, grouped_evidence, explanation_card,
+                               question_fields, question_options, comparison_table, group_panel)
 
 STYLE = """
 :root{color-scheme:light;--ink:#173e35;--muted:#607168;--line:#dce4da;--paper:#fbfcf8;--green:#1f6553}
 *{box-sizing:border-box}body{margin:0;background:#f1f4ed;color:var(--ink);font-family:system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.6}
-a{color:#246955;text-underline-offset:3px}a:hover{color:#123b31}button,input,select{font:inherit}button,a.button{display:inline-flex;align-items:center;justify-content:center;padding:11px 19px;border:1px solid var(--green);border-radius:8px;background:var(--green);color:white;font-weight:650;cursor:pointer;text-decoration:none}button:hover,a.button:hover{background:#174b3f;color:white}.secondary,a.secondary{background:transparent;color:var(--ink);border-color:#b4c8b7}.secondary:hover{background:#e4ebe0;color:var(--ink)}
+a{color:#246955;text-underline-offset:3px}a:hover{color:#123b31}button,input,select{font:inherit}button,a.button{display:inline-flex;align-items:center;justify-content:center;padding:11px 19px;border:1px solid var(--green);border-radius:8px;background:var(--green);color:white;font-weight:650;cursor:pointer;text-decoration:none}button:hover,a.button:hover{background:#174b3f;color:white}
 input,select{display:block;width:100%;min-width:0;padding:11px 12px;border:1px solid #bccbbd;border-radius:7px;background:#fff;color:#253f34}input:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid #ddb56b;outline-offset:3px}label{display:block;font-size:.9rem;font-weight:650}label small{display:block;font-weight:400;color:var(--muted);margin:4px 0 7px}
 h1,h2,h3,p{margin-top:0}h1{font-family:Georgia,'Times New Roman',serif;font-weight:500;font-size:clamp(2rem,4vw,3.35rem);line-height:1.15;letter-spacing:-.025em;margin-bottom:16px}h2{font-size:1.35rem;line-height:1.3}h3{font-size:1rem}p{margin-bottom:14px}.muted,small{color:var(--muted)}
 .topbar{background:#fffdf7;border-bottom:1px solid var(--line)}.topbar-inner{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:84px;padding:14px 28px}.brand{display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--ink);font-weight:750;letter-spacing:-.02em}.brand-mark{width:38px;height:38px;border-radius:50%;background:var(--ink);display:grid;place-items:center;color:#f4e9c7;font-size:21px}.brand small{display:block;font-size:.63rem;letter-spacing:.15em;text-transform:uppercase;font-weight:500}nav{display:flex;align-items:center;gap:22px;font-size:.86rem}nav a{text-decoration:none;font-weight:600}.identity{font-size:.76rem;color:var(--muted)}nav form{margin:0}nav button{padding:6px 12px;font-size:.8rem}
@@ -46,10 +52,26 @@ NOTE = ("Results describe the selected feed's published timetable, not a guarant
         "or at most one transfer each way. Home and destination walking minutes are supplied by you. "
         "Transfer walking is estimated from stop coordinates; walking routes, delays and Anna-car options are not assessed.")
 ROMAJI_NOTE = " English stop names are romanized from official kana readings (a reading, not a translation)."
+STYLE += """
+.comparison-grid,.context-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:24px 0}
+.metric.improved{border-top:5px solid #157263}.metric.worsened{border-top:5px solid #b34933}
+.metric.unchanged{border-top:5px solid #6d7e73}.metric.unresolved{border-top:5px solid #69768e}
+.metric .metric-percentage{display:block;margin-top:9px;font-size:.85rem;color:var(--muted)}
+main>section[id]{scroll-margin-top:20px;margin:30px 0}.reference-details>summary{font-size:1.2rem;font-weight:650}
+.source-box summary,.note summary{min-height:28px}.source-box p,.note p{margin:8px 0}.note details{margin-top:10px}
+.context-grid .metric strong{font-size:1.65rem}.context-grid .metric p{font-size:.85rem}
+.question-details{margin:20px 0}
+.combined-map .interactive-map .leaflet-control-zoom a,.combined-map .interactive-map a.leaflet-popup-close-button{background:var(--green);color:white}
+.combined-map .interactive-map .leaflet-control-zoom a:hover,.combined-map .interactive-map .leaflet-control-zoom a:focus,.combined-map .interactive-map a.leaflet-popup-close-button:hover{background:#174b3f;color:white}
+.combined-map .interactive-map .leaflet-control-zoom a.leaflet-disabled{background:var(--green);color:white;opacity:.5}
+caption{text-align:left;font-weight:650;margin:12px 0}.actions+details{margin-top:20px}
+@media(max-width:800px){.comparison-grid,.context-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.comparison-grid,.context-grid{grid-template-columns:1fr}.comparison-grid .metric,.context-grid .metric{display:block}}
+"""
 STATUSES = {"works_by_timetable": "Works by the published timetable", "no_suitable_journey": "No suitable journey",
             "unable_to_determine": "Unable to determine"}
 FORM_FIELDS = ("origin", "destination", "date", "activity_min", "earliest_departure", "return_deadline", "walk_home_min", "walk_dest_min",
-               "max_transfers", "appointment", "budget_yen")
+               "max_transfers", "appointment", "budget_yen", "purpose")
 WALK_CHOICES = (0, 5, 10, 15)
 
 
@@ -79,11 +101,11 @@ def invalid_constant(value):
     raise ValueError(f"Invalid JSON number: {value}.")
 
 
-def page(title, body, session=None, eyebrow="Class project prototype", note=None):
+def page(title, body, session=None, eyebrow="Your workspace", note=None):
     nav = "<a href='/login'>Sign in</a>"
     if session:
         nav = ("<a href='/resident'>Check an outing</a><a href='/resident/saved'>My saved outings</a>" if session["role"] == "resident"
-               else "<a href='/planner'>Baseline</a><a href='/planner/scenarios'>Scenarios</a><a href='/planner/groups'>Grouped checks</a>")
+               else "<a href='/planner'>Analytics</a><a href='/planner/scenarios'>Timetable changes</a><a href='/planner/options'>Find options</a>")
         nav += (f"<span class='identity'>{esc(session['username'])} · {esc(session['role'])}</span>"
                 f"<form method='post' action='/logout'>{hidden('csrf', session['csrf'])}<button class='secondary' type='submit'>Sign out</button></form>")
     heading = f"<p class='eyebrow'>{esc(eyebrow)}</p><h1>{esc(title)}</h1>" if title else ""
@@ -91,8 +113,14 @@ def page(title, body, session=None, eyebrow="Class project prototype", note=None
             f"<title>{esc(title or 'Life Without Driving')} · Life Without Driving</title><style>{STYLE}</style></head><body>"
             "<header class='topbar'><div class='topbar-inner'><a class='brand' href='/'><span class='brand-mark' aria-hidden='true'>↗</span>"
             f"<span>Life Without Driving<small>Time for the whole outing</small></span></a><nav>{nav}</nav></div></header>"
-            f"<main>{heading}{body}" + (f"<p class='note'>{esc(note)}</p>" if note else "")
-            + "</main><footer><span>Life Without Driving · Class project prototype</span><span>Fictional accounts and outings only · Timetable times in Japan local time</span></footer></body></html>").encode()
+            f"<main>{heading}{body}" + (limits_note(note) if note else "")
+            + "</main><footer><span>Life Without Driving</span><span>Timetable times in Japan local time</span></footer></body></html>").encode()
+
+
+def limits_note(note):
+    sentences = [part.strip().rstrip('.') + '.' for part in note.split('. ') if part.strip()]
+    return ("<aside class='note'><p>" + esc(sentences[0]) + "</p><details><summary>Assumptions &amp; limitations</summary>"
+            + ''.join('<p>' + esc(part) + '</p>' for part in sentences[1:]) + '</details></aside>')
 
 
 def provenance(meta):
@@ -103,7 +131,7 @@ def provenance(meta):
                ("Service valid", f"{esc(meta.get('valid_from') or 'Unknown')} to {esc(meta.get('valid_to') or 'Unknown')}"),
                ("Licence", esc(meta.get("licence") or "Unknown")), ("Feed version", esc(meta.get("feed_version") or "Unknown")),
                ("Feed ID", esc(meta.get("feed_id") or "Unknown")), ("SHA-256", esc(meta.get("sha256") or "Unknown"))]
-    return ("<details class='source-box' open><summary>Data source &amp; service dates</summary><dl class='metadata'>"
+    return ("<details class='source-box'><summary>Data source &amp; service dates</summary><dl class='metadata'>"
             + "".join(f"<dt>{key}</dt><dd>{value}</dd>" for key, value in entries) + "</dl></details>")
 
 
@@ -131,8 +159,7 @@ def result_card(result, readings):
             ("Activity", f"{esc(activity['start'])} – {esc(activity['end'])}" if activity else "Not available"),
             ("Return bus", leg(result.get("return"))),
             ("Home", esc(result["return"].get("home")) if result.get("return") else "Not available"),
-            ("Walking given", f"{esc(assumptions.get('walk_home_min', 'Unknown'))} min at home; {esc(assumptions.get('walk_dest_min', 'Unknown'))} min at the destination, each way."),
-            ("Data version", esc(result.get("data_version") or "Unknown"))]
+            ("Walking given", f"{esc(assumptions.get('walk_home_min', 'Unknown'))} min at home; {esc(assumptions.get('walk_dest_min', 'Unknown'))} min at the destination, each way.")]
     fare = result.get("fare")
     if fare:
         def yen(value):
@@ -152,13 +179,17 @@ def result_card(result, readings):
         rows.append(("Journey assumption", esc(note)))
     status = result["status"]
     return (f"<section class='card {esc(status)}'><div class='result-title'><h2>{esc(STATUSES.get(status, status))}</h2>"
-            f"<span class='tag'>Calculated from the timetable</span></div><p class='code'>{esc(status)} · {esc(result['reason_code'])}</p><table class='details'>"
-            + "".join(f"<tr><th scope='row'>{key}</th><td>{value}</td></tr>" for key, value in rows) + "</table></section>")
+            f"<span class='tag'>Calculated from the timetable</span></div><table class='details'>"
+            + "".join(f"<tr><th scope='row'>{key}</th><td>{value}</td></tr>" for key, value in rows)
+            + "</table><details class='source-box'><summary>Calculation details &amp; data version</summary><dl class='metadata'>"
+            f"<dt>Result code</dt><dd>{esc(status)}</dd><dt>Reason code</dt><dd>{esc(result['reason_code'])}</dd>"
+            f"<dt>Data version</dt><dd>{esc(result.get('data_version') or 'Unknown')}</dd></dl></details></section>")
 
 
 def outing_summary(outing, readings):
     destination = outing["destinations"][0]
     rows = [("From", label(outing["origin"], readings)), ("To", label(destination["stop"], readings)),
+            ("Outing purpose", PURPOSE_LABELS.get(outing.get("purpose", "unspecified"), "Prefer not to say")),
             ("Date", outing["date"] + " · Japan local time"),
             ("Time window", outing["earliest_departure"] + " leave after → " + outing["return_deadline"] + " home by"),
             ("Time there", f"{destination['activity_min']} minutes"),
@@ -217,11 +248,11 @@ def make_app(db_path: Path | str, outings_dir: Path | str, romaji: bool = False,
                 raise ValueError("The selected feed is not in the timetable database.")
             return feed_id
         if len(feeds) != 1:
-            raise ValueError("Select one imported feed with --feed-id before starting the demo.")
+            raise ValueError("Select one imported feed with --feed-id before starting the application.")
         return feeds[0]
 
     def readings_for(conn, selected):
-        return stop_readings(conn, selected) if romaji else {}
+        return group_readings(stop_readings(conn, selected)) if romaji else {}
 
     def run(conn, selected, outing, meta):
         result = check_outing(outing, load_day(conn, selected, date.fromisoformat(outing["date"])))
@@ -229,18 +260,18 @@ def make_app(db_path: Path | str, outings_dir: Path | str, romaji: bool = False,
 
     def login_form(csrf, error=None):
         alert = f"<p class='note error' role='alert'>{esc(error)}</p>" if error else ""
-        return ("<section class='login'><div class='grid'><div class='login-copy'><p class='eyebrow'>The midpoint demonstration</p>"
+        return ("<section class='login'><div class='grid'><div class='login-copy'><p class='eyebrow'>Life Without Driving</p>"
                 "<h1>A bus ride is only part of the outing.</h1><p class='intro'>Check the journey out, the time you need there, and whether you can get home.</p>"
-                "<p class='fine'>Residents check and save their own fictional outings. Planners inspect a separate, versioned set of test outings.</p>"
+                "<p class='fine'>Residents check and save outings. Planners compare timetable changes and explore travel patterns.</p>"
                 "<span class='tag'>Published timetable · Code-calculated results</span></div><div class='panel'><h2>Sign in to your workspace</h2>"
-                f"<p class='fine'>Use a fictional demo account prepared on this computer.</p>{alert}<form method='post' action='/login'>{hidden('csrf', csrf)}"
+                f"<p class='fine'>Enter your username and password to continue.</p>{alert}<form method='post' action='/login'>{hidden('csrf', csrf)}"
                 "<label>Username<input name='username' autocomplete='username' maxlength='40' required></label>"
                 "<label>Password<input type='password' name='password' autocomplete='current-password' maxlength='128' required></label>"
-                "<div class='actions'><button type='submit'>Sign in</button></div></form><p class='fine' style='margin-top:20px'>This prototype stores fictional cases only.</p></div></div></section>")
+                "<div class='actions'><button type='submit'>Sign in</button></div></form></div></div></section>")
 
     def resident_form(conn, selected, session, values=None, error=None):
         values = {"origin": "", "destination": "", "date": "", "activity_min": "60", "earliest_departure": "09:00", "return_deadline": "13:00",
-                  "walk_home_min": "0", "walk_dest_min": "0", "max_transfers": "0", "appointment": "", "budget_yen": "", **(values or {})}
+                  "walk_home_min": "0", "walk_dest_min": "0", "max_transfers": "0", "appointment": "", "budget_yen": "", "purpose": "unspecified", **(values or {})}
         names, readings = stop_name_list(conn, selected), readings_for(conn, selected)
         def stop_select(field, title):
             options = "".join(f"<option value='{esc(name)}'{' selected' if name == values[field] else ''}>{esc(label(name, readings))}</option>" for name in names)
@@ -251,11 +282,14 @@ def make_app(db_path: Path | str, outings_dir: Path | str, romaji: bool = False,
             options = "".join(f"<option value='{minutes}'{' selected' if str(minutes) == str(values[name]) else ''}>{minutes} minutes</option>" for minutes in WALK_CHOICES)
             return f"<label>{title}<small>Your estimate in minutes, each way.</small><select name='{name}'>{options}</select></label>"
         alert = f"<p class='note error' role='alert'>{esc(error)}</p>" if error else ""
-        return ("<p class='intro'>Plan one fictional activity, with enough time to get there and come home. Review the assumptions before calculating.</p>"
+        return ("<p class='intro'>Plan your visit, with time to get there and come home.</p>"
                 + steps(1) + alert + "<div class='grid'><section class='panel'>"
                 f"<form method='post' action='/resident'>{hidden('csrf', session['csrf'])}{hidden('action', 'review')}"
                 "<div class='form-grid'><h2 class='section-label span-all'>01 · Where you are going</h2>"
                 + stop_select("origin", "Start stop") + stop_select("destination", "Destination stop")
+                + "<label>Outing purpose (optional)<small>Used to group checks only if you choose to share with the planner.</small><select name='purpose'>"
+                + "".join(f"<option value='{key}'{' selected' if key == (values['purpose'] or 'unspecified') else ''}>{esc(title)}</option>"
+                          for key, title in PURPOSE_LABELS.items()) + "</select></label>"
                 + "<h2 class='section-label span-all'>02 · The time you need</h2>"
                 + field("date", "Outing date", "date", "Timetable times use Japan local time.")
                 + field("activity_min", "Time at the destination", "number", "Minutes for your activity, excluding walking.", "min='1' max='1440'")
@@ -273,8 +307,9 @@ def make_app(db_path: Path | str, outings_dir: Path | str, romaji: bool = False,
                 + "</div><div class='actions'><button type='submit'>Review this outing →</button><p>Nothing is saved yet.</p></div></form></section>"
                 "<aside class='panel aside'><div class='number'>Out. There. Home.</div><h2>The whole outing matters.</h2><ul>"
                 "<li>One destination and a same-day return.</li><li>Direct buses or one transfer each way in the selected feed.</li><li>Home and destination walking use your minutes in both directions.</li>"
-                "<li>Adult fares and a covering day pass are shown when published. The engine does not search for the cheapest route.</li>"
-                "<li>Missing information remains unknown.</li></ul><p class='fine'>No real names, addresses or personal trip details. Use fictional examples for this class demonstration.</p>"
+                "<li>Adult fares and a covering day pass are shown when published.</li>"
+                "<li>Missing information remains unknown.</li></ul><details><summary>How fares are checked</summary>"
+                "<p class='fine'>Fares apply to the journeys found. The engine does not search for the cheapest route.</p></details>"
                 "<a href='/resident/saved'>View my saved outings →</a></aside></div>")
 
     def normalized(form):
@@ -286,12 +321,52 @@ def make_app(db_path: Path | str, outings_dir: Path | str, romaji: bool = False,
                                                  "appointment": form.get("appointment", "")}],
                                "earliest_departure": form.get("earliest_departure", ""), "return_deadline": form.get("return_deadline", ""),
                                "walk_home_min": form.get("walk_home_min", "0"), "walk_dest_min": form.get("walk_dest_min", "0"),
-                               "max_transfers": form.get("max_transfers", "0"), "budget_yen": form.get("budget_yen", "")})
+                               "max_transfers": form.get("max_transfers", "0"), "budget_yen": form.get("budget_yen", ""),
+                               "purpose": form.get("purpose", "unspecified")})
 
     def action_form(form, session, confirmation, action, button, extra=""):
         values = "".join(hidden(key, form.get(key, "0" if key.startswith("walk_") or key == "max_transfers" else "")) for key in FORM_FIELDS)
         return (f"<form method='post' action='/resident'>{hidden('csrf', session['csrf'])}{values}{hidden('confirmation', confirmation)}"
                 f"{hidden('action', action)}{extra}<button type='submit'>{button}</button></form>")
+
+    def next_day_form(form, outing, session, meta):
+        try:
+            target_date = (date.fromisoformat(outing["date"]) + timedelta(days=1)).isoformat()
+        except OverflowError:
+            return ("<p class='note'>A next-day check is unavailable after 9999-12-31. "
+                    "Your current result remains above.</p>")
+        target_form = {**form, "date": target_date}
+        target_outing = normalized(target_form)
+        # The dated click confirms this target; the existing calculate handler verifies its fresh signature.
+        confirmation = confirmed_token(session, target_outing, meta)
+        return ("<section class='panel'><h2>Same outing, next day</h2>"
+                "<p>All other outing conditions stay the same.</p>"
+                + action_form(target_form, session, confirmation, "calculate",
+                              "Check next day — " + esc(target_date)) + "</section>")
+
+    def report_panel(form, outing, result, session, readings, shared=None):
+        summary = report_summary(outing, result)
+        bands = {'morning': 'Morning (before 10:00)', 'midday': 'Midday (10:00–13:59)',
+                 'afternoon': 'Afternoon (14:00–17:59)', 'evening': 'Evening (from 18:00)'}
+        area = ('Other / unassigned' if summary['area'] == 'unassigned'
+                else relabel(summary['area'], group_readings(readings)))
+        body = "<section id='share-with-planner' class='panel'><h2>Help the planner understand outing needs</h2>"
+        body += "<p>Choose whether to include this check in grouped planning counts. Saving an outing does not share it.</p>"
+        rows = [('Origin area', area), ('Purpose', PURPOSE_LABELS[summary['purpose']]),
+                ('Earliest departure band', bands[summary['time_band']]), ('Outcome', STATUSES[summary['status']])]
+        body += "<table class='details'>" + ''.join(f"<tr><th scope='row'>{key}</th><td>{esc(value)}</td></tr>" for key, value in rows) + '</table>'
+        body += ("<p class='fine'>The planner sees grouped counts for this timetable version, with at least five checks per group. "
+                 "Your account, exact stops, outing date and exact times are not shown. "
+                 "Sharing the same check again does not increase the count.</p>")
+        if summary['area'] == 'unassigned':
+            body += "<p class='fine'>This start stop has no configured area; it is grouped as Other / unassigned.</p>"
+        if shared is not None:
+            message = ("Shared with the planner. It will appear when its group has at least five checks; the planner can refresh the view."
+                       if shared else "This check was already shared; the count has not increased.")
+            body += "<p class='note' role='status'>" + message + '</p>'
+        else:
+            body += action_form(form, session, form['confirmation'], 'share', 'Share with planner')
+        return body + '</section>'
 
     def planner(conn, selected, snapshot, query):
         readings, rows = readings_for(conn, selected), snapshot["rows"]
@@ -323,28 +398,35 @@ def make_app(db_path: Path | str, outings_dir: Path | str, romaji: bool = False,
                               f"<p class='fine'>{esc(outing['date'])}</p></td><td>{esc(label(outing['origin'], readings))}<br>→ {esc(label(destination['stop'], readings))}"
                               f"<p class='fine'>{esc(destination['activity_min'])} min there · {esc(outing['earliest_departure'])}–{esc(outing['return_deadline'])}</p></td>"
                               f"<td><span class='status {esc(result['status'])}'>{esc(STATUSES.get(result['status'], result['status']))}</span>"
-                              f"<p class='code'>{esc(result['status'])}<br>{esc(result['reason_code'])}</p></td><td>{esc(relabel(result['reason'], readings))}"
+                              f"</td><td>{esc(relabel(result['reason'], readings))}"
                               f"<details><summary>Journey details</summary>{result_card(result, readings)}</details></td></tr>")
         table = ("<div class='table-wrap'><table><thead><tr><th>Test outing</th><th>Journey &amp; activity</th><th>Outcome</th><th>Evidence</th></tr></thead><tbody>"
                  + "".join(table_rows) + "</tbody></table></div>" if table_rows else "<p class='empty'>No test outings match these filters.</p>")
-        return ("<div class='heading-row'><p class='intro'>Inspect the full journey for a fixed set of fictional test outings. Find the failed returns and the questions the data cannot answer.</p>"
-                f"<span class='tag'>{len(rows)} baseline checks · Snapshot {esc(snapshot['baseline_id'][:12])}</span></div>"
-                + metrics + "<section class='panel'><h2>Explore the baseline</h2><p class='fine'>Counts describe checks, not residents or transport demand. Private resident outings are separate.</p>"
-                + filters + f"<p class='fine'>Showing {len(filtered)} of {len(rows)} test outings.</p><h2>Baseline map</h2>"
-                + render_map(filtered, stop_locations(conn, selected), route_geometry(conn, selected), readings) + table
-                + "</section><section class='panel'><h2>A reproducible starting point</h2>"
-                f"<p class='fine'>Prepared {esc(snapshot['created_at'])} · Input contract {esc(snapshot['contract_version'])}. This stored snapshot does not change when a resident checks or saves an outing.</p>"
-                f"<p class='code'>Baseline ID: {esc(snapshot['baseline_id'])}</p>" + provenance(snapshot["feed"]) + "</section>")
+        return ("<p class='intro'>See which outings fit the published timetable, then explore where checks find no suitable journey.</p>"
+                f"<section id='reference-outings'><h2>{len(rows)} reference outings</h2>"
+                "<p>This fixed set is the baseline used to compare timetable changes. Counts describe outings, not people.</p>"
+                + metrics
+                + render_combined_map(stop_locations(conn, selected), route_geometry(conn, selected), readings)
+                + "<details class='panel reference-details'><summary>Review individual outings</summary>"
+                + filters + f"<p class='fine'>Showing {len(filtered)} of {len(rows)} reference outings.</p>" + table
+                + "</details></section>")
 
     def app(environ, start_response):
         path, method = environ.get("PATH_INFO", "/"), environ.get("REQUEST_METHOD", "GET").upper()
         is_api, session = path.startswith("/api/"), None
 
-        def send(status, body, headers=(), as_json=False):
-            data = json.dumps(body, ensure_ascii=False, allow_nan=False).encode() if as_json else body
-            start_response(status, [("Content-Type", "application/json; charset=utf-8" if as_json else "text/html; charset=utf-8"),
+        def send(status, body, headers=(), as_json=False, pretty=False, content_type=None):
+            data = ((json.dumps(body, ensure_ascii=False, allow_nan=False, indent=2 if pretty else None)
+                     + ('\n' if pretty else '')).encode() if as_json else body)
+            map_page = path in ('/planner', '/planner/explain') and status == '200 OK' and not as_json
+            policy = ("default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; "
+                      "img-src 'self' https://tile.openstreetmap.org data:; "
+                      "form-action 'self'; base-uri 'none'; frame-ancestors 'none'" if map_page else
+                      "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'")
+            start_response(status, [("Content-Type", content_type or ("application/json; charset=utf-8" if as_json else "text/html; charset=utf-8")),
                                     ("Content-Length", str(len(data))), ("Cache-Control", "no-store"), ("X-Content-Type-Options", "nosniff"),
-                                    ("Referrer-Policy", "no-referrer"), ("Content-Security-Policy", "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'"), *headers])
+                                    ("Referrer-Policy", "strict-origin-when-cross-origin" if map_page else "no-referrer"),
+                                    ("Content-Security-Policy", policy), *headers])
             return [data]
 
         def error(status, message):
@@ -358,6 +440,14 @@ def make_app(db_path: Path | str, outings_dir: Path | str, romaji: bool = False,
             return ("Set-Cookie", f"{name}={value}; Path=/; Max-Age={max_age}; HttpOnly; SameSite=Strict{secure}")
 
         try:
+            if path.startswith('/assets/'):
+                if method != 'GET':
+                    return error('405 Method Not Allowed', 'That request method is not supported.')
+                asset = read_web_asset(path)
+                if asset is None:
+                    return error('404 Not Found', 'This asset does not exist.')
+                content_type, data = asset
+                return send('200 OK', data, content_type=content_type)
             try:
                 cookies = SimpleCookie(environ.get("HTTP_COOKIE", ""))
             except CookieError:
@@ -366,11 +456,11 @@ def make_app(db_path: Path | str, outings_dir: Path | str, romaji: bool = False,
             session = access.get_session(store, session_token)
             if path == "/":
                 return redirect("/" + session["role"] if session else "/login")
-            planner_routes = ("/planner", "/planner/scenarios", "/planner/groups", "/planner/export", "/planner/explain")
+            planner_routes = ("/planner", "/planner/scenarios", "/planner/groups", "/planner/export", "/planner/explain", "/planner/options")
             known = path in ("/login", "/logout", "/resident", "/resident/saved", "/api/check", "/api/baseline", *planner_routes) or path.startswith(("/resident/saved/", "/api/saved/"))
             if not known:
                 return error("404 Not Found", "This page does not exist.")
-            allowed = ("GET", "POST") if path in ("/login", "/resident", "/planner/scenarios") else (("POST",) if path in ("/logout", "/api/check", "/planner/explain") else ("GET",))
+            allowed = ("GET", "POST") if path in ("/login", "/resident", "/planner/scenarios", "/planner/options") else (("POST",) if path in ("/logout", "/api/check", "/planner/explain") else ("GET",))
             if method not in allowed:
                 return error("405 Method Not Allowed", "That request method is not supported.")
             if path != "/login":
@@ -419,13 +509,24 @@ def make_app(db_path: Path | str, outings_dir: Path | str, romaji: bool = False,
                 return redirect("/login", [cookie("lwd_session", "", 0)])
             if path == "/resident/saved":
                 saved = access.list_saved_outings(store, session["user_id"])
-                body = "<p class='intro'>Fictional outings saved to your account. These are separate from the planner baseline.</p>"
+                body = "<p class='intro'>Your saved outings are private to this account.</p>"
                 if saved:
-                    body += "<section class='panel'><table><tr><th>Outing</th><th>Date</th><th>Result</th></tr>" + "".join(
-                        f"<tr><td><a href='/resident/saved/{item['id']}'>{esc(item['outing']['origin'])} → {esc(item['outing']['destinations'][0]['stop'])}</a></td>"
-                        f"<td>{esc(item['outing']['date'])}</td><td>{esc(STATUSES.get(item['result']['status'], item['result']['status']))}</td></tr>" for item in saved) + "</table></section>"
+                    with (closing(open_database(db_path)) if romaji else nullcontext(None)) as conn:
+                        saved_readings, saved_rows = {}, []
+                        for item in saved:
+                            item_readings = {}
+                            if romaji:
+                                item_feed = item['result'].get('data', {}).get('feed_id') or selected_feed(conn)
+                                if item_feed not in saved_readings:
+                                    saved_readings[item_feed] = readings_for(conn, item_feed)
+                                item_readings = saved_readings[item_feed]
+                            saved_rows.append(
+                                f"<tr><td><a href='/resident/saved/{item['id']}'>{esc(label(item['outing']['origin'], item_readings))} → "
+                                f"{esc(label(item['outing']['destinations'][0]['stop'], item_readings))}</a></td>"
+                                f"<td>{esc(item['outing']['date'])}</td><td>{esc(STATUSES.get(item['result']['status'], item['result']['status']))}</td></tr>")
+                    body += "<section class='panel'><table><tr><th>Outing</th><th>Date</th><th>Result</th></tr>" + ''.join(saved_rows) + "</table></section>"
                 else:
-                    body += "<section class='panel'><p class='empty'>You have no saved outings yet.</p><a class='button' href='/resident'>Check a fictional outing →</a></section>"
+                    body += "<section class='panel'><p class='empty'>You have no saved outings yet.</p><a class='button' href='/resident'>Check an outing →</a></section>"
                 return send("200 OK", page("My saved outings", body, session, "Resident workspace"))
             if path.startswith(("/resident/saved/", "/api/saved/")):
                 try:
@@ -441,9 +542,10 @@ def make_app(db_path: Path | str, outings_dir: Path | str, romaji: bool = False,
                     return send("200 OK", saved, as_json=True)
                 with closing(open_database(db_path)) as conn:
                     readings = readings_for(conn, saved["result"].get("data", {}).get("feed_id") or selected_feed(conn))
-                body = (f"<p class='fine'>Saved {esc(saved['created_at'])}. This is your private fictional case.</p><section class='panel'>"
+                body = (f"<p class='fine'>Saved {esc(saved['created_at'])}.</p><section class='panel'>"
                         + outing_summary(saved["outing"], readings) + "</section>" + result_card(saved["result"], readings)
-                        + provenance(saved["result"].get("data")) + "<div class='actions'><a href='/resident/saved'>← My saved outings</a><a class='button' href='/resident'>Check another outing</a></div>")
+                        + "<div class='actions'><a href='/resident/saved'>← My saved outings</a><a class='button' href='/resident'>Check another outing</a></div>"
+                        + provenance(saved["result"].get("data")))
                 return send("200 OK", page("Your saved outing", body, session, "Resident workspace", note))
             with closing(open_database(db_path)) as conn:
                 selected = selected_feed(conn)
@@ -457,50 +559,100 @@ def make_app(db_path: Path | str, outings_dir: Path | str, romaji: bool = False,
                         return send("200 OK", snapshot, as_json=True)
                     query = {key: values[0] for key, values in parse_qs(environ.get("QUERY_STRING", ""), max_num_fields=16, errors="strict").items()}
                     def download(data, name):
-                        return send("200 OK", data, [("Content-Disposition", f'attachment; filename="{name}.json"')], as_json=True)
+                        return send("200 OK", data, [("Content-Disposition", f'attachment; filename="{name}.json"')], as_json=True, pretty=True)
                     if path == "/planner/export":
                         return download(snapshot, "baseline-evidence")
                     if method == "POST" and form.get("baseline_id") != snapshot['baseline_id']:
                         return error("409 Conflict", "The baseline changed. Reload the planner page before continuing.")
                     baseline_fields = hidden('csrf', session['csrf']) + hidden('baseline_id', snapshot['baseline_id'])
+
+                    def group_data(source, by):
+                        if by not in GROUPINGS:
+                            raise ValueError('Choose a supported grouping.')
+                        if source == 'sample':
+                            return grouped_evidence(conn, selected, project_root, by, meta)
+                        if source == 'reports':
+                            return {'source': 'resident_reports', 'feed': meta,
+                                    'groups': get_grouped_reports(store, session['user_id'], selected, meta.get('sha256'), by)}
+                        raise ValueError('Choose resident-shared checks or sample checks.')
+
+                    group_source = query.get('source', form.get('group_source', 'reports'))
+
                     if path == "/planner/groups":
                         by = query.get('by', 'area')
-                        evidence = grouped_evidence(conn, selected, project_root, by, meta)
+                        evidence = group_data(group_source, by)
                         if query.get('export') == '1':
                             return download(evidence, "grouped-evidence")
-                        body = "<form method='get'><label>Group by<select name='by'>" + ''.join(
-                            f"<option value='{g}'{' selected' if by == g else ''}>{esc(g.replace(',', ' + ').replace('_', ' '))}</option>" for g in GROUPINGS)
-                        body += "</select></label><button>Show groups</button></form><section class='panel'>" + groups_table(evidence) + '</section>'
-                        body += f"<a class='button' href='/planner/groups?by={esc(by)}&amp;export=1'>Download grouped evidence</a>" + provenance(meta)
-                        return send("200 OK", page("Fictional checks, grouped.", body, session, "Planner workspace", note))
+                        body = "<p><a href='/planner#area-patterns'>← Back to Analytics</a></p>" + group_panel(evidence, by, '/planner/groups', readings, source=group_source)
+                        return send("200 OK", page("Explore outing patterns", body + provenance(meta), session, "Planner workspace", note))
                     if path == "/planner/scenarios":
                         choice = form.get('scenario', next(iter(SCENARIOS)))
-                        body = "<p class='intro'>Test a fictional timetable change against the saved reference baseline. Published data and resident histories remain separate.</p>"
-                        body += f"<p class='code'>Baseline {esc(snapshot['baseline_id'])} · {len(snapshot['rows'])} reference outings</p>"
-                        body += f"<form class='panel' method='post'>{baseline_fields}<label>Timetable change<select name='scenario'>" + ''.join(
+                        body = f"<p class='intro'>Compare a timetable change using the same {len(snapshot['rows'])} reference outings and their original conditions.</p>"
+                        body += "<p class='fine'>Compare proposed changes before making a service decision. Published services remain unchanged.</p>"
+                        body += f"<form class='panel' method='post'>{baseline_fields}<h2>Try a prepared change</h2><label>Timetable change<select name='scenario'>" + ''.join(
                             f"<option value='{key}'{' selected' if key == choice else ''}>{esc(title)}</option>" for key, title in SCENARIOS.items())
-                        body += "</select></label>" + question_fields() + "<div class='actions'><button name='action' value='compare'>Compare</button><button name='action' value='explain'>Explain / ask</button><button name='action' value='export'>Download evidence</button></div></form>"
+                        body += "</select></label><div class='actions'><button name='action' value='compare'>Compare</button><button class='secondary' name='action' value='export'>Download evidence</button></div><details class='question-details'><summary>Ask about this change</summary>" + question_fields() + "<button name='action' value='explain'>Explain / ask</button></details></form>"
+                        body += custom_form(baseline_fields, trip_choices(conn, selected, readings), form)
                         if method == 'POST':
                             action = form.get('action')
                             if action not in ('compare', 'explain', 'export'):
                                 raise ValueError('Choose compare, explain or export.')
-                            evidence = compare_snapshot(conn, selected, snapshot, project_root, choice)
+                            evidence = (compare_defined(conn, selected, snapshot, custom_scenario(conn, selected, form))
+                                        if choice == 'custom' else compare_snapshot(conn, selected, snapshot, project_root, choice))
                             if action == 'export':
                                 return download(evidence, 'scenario-evidence')
                             body += comparison_table(evidence, result_card, readings)
                             if action == 'explain':
                                 answer = explain_comparison(evidence['comparison'], ai, known_stops=stop_name_list(conn, selected), **question_options(form))
-                                body += explanation_card(answer)
-                        return send('200 OK', page('Compare timetable changes.', body + provenance(meta), session, 'Planner workspace', note))
+                                body += explanation_card(answer, readings)
+                        return send('200 OK', page('Compare timetable changes', body + provenance(meta), session, 'Planner workspace', note))
+                    if path == '/planner/options':
+                        choices = trip_choices(conn, selected, readings)
+                        values = {'trip_id': choices[0]['trip_id'] if choices else '', 'max_shift': '15', **form}
+                        body = "<p class='intro'>Find a timetable option to review, using calculated before-and-after results.</p>"
+                        body += "<p>Compare the two prepared changes with small shifts of one selected trip. Only the reference outings are evaluated; these results do not predict real passenger demand.</p>"
+                        body += options_form(baseline_fields, choices, values)
+                        if method == 'POST':
+                            action = form.get('action')
+                            if action not in ('search', 'explain', 'export'):
+                                raise ValueError('Choose search, explain or export.')
+                            bundle = recommend_options(conn, selected, snapshot, project_root, values['trip_id'], values['max_shift'])
+                            if action == 'export':
+                                return download(bundle, 'timetable-options-evidence')
+                            body += options_results(bundle, readings)
+                            if bundle['candidates']:
+                                top = bundle['candidates'][0]['evidence']
+                                body += comparison_table(top, result_card, readings)
+                                if action == 'explain':
+                                    request = question_options(form)
+                                    request['question'] = request['question'] or 'Explain the effects and limitations of this evaluated timetable option.'
+                                    answer = explain_comparison(top['comparison'], ai, known_stops=stop_name_list(conn, selected), **request)
+                                    body += explanation_card(answer, readings)
+                        return send('200 OK', page('Find timetable options', body + provenance(meta), session, 'Planner workspace', note))
                     body = planner(conn, selected, snapshot, query)
-                    body += "<section class='panel'><h2>Ask about this baseline</h2><form method='post' action='/planner/explain'>" + baseline_fields + question_fields()
-                    body += "<label>Include grouped fictional checks<select name='groups'><option value=''>Baseline only</option>" + ''.join(
-                        f"<option value='{g}'>{esc(g.replace(',', ' + '))}</option>" for g in GROUPINGS) + "</select></label><button>Explain / ask</button></form></section><a class='button' href='/planner/export'>Download baseline evidence</a>"
+                    by = query.get('by', form.get('groups') or 'area')
+                    try:
+                        body += group_panel(group_data(group_source, by), by, '/planner#area-patterns', readings, source=group_source)
+                    except FileNotFoundError:
+                        body += "<section id='area-patterns' class='panel'><h2>Area patterns</h2><p>Grouped example checks have not been prepared. The reference outings remain available.</p></section>"
+                    body += "<section class='panel'><h2>Ask about these results</h2><p>Get an explanation of the reference outings or grouped checks. For evaluated timetable suggestions, use <a href='/planner/options'>Find options</a>.</p><form method='post' action='/planner/explain'>" + baseline_fields + question_fields()
+                    body += "<label>Grouped-check source<select name='group_source'>" + ''.join(
+                        f"<option value='{key}'{' selected' if group_source == key else ''}>{title}</option>"
+                        for key, title in (('reports', 'Resident-shared checks'), ('sample', 'Sample checks'))) + '</select></label>'
+                    body += "<label>Evidence to explain<select name='groups'><option value=''>Reference outings only</option>" + ''.join(
+                        f"<option value='{g}'{' selected' if form.get('groups') == g else ''}>Reference outings + {esc(GROUPING_LABELS[g])}</option>" for g in GROUPINGS) + "</select></label><button>Explain / ask</button></form></section><a class='button secondary' href='/planner/export'>Download baseline evidence</a>"
                     if path == '/planner/explain':
-                        groups = grouped_evidence(conn, selected, project_root, form['groups'], meta)['groups'] if form.get('groups') else None
+                        groups = group_data(group_source, form['groups'])['groups'] if form.get('groups') else None
                         answer = explain_baseline(snapshot, ai, groups=groups, known_stops=stop_name_list(conn, selected), **question_options(form))
-                        body += explanation_card(answer)
-                    return send("200 OK", page("See where an outing breaks.", body, session, "Planner workspace · Published timetable baseline", note))
+                        body += explanation_card(answer, readings)
+                    body += ("<details class='source-box'><summary>Reference-set version</summary>"
+                             f"<p class='fine'>Prepared {esc(snapshot['created_at'])} · Input contract {esc(snapshot['contract_version'])}. Private saved outings do not change this reference set.</p>"
+                             f"<p class='code'>Baseline ID: {esc(snapshot['baseline_id'])}</p></details>" + provenance(meta))
+                    try:
+                        body += context_card(load_context(project_root / 'data' / 'context' / 'annaka.json'))
+                    except FileNotFoundError:
+                        pass
+                    return send("200 OK", page("Transport analytics", body, session, "Planner workspace", note))
                 if path == "/api/check":
                     return send("200 OK", run(conn, selected, validate_outing(payload), meta), as_json=True)
                 if method == "GET":
@@ -514,24 +666,27 @@ def make_app(db_path: Path | str, outings_dir: Path | str, romaji: bool = False,
                     confirmation = confirmed_token(session, outing, meta)
                     body = ("<p class='intro'>Check these details and the assumptions. The journey engine runs after you confirm.</p>"
                             + steps(2) + "<section class='panel'>" + outing_summary(outing, readings)
-                            + f"<p class='note'>{esc(note)}</p><p class='fine'>Input contract {CONTRACT_VERSION}: one destination, same-day outing; transfers, appointment and budget as shown above.</p>"
+                            + limits_note(note)
                             + provenance(meta) + "<div class='actions'>" + action_form(form, session, confirmation, "calculate", "Confirm &amp; calculate →")
                             + "<a href='/resident'>Start again</a></div></section>")
                     return send("200 OK", page("Confirm your outing", body, session, "Resident workspace · Review"))
-                if action not in ("calculate", "save", "explain") or not confirmed(form.get("confirmation"), session, outing, meta):
+                if action not in ("calculate", "save", "explain", "share") or not confirmed(form.get("confirmation"), session, outing, meta):
                     return error("400 Bad Request", "Review and confirm the current outing details before calculating or saving. Confirmations expire after 30 minutes.")
                 result = run(conn, selected, outing, meta)
                 if action == "save":
                     saved_id = access.save_outing(store, session["user_id"], outing, result)
                     return redirect(f"/resident/saved/{saved_id}")
+                shared = submit_report(store, session['user_id'], outing, result, meta) if action == 'share' else None
                 body = (steps(3) + "<section class='panel'>" + outing_summary(outing, readings) + "</section>" + result_card(result, readings)
-                        + provenance(meta) + "<div class='actions'>" + action_form(form, session, form["confirmation"], "save", "Save to my outings")
+                        + "<div class='actions'>" + action_form(form, session, form["confirmation"], "save", "Save to my outings")
                         + "<a class='button secondary' href='/resident'>Check another outing</a><p>Saving is optional and private to your account.</p></div>")
+                body += report_panel(form, outing, result, session, readings, shared)
+                body += next_day_form(form, outing, session, meta)
                 body += "<section class='panel'><h2>Ask about this outing</h2>" + action_form(form, session, form['confirmation'], 'explain', 'Explain / ask', question_fields()) + '</section>'
                 if action == 'explain':
                     answer = explain(outing, result, ai, known_stops=stop_name_list(conn, selected), **question_options(form))
-                    body += explanation_card(answer)
-                return send("200 OK", page("Your outing, checked.", body, session, "Resident workspace · Result", note))
+                    body += explanation_card(answer, readings)
+                return send("200 OK", page("Your outing, checked.", body + provenance(meta), session, "Resident workspace · Result", note))
         except UnicodeError:
             return error("400 Bad Request", "Use valid UTF-8 request text.")
         except RecursionError:
@@ -539,6 +694,6 @@ def make_app(db_path: Path | str, outings_dir: Path | str, romaji: bool = False,
         except ValueError as exc:
             return error("400 Bad Request", str(exc))
         except FileNotFoundError:
-            return error("503 Service Unavailable", "The local demo data is not prepared. Complete the setup steps in the README.")
+            return error("503 Service Unavailable", "The application data is not prepared. Complete the setup steps in the README.")
 
     return app

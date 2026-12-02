@@ -127,7 +127,37 @@ def test_unknown_stop_shows_unable_to_determine_not_an_error(app):
 def test_planner_table_lists_every_outing_with_its_result(app):
     code, page = call(app, "GET", "/planner")
     assert code.startswith("200")
-    rows = re.findall(r"<tr>.*?</tr>", page, flags=re.S)
+    # The outing rows contain nested journey tables. Capture each whole outer
+    # row so collapsed calculation details remain part of the correct outing.
+    from html.parser import HTMLParser
+
+    class OutingRows(HTMLParser):
+        def __init__(self):
+            super().__init__(convert_charrefs=False)
+            self.depth, self.parts, self.rows = 0, [], []
+
+        def handle_starttag(self, tag, attrs):
+            if tag == 'tr':
+                self.depth += 1
+            if self.depth:
+                self.parts.append(self.get_starttag_text())
+
+        def handle_endtag(self, tag):
+            if self.depth:
+                self.parts.append(f'</{tag}>')
+            if tag == 'tr':
+                self.depth -= 1
+                if self.depth == 0:
+                    self.rows.append(''.join(self.parts))
+                    self.parts = []
+
+        def handle_data(self, data):
+            if self.depth:
+                self.parts.append(data)
+
+    parser = OutingRows()
+    parser.feed(page)
+    rows = parser.rows
 
     def row_for(outing_id):
         found = [r for r in rows if f">{outing_id}<" in r]

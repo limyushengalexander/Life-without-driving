@@ -7,6 +7,7 @@ The readings in the data have no word breaks, so only digits are split off. Unkn
 from __future__ import annotations
 
 import re
+from functools import lru_cache
 
 _DIGRAPHS = {
     "きゃ": "kya", "きゅ": "kyu", "きょ": "kyo", "ぎゃ": "gya", "ぎゅ": "gyu", "ぎょ": "gyo",
@@ -69,8 +70,46 @@ def label(name: str, readings: dict[str, str]) -> str:
 
 
 def relabel(text: str, readings: dict[str, str]) -> str:
-    """Replace every stop name in a sentence with its label. Longer names first, so one name inside another is safe."""
-    for name in sorted(readings, key=len, reverse=True):
-        if name in text:
-            text = text.replace(name, f"\0{readings[name]}\1{name}\2")
-    return re.sub("\0(.*?)\1(.*?)\2", lambda m: f"{kana_to_romaji(m.group(1))} ({m.group(2)})", text)
+    """Add display readings once, preserving existing labels, URLs and technical tokens.
+
+    One longest-match pass avoids replacing a shorter area name inside a stop name
+    or inside a label that was just added. This does not change source evidence.
+    """
+    items = tuple(sorted((name, reading) for name, reading in readings.items()
+                         if isinstance(name, str) and name and isinstance(reading, str) and reading))
+    if not items:
+        return text
+    pattern, labels = _name_pattern(items)
+    return pattern.sub(lambda match: labels[match.group("name")] if match.group("name") else match.group(0), text)
+
+
+@lru_cache(maxsize=16)
+def _name_pattern(items):
+    labels = {name: f"{kana_to_romaji(reading)} ({name})" for name, reading in items}
+    existing = "|".join(re.escape(value) for value in sorted(labels.values(), key=len, reverse=True))
+    names = "|".join(re.escape(name) for name in sorted(labels, key=len, reverse=True))
+    token = r"[^\s<>\[\]{}()\"']"
+    protected = (r"https?://[^\s<>\"']+|" + token + "*_" + token + "*|"
+                 + r"(?:outing|result|comparison|groups|baseline)\." + token + "+")
+    return re.compile("(?:" + existing + ")|(?:" + protected + ")|(?P<name>" + names + ")"), labels
+
+
+def group_readings(readings: dict[str, str]) -> dict[str, str]:
+    """Add readings for app grouping labels only when their source stop readings match.
+
+    These are derived labels for this app's groups, not official district translations.
+    Each entry names the exact GTFS stop reading supporting its components.
+    """
+    derived = {
+        "秋間": ("あきま", {"秋間公民館前": "あきまこうみんかんまえ"}),
+        "みのりが丘": ("みのりがおか", {"みのりが丘３番街": "みのりがおか３ばんがい"}),
+        "遠丸・城下": ("とおまる・じょうか", {"遠丸団地": "とおまるだんち", "城下橋": "じょうかばし"}),
+        "原市": ("はらいち", {"原市小前": "はらいちしょうまえ"}),
+        "磯部": ("いそべ", {"磯部駅": "いそべえき"}),
+        "松井田": ("まついだ", {"松井田四つ角": "まついだよつかど"}),
+    }
+    merged = dict(readings)
+    for name, (reading, sources) in derived.items():
+        if all(readings.get(source) == expected for source, expected in sources.items()):
+            merged.setdefault(name, reading)
+    return merged

@@ -3310,3 +3310,395 @@ and commit IDs are retained. Interface-generated context and tool messages are n
 - **JA:** pushして。さっきの改善案と共に、今後の議題に入れて。
 - **EN:** Push it, and put it on the agenda for future meetings together with the improvement ideas from before.
 - **Done:** Added three agenda items to "Still to confirm" in plan.md (repository access options, how to count Task 3, planner-screen ideas for after Dec 3) with a decision-log entry, then committed and pushed; see the [plan decision log](plan.md#decision-log).
+
+### 12:55:48.773 — Codex
+
+- **EN:** ok hang on, before my 3 testers do the test. Taka made some changes. Please pull from github
+- **JA:** 少し待ってください。3人のテスターがテストをする前に、Takaが変更したのでGitHubからプルしてください。
+- **Done:** Fast-forwarded main to 8399fca with Taka's three documentation commits and checked their effect on the tester instructions.
+
+### 21:16:17.193 — Codex
+
+- **EN:**
+  > Hang on. whats the status of this now
+  >
+  > Add as current status Nov 28 in plan.md
+- **JA:**
+  > 少し待ってください。これの今の状態はどうなっていますか。
+  >
+  > plan.mdに11月28日の現在の状態として追加してください。
+- **Attachment:** Screenshot of the proposal's five final-demo pass conditions (journey correctness, scenario integrity, AI reliability, access control, usability and repeatability).
+- **Done:** Added a bilingual November 28 assessment of all five pass conditions to [plan.md Current status](plan.md#current-status), distinguishing passes, qualified evidence and pending human checks.
+
+### 21:44:48.808 — Codex
+
+- **EN:**
+  > what is this 1 missing thing **AI reliability Qualified pass:** Historical results remain **19 correct, 1 missing, 0 invented, 0 wrong**. The missing-answer fallback was separately fixed, tested and approved. This is **not a new 20/20 result**. &#x20;
+  >
+  >
+  > **Access control Pass for implemented UI/API checks.** AI-tool permissions are **not applicable**, because the app has no AI action tools.  why do you mean by AI action tools?
+- **JA:**
+  > この「不足1件」とは何ですか。**AIの信頼性、限定付きの合格：** 過去の結果は**正しい19・不足1・捏造0・誤り0**のまま。不足した回答の定型文は別途修正・テスト・承認済みで、これは**新しい20/20の結果ではない**、ということですか。
+  >
+  > **アクセス制御は実装したUI/API検査で合格。** AIの操作ツールがないため、その権限は**対象外**とのことですが、AIの操作ツールとはどういう意味ですか。
+- **Done:** Explained p16's incomplete historical fallback and its separate correction, and distinguished text explanations from AI-invoked application functions using the recorded evaluation and current client code.
+
+## 2026-11-29
+
+### 03:30:04.424 — Codex
+
+- **EN:** Noted that I approved the correction. is evaluating alternate timetables something we can do now or for ODPT?
+- **JA:** 修正を承認したことは了解です。代替時刻表の評価は今できることですか、それともODPT向けですか？
+- **Context:** Refers to p16 asking what should replace the removed 11:35 bus and the explanation that its supplied comparison contains no evaluated alternative timetable.
+- **Done:** Clarified the existing scenario comparisons, a possible bounded additional comparison, and the open ODPT search scope in the [R6 discussion](units/r6-scenario-comparison.md#decision-log), without approving or implementing new work.
+
+### 04:18:16.074 — Codex
+
+- **EN:** ok sure lets do that. ON my end the 3 tester sessions are WIP. Taka managed to do the indepent project downlaod and set up via the README.md
+- **JA:** はい、そうしましょう。私の側では3人のテスターのセッションが進行中です。TakaはREADME.mdに従う独立したプロジェクトのダウンロードと構築を実施できました。
+- **Done:** Recorded the reported human-testing progress in [plan.md Current status](plan.md#current-status) while keeping the two agreed class scenarios and separating setup from full result reproduction.
+
+### 04:18:56.323 — Codex
+
+- **EN:** Someone outside the build team
+- **JA:** 開発チーム外の人です。
+- **Context:** Clarifies who completed the independent README download/setup with Taka facilitating.
+- **Done:** Recorded that the reported setup was performed by a person outside the build team, not by Taka himself.
+
+### 04:20:09.845 — Codex
+
+- **EN:** I need to confirm with Taka
+- **JA:** Takaに確認する必要があります。
+- **Context:** Whether the outside-team person also ran the demo with the retained data snapshot and reproduced the baseline and both scenario results.
+- **Done:** Kept the full same-snapshot reproduction result awaiting confirmation, without undoing the reported successful outside-team setup.
+
+### 04:22:42.587 — Codex
+
+- **EN:** **AI reliability Qualified pass:** Historical results remain **19 correct, 1 missing, 0 invented, 0 wrong**. The missing-answer fallback was separately fixed, tested and approved. This is **not a new 20/20 result**.  - I want to turn this into a full pass for the class project
+- **JA:** **AIの信頼性は限定付きの合格：** 過去の結果は**正しい19・不足1・捏造0・誤り0**のまま。不足した回答の定型文は別途修正・テスト・承認済みで、これは**新しい20/20の結果ではない**。これを授業プロジェクトで完全な合格にしたいです。
+- **Done:** Started a fresh live evaluation of the approved prompts against the corrected explanation layer, preserving historical evidence and reserving final grades for human review under D-47.
+
+### 04:23:25.250 — Codex
+
+- **EN:** what can we do for the 1 missing one?
+- **JA:** 不足の1件については何ができますか？
+- **Done:** Reran the unchanged p16 question as a separate live pilot, checked its explicit uncertainty and citations against the captured input, and retained it separately from the full evaluation run.
+
+### 11:29:42.939 — Codex
+
+- **EN:** ok lets continue Parley  budget has been updated
+- **JA:** 続けましょう。Parleyの予算を更新しました。
+- **Done:** Checked the retained evaluation and local main branch before resuming, without changing the API key or budget settings.
+
+### 11:31:28.299 — Codex
+
+- **EN:** to Complete the 20-prompt evaluation, is it possible to just continue with 5 since the latest evaluation reached 15 live answers
+- **JA:** 最新の評価は15件の実AI回答まで進んだので、20問の評価を完了するために残り5問だけを続けることはできますか？
+- **Done:** Prepared a budget-interruption continuation for only p16–p20 with unchanged code, prompts and supplied-data checks, preserving both stages and human grading under [D-47](units/r8-explanation.md#decision-log).
+
+### 12:44:18.869 — Codex
+
+- **EN:** Walk me through the review
+- **JA:** 確認を一緒に順番に進めてください。
+- **Context:** Alex chose guided human review of the completed 20-answer budget continuation, rather than approving all draft grades immediately.
+- **Done:** Began reviewing p01–p05 in English, retaining the recorded answers and wording concerns while leaving all authoritative grades unset.
+
+### 12:54:55.043 — Codex
+
+- **EN:** would you be able to show the exact answers AI gave?
+- **JA:** AIが実際に返した回答を、そのまま見せてもらえますか？
+- **Done:** Retrieved the exact recorded p01–p05 answers, uncertainty statements and citation lists for the guided review, without changing any answer or assigning human grades.
+
+### 13:05:58.469 — Codex
+
+- **EN:** can you translate to english so I can review them
+- **JA:** 確認できるように英語に訳してもらえますか？
+- **Done:** Translated the recorded p01–p05 answers and uncertainty statements faithfully into English, preserving the flagged wording and leaving human grades unset.
+
+### 13:11:39.359 — Codex
+
+- **EN:** approve p01 to 05.
+- **JA:** p01からp05を承認します。
+- **Done:** Recorded Alex’s human grades of correct for p01–p05 with the presented wording notes retained, preserving source evaluations and leaving p06–p20 ungraded.
+
+### 13:43:40.400 — Codex
+
+- **EN (summary of a long prompt quoting p06, p08 and p10):** For p06, can the app check the outing date + 1 with all other inputs unchanged? For p08, can the class version say taxi information is not included “yet”, since Anna-car may be added for ODPT? For p10, remove “fictional” from the introductory sentence about the small set of reference outings without resident or passenger counts.
+- **JA（p06・p08・p10の引用を含む長い依頼の要約）：** p06は他の入力を変えず外出日の翌日を確認できるか。p08はODPTでAnna-carを加える可能性があるので、授業版ではタクシー情報は「まだ」含まれないと言えるか。p10は住民数・利用者数を含まない少数の参照外出についての冒頭文から「架空」を外してほしい。
+- **Done:** Added the requested explanation wording and separately checked p08/p10 live, retaining the data-origin label and original review records; see the [R8 decision log](units/r8-explanation.md#decision-log).
+
+### 13:46:21.338 — Codex
+
+- **EN:** Offer a “Check next day” button
+- **JA:** 「翌日を確認」ボタンを提示してください。
+- **Context:** Alex chose a button showing the exact next date, rather than automatically rerunning a journey from the question “Could I go tomorrow?”; all other inputs stay unchanged.
+- **Done:** Implemented and tested the dated button using the existing confirmed calculation flow, recorded as D-52 in the [workspace decision log](units/midpoint-workspaces.md#decision-log).
+
+### 14:26:27.319 — Codex
+
+- **EN:** ok continue with review
+- **JA:** はい、確認を続けてください。
+- **Done:** Continued the guided English review of the recorded p06–p10 answers and uncertainty, distinguishing the separate wording checks and leaving human grades unchanged pending Alex's decision.
+
+### 14:32:53.621 — Codex
+
+- **EN:** yes approved
+- **JA:** はい、承認します。
+- **Context:** Alex approved the original p06–p10 answers as correct with the presented review notes retained, not the separately recorded newer wording checks.
+- **Done:** Recorded the five human grades and approval event, updated [plan.md Current status](plan.md#current-status) to ten correct and ten ungraded, and continued the guided review with p11–p15.
+
+### 15:00:44.576 — Codex
+
+- **EN (summary of a long prompt quoting p15):** Is the suggested change to keep the p15 scenario explanation and use this uncertainty sentence: “The date of hc-002 is not supplied in this comparison, so the AI cannot independently confirm that it falls on a Saturday”?
+- **JA（p15の引用を含む長い依頼の要約）：** p15のシナリオ説明を保ち、不明点を「この比較にはhc-002の日付が含まれていないため、AIはそれが土曜日かを独自に確認できない」とする変更を提案しているのですか？
+- **Done:** Clarified that the proposed sentence replaces only the overbroad date-absence claim, while the other recorded uncertainties and evaluation grades remain unchanged.
+
+### 15:03:11.955 — Codex
+
+- **EN:** so for p15 what is the proposed revised answer?
+- **JA:** では、p15の修正版として提案する回答の全文は何ですか？
+- **Done:** Drafted the full proposed p15 explanation with the corrected date uncertainty and remaining caveats, preserving the recorded AI answer and human grades.
+
+### 15:10:58.977 — Codex
+
+- **EN:** I apparove p11 to p14. Make the changes to p15
+- **JA:** p11からp14を承認します。p15を修正してください。
+- **Done:** Recorded p11–p14 as correct and refined the planner's missing-information instructions for a separate p15 recheck, preserving the original answer and its ungraded status; see the [R8 decision log](units/r8-explanation.md#decision-log).
+
+### 15:28:22.486 — Codex
+
+- **EN:** Yes
+- **JA:** はい。
+- **Context:** Alex approved the new live p15 answer from the separately recorded November 29 15:16:12 recheck as correct.
+- **Done:** Recorded the separate p15 approval and a provenance-linked review index showing fifteen approved prompts and five pending, preserved the original answer, and continued the English review with p16–p20 under [D-47](units/r8-explanation.md#decision-log).
+
+### 15:41:50.717 — Codex
+
+- **EN:** p16: For ODPT did we make an plans to do suggestion of alternatives?
+- **JA:** p16について、ODPT向けに代替案を提案する計画は立てていましたか？
+- **Done:** Located the existing ODPT change-search and resident-alternative proposals, distinguishing their open decisions from the class implementation and leaving p16 ungraded; see the [R6 decision log](units/r6-scenario-comparison.md#decision-log).
+
+### 15:46:29.896 — Codex
+
+- **EN:** ok p17 to 20 approved
+- **JA:** はい、p17からp20を承認します。
+- **Done:** Recorded p17–p20 as correct with the reviewed notes retained, updated the source-linked acceptance index and [plan.md Current status](plan.md#current-status) to nineteen approved and only p16 pending, and preserved all original answers.
+
+### 15:52:47.197 — Codex
+
+- **EN:** p16 approved
+- **JA:** p16を承認します。
+- **Done:** Recorded p16 as correct and completed the source-linked twenty-prompt human review, retaining the separate corrected p15, original evidence and wording notes; see [plan.md Current status](plan.md#current-status).
+
+### 15:59:59.715 — Codex
+
+- **EN:** Apart from Usability + Repeatability, have we passed the other 4 checks
+- **JA:** 使いやすさと再現性を除いて、残りの4項目は合格しましたか？
+- **Attachment:** Screenshot of the proposal's five final-demo checks and proposed pass conditions.
+- **Done:** Reconciled the recorded evidence into a November 29 assessment in [plan.md Current status](plan.md#current-status), confirming three passes and a qualified access-control pass with AI-action-tool testing not applicable.
+
+### 16:04:17.898 — Codex
+
+- **EN:** What is an AI action tool? did we say we would incorporate it in ODPT?
+- **JA:** AI操作ツールとは何ですか？ODPTで組み込むと言っていましたか？
+- **Done:** Explained model-callable tools and distinguished the existing explanation-only design from the open ODPT alternative-search proposals in the [R8 decision log](units/r8-explanation.md#decision-log).
+
+### 16:14:16.054 — Codex
+
+- **EN:** ok. we can say&#x20;
+
+  **Access control  pass&#x20;**&#x49;mplemented UI/API checks cover private records, roles and scenario permissions. **AI-action-tool tests are now not applicable for the class project as** AI action tools is still under discussion for the scope of ODPT
+- **JA:** はい、次のように言えます。「アクセス制御は合格。実装済みUI/APIの検査は私的記録・役割・シナリオ権限を対象とする。AI操作ツールはODPTの範囲としてまだ検討中なので、その検査は授業プロジェクトでは対象外。」
+- **Done:** Updated the latest bilingual [class assessment](plan.md#current-status) to pass within the implemented scope, explicitly retaining AI-action-tool tests as not applicable and ODPT inclusion as undecided.
+
+### 16:20:32.981 — Codex
+
+- **EN:** use this wording
+
+  Access control - Pass for the implemented class scope. Implemented UI/API checks cover private records, roles and scenario permissions. AI-action-tool tests are now not applicable for the class project as their inclusion for the scope of ODPT is still under discussion.
+- **JA:** 次の表現を使ってください。
+
+  アクセス制御 - 実装済みの授業版の範囲で合格。実装済みUI/APIの検査は私的記録・役割・シナリオ権限を対象とします。AI操作ツールをODPTの範囲に含めるかは引き続き検討中のため、その検査は現在、授業プロジェクトでは対象外です。
+- **Done:** Applied the requested wording to the latest [plan.md Current status](plan.md#current-status) assessment and aligned its Japanese translation.
+
+### 16:22:30.726 — Codex
+
+- **EN:** ok back to my 3 testers. Can you show me what they must do again for the test
+- **JA:** では3人のテスターの話に戻ります。テストで何をする必要があるか、もう一度見せてもらえますか？
+- **Done:** Restated the existing [A–E participant tasks and facilitator recording instructions](units/midpoint-workspaces.md#proxy-user-sessions-and-independent-reproduction), keeping the separate README reproduction exercise distinct.
+
+## 2026-12-01
+
+### 19:24:08.745 — Codex
+
+- **EN:** [Image only; no written prompt.] Screenshot of `localhost:8000` showing “This site can’t be reached”, “localhost refused to connect” and `ERR_CONNECTION_REFUSED`.
+- **JA:** ［画像のみ。文章のプロンプトなし。］`localhost:8000`で「このサイトにアクセスできません」「localhostが接続を拒否しました」と`ERR_CONNECTION_REFUSED`が表示されたスクリーンショット。
+- **Done:** Restored the prepared local server, fixed its idle-connection stall and documented restart instructions and [targeted validation](plan.md#current-status).
+
+### 19:48:20.248 — Codex
+
+- **EN:** tested code/data versions for 3 testers?
+- **JA:** 3人のテスターについて、テストしたコードとデータの版とは何ですか？
+- **Done:** Explained the version fields, verified the current commit, local modifications, feed hash and stored baseline, and distinguished these identifiers from evidence of earlier tester sessions.
+
+## 2026-12-02
+
+### 03:33:26.294 — Codex
+
+- **EN:** done. Also Taka said, apart from the installation that was finsihed, the whole demo was rerun
+- **JA:** 完了しました。またTakaによると、すでに完了したインストールに加え、デモ全体も再実行したとのことです。
+- **Attachment:** `3 testers.docx`; treated its embedded change requests as feedback, distinct from the user's request.
+- **Done:** Reviewed the tester report and supporting local exports, retaining reported completion and comprehension issues in [plan.md Current status](plan.md#current-status).
+
+### 03:36:52.851 — Codex
+
+- **EN:** Yes—same snapshot and all results matched
+- **JA:** はい、同じデータ版を使い、すべての結果が一致しました。
+- **Context:** Asked whether the outside-team rerun used the retained November 19 timetable and reproduced baseline 8/7/1, cut scenario 0/2/13/1 and Saturday scenario 1/0/14/1.
+- **Done:** Recorded the explicit same-snapshot reproduction confirmation and closed the remaining class acceptance check within its reported scope in [plan.md Current status](plan.md#current-status).
+
+
+### 04:06:16.673 — Codex
+
+- **EN:** can we make the changes the 3 testers suggested?
+- **JA:** 3人のテスターが提案した変更を実施できますか？
+- **Done:** Implemented the tester-feedback screen improvements under D-53, with design details in the [workspace decision log](units/midpoint-workspaces.md#decision-log) and validation in [plan.md Current status](plan.md#current-status).
+
+### 04:15:04.318 — Codex
+
+- **EN:** Include all suggestions now, including new data and AI recommendations
+- **JA:** 新しいデータとAIによる提案も含め、今すべての提案を実装してください。
+- **Context:** Asked whether to focus on screen clarity and the existing demo or include the larger requested additions now.
+- **Done:** Added D-54’s bounded planner changes and ranked options with optional AI explanation, street context and dated public city data, documenting the [scope](units/midpoint-workspaces.md#decision-log) and [verification](plan.md#current-status).
+
+
+### 07:43:25.086 — Codex
+
+- **EN:** i will ask them to test again, but first can we remove anything related to demonstration and fictional? I know we are using it for the class project and this is just a demontration, but pretend its the real thing for the demonstration
+- **JA:** もう一度テストを頼みますが、その前にデモや架空に関する表現を外せますか？授業のプロジェクトで、これはデモだと理解していますが、実演では実際の製品として見せてください。
+- **Done:** Applied D-55’s product-facing wording while retaining a compact sample-data label and source provenance, documenting the [design](units/midpoint-workspaces.md#decision-log) and [checks](plan.md#current-status).
+
+### 08:12:36.265 — Codex
+
+- **EN:** what I meant was overlay the map on this routes and stops diagram. combine the 2 diagrams
+- **JA:** 言いたかったのは、この路線と停留所の図に地図を重ねることです。2つの図を1つにしてください。
+- **Attachment:** Screenshot showing the separate street map and route/stop diagram. ／ 街路地図と路線・停留所図が別々に表示されたスクリーンショット。
+- **Done:** Implemented D-56’s combined street map with GTFS routes and stops, with [design details](units/midpoint-workspaces.md#decision-log) and [validation status](plan.md#current-status).
+
+### 10:49:49.641 — Codex
+
+- **EN:** what are the differences?
+- **JA:** どのような違いがありますか？
+- **Attachment:** Screenshots of Compare timetable changes and Find timetable options. ／ Compare timetable changesとFind timetable optionsのスクリーンショット。
+- **Done:** Explained the existing [planner controls](units/midpoint-workspaces.md): one chosen change versus a bounded, code-ranked comparison of several options, with AI explaining only on request.
+
+### 10:59:48.629 — Codex
+
+- **EN:** why always 8 options?
+
+  how are the 2 options different?
+- **JA:** なぜいつも8つの案なのですか？
+
+  この2つの機能はどう違うのですか？
+- **Attachment:** Screenshots of the 15-minute option search and a custom +10-minute trip shift. ／ 最大15分の案比較と、便を10分遅らせる個別変更のスクリーンショット。
+- **Done:** Explained how the selected range determines candidate count and distinguished multi-option search from one exact change, including the different selected trips and the inapplicable service-day field during a shift.
+
+### 11:14:54.434 — Codex
+
+- **EN:** when do we get fixed explaination and AI eplainations
+- **JA:** 固定文の説明とAIの説明は、それぞれどのような場合に表示されますか？
+- **Attachment:** Screenshots of a fixed explanation for a +20-minute shift and an AI explanation for the Saturday service scenario. ／ 20分遅らせる変更の固定説明と、土曜運行シナリオのAI説明のスクリーンショット。
+- **Done:** Explained the existing AI-request and fallback conditions, preserving the distinction between calculation results, limited automated answer checks and the unknown cause of this screenshot's fallback.
+
+### 11:16:37.232 — Codex
+
+- **EN:** difference between [http://localhost:8000/planner/options](http://localhost:8000/planner/options) and [http://localhost:8000/planner/scenarios](http://localhost:8000/planner/scenarios)
+- **JA:** http://localhost:8000/planner/options と http://localhost:8000/planner/scenarios の違いは何ですか？
+- **Done:** Clarified when to use the existing single-change comparison page versus the multiple-option search and ranking page; no code or design changes.
+
+### 11:18:10.087 — Codex
+
+- **EN:** ok
+- **JA:** はい。
+- **Done:** Recorded acknowledgement of the distinction between the two planner pages; no code or design changes.
+
+### 11:19:42.731 — Codex
+
+- **EN:** the 3 testers tested it again. make these changes.
+- **JA:** 3人のテスターがもう一度テストしました。これらの変更を実施してください。
+- **Attachment:** `3 testers round 2.docx`; annotated screenshots and feedback, distinct from new per-task completion evidence. ／ 注記付き画像と意見であり、新しい課題ごとの完了の根拠とは区別。
+- **Done:** Applied D-57’s requested layout, button and name-display refinements, with [design details](units/midpoint-workspaces.md#decision-log) and [validation](plan.md#current-status).
+
+### 11:23:36.994 — Codex
+
+- **EN:** Also shorten the explanatory text
+- **JA:** 説明文も短くしてください。
+- **Context:** Asked whether the unmarked Area patterns screenshot called for text shortening in addition to removing the circled shortcuts.
+- **Done:** Shortened grouped-result guidance and moved longer interpretation notes into expandable details while preserving counts, source distinctions and small-group suppression under [D-57](units/midpoint-workspaces.md#decision-log).
+
+### 11:49:20.211 — Codex
+
+- **EN:** ok while waiting, lets look at the plan what do I have left to do
+- **JA:** はい、待っている間に計画を見て、何が残っているか確認しましょう。
+- **Done:** Reconciled the class-delivery tasks with the completed checks and second-round changes in [plan.md Current status](plan.md#current-status), distinguishing final rehearsal/recording/publication/submission from older pending entries and later ODPT work.
+
+### 11:53:29.779 — Codex
+
+- **EN:** the changes for the second-round feedback have been incorporated?
+- **JA:** 2回目のフィードバックの変更は反映されていますか？
+- **Done:** Confirmed the implemented and checked D-57 changes are running locally, with their verification recorded in [plan.md Current status](plan.md#current-status); no new code or design changes.
+
+### 12:00:47.791 — Codex
+
+- **EN:** for this data the planner sees, how did the outing purpose get knwon? the resident currently does not state the purose of the outing
+- **JA:** 担当者が見るこのデータでは、外出目的はどのように分かったのですか？現在、住民は外出目的を入力していません。
+- **Attachment:** Screenshot of planner checks grouped by outing purpose. ／ 外出目的で集計した担当者画面のスクリーンショット。
+- **Done:** Traced purpose labels to the seeded sample-data generator and distinguished those 120 prepared checks from resident inputs, which neither collect purpose nor update this chart; no code or scope change.
+
+### 12:05:55.531 — Codex
+
+- **EN:** so the generaotr just chose a random ppurpose? in the real data there is no mention of purpose?
+- **JA:** つまり、生成プログラムが目的をランダムに選んだのですか？実際のデータには目的の記載がないのですか？
+- **Done:** Confirmed seeded random purpose selection followed by a matching destination and fixed activity duration, distinct from the published GTFS timetable, which does not supply residents' travel purposes.
+
+### 12:06:24.789 — Codex
+
+- **EN:** where were the 120 sample checks generated from?
+- **JA:** 120件のサンプルチェックは何を基に生成されたのですか？
+- **Done:** Traced the 120 locally generated requests to scripts/make_fictional_checks.py and fictional/checks.json, distinguishing curated stop names and generated outing assumptions from timetable-calculated outcomes.
+
+### 12:09:14.305 — Codex
+
+- **EN:** on the map where is route 2? I see routes 1 3 4
+- **JA:** 地図の路線2はどこにありますか？路線1、3、4は見えます。
+- **Attachment:** Screenshot of the combined routes/stops and street map. ／ 路線・停留所と街路を重ねた地図のスクリーンショット。
+- **Done:** Confirmed Route 2's South Loop geometry is present but entirely overlapped by later-drawn Routes 3 and 4; explained its location without changing map code or scope.
+
+### 12:14:58.647 — Codex
+
+- **EN:** when was this made?
+- **JA:** これはいつ作られたのですか？
+- **Context:** Selected `scripts/make_fictional_checks.py` in the preceding answer.
+- **Done:** Verified the generator's first Git commit was e852acf by Takayuki Tahara on November 25 at 17:19:09 Boston, with its design documented that day at 11:10 in the R9 unit.
+
+### 12:16:28.133 — Codex
+
+- **EN:** add outing purpose to resident form as a drop down menu and a reporting and aggregation flow that supplies those submissions to the planner. since its already shown in the planners screen.
+- **JA:** 住民フォームに外出目的のドロップダウンを追加し、その申し込みを担当者に届ける報告・集計の流れを作ってください。担当者の画面にはすでに目的が表示されているからです。
+- **Done:** Implemented the purpose selector and explicit sharing into separate planner aggregates under [D-58](units/r9-grouped-checks.md#decision-log), preserving private saves, source separation and small-group suppression; verification is recorded only in [plan.md Current status](plan.md#current-status).
+
+### 12:32:31.366 — Codex
+
+- **EN:**
+  > 1. Walk through the updated resident and planner screens and choose which features to show.
+  > 2. Update final-video.md Accordingly. Cover the problem, technology, code, working demonstration and limitations
+- **JA:**
+  > 1. 更新した住民・担当者画面を一通り操作し、どの機能を見せるか選んでください。
+  > 2. それに合わせてfinal-video.mdを更新してください。問題、技術、コード、動作デモ、限界を含めてください。
+- **Done:** Walked through the updated flows and revised [final-video.md](final-video.md) to a 389-word, approximately 3.5-minute script with selected shots and preparation steps, keeping verification and remaining work in [plan.md Current status](plan.md#current-status).
+
+### 16:34:42.506 — Codex
+
+- **EN:** note I made some changes in final-video.md
+- **JA:** final-video.mdを少し変更したので、把握しておいてください。
+- **Done:** Read the updated recording guide, noted the expanded introduction and class-to-ODPT connection, and preserved the user's script as the current version without editing it.

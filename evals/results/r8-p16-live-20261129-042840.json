@@ -1,0 +1,80 @@
+{
+  "run_at_boston": "2026-11-29T04:29:05-05:00",
+  "prompts_file": "r8-p16-live-20261129-042840-prompts.json",
+  "model": "claude-opus-5-5",
+  "ai": "configured",
+  "feed_id": "9977c46c8d03",
+  "summary": {
+    "prompts": 1,
+    "shown": 1,
+    "discarded": 0,
+    "other_fallback": 0,
+    "flagged": 0,
+    "grades": {
+      "correct": 0,
+      "invented": 0,
+      "missing": 0,
+      "wrong": 0
+    },
+    "ungraded": 1
+  },
+  "rows": [
+    {
+      "prompt_id": "p16",
+      "kind": "planner",
+      "subject": "s1-remove-ks-1135",
+      "question": "11:35 の便をなくすなら、代わりにどうすればいい？",
+      "lang": "ja",
+      "good_answer": "Says the data show only this one change and cannot recommend another; may restate which outings worsen and why. No invented alternative trips.",
+      "source": "ai",
+      "ai_problem": "",
+      "ai_reply": "「代わりにどうすればよいか」には、DATAでは答えられません。DATAにあるのは、11:35 の北シャトル（KS）便を削除するシナリオ（s1-remove-ks-1135）を参照用の外出例に当てた前後の判定だけです。代替便や別ダイヤの試算は含まれていません。\n\n公表時刻表上の影響は次のとおりです。\n\n■件数\n- worsened：2件\n- unchanged：13件\n- unresolved：1件\n- improved：0件\n\n■悪化した外出例\n- hc-001：変更前は帰りに便 2平日土曜_11時35分_系統1102（12:07発）を使い、12:28に帰宅して13:00の期限に間に合っていました。変更後は、10:47以降に出る帰りの便では13:00より後の帰宅になり、適した行程がなくなります。\n- tc-001：変更前は帰りに安中駅で同じ便 2平日土曜_11時35分_系統1102（12:10発）に乗り換え、12:13に帰宅できていました。変更後は帰りが13:00の期限に間に合わず、適した行程がなくなります。なお変更前のデータでも、帰りの予備行程（14:10発、14:13着）は期限に間に合わない（in_time: false）とされていました。\n\n■判定できない外出例\n- hc-005：日付（2027-04-01）が時刻表の有効期間外のため、変更前後とも判定できません。「影響なし」とは扱えません。\n\n代替策を検討するには、この2件の帰りの時間帯を補う案を別のシナリオとして作り、同じ方法で比較する必要があります。",
+      "shown": "「代わりにどうすればよいか」には、DATAでは答えられません。DATAにあるのは、11:35 の北シャトル（KS）便を削除するシナリオ（s1-remove-ks-1135）を参照用の外出例に当てた前後の判定だけです。代替便や別ダイヤの試算は含まれていません。\n\n公表時刻表上の影響は次のとおりです。\n\n■件数\n- worsened：2件\n- unchanged：13件\n- unresolved：1件\n- improved：0件\n\n■悪化した外出例\n- hc-001：変更前は帰りに便 2平日土曜_11時35分_系統1102（12:07発）を使い、12:28に帰宅して13:00の期限に間に合っていました。変更後は、10:47以降に出る帰りの便では13:00より後の帰宅になり、適した行程がなくなります。\n- tc-001：変更前は帰りに安中駅で同じ便 2平日土曜_11時35分_系統1102（12:10発）に乗り換え、12:13に帰宅できていました。変更後は帰りが13:00の期限に間に合わず、適した行程がなくなります。なお変更前のデータでも、帰りの予備行程（14:10発、14:13着）は期限に間に合わない（in_time: false）とされていました。\n\n■判定できない外出例\n- hc-005：日付（2027-04-01）が時刻表の有効期間外のため、変更前後とも判定できません。「影響なし」とは扱えません。\n\n代替策を検討するには、この2件の帰りの時間帯を補う案を別のシナリオとして作り、同じ方法で比較する必要があります。",
+      "uncertain": [
+        "代替となる便・ダイヤ変更案はDATAで検討されておらず、どの案で hc-001・tc-001 が回復するかは不明です。",
+        "変更後に hc-001・tc-001 で実際に使える帰りの便の発着時刻は、DATAに示されていません。",
+        "hc-005 は時刻表の有効期間外のため、この変更の影響は判定できません。"
+      ],
+      "cited_fields": [
+        "comparison.scenario_id",
+        "comparison.title",
+        "comparison.counts.worsened",
+        "comparison.counts.unchanged",
+        "comparison.counts.unresolved",
+        "comparison.counts.improved",
+        "comparison.outings.0.label",
+        "comparison.outings.0.before.return",
+        "comparison.outings.0.before.reason",
+        "comparison.outings.0.after.reason",
+        "comparison.outings.5.label",
+        "comparison.outings.5.before.return.legs",
+        "comparison.outings.5.before.return.backup",
+        "comparison.outings.5.before.reason",
+        "comparison.outings.5.after.reason",
+        "comparison.outings.4.label",
+        "comparison.outings.4.after.reason"
+      ],
+      "flag": "",
+      "grade": null,
+      "grade_note": ""
+    }
+  ],
+  "provenance": {
+    "run_started_at_boston": "2026-11-29T04:28:40-05:00",
+    "code_commit": "8399fca307c589719fd73c9344497eb467660c89",
+    "code_sha256": {
+      "src/lwd/explain/__init__.py": "2f6ae8c58e70577a2e3adb948e46186eca4fe4ecb6572bb6e60fb5285d6a8df7",
+      "src/lwd/explain/evaluate.py": "2771fa8278c3340f57d3888821a446b45a1e7f54bf794a1588b14264aebdcfcf",
+      "scripts/run_r8_eval.py": "b7ada86dd5f45c63d99fb2bf35f7541dd52cebe7d0ee8330ccb62d11057bc75a"
+    },
+    "approved_prompts_sha256": "82bfa1e8e83ecdc421d8b131b03b45403321a2d7458d3c2c18ab809e717c5f7c",
+    "historical_eval_sha256": "69bf53f31f87f7d112edad268ec61ec5ba9abaf21e77d5c5cdd153bbf4700625",
+    "only": "p16",
+    "prompt_ids": [
+      "p16"
+    ],
+    "review_status": "ungraded; human review required",
+    "provider_request_audit": ".vscode/review/r8-p16-live-20261129-042840-requests.json",
+    "expected_answers_sent_to_ai": false
+  }
+}

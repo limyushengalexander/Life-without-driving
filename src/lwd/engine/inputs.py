@@ -12,11 +12,13 @@ import re
 from copy import deepcopy
 from datetime import date
 
+from lwd.engine.reporting import normalize_purpose
+
 CONTRACT_VERSION = "1"
 REQUIRED = ("outing_id", "date", "origin", "destinations", "earliest_departure", "return_deadline")
 METADATA_FIELDS = frozenset(("about", "expected", "reference", "reference_check", "metadata"))
 OUTING_FIELDS = frozenset(REQUIRED) | METADATA_FIELDS | {
-    "walk_home_min", "walk_dest_min", "max_transfers", "max_walk_min", "walk_min", "budget_yen",
+    "walk_home_min", "walk_dest_min", "max_transfers", "max_walk_min", "walk_min", "budget_yen", "purpose",
 }
 DESTINATION_FIELDS = frozenset(("stop", "activity_min", "appointment")) | METADATA_FIELDS
 
@@ -68,6 +70,8 @@ def validate_outing(outing: dict) -> dict:
             raise ValueError(f"Missing required field: {field}.")
     _known_fields(outing, OUTING_FIELDS, "outing")
     result = deepcopy(outing)
+    if 'purpose' in result:
+        result['purpose'] = normalize_purpose(result['purpose'])
     for field in ("outing_id", "origin"):
         result[field] = _text(result[field], field)
 

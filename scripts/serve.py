@@ -8,15 +8,34 @@ from __future__ import annotations
 
 import argparse
 import os
+import socket
 import sys
 from pathlib import Path
-from wsgiref.simple_server import make_server
+from wsgiref.simple_server import WSGIRequestHandler, make_server
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
 from lwd.web.app import make_app
 from lwd.explain import client_from_env, read_env_file
+
+
+class LocalRequestHandler(WSGIRequestHandler):
+    """Expire idle browser connections without changing serial app execution."""
+
+    timeout = 2.0
+
+    def handle(self) -> None:
+        try:
+            super().handle()
+        except socket.timeout:
+            # Browsers may connect before sending a request. Free the only
+            # request handler so another tab or request can reach the app.
+            pass
+
+
+def create_server(app, *, port: int = 8000):
+    return make_server("127.0.0.1", port, app, handler_class=LocalRequestHandler)
 
 
 def main() -> None:
@@ -32,7 +51,7 @@ def main() -> None:
     ai, _ = client_from_env(settings)
     app = make_app(Path(args.db), ROOT / "outings", romaji=args.romaji,
                    store_path=Path(args.store), feed_id=args.feed_id, ai=ai)
-    with make_server("127.0.0.1", args.port, app) as server:
+    with create_server(app, port=args.port) as server:
         print(f"Open http://localhost:{args.port}/resident or /planner  (Ctrl+C to stop)")
         server.serve_forever()
 

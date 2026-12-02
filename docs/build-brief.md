@@ -24,7 +24,9 @@ changes. Outside: running buses, bookings, rail, and taxis. The ODPT version add
 exist. Annaka reorganised its route buses and shared taxis from March 2026 and started the AI on-demand service
 Anna-car citywide at the same time, under a public transport plan for FY2026–2030 ([plan summary](https://www.city.annaka.lg.jp/uploaded/attachment/20228.pdf)). About 30% of
 residents live outside the public transport catchment; 78% of trips are by car and 0.1% by bus (plan summary, citing
-the 2015 Gunma person-trip survey). Population trends and a typical day are **not yet written** (open).
+the 2015 Gunma person-trip survey). These are historical planning figures, not current measurements. The planner's
+separate city context uses 2020 Census population and work/study commuting counts (§3, D-54); one census year does
+not establish a population trend or a typical resident's day, and these totals are not bus demand.
 
 Evidence comes from public documents only; we have not interviewed residents or officials. "Assumption" means
 we have no evidence yet. The use cases are illustrative and fictional. "Met today" is our assessment of existing
@@ -144,7 +146,7 @@ demonstration, I = inspection, A = analysis.
 | # | Type | Requirement | Traces to | Verified by | Class (Dec 3) | ODPT (Jan 11) |
 |---|---|---|---|---|---|---|
 | R1 | Function | The system shall import the selected fixed-route timetables together with their source, retrieval date and service-validity dates. | OR8; N9, N13, N17 | T | An-bus GTFS, 4 routes | Same, plus GTFS-Flex if R12 |
-| R2 | Function | The system shall accept one outing consisting of a start stop, a destination stop, a date, an activity window or an appointment time with its duration, a return deadline, walking minutes at each end, a transfer limit and a budget. | OR1, OR3, OR4; N1–N5 | T | Yes, one destination (D-26). No walking limit (D-08) | Several destinations: open (D-26) |
+| R2 | Function | The system shall accept one outing consisting of a start stop, a destination stop, a date, an activity window or an appointment time with its duration, a return deadline, walking minutes at each end, a transfer limit, a budget and an optional purpose from a fixed list. | OR1, OR3, OR4; N1–N5 | T | Yes, one destination (D-26). No walking limit (D-08). Purpose is reporting metadata, not a routing constraint (D-58) | Several destinations: open (D-26) |
 | R3a | Function | When an outing is checked, the system shall find an outward journey that arrives before the activity starts and a return journey that leaves after it ends and arrives before the return deadline, with at most one transfer in each direction. | OR1; N1, N2, N11, N12, N14 | T | Yes | Yes |
 | R3b | Function | The system shall add the given walking minutes at the home side and at the destination side to both journeys. | OR4; N4, N1 | T | Yes (given minutes, D-09) | Calculated if HokoNavi covers Annaka |
 | R3c | Function | The system shall report each journey's fare from the published fares, or report the fare as unknown where none is published. | OR3; N3 | T | Should | Open |
@@ -152,12 +154,12 @@ demonstration, I = inspection, A = analysis.
 | R4b | Function | When the status is not "works by the published timetable", the system shall state the first condition that fails. | OR2; N1, N7 | T | Yes (D-10) | Open (all reasons?) |
 | R5a | Process | The project shall verify the engine against [N] hand-checked reference outings, [M] of which are held out until the engine is frozen. | OR10; N9, N11, N14 | I | [N] = 20–30 working target; 15 with 5 held out proposed for Nov 20 | Same set, rechecked against the timetable at submission |
 | R5b | Function | The system shall store the results of the reference outings as a versioned baseline. | OR7; N7, N8 | T | Yes | Yes |
-| R6 | Function | When the planner applies a predefined timetable change, the system shall classify each reference outing as improved, worsened, unchanged or unresolved compared with the baseline. | OR7; N8, N7, N12 | T | At least 2 changes | Yes |
+| R6 | Function | When the planner applies a predefined or bounded custom timetable change (D-54), the system shall classify each reference outing as improved, worsened, unchanged or unresolved compared with the baseline. | OR7; N8, N7, N12 | T | At least 2 prepared changes, plus bounded custom changes and candidate ranking (D-54) | Yes |
 | R7 | Quality | The system shall show, with every result, the assumptions used, the data source, the retrieval date and the service-validity dates. | OR8; N9, N14 | T | Yes | Yes |
 | R8a | Function | The system shall explain each result in plain language, citing the data it used or stating what is uncertain. | OR2, OR8; N1, N5, N9 | A ([P] prompts) | Yes | Open |
 | R8b | Quality | When the explanation is unavailable, the system shall still show the result and its reason. | OR1; N9 | T | Yes | Yes |
 | R8c | Function | The system shall answer follow-up questions about a result using only that result and its cited data. | OR8; N5, N9 | A ([P] prompts) | Yes | Open |
-| R9a | Function | The system shall show the planner counts of checks from fictional resident submissions, grouped by area, time band and activity type, labelled as checks and not as residents. | OR7; N7, N8 | D | Yes | Yes, on the bundled fictional reports, adding an age band (D-34) |
+| R9a | Function | The system shall show the planner counts of explicitly shared resident checks, grouped by area, time band and purpose, separately from generated sample checks and labelled as checks rather than residents. | OR7; N7, N8 | D | Local opt-in reports and separate 120-check sample, k=5 (D-58) | Bundled fictional reports and optional age band remain an open public-version proposal (D-31, D-34) |
 | R9b | Constraint | The system shall not show the planner a group of fewer than [k] checks. | OR9; N10 | T | Yes | Open |
 | R10 | Quality | *(candidate)* The system shall let a helper complete an outing check on the resident's behalf. | OR5; N5, N15 | D (proxy testers) | Optional | Yes |
 | R11a | Constraint | *(candidate)* The system shall be available to anyone, free of charge and without login, until Mar 12, 2027. | N17 (must) | I | No | **Required** |
@@ -168,11 +170,11 @@ demonstration, I = inspection, A = analysis.
 | R14 | Constraint | *(candidate)* The system shall show a resident's saved outings only to that resident. | OR9; N10, N11 | T | Yes | Yes (met by R11b) |
 | R15a | Function | *(candidate)* The system shall show the planner the reference outings and their statuses on a map. | OR7; N7, N8, N15 | D | Yes | Yes |
 | R15b | Function | *(candidate)* The system shall let the planner export results together with their data version. | OR8; N8, N13 | T | Should | Yes |
-| R16 | Function | *(candidate)* When a resident chooses to report an outing that cannot be completed, the system shall produce a report with the outing, the failing condition, the data version, and an optional age band and purpose. | OR11; N18, N7 | T | No (next stage) | Yes, as a demo (R11c) |
+| R16 | Function | When a resident explicitly shares a checked outing, the system shall produce a coarse report with area, purpose, departure time band, outcome and data version; a fuller failure report and optional age band remain ODPT candidates. | OR11; N18, N7 | T | Coarse local aggregation only; all three outcomes; no age or raw outing disclosure (D-58) | Fuller no-store report preview remains open (R11c) |
 | R17 | Function | *(candidate)* Given a set of failing outings and a limit of [k] trip shifts of at most [s] minutes each, the system shall select the shifts that make the largest number of those outings work by the published timetable. | OR12; N8, N12, N14 | T (against exhaustive search for small [k]) | No | Yes (D-32) |
 | R18 | Function | *(candidate)* With each selected set of changes, the system shall show the outings it resolves, the working outings it breaks, and the operating assumptions used. | OR12, OR8; N8, N9 | T | No | Yes |
 | R19 | Process | *(candidate)* The project shall generate the fictional reports by a documented procedure based on public sources. | OR12; N9, N13 | I | No | Yes |
-| R20 | Constraint | *(candidate)* The system shall label every screen that shows fictional reports as a demonstration on fictional data. | OR8; N9 | T | Yes (R9a) | Yes |
+| R20 | Constraint | *(candidate)* The system shall identify generated reports wherever their aggregates are displayed and preserve their origin in evidence. | OR8; N9 | T | Yes (R9a): a local “Sample data” label beside generated statistics; provenance retained (D-55) | Yes: demonstration on fictional data |
 
 **Trace check.** Every OR has at least one R (OR1: R2, R3a, R4a, R8b · OR2: R4b, R8a · OR3: R2, R3c · OR4: R2, R3b ·
 OR5: R10 · OR6: R12 · OR7: R5b, R6, R9a, R15a · OR8: R1, R7, R8a, R8c, R15b · OR9: R9b, R11b, R14 · OR10: R5a and the
@@ -206,13 +208,13 @@ were considered. Why an option was chosen goes in the decision register (§5).
 | R3b Account for walking | None | Given minutes, home side and destination side | Calculated from locations (HokoNavi) | B (D-09) | C if HokoNavi covers Annaka, else B |
 | R3c Work out the fare | ~~Not shown~~ | Published flat fare (An-bus ¥300) | Fare table in the data | open | open |
 | R4 Give the result | First failing reason only | Every failing reason | — | A (D-10) | open |
-| R6 Compare timetable changes | Predefined changes on copies of the baseline | Changes the planner enters | Search for the changes that fix the most failing outings (R17; D-32 open) | A | A or B; C if D-32 is accepted |
+| R6 Compare timetable changes | Predefined changes on copies of the baseline | Changes the planner enters | Search for the changes that fix the most failing outings (R17; D-32 open) | A + bounded B; rank a small candidate set under D-54, not full C | A or B; C if D-32 is accepted |
 | R6 Report the effect of a change | Change in the number of test outings and checks that work | + Estimated change in residents who could make the trip (needs a population model) | — | A | open (D-27) |
 | R8 Explain the result | Fixed sentence from the reason code | Fixed sentence + grounded AI with citations | ~~Free AI answer~~ (R7) | B | A or B (open) |
 | R9 Group resident checks | Counts by coarse group | Counts by group on the map | ~~Individual records~~ (R14) | open | open |
 | R12 Cover on-demand | None | Say whether on-demand could work | ~~Book a ride~~ (D-30) | A | B if the data exists |
 | R15 Show the planner | Table | Map and table | Map, table and evidence export | C | C |
-| R16 Report an outing | None | A report the resident copies or prints and sends through the town's own channels | "Tell the town" in the app, as a demo that sends and stores nothing (R11c) | A | C (B open) |
+| R16 Report an outing | None | Resident explicitly shares a report | "Tell the town" in the app, as a demo that sends and stores nothing (R11c) | B: coarse local aggregation only (D-58) | C (B, including copy/print to town channels, open) |
 | R17 Choose changes | Greedy: add the shift that fixes the most, repeat | Exhaustive search over all sets of up to [k] shifts | Integer programming (needs a solver library) | — | A, checked against B for small [k] |
 | R17 What may change | Shift existing trips by up to [s] minutes | + Add one trip | + Change a route | — | A (B later) |
 
@@ -222,11 +224,11 @@ were considered. Why an option was chosen goes in the decision register (§5).
 |---|---|---|---|
 | R5a Verification (process) | Every option must be testable against hand-checked outings | [N] cases, [M] held out | Recheck at submission |
 | R7 Results show sources | Rules out answers that cannot cite their source (R8 option C) | Yes | Yes |
-| R10 Easy or assisted use | Forces the helper form (R2-C) and plain, large text | English screens with a romaji switch (D-13) | Japanese screens |
+| R10 Easy or assisted use | Forces the helper form (R2-C) and plain, large text | English screens with a romaji switch (D-13), consistent name readings across workspaces (D-57) | Japanese screens |
 | R11 Free and public | Rules out a local-only demo and accounts | — (local demo) | Public website; no login (D-17); nothing stored |
 | R14 Private outings | Rules out showing individual records (R9 option C) | Fictional accounts, checked on the server (D-17) | Met by storing nothing (R11) |
 | R11c Report is a demo | Rules out sending or storing reports in the public version (R16 option C becomes a demo) | — | Demo screen; nothing sent or saved |
-| R20 Fictional data labelled | Forces a label on every screen that shows fictional reports | R9a screen | R9a, R16 and R17 screens |
+| R20 Generated data identified | Forces source identification where generated reports are displayed | “Sample data” beside R9a statistics, with provenance (D-55) | Fictional-data demonstration label on R9a, R16 and R17 screens |
 
 **House of Quality** *(draft)*. ◎ = 9, ○ = 3, △ = 1. Score = sum of weight × strength. Computed, not hand-added.
 The columns were computed before the split in 2.5: R4 stands for R4a–R4b, R5 for R5a–R5b, R8 for R8a–R8c, R9 for
@@ -265,6 +267,72 @@ N18, R11c and R16–R20 (added Nov 20) are not scored yet.
 - **Gap:** N16 (visitors) has no requirement: decided in D-28. Splitting R3 gave N3 (cost) a strong
   link (R3c).
 
+### 2.7 Planner interaction and bounded options (D-53, D-54)
+
+**Clarity (D-53).** Analytics brings reference outings and grouped fictional checks into one workspace, with their
+different datasets labelled separately. Plain-language summaries and task labels precede expandable technical
+evidence. A group below k=5 is hidden, not evidence of zero demand; the screen explains empty results and suggests
+a broader grouping. An AI fallback is identified as a fixed explanation, with the calculated result still visible.
+Downloaded JSON is indented for inspection. Private saved resident outings remain separate from planner datasets.
+
+**Interface wording (D-55).** Use ordinary product language: **Reference outings** for the fixed comparison set
+and **sample checks** for generated records. Avoid repeated class, demo and fictional wording in navigation,
+forms, result text and a sitewide footer. A small **Sample data** label stays beside generated statistics;
+downloaded evidence, source details and documentation retain their actual origin. AI uses the same neutral terms
+and answers honestly if asked whether records are generated. This is a presentation change only: data, calculation,
+permissions and the limits of the local application are unchanged. The wording does not claim a production deployment.
+
+**Second-round feedback (D-57).** Remove the circled shortcut row beneath the planner introduction and the two
+scenario-purpose cards. Keep the main navigation, reference/group sections and actual prepared-scenario controls.
+Use a consistent green style for action buttons, including downloads, sign-out and map zoom. Place Annaka's
+official context last in the main content, below explanations, evidence exports and version/source details.
+Keep Area patterns prose short, with its sample/checks-not-residents label, counts and suppression threshold;
+put longer percentage and suppression explanations in expandable details. When the existing romaji mode is
+enabled, use the same supported Japanese-plus-Roman-letter labels in both workspaces, including saved outings,
+planner choices, comparisons, options, group names and AI/fixed explanations. These are readings, not invented
+English translations. Preserve original names, identifiers and exported data; missing readings remain visibly
+original. Readings for six configured app area labels are derived from named GTFS stops after exact kana checks;
+they are not official translated district names. The layout and label changes do not alter calculations or permissions.
+
+**Purpose and explicit reporting (D-58).** The resident form accepts Hospital visit, Shopping, Office / errands,
+Leisure, Other or Prefer not to say; purpose is optional and does not change the journey calculation. The confirmed
+result offers **Share with planner**, separate from private saving, with a preview of the coarse report. Sharing
+requires resident permissions, CSRF and unchanged signed inputs; the server calculates the outcome. The local
+report store holds area, purpose, earliest-departure time band, outcome and feed identity, plus internal ownership
+and a duplicate-prevention digest. No exact stops, outing date, full journey or account identity is exposed to
+the planner. The configured origin mapping supplies six known areas; other origins remain unassigned.
+
+Area patterns defaults to the selected feed's resident-shared checks, with the generated 120-check source available
+separately. Each source uses k=5; HTML, evidence downloads and AI inputs include only shown groups, totals for those
+groups and the number of hidden groups. Repeating the same checked submission from the same account adds no count.
+Private saves do not share anything; shared checks do not enter the reference baseline or scenario comparisons.
+This is an authenticated local class flow, not transmission to a municipality, a count of people, or a change to
+the separate open ODPT no-store public-report proposal (D-31/D-34/R11c). Details: [R9 unit](units/r9-grouped-checks.md).
+
+**Timetable changes and Find options (D-54).** The planner may remove one published trip, shift it by at most
+60 minutes in either direction within the same day, or copy it to a selected day group. Copies use only dates with
+existing service within the feed's validity; they do not create service on holidays or other non-service dates.
+Comparisons keep outing conditions and the saved baseline fixed and apply changes in memory.
+
+Find options compares the two prepared scenarios plus shifts of one selected trip in 5-minute steps, up to a chosen
+limit of 30 minutes in either direction: at most 14 candidates against at most 16 reference outings. Code ranks
+the candidates by most improved outings, then fewest worsened, then scenario ID to break ties. Unresolved results
+are reported separately, not counted as benefits. At the user's explicit request, optional AI explains the highest-ranked
+comparison; AI does not choose candidates, change inputs or apply changes. This bounded ranking extends D-29's
+original class exclusion only as described here. It does not meet the full optimal-change search in R17, settle
+D-32, estimate real resident benefits, or establish driver, vehicle, cost or operational feasibility.
+
+**Geographical and statistical context (D-54, refined by D-56).** One Leaflet map overlays published GTFS route
+lines and neutral stop markers on attributed OpenStreetMap streets, with a shared geographical projection and
+pan/zoom. Leaflet 1.9.4 JavaScript and CSS are served locally with their BSD 2-Clause licence; street tiles need
+internet access. If tiles fail, local vectors remain; a coordinate-based SVG is the no-JavaScript fallback.
+The map does not represent complete citywide transport coverage, a selected journey or outcome markers.
+Tile requests concern the public map area, not private outing inputs. Attribution stays visible, and there is
+no bulk tile download or offline prefetch.
+Separate 2020 citywide census facts show population and work/study commuting context with year, geography and
+source. They are not current flows, bus ridership, local-area demand weights or generated resident records. Details
+and authorization history are in [the workspace unit](units/midpoint-workspaces.md); current status is in plan.md.
+
 ## §3. Result shape and data
 
 **Result shape** — the format the engine and the screens share. Example (fictional):
@@ -291,6 +359,8 @@ N18, R11c and R16–R20 (added Nov 20) are not scored yet.
 | Data | Source | Licence | Notes |
 |---|---|---|---|
 | Annaka City route bus (An-bus) GTFS | GTFS Data Repository, `annakacity/annakashi-rosenbus` | CC BY 4.0 | 4 routes (KS, LL, RL, MS). Feed: "2026/03/02 revision", valid 2026-05-15 to 2027-03-31; city PDF timetable "as of 2026-06-01" (D-24). No service on Sundays, public holidays or Dec 30–Jan 3. The Annaka Station–City Hall and Usui lines are not included. |
+| Annaka City 2020 Census context | City [Fourth Gender Equality Plan, p.5](https://www.city.annaka.lg.jp/uploaded/attachment/10798.pdf#page=10), [Urban Planning Master Plan, p.11](https://www.city.annaka.lg.jp/uploaded/attachment/17073.pdf#page=11) | Numeric facts transcribed with attribution; city source documents retain their [copyright terms](https://www.city.annaka.lg.jp/site/userguide/6997.html), not assumed open-licensed | Population 54,907; age 65+ 19,753; work/study commuters out of the city 12,047 and into the city 8,831. People, all transport modes, 2020; not daily trips or current bus demand. `data/context/annaka.json` keeps source, year and scope separate from fictional outings. |
+| Integrated street-map context | [OpenStreetMap](https://www.openstreetmap.org/) with [Leaflet 1.9.4](https://leafletjs.com/reference-1.9.4.html) | © OpenStreetMap contributors; [attribution and licence](https://www.openstreetmap.org/copyright). [Leaflet source](https://github.com/Leaflet/Leaflet/tree/v1.9.4), BSD 2-Clause | GTFS vectors over street tiles in one map (D-56). Local library assets; online tiles follow the [tile policy](https://operations.osmfoundation.org/policies/tiles/), with no offline prefetch. Vectors remain if tiles fail; SVG fallback without JavaScript. |
 | *(ODPT, if R12)* Anna-car GTFS-Flex | to check | to check | Does it exist for Annaka? |
 | *(ODPT, if R3b option C)* HokoNavi | to check | to check | Does it cover Annaka? |
 | *(ODPT, R16–R19)* Fictional resident reports | Generated by us (R19) | Ours; fictional | Labelled on every screen (R20); no real personal data |
@@ -358,7 +428,7 @@ the record does not show the other person's agreement. Detail is in the linked D
 | D-26 | Several destinations in one outing? | Class: one. ODPT: several, as the input is already a list | class accepted (no reason recorded); ODPT **open** | Nov 13 skeleton / not recorded | Nov 13 | build-brief (old §1–2) |
 | D-27 | Measure or estimate the residents affected? | Class: no; counts are checks, not people (no demand data, no real personal data). ODPT: estimate from a population model or not | class accepted (no reason recorded at the time); ODPT **open** | Nov 13 skeleton / not recorded | Nov 13 | build-brief (old §2) |
 | D-28 | Serve visitors (N16)? | Not decided | **open** | Claude Code / — | Nov 19 | build brief, Nov 19 |
-| D-29 | Search for the best timetable automatically? | No; the planner compares given changes | accepted for the class version (no reason recorded); for ODPT, reopened as D-32 | Nov 13 skeleton / not recorded | Nov 13 | build-brief (old §2) |
+| D-29 | Search for the best timetable automatically? | No general best-timetable search; given changes plus the bounded candidate ranking described in D-54 | original class exclusion accepted (no reason recorded); extended only by D-54 (open); for ODPT, reopened as D-32 | Nov 13 skeleton / not recorded; D-54 records the new authorization | Nov 13; Dec 2 extension | build-brief (old §2); D-54 below |
 | D-30 | Make bookings, or say a booking is available? | No; on-demand eligibility is not a booking | accepted | Nov 13 skeleton / project rule | Nov 13 | build-brief (old §2), CLAUDE.md |
 | D-31 | Planner sees residents' reports in ODPT? | Yes, but only fictional reports bundled with the app; the public report action is a demo that sends and stores nothing (R11c) | **open** | Taka / — | Nov 20 | prompt log 16:34–16:38 |
 | D-32 | Search for the timetable changes that fix the most failing outings in ODPT? | Yes, over fictional reports; shifts of existing trips first (R17) | **open** | Taka / — | Nov 20 | prompt log 16:18, 16:38 |
@@ -381,10 +451,86 @@ the record does not show the other person's agreement. Detail is in the linked D
 | D-49 | What does the planner AI get when asked about the baseline (P2, Tier 3)? | The stored, versioned baseline (counts per status and each outing with its result), and the R9 groups on request; P1's checks with the baseline's ids and counts; a code-written summary as the fallback; `scripts/ask_planner.py` | accepted (Alex agreed Nov 26; existing Taka agreement) | Claude Code / Alex and Taka | Nov 25 | units/r8-explanation.md, 2026-11-25 11:12; Alex reply 2026-11-26 13:39:01.651 |
 | D-50 | How do the agreed engines connect to the web workspaces and evidence export? | Implementation: scenario POST compares fixed inputs with the saved baseline; stale baseline rejected; JSON downloads include feed, baseline and scenario identity; AI is explicit POST with fallback, no raw provider errors; R9 uses fixed k=5 and separate generated records | accepted (Taka approved Nov 27; Alex approved Nov 27 at 17:47:43.963 Boston) | Codex / Taka and Alex | Nov 26, Nov 27 | units/midpoint-workspaces.md, 2026-11-27 17:47:43.963 |
 | D-51 | Where does current status live, and who is the README for? | Current status moves from README.md to a "Current status" section of plan.md (with the developer notes); README.md is rewritten for outside readers such as the professors, with no names, owners, internal history or links to internal documents | accepted (Taka approved Nov 27; Taka states that Alex also approved) | Taka (drafted by Claude Code) / Taka and Alex | Nov 27 | below, 2026-11-27 22:26; plan.md "Current status" |
+| D-52 | How can a resident check the next day with the same outing conditions? | A dated “Check next day — YYYY-MM-DD” button on the result explicitly confirms a fresh calculation for the selected outing date + 1; all other inputs stay fixed. No natural-language-triggered calculation, AI action tool or automatic save | open (Alex explicitly chose the button; Taka's confirmation not recorded) | Alex / Alex, Nov 29 at 13:46:21.338 Boston; Taka not recorded | Nov 29 | units/midpoint-workspaces.md, 2026-11-29 13:46:21.338 |
+| D-53 | How should the tester feedback change the workspaces? | Plain-language summaries and task labels; technical evidence in expandable details; one Analytics workspace with distinct reference/grouped datasets; explain suppression and AI fallback; readable JSON exports | open (implemented under Alex's explicit request; Taka's confirmation not recorded) | Alex / Alex, Dec 2 at 04:06:16.673 Boston, all suggestions confirmed at 04:15:04.318; Taka not recorded | Dec 2 | [Workspace unit](units/midpoint-workspaces.md); history below |
+| D-54 | How far does the request for new data and AI recommendations extend class scope? | Bounded custom single-trip changes and code-ranked candidates (§2.7); optional AI explains the highest-ranked comparison only; attributed OSM street context; separate dated city population/commuting facts. No full R17 optimum search or operational-feasibility claim | open (implemented under Alex's explicit scope authorization; Taka's confirmation not recorded; D-32 remains open) | Alex / Alex, Dec 2 at 04:15:04.318 Boston; Taka not recorded | Dec 2 | [Workspace unit](units/midpoint-workspaces.md); history below |
+| D-55 | How should the interface present the product without repeated classroom labels? | Neutral “Reference outings” and “sample checks” wording; no global demo footer; small “Sample data” label beside generated statistics. Evidence/source provenance and truthful AI answers about origin remain. Presentation only; data, engine and permissions unchanged | open (Alex explicitly authorized the wording change; Taka's confirmation not recorded) | Alex / Alex, Dec 2 at 07:43:25.086 Boston; Taka not recorded | Dec 2 | [Workspace unit](units/midpoint-workspaces.md); history below |
+| D-56 | Should the street map and route/stop diagram be combined? | Refine D-54 to one Leaflet 1.9.4 map with GTFS routes and neutral stops over OSM streets in a shared pan/zoom. Locally served assets/licence, visible attribution, online tiles, vector retention on tile failure and SVG fallback. No selected trips, outcomes or private data on the map | open (Alex explicitly clarified and authorized the combined display; Taka's confirmation not recorded) | Alex / Alex, Dec 2 at 08:12:36.265 Boston; Taka not recorded | Dec 2 | [Workspace unit](units/midpoint-workspaces.md); history below |
+| D-57 | How should the second tester report refine the interface? | Remove the circled shortcut row and scenario-purpose cards, keep real controls; green action buttons; Annaka context last; shorter grouped prose with semantics retained. Consistent supported Roman-letter readings beside Japanese names; data, exports, engine and permissions unchanged | open (Alex explicitly requested the reported changes and shorter prose; Taka's confirmation not recorded) | Alex / Alex, Dec 2 at 11:19:42.731 Boston; prose clarification at 11:23:36.994; Taka not recorded | Dec 2 | [Workspace unit](units/midpoint-workspaces.md); history below |
+| D-58 | How should residents supply purpose and checks to the planner? | Optional fixed-list purpose; explicit coarse report separate from private save; duplicate protection and feed identity; resident-shared groups default, separate sample source, k=5 for screens/export/AI. Fixed reference comparisons and the open ODPT public no-store proposal remain separate | open (Alex explicitly authorized implementation; Taka's confirmation not recorded) | Alex / Alex, Dec 2 at 12:16:28.133 Boston; Taka not recorded | Dec 2 | [R9 unit](units/r9-grouped-checks.md#decision-log), [workspace unit](units/midpoint-workspaces.md#decision-log) |
 
 *(D-11 and D-12 are unused.)*
 
 ## Decision log
+
+### 2026-12-02 12:16:28.133 (Boston) — Resident purpose and explicit local reporting (D-58)
+
+Alex requested a purpose dropdown and submissions feeding planner aggregation. The local class design now permits
+explicit coarse reports, with source separation and k=5; it does not expose private saves or settle the ODPT public
+report proposal. R2, R9a, R16 and §2.7 reflect this scope. Taka's confirmation is unrecorded; the detailed alternatives
+and contract are in the [R9 decision log](units/r9-grouped-checks.md#decision-log).
+
+### 2026-12-02 11:19:42.731 (Boston) — Apply the marked second-round interface feedback (D-57)
+
+- **Request:** Alex said, “the 3 testers tested it again. make these changes.” The attached second report provides
+  screenshots and requested edits, not per-task completion, timing or validation records. No new pass is inferred.
+- **Authorized scope:** Remove the circled introduction shortcuts and scenario-purpose cards, retain their actual
+  navigation/features, make action buttons consistently green, move Annaka context to the bottom, and extend
+  supported Japanese/Roman-letter labels across resident and planner surfaces. Keep original data and exports.
+  For the unmarked grouped-text screenshot, at 11:23:36.994 Boston Alex chose “Also shorten the explanatory text”; keep
+  sample/check counts and suppression meaning, with longer explanations in expandable details.
+- **Record:** D-57 records Alex's explicit implementation request; Taka's confirmation is not recorded, so it
+  remains open without a new implementation gate. [Workspace details](units/midpoint-workspaces.md) identify the
+  marked changes; current validation status remains in plan.md. Earlier feedback and decisions remain intact.
+
+### 2026-12-02 08:12:36.265 (Boston) — Combine the street map with routes and stops (D-56)
+
+- **Clarification:** Alex wrote, “what I meant was overlay the map on this routes and stops diagram. combine the
+  2 diagrams”, with the separate displays in a screenshot. This explicitly authorizes the combined map; Taka's
+  confirmation is not recorded, so D-56 remains open without an additional implementation gate.
+- **Design:** Refine D-54's street context to locally served Leaflet 1.9.4, with GTFS route lines and neutral stops
+  over OSM tiles in one EPSG:3857 view. Pan/zoom all layers together; retain attribution and the library licence.
+  Tiles need internet access, load for ordinary viewing and are not prefetched for offline use. Failed tiles
+  leave vectors visible; a coordinate-based SVG provides the no-JavaScript fallback.
+- **Boundary:** No selected-journey overlay, outcome markers, private outing data, walking calculation or engine
+  change. Earlier D-53/D-54/D-55 history remains intact. [Workspace details](units/midpoint-workspaces.md) and
+  recording directions follow the combined view; validation status remains in plan.md.
+
+### 2026-12-02 07:43:25.086 (Boston) — Use neutral product wording while retaining data provenance (D-55)
+
+- **Authorization:** Alex requested a production-style visible interface without repeated class/demo/fictional
+  wording, acknowledged the classroom demonstration, and planned to ask three testers again. The request
+  authorizes this presentation change; Taka's confirmation is not recorded, so the register remains open.
+- **Design:** Use reference outings and sample checks in the interface and AI explanations, with one small
+  Sample data label beside generated statistics. Remove the global demo footer. Keep source details and evidence
+  exports accurate; answer questions about generated origins honestly. Do not change data, calculation or access.
+- **Record:** [Workspace design and detailed history](units/midpoint-workspaces.md); §2.7, R20's class display wording
+  and D-55. Existing historical evidence is preserved. A planned repeat test is not a recorded result; current
+  validation status belongs in plan.md.
+
+### 2026-12-02 04:15:04.318 (Boston) — Include the expanded feedback scope within explicit bounds (D-54)
+
+- **Authorization:** Alex selected “Include all suggestions now, including new data and AI recommendations” after
+  the 04:06:16.673 request. The implementation follows that explicit authorization; Taka's confirmation is not
+  recorded, so the register remains open. This records authorization, not joint acceptance or a test result.
+- **Design:** Add bounded custom trip removal, shifts and copies; compare the two prepared scenarios and bounded
+  single-trip shifts with fixed outing inputs. Code ranks measured effects; optional AI only explains the top
+  comparison. Add attributed online street context and separately labelled official 2020 citywide census facts.
+- **Boundary:** D-29 is extended only for the bounded candidates in §2.7. Full R17 search remains an ODPT candidate
+  under open D-32. No real-resident benefit or operational-feasibility claim follows from these comparisons.
+- **Record:** [Workspace design and detailed history](units/midpoint-workspaces.md); §2.7, §3 and D-29/D-54 updated
+  in both languages. Older decision entries are retained. Current status remains in plan.md.
+
+### 2026-12-02 04:06:16.673 (Boston) — Use the tester feedback to clarify the workspaces (D-53)
+
+- **Authorization:** Alex explicitly requested the changes after reviewing the three testers' feedback, then
+  included all suggestions at 04:15:04.318. Implementation is authorized; Taka's confirmation is not recorded.
+- **Design:** Put ordinary summaries before technical evidence; clarify task labels, suppressed groups and fixed
+  AI fallback; combine the planner views in Analytics while keeping their datasets distinct; format JSON exports.
+  Reported task completion does not establish that the old screens were intuitive, and this redesign does not
+  itself establish a new usability-test result.
+- **Record:** [Workspace design and detailed history](units/midpoint-workspaces.md); §2.7 and D-53. The register
+  remains open pending the unrecorded second confirmation; current status remains in plan.md.
 
 ### 2026-11-27 22:26 — Current status moves to plan.md; README for outside readers (D-51)
 
@@ -572,8 +718,9 @@ its direct-bus slice from the full Dec 3 target; detailed decisions and evidence
 3節）の公表された時刻表の上で成り立つかを確かめるもの。境界の内側：時刻表のデータ、判定、結果とその説明、担当者による時刻表の変更の
 比較。外側：バスの運行、予約、鉄道、タクシー。ODPT 版は、データがあればオンデマンドを加える。安中市は、令和8〜12年度の地域公共交通計画のもとで、
 2026年3月から路線バスと乗合タクシーを再編し、同時に AI 新交通「あんなカー」を市内全域で始めた（[計画の概要版](https://www.city.annaka.lg.jp/uploaded/attachment/20228.pdf)）。公共交通の
-圏域の外に住む人は約3割。移動の78%が自動車、バスは0.1%（概要版。出典は平成27年度群馬県パーソントリップ調査）。人口の動向と
-典型的な1日は**まだ書いていない**（未決）。
+圏域の外に住む人は約3割。移動の78%が自動車、バスは0.1%（概要版。出典は平成27年度群馬県パーソントリップ調査）。これらは過去の
+計画資料の数値で、現在の測定値ではない。担当者向けの別枠の市の背景には、2020年国勢調査の人口と通勤・通学の人数を使う（3節、D-54）。
+1年分の国勢調査から人口の傾向や典型的な住民の1日は決められず、これらの合計はバス需要でもない。
 
 根拠は公開資料だけで、住民や担当者には聞き取りをしていない。「仮定」は根拠がまだないもの。use case は説明のための架空の例。
 「今の充足」は、今ある手段（市の時刻表、経路検索のサービス）についての私たちの評価で、「未評価」は確かめていないもの。重みは 0〜5
@@ -683,7 +830,7 @@ R9 を R9a〜R9b、R11 を R11a〜R11b、R15 を R15a〜R15b に分けた。R13�
 | # | 種類 | 要件 | トレース | 検証 | 授業（12/3） | ODPT（1/11） |
 |---|---|---|---|---|---|---|
 | R1 | 機能 | システムは、選んだ路線の時刻表を、出典・取得日・有効期間と一緒に取り込まなければならない。 | OR8。N9、N13、N17 | T | あんバスの GTFS、4路線 | 同じ。R12 なら GTFS-Flex も |
-| R2 | 機能 | システムは、外出1件を受け取らなければならない。外出は、出発のバス停、目的地のバス停、日付、用事の時間帯または予約の時刻と所要時間、帰りの期限、両端の徒歩の分数、乗り換えの上限、予算からなる。 | OR1、OR3、OR4。N1〜N5 | T | する。目的地は1件（D-26）。徒歩の上限なし（D-08） | 目的地を複数にするか未決（D-26） |
+| R2 | 機能 | システムは、外出1件を受け取らなければならない。出発と目的地の停留所、日付、用事の時間帯または予約時刻と所要時間、帰宅期限、両端の徒歩、乗り換え上限、予算、固定一覧からの任意目的を含む。 | OR1、OR3、OR4。N1〜N5 | T | 目的地1件（D-26）、徒歩上限なし（D-08）。目的は報告用で経路条件ではない（D-58） | 目的地を複数にするか未決（D-26） |
 | R3a | 機能 | 外出を判定するとき、システムは、用事の始まる前に着く行きの便と、用事の終わった後に出て帰りの期限までに着く帰りの便を、片道1回までの乗り換えで探さなければならない。 | OR1。N1、N2、N11、N12、N14 | T | する | する |
 | R3b | 機能 | システムは、与えられた家側と目的地側の徒歩の分数を、行きと帰りの両方に足さなければならない。 | OR4。N4、N1 | T | する（与えた分数、D-09） | ほこナビが安中市を覆っていれば計算 |
 | R3c | 機能 | システムは、各便の運賃を公表された運賃から出さなければならない。公表がなければ不明と出す。 | OR3。N3 | T | 望ましい | 未決 |
@@ -691,12 +838,12 @@ R9 を R9a〜R9b、R11 を R11a〜R11b、R15 を R15a〜R15b に分けた。R13�
 | R4b | 機能 | 状態が「時刻表上は成立」でないとき、システムは最初に満たされなかった条件を示さなければならない。 | OR2。N1、N7 | T | する（D-10） | 未決（すべての理由か） |
 | R5a | プロセス | プロジェクトは、手で確かめた参照の外出 [N] 件でエンジンを検証しなければならない。そのうち [M] 件は、エンジンを固めるまで見ない。 | OR10。N9、N11、N14 | I | [N] は作業上の目標20〜30。11/20 には15件（未見5件）を提案 | 同じセットを、提出時の時刻表で照らし直す |
 | R5b | 機能 | システムは、参照の外出の結果を、版のついた基準として保存しなければならない。 | OR7。N7、N8 | T | する | する |
-| R6 | 機能 | 担当者が決めておいた時刻表の変更を当てたとき、システムは参照の外出それぞれを、基準と比べて改善・悪化・不変・未解決に分けなければならない。 | OR7。N8、N7、N12 | T | 2通り以上 | する |
+| R6 | 機能 | 担当者が決めておいた変更、または上限内で入力した時刻表の変更（D-54）を当てたとき、システムは参照の外出それぞれを、基準と比べて改善・悪化・不変・未解決に分けなければならない。 | OR7。N8、N7、N12 | T | 用意した変更2通り以上に、上限内の入力による変更と候補の順位づけを加える（D-54） | する |
 | R7 | 品質 | システムは、どの結果にも、使った前提、データの出典、取得日、有効期間を示さなければならない。 | OR8。N9、N14 | T | する | する |
 | R8a | 機能 | システムは、各結果を平易な言葉で説明し、使ったデータを示すか、不確かな点を述べなければならない。 | OR2、OR8。N1、N5、N9 | A（[P] 問） | する | 未決 |
 | R8b | 品質 | 説明が出せないときも、システムは結果とその理由を示さなければならない。 | OR1。N9 | T | する | する |
 | R8c | 機能 | システムは、結果についての追加の質問に、その結果と示したデータだけを使って答えなければならない。 | OR8。N5、N9 | A（[P] 問） | する | 未決 |
-| R9a | 機能 | システムは担当者に、架空の住民の入力からの判定の件数を、地域・時間帯・用事の種類ごとにまとめ、住民の数ではなく判定の数と書いて示さなければならない。 | OR7。N7、N8 | D | する | する。同梱の架空の報告で、年代を足す（D-34） |
+| R9a | 機能 | システムは担当者に、住民が明示的に共有した判定を地域・時間帯・目的でまとめ、生成サンプルと分け、人数でなく判定件数と表示しなければならない。 | OR7。N7、N8 | D | ローカルの明示報告と別の120件サンプル。k=5（D-58） | 同梱架空報告と任意年代は公開版の未決案（D-31、D-34） |
 | R9b | 制約 | システムは担当者に、[k] 件より少ない判定のまとまりを示してはならない。 | OR9。N10 | T | する | 未決 |
 | R10 | 品質 | *（候補）* システムは、支援者が住民の代わりに外出の判定を終えられるようにしなければならない。 | OR5。N5、N15 | D（代理のテスター） | 任意 | する |
 | R11a | 制約 | *（候補）* システムは 2027/3/12 まで、誰でも無償で、ログインなしで使えなければならない。 | N17（必須） | I | しない | **必須** |
@@ -707,11 +854,11 @@ R9 を R9a〜R9b、R11 を R11a〜R11b、R15 を R15a〜R15b に分けた。R13�
 | R14 | 制約 | *（候補）* システムは、住民が保存した外出をその住民にだけ示さなければならない。 | OR9。N10、N11 | T | する | する（R11b で満たす） |
 | R15a | 機能 | *（候補）* システムは担当者に、参照の外出とその状態を地図の上に示さなければならない。 | OR7。N7、N8、N15 | D | する | する |
 | R15b | 機能 | *（候補）* システムは担当者が、結果をデータの版と一緒に出力できるようにしなければならない。 | OR8。N8、N13 | T | 望ましい | する |
-| R16 | 機能 | *（候補）* 住民が成り立たない外出を知らせることを選んだとき、システムは、外出、妨げている条件、データの版、任意の年代と目的を含む報告を作らなければならない。 | OR11。N18、N7 | T | しない（次の段階） | する。デモとして（R11c） |
+| R16 | 機能 | 住民が計算済み外出を明示的に共有したとき、システムは地域・目的・出発時間帯・結果・データ版の粗い報告を作らなければならない。詳しい失敗報告と年代はODPT候補。 | OR11。N18、N7 | T | ローカル集計のみ、3結果を対象、年代・生の外出は公開しない（D-58） | 詳しい保存しないプレビューは未決（R11c） |
 | R17 | 機能 | *（候補）* 成り立たない外出の集まりと、1本あたり [s] 分以内のずらしを [k] 本までという上限が与えられたとき、システムは、公表された時刻表の上で最も多くの外出を成り立たせるずらし方を選ばなければならない。 | OR12。N8、N12、N14 | T（小さい [k] では全探索と照らす） | しない | する（D-32） |
 | R18 | 機能 | *（候補）* 選んだ変更の組ごとに、システムは、解決する外出、壊れる成り立っていた外出、使った運行の前提を示さなければならない。 | OR12、OR8。N8、N9 | T | しない | する |
 | R19 | プロセス | *（候補）* プロジェクトは、架空の報告を、公開資料にもとづく記録した手順で作らなければならない。 | OR12。N9、N13 | I | しない | する |
-| R20 | 制約 | *（候補）* システムは、架空の報告を示すすべての画面に、架空のデータによる実演であると表示しなければならない。 | OR8。N9 | T | する（R9a） | する |
+| R20 | 制約 | *（候補）* システムは、生成した報告の集計を示す場所でその由来を明示し、根拠にも由来を残さなければならない。 | OR8。N9 | T | する（R9a）。生成した統計のそばに「Sample data」と小さく表示し、由来を残す（D-55） | する。架空データによる実演と表示 |
 
 **トレースの確認。** どの OR にも R が1つ以上ある（OR1：R2、R3a、R4a、R8b・OR2：R4b、R8a・OR3：R2、R3c・OR4：R2、R3b・
 OR5：R10・OR6：R12・OR7：R5b、R6、R9a、R15a・OR8：R1、R7、R8a、R8c、R15b・OR9：R9b、R11b、R14・OR10：R5a と README の単位・OR11：R16、R11c・OR12：R17、R18、R19）。
@@ -742,13 +889,13 @@ OR5：R10・OR6：R12・OR7：R5b、R6、R9a、R15a・OR8：R1、R7、R8a、R8c�
 | R3b 徒歩を扱う | なし | 与えた分数（家側と目的地側） | 場所から計算（ほこナビ） | B（D-09） | ほこナビが安中市を覆っていれば C、でなければ B |
 | R3c 運賃を出す | ~~出さない~~ | 公表された均一運賃（あんバス 300円） | データの運賃表 | 未決 | 未決 |
 | R4 結果を返す | 最初の理由だけ | すべての理由 | — | A（D-10） | 未決 |
-| R6 時刻表の変更を比べる | 基準の写しに決めた変更を当てる | 担当者が入れた変更 | 成り立たない外出を最も多く直す変更を探す（R17。D-32 は未決） | A | A か B。D-32 を採れば C |
+| R6 時刻表の変更を比べる | 基準の写しに決めた変更を当てる | 担当者が入れた変更 | 成り立たない外出を最も多く直す変更を探す（R17。D-32 は未決） | A と上限内の B。D-54 の少数の候補を順位づけするが、C 全体ではない | A か B。D-32 を採れば C |
 | R6 変更の効果を示す | 成り立つテスト用の外出と判定の件数の変化 | ＋ 行けるようになる住民の推定の変化（人口のモデルが要る） | — | A | 未決（D-27） |
 | R8 結果を説明する | 理由コードからの定型文 | 定型文 ＋ 出典つきの AI | ~~自由な AI の回答~~（R7） | B | A か B（未決） |
 | R9 住民の判定をまとめる | 粗い集団ごとの件数 | 地図の上で集団ごとの件数 | ~~1件ずつの記録~~（R14） | 未決 | 未決 |
 | R12 オンデマンドを扱う | しない | オンデマンドなら成り立つかを示す | ~~予約する~~（D-30） | A | データがあれば B |
 | R15 担当者に見せる | 表 | 地図と表 | 地図・表・根拠の出力 | C | C |
-| R16 外出を知らせる | しない | 住民が写すか印刷して、町の既存の窓口に自分で出す報告 | アプリの「町に知らせる」。何も送らず保存しないデモ（R11c） | A | C（B は未決） |
+| R16 外出を知らせる | しない | 住民が明示的に報告を共有する | アプリの「町に知らせる」。何も送らず保存しないデモ（R11c） | B：粗いローカル集計のみ（D-58） | C（町の窓口へ写す・印刷する案を含むBは未決） |
 | R17 変更を選ぶ | 貪欲法：最も多く直すずらしを足すことを繰り返す | [k] 本までのずらしの組をすべて調べる | 整数計画（ソルバーのライブラリが要る） | — | A。小さい [k] では B と照らす |
 | R17 何を変えてよいか | 既存の便を [s] 分以内でずらす | ＋ 1便足す | ＋ 路線を変える | — | A（B は後で） |
 
@@ -758,11 +905,11 @@ OR5：R10・OR6：R12・OR7：R5b、R6、R9a、R15a・OR8：R1、R7、R8a、R8c�
 |---|---|---|---|
 | R5a 検証（プロセス） | どの選択肢も、手で確かめた外出と照らせること | [N] 件、未見 [M] 件 | 提出時に照らし直す |
 | R7 結果に出典を示す | 出典を示せない回答（R8 の C）を外す | する | する |
-| R10 やさしい・代理の利用 | 支援者のフォーム（R2 の C）と、平易で大きな文字を求める | 英語の画面とローマ字の切り替え（D-13） | 日本語の画面 |
+| R10 やさしい・代理の利用 | 支援者のフォーム（R2 の C）と、平易で大きな文字を求める | 英語の画面とローマ字の切り替え（D-13）、両画面で一貫した名前の読み（D-57） | 日本語の画面 |
 | R11 無償で公開 | 手元だけのデモとアカウントを外す | —（手元のデモ） | 公開のウェブサイト。ログインなし（D-17）。何も保存しない |
 | R14 外出は本人だけ | 1件ずつの記録を見せること（R9 の C）を外す | 架空のアカウント、サーバーで確かめる（D-17） | 何も保存しないので満たす（R11） |
 | R11c 知らせるのはデモ | 公開版で報告を送ること・保存することを外す（R16 の C はデモになる） | — | デモの画面。何も送らず保存しない |
-| R20 架空のデータの表示 | 架空の報告を示すすべての画面に表示を求める | R9a の画面 | R9a、R16、R17 の画面 |
+| R20 生成したデータの由来 | 生成した報告を表示する場所で由来を示す | R9a の統計のそばに「Sample data」、由来も保持（D-55） | R9a、R16、R17 の画面で架空データによる実演と表示 |
 
 **House of Quality** *（下書き）*。◎＝9、○＝3、△＝1。点＝重み × 強さの合計。手計算ではなくコードで出した。
 列は 2.5 で分ける前に計算した：R4 は R4a〜R4b、R5 は R5a〜R5b、R8 は R8a〜R8c、R9 は R9a〜R9b、R11 は R11a〜R11b、R15 は
@@ -800,6 +947,56 @@ N18、R11c、R16〜R20（11/20 に追加）はまだ採点していない。
 - **R14（プライバシー）は、授業版では架空のデータで満たすので点が低い。**それでも制約であることは変わらない。
 - **穴：** N16（来訪者）に要件がない。D-28 で決める。R3 を分けたことで、N3（費用）に強いつながり（R3c）ができた。
 
+### 2.7 担当者の操作と範囲を限った候補（D-53、D-54）
+
+**わかりやすさ（D-53）。** Analytics は参照の外出と架空の判定のまとめを1つの画面に置き、それぞれ異なるデータであることを表示する。
+平易な要約と操作名を先に示し、技術的な根拠は開いて読める詳細に置く。k=5 未満のまとまりは隠すのであり、需要がゼロという根拠ではない。
+表示が空になる理由と、より大きなまとまりを選ぶ案内を示す。AI の代わりに定型文を使った場合はその旨を表示し、計算結果は引き続き示す。
+ダウンロードする JSON は字下げして読みやすくする。住民が保存した個人の外出は、担当者のデータと分けたままにする。
+
+**画面の表現（D-55）。** 固定した比較用の集合は **Reference outings**、生成した記録は **sample checks** と、通常の製品の言葉で
+示す。ナビゲーション・フォーム・結果文で授業・デモ・架空という表現を繰り返さず、全ページ共通のデモのフッターも置かない。
+生成した統計のそばには小さく **Sample data** と表示する。ダウンロードする根拠、出典の詳細、文書には実際の由来を残す。
+AI も同じ中立的な言葉を使い、生成した記録かと聞かれたら事実どおり答える。表示だけの変更で、データ・計算・権限やローカル
+アプリの制限は変えず、運用中の公開サービスであると主張するものでもない。
+
+**2回目の意見（D-57）。** 担当者の導入文の下で丸く囲まれたショートカット行と、2つのシナリオの目的カードを外す。主なナビゲーション、
+参照・集計の節、準備済みシナリオを実行する操作は残す。ダウンロード、サインアウト、地図の拡大・縮小を含め、操作ボタンを緑色で統一する。
+市の公式背景は説明、根拠の出力、版・出典の詳細より後の本文の最後に置く。Area patterns の説明を短くし、サンプル・人数でなく判定件数で
+ある表示、件数、少数を隠す閾値を残す。割合と非表示の詳しい説明は開ける詳細へ移す。既存のローマ字モードでは、対応する読みがある
+日本語名に同じローマ字を併記し、保存した外出、担当者の選択肢、変更比較、候補、集計の名前、AI・定型の説明まで両画面で統一する。
+これは読みであって創作した英訳ではない。元の名前、識別子、出力データを保持し、読みがない場合は元の表記を残す。
+アプリで定めた6つの地域名の読みは、特定の GTFS 停留所のカナ全体を照合してから作るもので、地区の公式な英訳ではない。
+配置と名前の表示だけを変え、計算と権限は変えない。
+
+**目的と明示的な報告（D-58）。** 住民フォームでは通院・買い物・用事・余暇・その他・回答しないを選べる。目的は任意で経路計算は変えない。
+確認済みの結果に **Share with planner** を設け、個人用保存とは別に粗い報告を確認して共有する。住民権限・CSRF・変わっていない署名済み入力を
+検証し、結果はサーバーで計算する。報告保存は地域・目的・出発時間帯・結果・フィード識別と、内部の所有者・重複防止ダイジェスト。
+正確な停留所・外出日・旅程全体・アカウント識別は担当者に見せない。明示的な出発停留所対応で6地域を割り当て、その他は未割当とする。
+
+Area patterns の既定は選択フィードの共有判定で、生成サンプル120件は別に選べる。両方で k=5 を適用し、画面・出力・AIには表示群、
+その群の合計、非表示群数だけを渡す。同じアカウントの同じ入力の再送で件数を増やさない。個人用保存だけでは共有せず、共有しても参照基準や
+時刻表比較には追加しない。認証つきローカル授業版であり、市への送信や人数の計測ではない。未決のODPT公開版の保存しない報告案
+（D-31/D-34/R11c）とは別。詳細は [R9の単位](units/r9-grouped-checks.md)に置く。
+
+**Timetable changes と Find options（D-54）。** 担当者は公表された1便を除く、同じ日の範囲で前後60分までずらす、または選んだ曜日区分へ
+複製する。複製先はフィードの有効期間内に既存の運行がある日だけで、祝日などの運休日に新たな運行を作らない。比較では外出条件と保存した
+基準を固定し、変更はメモリ上にだけ当てる。
+
+Find options は、用意した2つのシナリオに、選んだ1便を5分刻みで前後にずらす候補を加えて比べる。ずらす上限は前後30分まで選べ、
+候補は最大14通り、参照の外出は最大16件。改善する外出が多い順、次に悪化が少ない順、同点ならシナリオ ID の順にコードが並べる。
+未解決は別に報告し、効果には数えない。任意の AI 説明を明示的に求めると、最上位の比較だけを説明する。AI は候補を選んだり、入力や
+時刻表を変更したりしない。この限定した順位づけに限って、D-29 の当初の授業版の除外範囲を広げる。R17 の最適な変更の探索全体を満たす
+ものでも、D-32 を決着させるものでもなく、実在の住民への効果や、運転手・車両・費用・運行上の実現可能性を示すものでもない。
+
+**地理と統計の背景（D-54、D-56で具体化）。** 1つの Leaflet 地図で、公開 GTFS の路線と中立の停留所の印を、出典つきの
+OpenStreetMap の街路に重ね、投影法と移動・拡大を共有する。Leaflet 1.9.4 の JavaScript と CSS は BSD 2-Clause ライセンスと
+ともにローカル配信し、街路タイルにはネット接続を使う。タイルが読めなくても線と点は残り、JavaScript が使えなければ座標に基づく SVG を表示する。
+地図は市内交通の完全な網羅、選択した旅程、成立・不成立の印を示すものではない。タイルへの要求は公開地図の範囲で、個人の外出入力は
+送らない。出典を見える位置に残し、一括取得やオフライン用の先読みはしない。別枠で2020年の市全域の国勢調査の人口・通勤通学を、年・地域・出典つきで示す。
+現在の移動、バス乗客数、小地域の需要の重み、生成した住民の記録とは区別する。詳細と指示の経緯は[画面の単位](units/midpoint-workspaces.md)、
+今の状態は plan.md に置く。
+
 ## 3節 結果の形とデータ
 
 **結果の形** — エンジンと画面が共有する形。例（架空）：
@@ -826,6 +1023,8 @@ N18、R11c、R16〜R20（11/20 に追加）はまだ採点していない。
 | データ | 出典 | ライセンス | 注記 |
 |---|---|---|---|
 | 安中市の路線バス（あんバス）GTFS | GTFS データリポジトリ `annakacity/annakashi-rosenbus` | CC BY 4.0 | 4路線（KS、LL、RL、MS）。データは「2026/03/02改正」、有効 2026-05-15〜2027-03-31。市の PDF の時刻表は「2026年6月1日現在」（D-24）。日曜・祝日・12/30〜1/3 は運休。安中駅−市役所線と碓氷線は入っていない |
+| 安中市2020年国勢調査の背景 | 市の[第4次男女共同参画計画5頁](https://www.city.annaka.lg.jp/uploaded/attachment/10798.pdf#page=10)、[都市計画マスタープラン11頁](https://www.city.annaka.lg.jp/uploaded/attachment/17073.pdf#page=11) | 数値の事実を出典つきで転記。市の原資料には[著作権の条件](https://www.city.annaka.lg.jp/site/userguide/6997.html)があり、オープンライセンスとはみなさない | 人口54,907人、65歳以上19,753人、市外への通勤・通学12,047人、市内への通勤・通学8,831人。2020年、人数、全交通手段であり、1日の移動回数や現在のバス需要ではない。`data/context/annaka.json` に年・出典・範囲を置き、架空の外出とは分ける。 |
+| 統合した街路地図の背景 | [OpenStreetMap](https://www.openstreetmap.org/) と [Leaflet 1.9.4](https://leafletjs.com/reference-1.9.4.html) | © OpenStreetMap contributors。[出典表示とライセンス](https://www.openstreetmap.org/copyright)。[Leaflet ソース](https://github.com/Leaflet/Leaflet/tree/v1.9.4)、BSD 2-Clause | 1つの地図で GTFS の線と点を街路タイルに重ねる（D-56）。ライブラリはローカル配信。オンラインのタイルは[利用方針](https://operations.osmfoundation.org/policies/tiles/)に従い、オフライン用の先読みはしない。タイル失敗時も線と点を残し、JavaScript なしでは SVG を使う。 |
 | *（ODPT、R12 なら）* あんなカーの GTFS-Flex | 要確認 | 要確認 | 安中市の分はあるか |
 | *（ODPT、R3b の C なら）* ほこナビ | 要確認 | 要確認 | 安中市を覆っているか |
 | *（ODPT、R16〜R19）* 架空の住民の報告 | 私たちが作る（R19） | 私たちのもの。架空 | すべての画面で表示する（R20）。本物の個人データはない |
@@ -892,7 +1091,7 @@ plan.md にある。
 | D-26 | 1回の外出で目的地を複数にするか | 授業：1件。ODPT：複数（入力はすでにリスト） | 授業は採用（理由の記録なし）。ODPT は**未決** | 11/13 の骨組み／記録なし | 11/13 | build-brief（旧1〜2節） |
 | D-27 | 影響を受ける住民の数を測る・推定するか | 授業：しない。件数は判定の数で人数ではない（需要のデータがない、本物の個人データを置かない）。ODPT：人口のモデルで推定するか | 授業は採用（当時の理由の記録なし）。ODPT は**未決** | 11/13 の骨組み／記録なし | 11/13 | build-brief（旧2節） |
 | D-28 | 来訪者（N16）に応えるか | 未定 | **未決** | Claude Code／— | 11/19 | build brief、11/19 |
-| D-29 | 最適な時刻表を自動で探すか | しない。担当者は与えた変更を比べる | 授業版は採用（理由の記録なし）。ODPT は D-32 で見直し | 11/13 の骨組み／記録なし | 11/13 | build-brief（旧2節） |
+| D-29 | 最適な時刻表を自動で探すか | 一般的な最適時刻表の探索はしない。与えた変更の比較に、D-54 に記す範囲を限った候補の順位づけを加える | 当初の授業版の除外は採用（理由の記録なし）。D-54（未決）の範囲だけ拡張。ODPT は D-32 で見直し | 11/13 の骨組み／記録なし。新たな指示は D-54 に記録 | 11/13、拡張は12/2 | build-brief（旧2節）、下の D-54 |
 | D-30 | 予約する、または予約できると言うか | しない。オンデマンドの対象であることは予約ではない | 採用 | 11/13 の骨組み／プロジェクトの決まり | 11/13 | build-brief（旧2節）、CLAUDE.md |
 | D-31 | ODPT で担当者が住民の報告を見るか | 見る。ただし同梱の架空の報告だけ。公開版の知らせる操作は、何も送らず保存しないデモ（R11c） | **未決** | Taka／— | 11/20 | プロンプトのログ 16:34〜16:38 |
 | D-32 | ODPT で、成り立たない外出を最も多く直す時刻表の変更を探すか | 探す。架空の報告の上で、まず既存の便のずらし（R17） | **未決** | Taka／— | 11/20 | プロンプトのログ 16:18、16:38 |
@@ -915,12 +1114,80 @@ plan.md にある。
 | D-49 | 担当者が基準について聞くとき、AI に何を渡すか（P2、Tier 3） | 保存した版つきの基準（結果ごとの数と、外出と結果）。求めれば R9 のまとめ。P1 の確認を基準の ID と数で使う。だめならコードが書く要約。`scripts/ask_planner.py` | 採用（Alex は11/26承認、Taka の既存の合意） | Claude Code／Alex、Taka | 11/25 | units/r8-explanation.md、2026-11-25 11:12；Alex の返答 2026-11-26 13:39:01.651 |
 | D-50 | 合意済みエンジンを画面と根拠の出力へどうつなぐか | 実装：保存した基準と固定入力でシナリオをPOST比較。古い基準は拒否。JSON出力にフィード・基準・シナリオの識別を含める。AIは明示POST、失敗時は定型文、生のエラーは表示しない。R9は別の架空データとk=5 | 採用（Takaは11/27承認、Alexは11/27 17:47:43.963ボストン承認） | Codex／Taka、Alex | 11/26、11/27 | units/midpoint-workspaces.md、2026-11-27 17:47:43.963 |
 | D-51 | 今の状態をどこに置き、README は誰のためのものか | 今の状態を README.md から plan.md の「今の状態」の節へ移す（開発者向けのメモも）。README.md は教授など外の読み手向けに書き直し、名前・担当・内部の経緯・内部資料へのリンクを書かない | 採用（Taka は11/27承認。Alex も承認済みと Taka が伝えた） | Taka（下書きは Claude Code）／Taka、Alex | 11/27 | 下の経緯、2026-11-27 22:26；plan.md「今の状態」 |
+| D-52 | 同じ外出条件で翌日をどう確認するか | 結果の「Check next day — YYYY-MM-DD」ボタンで対象日を明示し、選択した外出日の翌日を新たに計算することを本人が確認。他の入力は固定。自然言語による自動再計算・AI操作ツール・自動保存は加えない | 未決（Alexはボタンを明示的に選択。Takaの確認は未記録） | Alex／Alex、11/29 13:46:21.338ボストン；Takaは未記録 | 11/29 | units/midpoint-workspaces.md、2026-11-29 13:46:21.338 |
+| D-53 | テスターの意見を画面へどう反映するか | 平易な要約と操作名、開いて読む技術的根拠、参照・集約データを区別した1つの Analytics 画面、少数の非表示と AI の定型文への切り替えの説明、読みやすい JSON 出力 | 未決（Alex の明示的な依頼により実装。Taka の確認は未記録） | Alex／Alex、12/2 04:06:16.673 ボストン、04:15:04.318 にすべての提案を含めると確認。Taka は未記録 | 12/2 | [画面の単位](units/midpoint-workspaces.md)、下の経緯 |
+| D-54 | 新しいデータと AI の推奨を求める依頼は、授業版の範囲をどこまで広げるか | 上限内の1便の変更とコードによる候補の順位づけ（2.7）。任意の AI は最上位の比較だけを説明。出典つき OSM 街路地図と、年を明示した別枠の市の人口・通勤通学。R17 全体の最適探索や運行の実現可能性は主張しない | 未決（Alex の明示的な範囲指定により実装。Taka の確認は未記録。D-32 は未決のまま） | Alex／Alex、12/2 04:15:04.318 ボストン。Taka は未記録 | 12/2 | [画面の単位](units/midpoint-workspaces.md)、下の経緯 |
+| D-55 | 授業用という表示を繰り返さず、製品としてどう表現するか | 「Reference outings」「sample checks」を使い、全ページのデモのフッターをなくす。生成した統計のそばに小さく「Sample data」と表示。根拠と出典の由来を残し、AI も由来には正直に答える。表示だけの変更でデータ・エンジン・権限は維持 | 未決（Alex が表現の変更を明示的に指示。Taka の確認は未記録） | Alex／Alex、12/2 07:43:25.086 ボストン。Taka は未記録 | 12/2 | [画面の単位](units/midpoint-workspaces.md)、下の経緯 |
+| D-56 | 街路地図と路線・停留所図を一緒にするか | D-54 を具体化し、Leaflet 1.9.4 で GTFS 路線と中立の停留所を OSM 街路に重ね、1つの地図で移動・拡大。素材とライセンスはローカル配信、出典を表示、タイルはオンライン。読込失敗時は線と点、JavaScript なしでは SVG を残す。選択した便・結果・個人のデータは地図に載せない | 未決（Alex が統合した表示を明示的に指定。Taka の確認は未記録） | Alex／Alex、12/2 08:12:36.265 ボストン。Taka は未記録 | 12/2 | [画面の単位](units/midpoint-workspaces.md)、下の経緯 |
+| D-57 | 2回目の報告で画面をどう改善するか | 囲まれたショートカット行とシナリオの目的カードを外し、実行操作は残す。操作ボタンは緑、市の背景は最下部、集計の意味を保って説明を短縮。両画面で対応するローマ字を日本語名に一貫して併記。データ・出力・エンジン・権限は維持 | 未決（Alex が報告の変更と説明の短縮を明示的に指示。Taka の確認は未記録） | Alex／Alex、12/2 11:19:42.731 ボストン、説明短縮の確認は11:23:36.994。Taka は未記録 | 12/2 | [画面の単位](units/midpoint-workspaces.md)、下の経緯 |
+| D-58 | 住民の目的と判定を担当者へどう渡すか | 任意の固定目的一覧、個人保存と別の粗い明示報告、重複防止とフィード識別。共有集計を既定としサンプルは別、画面・出力・AIはk=5。固定比較とODPT公開版の保存しない案は別 | 未決（Alexが実装を明示的に指示。Takaの確認は未記録） | Alex／Alex、12/2 12:16:28.133 ボストン。Takaは未記録 | 12/2 | [R9の単位](units/r9-grouped-checks.md#経緯)、[画面の単位](units/midpoint-workspaces.md#経緯) |
 
 *（D-11 と D-12 は使っていない）*
 
 ## 経緯
 
 新しい順。過去の項目は書き換えない。
+
+### 2026-12-02 12:16:28.133（Boston）— 住民の目的と明示的なローカル報告（D-58）
+
+Alex が目的の選択と、担当者の集計につながる入力を求めた。ローカル授業版では、別の出所・k=5を持つ粗い明示報告を認める。
+個人保存は公開せず、ODPT公開版の報告案も確定しない。R2、R9a、R16と2.7節へ反映。Takaの確認は未記録。
+検討と契約の詳細は [R9の経緯](units/r9-grouped-checks.md#経緯)に記載。
+
+### 2026-12-02 11:19:42.731（Boston）— 印のある2回目の画面改善を反映する（D-57）
+
+- **依頼：** Alex は「3人のテスターがもう一度試しました。これらの変更をしてください」と述べた。添付の2回目の報告は画像と修正の
+  要望であり、課題ごとの完了、時間、検証の記録ではない。新たな合格は推定しない。
+- **指示された範囲：** 囲まれた導入部のショートカットとシナリオの目的カードを外し、実際の移動・実行機能は残す。操作ボタンを
+  緑に統一、市の背景を最下部へ移し、対応する日本語・ローマ字の表示を住民と担当者の各表示へ広げる。元のデータと出力は保持する。
+  印のない集計の説明画像については、11:23:36.994 ボストンに Alex が「説明文も短くする」を選んだ。サンプルの判定件数と非表示の意味は残し、
+  長い説明を開ける詳細へ移す。
+- **記録：** D-57 に Alex の明示的な実装指示を記す。Taka の確認は未記録なので未決に残すが、実装を新たな承認待ちにはしない。
+  [画面の詳細](units/midpoint-workspaces.md)に指定された変更を書き、今の検証状況は plan.md に置く。以前の意見と決定は保持する。
+
+### 2026-12-02 08:12:36.265（Boston）— 街路地図と路線・停留所図を重ねる（D-56）
+
+- **明確化：** Alex は別々の図のスクリーンショットとともに、「言いたかったのは、この路線・停留所図に地図を重ね、2つの図を一緒に
+  すること」と述べた。この依頼で統合した地図は明示的に指示されている。Taka の確認は未記録なので D-56 は未決に残すが、実装を
+  新たな承認待ちにはしない。
+- **設計：** D-54 の地理的背景を具体化し、ローカル配信の Leaflet 1.9.4 で、GTFS 路線と中立の停留所を OSM タイルに重ねる。
+  EPSG:3857 の1つの表示で各層を一緒に移動・拡大し、出典とライブラリのライセンスを残す。タイルは通常の閲覧時にネット経由で
+  取得し、オフライン用の先読みはしない。タイル失敗時も線と点を残し、JavaScript なしでは座標に基づく SVG を使う。
+- **境界：** 選択した旅程、成立・不成立の印、個人の外出は重ねず、徒歩計算やエンジンも変えない。D-53・D-54・D-55 の過去の
+  経緯は保持する。[画面の詳細](units/midpoint-workspaces.md)と録画の案内は統合表示に合わせ、検証状況は plan.md に置く。
+
+### 2026-12-02 07:43:25.086（Boston）— 製品の中立的な表現とデータの由来を両立する（D-55）
+
+- **指示：** Alex は、授業・デモ・架空という表示を繰り返さない製品らしい画面を求めた。授業の実演であることを認め、3人の
+  テスターに再び試してもらう意向も示した。この表示変更は指示されている。Taka の確認は未記録なので台帳は未決に残す。
+- **設計：** 画面と AI の説明に reference outings と sample checks を使い、生成した統計のそばに小さく Sample data と表示する。
+  共通のデモのフッターをなくす。出典の詳細と根拠の出力は正確に保ち、生成した由来を聞かれたら事実どおり答える。
+  データ・計算・権限は変えない。
+- **記録：** [画面の設計と詳しい経緯](units/midpoint-workspaces.md)、2.7、R20 の授業版の表示と D-55。過去の根拠は保存する。
+  再テストの予定は実施結果ではない。今の検証状況は plan.md に置く。
+
+### 2026-12-02 04:15:04.318（Boston）— 範囲を明示してすべての提案を含める（D-54）
+
+- **指示：** 04:06:16.673 の依頼に続き、Alex は「Include all suggestions now, including new data and AI recommendations
+  （新しいデータと AI の推奨を含め、すべての提案を今含める）」を選んだ。実装はこの明示的な指示に従う。Taka の確認は未記録なので台帳は
+  未決のまま。これは指示の記録であり、ふたりの合意やテスト結果の記録ではない。
+- **設計：** 上限内の1便の除去・ずらし・複製を加える。外出入力を固定し、用意した2つのシナリオと限定した1便のずらしを比べる。
+  コードが計算した効果で順位づけし、任意の AI は最上位の比較だけを説明する。出典つきのオンライン街路地図と、区別して表示する公式の
+  2020年の市全域の国勢調査の事実を加える。
+- **境界：** D-29 の拡張は2.7の限定した候補だけ。R17 全体の探索は未決の D-32 のもとで ODPT の候補に残す。比較から実在の住民への
+  効果や運行の実現可能性は主張しない。
+- **記録：** [画面の設計と詳しい経緯](units/midpoint-workspaces.md)。2.7、3節と D-29・D-54 を両言語で更新し、過去の経緯は残す。
+  今の状態は plan.md に置いたままにする。
+
+### 2026-12-02 04:06:16.673（Boston）— テスターの意見をもとに画面をわかりやすくする（D-53）
+
+- **指示：** 3人のテスターの意見を確認した後、Alex が変更を明示的に依頼し、04:15:04.318 にすべての提案を含めるとした。実装は
+  指示されているが、Taka の確認は未記録。
+- **設計：** 技術的な根拠より先に平易な要約を置く。操作名、少数のまとまりを隠す扱い、AI の代わりの定型文を説明する。データを
+  区別したまま担当者向けの表示を Analytics に集め、JSON を整形する。課題を完了したという報告だけで旧画面が直感的だったとはいえず、
+  この改修自体も新たな使いやすさのテスト結果を示すものではない。
+- **記録：** [画面の設計と詳しい経緯](units/midpoint-workspaces.md)、2.7 と D-53。もう一方の確認が未記録なので台帳は未決に残し、
+  今の状態は plan.md に置く。
 
 ### 2026-11-27 22:26 — 今の状態を plan.md へ、README は外の読み手向けに（D-51）
 

@@ -222,7 +222,8 @@ def test_planner_baseline_map_is_versioned_and_not_resident_history(demo):
     c.login('planner')
     page = c.request('GET', '/planner')
     assert page['status'] == 200
-    assert '<svg' in page['text'] and 'Baseline map' in page['text']
+    assert '<svg' in page['text'] and 'Routes and stops' in page['text']
+    assert 'data-origin=' not in page['text']
     assert 'demo-case' in page['text'] and snapshot['baseline_id'][:12] in page['text']
     data = json.loads(c.request('GET', '/api/baseline')['text'])
     assert data['baseline_id'] == snapshot['baseline_id']

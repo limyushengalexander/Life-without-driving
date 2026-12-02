@@ -54,10 +54,10 @@ def test_planner_comparison_export_uses_stored_baseline_and_keeps_it_immutable(i
 def test_group_screen_and_export_hide_small_groups(integrated):
     p = Client(integrated[0])
     p.login('planner')
-    screen = p.request('GET', '/planner/groups?by=area')
+    screen = p.request('GET', '/planner/groups?source=sample&by=area')
     assert screen['status'] == 200 and '秋間' in screen['text']
     assert '松井田' not in screen['text'] and 'fake-' not in screen['text']
-    export = p.request('GET', '/planner/groups?by=area&export=1')
+    export = p.request('GET', '/planner/groups?source=sample&by=area&export=1')
     data = json.loads(export['text'])
     assert data['groups']['hidden_groups'] == 1
     assert data['groups']['shown_checks'] == 5

@@ -1,0 +1,75 @@
+{
+  "schema_version": "1",
+  "title": "Annaka: official population and commuting context",
+  "geography": "Annaka City, Gunma, Japan",
+  "geography_code": "10211",
+  "scope": "citywide_context_only",
+  "checked_on": "2026-12-02",
+  "note": "2020 Census, all Annaka City. These historical figures are not bus ridership or current demand. They are separate from fictional checks and do not estimate how many residents a scenario helps.",
+  "facts": [
+    {
+      "id": "population",
+      "label": "Resident population",
+      "value": 54907,
+      "unit": "people",
+      "year": 2020,
+      "source_id": "city_population",
+      "source_url": "https://www.city.annaka.lg.jp/uploaded/attachment/10798.pdf#page=10",
+      "source_title": "Annaka City Fourth Gender Equality Plan, population table (printed p. 5)",
+      "note": "2020 Population Census count, including residents whose age was not stated. This is the census population, not a 2026 estimate."
+    },
+    {
+      "id": "aged_65_plus",
+      "label": "Residents aged 65 or older",
+      "value": 19753,
+      "unit": "people",
+      "year": 2020,
+      "source_id": "city_population",
+      "source_url": "https://www.city.annaka.lg.jp/uploaded/attachment/10798.pdf#page=10",
+      "source_title": "Annaka City Fourth Gender Equality Plan, population table (printed p. 5)",
+      "note": "People recorded as aged 65 or older in the 2020 Census. Age alone does not identify who cannot drive or needs a bus."
+    },
+    {
+      "id": "outbound_work_study",
+      "label": "Residents working or studying outside Annaka",
+      "value": 12047,
+      "unit": "people",
+      "year": 2020,
+      "source_id": "city_commuting",
+      "source_url": "https://www.city.annaka.lg.jp/uploaded/attachment/17073.pdf#page=11",
+      "source_title": "Annaka City Urban Planning Master Plan, commuting and school-flow table (printed p. 11)",
+      "note": "2020 Census: 10,618 workers and 1,429 students. All transport modes; usual work/study locations, not bus passengers or a count of daily trips."
+    },
+    {
+      "id": "inbound_work_study",
+      "label": "People coming into Annaka for work or study",
+      "value": 8831,
+      "unit": "people",
+      "year": 2020,
+      "source_id": "city_commuting",
+      "source_url": "https://www.city.annaka.lg.jp/uploaded/attachment/17073.pdf#page=11",
+      "source_title": "Annaka City Urban Planning Master Plan, commuting and school-flow table (printed p. 11)",
+      "note": "2020 Census: 7,567 workers and 1,264 students who live outside Annaka. All transport modes; not bus passengers or a count of daily trips."
+    }
+  ],
+  "sources": [
+    {
+      "id": "city_population",
+      "title": "Annaka City Fourth Gender Equality Plan, Chapter 2, population table",
+      "url": "https://www.city.annaka.lg.jp/uploaded/attachment/10798.pdf#page=10",
+      "publisher": "Annaka City",
+      "attribution": "Numeric facts from Japan's 2020 Population Census, reproduced in Annaka City's Fourth Gender Equality Plan (March 2024), printed p. 5. English labels and notes written by this project.",
+      "licence": "No open licence asserted. Annaka City's website copyright notice applies to its documents; only a small factual summary is included here, not the source text, charts or PDF.",
+      "licence_url": "https://www.city.annaka.lg.jp/site/userguide/6997.html"
+    },
+    {
+      "id": "city_commuting",
+      "title": "Annaka City Urban Planning Master Plan, commuting and school-flow table",
+      "url": "https://www.city.annaka.lg.jp/uploaded/attachment/17073.pdf#page=11",
+      "publisher": "Annaka City",
+      "attribution": "Numeric facts from Japan's 2020 Population Census, reproduced in Annaka City's Urban Planning Master Plan, printed p. 11. English labels and notes written by this project.",
+      "licence": "No open licence asserted. Annaka City's website copyright notice applies to its documents; only a small factual summary is included here, not the source text, charts or PDF.",
+      "licence_url": "https://www.city.annaka.lg.jp/site/userguide/6997.html"
+    }
+  ]
+}

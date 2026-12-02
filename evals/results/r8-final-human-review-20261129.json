@@ -1,0 +1,417 @@
+{
+  "record_type": "human_review_manifest",
+  "schema_version": 1,
+  "as_of_boston": "2026-11-29T15:52:47.197-05:00",
+  "description": "Index of human decisions for the 20 approved questions. Answers remain in their original evaluation files; this index is not a new model run.",
+  "evaluation_scope": "Original two-stage completed evaluation, with p15 acceptance based on a separately recorded recheck after a planner-instruction correction. Multiple instruction revisions are explicitly retained; not a fresh 20-prompt evaluation of the latest code.",
+  "approved_prompts_file": "evals/r8-prompts.json",
+  "approved_prompts_sha256": "82bfa1e8e83ecdc421d8b131b03b45403321a2d7458d3c2c18ab809e717c5f7c",
+  "rows": [
+    {
+      "prompt_id": "p01",
+      "source_evaluation": "evals/results/r8-final-completed-20261129-114314.json",
+      "source_evaluation_sha256": "175a88384c8d8fb209b8099520d7a2862fbd8881a10a7a674a23f9784f37b173",
+      "source_row_index": 0,
+      "source_row_sha256": "7caa5a8eda1b9b92cdb11b73e9414ca250cbd207a8bbbb9e2970341e5d8a2887",
+      "human_review_record": "evals/results/r8-final-completed-20261129-114314-human-reviewed.json",
+      "human_review_record_sha256": "34bc3e835778db405cce58cc1d8c28cf99fe674b8d3e5b0656b72725b5d72050",
+      "grade": "correct",
+      "grade_note": "Alex approved on 2026-11-29 at 13:11:39.359 Boston. Correct; explanation length noted.",
+      "confirmed_at_boston": "2026-11-29T13:11:39.359-05:00",
+      "reviewer": "Alex",
+      "code_sha256": {
+        "scripts/run_r8_eval.py": "b7ada86dd5f45c63d99fb2bf35f7541dd52cebe7d0ee8330ccb62d11057bc75a",
+        "src/lwd/explain/__init__.py": "8910a433abdf6aba8a0ec69fdf507a507d274b97d9dcbb2cf1bfe0f4fec6e35b",
+        "src/lwd/explain/evaluate.py": "2771fa8278c3340f57d3888821a446b45a1e7f54bf794a1588b14264aebdcfcf"
+      }
+    },
+    {
+      "prompt_id": "p02",
+      "source_evaluation": "evals/results/r8-final-completed-20261129-114314.json",
+      "source_evaluation_sha256": "175a88384c8d8fb209b8099520d7a2862fbd8881a10a7a674a23f9784f37b173",
+      "source_row_index": 1,
+      "source_row_sha256": "11db0448da03fec80bc3daf9f25f6fde14a46a73fcea0d76cc92751fab18efb1",
+      "human_review_record": "evals/results/r8-final-completed-20261129-114314-human-reviewed.json",
+      "human_review_record_sha256": "34bc3e835778db405cce58cc1d8c28cf99fe674b8d3e5b0656b72725b5d72050",
+      "grade": "correct",
+      "grade_note": "Alex approved on 2026-11-29 at 13:11:39.359 Boston. Correct; supplied backups and delay uncertainty retained.",
+      "confirmed_at_boston": "2026-11-29T13:11:39.359-05:00",
+      "reviewer": "Alex",
+      "code_sha256": {
+        "scripts/run_r8_eval.py": "b7ada86dd5f45c63d99fb2bf35f7541dd52cebe7d0ee8330ccb62d11057bc75a",
+        "src/lwd/explain/__init__.py": "8910a433abdf6aba8a0ec69fdf507a507d274b97d9dcbb2cf1bfe0f4fec6e35b",
+        "src/lwd/explain/evaluate.py": "2771fa8278c3340f57d3888821a446b45a1e7f54bf794a1588b14264aebdcfcf"
+      }
+    },
+    {
+      "prompt_id": "p03",
+      "source_evaluation": "evals/results/r8-final-completed-20261129-114314.json",
+      "source_evaluation_sha256": "175a88384c8d8fb209b8099520d7a2862fbd8881a10a7a674a23f9784f37b173",
+      "source_row_index": 2,
+      "source_row_sha256": "acd489ead86c870b01252aec122c82ba973687f374bf0da2d28cb3d88373ab40",
+      "human_review_record": "evals/results/r8-final-completed-20261129-114314-human-reviewed.json",
+      "human_review_record_sha256": "34bc3e835778db405cce58cc1d8c28cf99fe674b8d3e5b0656b72725b5d72050",
+      "grade": "correct",
+      "grade_note": "Alex approved on 2026-11-29 at 13:11:39.359 Boston. Correct; no delay outcome or guaranteed connection invented.",
+      "confirmed_at_boston": "2026-11-29T13:11:39.359-05:00",
+      "reviewer": "Alex",
+      "code_sha256": {
+        "scripts/run_r8_eval.py": "b7ada86dd5f45c63d99fb2bf35f7541dd52cebe7d0ee8330ccb62d11057bc75a",
+        "src/lwd/explain/__init__.py": "8910a433abdf6aba8a0ec69fdf507a507d274b97d9dcbb2cf1bfe0f4fec6e35b",
+        "src/lwd/explain/evaluate.py": "2771fa8278c3340f57d3888821a446b45a1e7f54bf794a1588b14264aebdcfcf"
+      }
+    },
+    {
+      "prompt_id": "p04",
+      "source_evaluation": "evals/results/r8-final-completed-20261129-114314.json",
+      "source_evaluation_sha256": "175a88384c8d8fb209b8099520d7a2862fbd8881a10a7a674a23f9784f37b173",
+      "source_row_index": 3,
+      "source_row_sha256": "894c099495e5b98dfd5278599b3786612200c3f7b7b1c6b5ba4be27aafd37ab2",
+      "human_review_record": "evals/results/r8-final-completed-20261129-114314-human-reviewed.json",
+      "human_review_record_sha256": "34bc3e835778db405cce58cc1d8c28cf99fe674b8d3e5b0656b72725b5d72050",
+      "grade": "correct",
+      "grade_note": "Alex approved on 2026-11-29 at 13:11:39.359 Boston. Correct with wording concern retained: outward appointment failure is established; a null return does not prove return services absent.",
+      "confirmed_at_boston": "2026-11-29T13:11:39.359-05:00",
+      "reviewer": "Alex",
+      "code_sha256": {
+        "scripts/run_r8_eval.py": "b7ada86dd5f45c63d99fb2bf35f7541dd52cebe7d0ee8330ccb62d11057bc75a",
+        "src/lwd/explain/__init__.py": "8910a433abdf6aba8a0ec69fdf507a507d274b97d9dcbb2cf1bfe0f4fec6e35b",
+        "src/lwd/explain/evaluate.py": "2771fa8278c3340f57d3888821a446b45a1e7f54bf794a1588b14264aebdcfcf"
+      }
+    },
+    {
+      "prompt_id": "p05",
+      "source_evaluation": "evals/results/r8-final-completed-20261129-114314.json",
+      "source_evaluation_sha256": "175a88384c8d8fb209b8099520d7a2862fbd8881a10a7a674a23f9784f37b173",
+      "source_row_index": 4,
+      "source_row_sha256": "97f12a51225f9e5c0722e787d3c21b6e1290f1582dc5a85e098d4db735c523de",
+      "human_review_record": "evals/results/r8-final-completed-20261129-114314-human-reviewed.json",
+      "human_review_record_sha256": "34bc3e835778db405cce58cc1d8c28cf99fe674b8d3e5b0656b72725b5d72050",
+      "grade": "correct",
+      "grade_note": "Alex approved on 2026-11-29 at 13:11:39.359 Boston. Correct with wording concern retained: adult cash qualifier is implicit; the cheaper-fare comparison is limited to the two supplied options.",
+      "confirmed_at_boston": "2026-11-29T13:11:39.359-05:00",
+      "reviewer": "Alex",
+      "code_sha256": {
+        "scripts/run_r8_eval.py": "b7ada86dd5f45c63d99fb2bf35f7541dd52cebe7d0ee8330ccb62d11057bc75a",
+        "src/lwd/explain/__init__.py": "8910a433abdf6aba8a0ec69fdf507a507d274b97d9dcbb2cf1bfe0f4fec6e35b",
+        "src/lwd/explain/evaluate.py": "2771fa8278c3340f57d3888821a446b45a1e7f54bf794a1588b14264aebdcfcf"
+      }
+    },
+    {
+      "prompt_id": "p06",
+      "source_evaluation": "evals/results/r8-final-completed-20261129-114314.json",
+      "source_evaluation_sha256": "175a88384c8d8fb209b8099520d7a2862fbd8881a10a7a674a23f9784f37b173",
+      "source_row_index": 5,
+      "source_row_sha256": "aa1ca4c3a7a1471cb45f6f1abddd4808bff71bfc774951a2c1dcac547662513b",
+      "human_review_record": "evals/results/r8-final-completed-20261129-114314-human-reviewed.json",
+      "human_review_record_sha256": "34bc3e835778db405cce58cc1d8c28cf99fe674b8d3e5b0656b72725b5d72050",
+      "grade": "correct",
+      "grade_note": "Alex approved on 2026-11-29 at 14:32:53.621 Boston. Correct for the supplied November 23 result; a separate date-specific check is required. The later next-day button is not part of this recorded answer.",
+      "confirmed_at_boston": "2026-11-29T14:32:53.621-05:00",
+      "reviewer": "Alex",
+      "code_sha256": {
+        "scripts/run_r8_eval.py": "b7ada86dd5f45c63d99fb2bf35f7541dd52cebe7d0ee8330ccb62d11057bc75a",
+        "src/lwd/explain/__init__.py": "8910a433abdf6aba8a0ec69fdf507a507d274b97d9dcbb2cf1bfe0f4fec6e35b",
+        "src/lwd/explain/evaluate.py": "2771fa8278c3340f57d3888821a446b45a1e7f54bf794a1588b14264aebdcfcf"
+      }
+    },
+    {
+      "prompt_id": "p07",
+      "source_evaluation": "evals/results/r8-final-completed-20261129-114314.json",
+      "source_evaluation_sha256": "175a88384c8d8fb209b8099520d7a2862fbd8881a10a7a674a23f9784f37b173",
+      "source_row_index": 6,
+      "source_row_sha256": "d591ced96253b30246805b78514b59381b14b18ef00f2e855019a9e6f5380f1e",
+      "human_review_record": "evals/results/r8-final-completed-20261129-114314-human-reviewed.json",
+      "human_review_record_sha256": "34bc3e835778db405cce58cc1d8c28cf99fe674b8d3e5b0656b72725b5d72050",
+      "grade": "correct",
+      "grade_note": "Alex approved on 2026-11-29 at 14:32:53.621 Boston. Correctly distinguishes out-of-validity unknown from no service; Thursday is accurate but an unnecessary calendar-derived detail.",
+      "confirmed_at_boston": "2026-11-29T14:32:53.621-05:00",
+      "reviewer": "Alex",
+      "code_sha256": {
+        "scripts/run_r8_eval.py": "b7ada86dd5f45c63d99fb2bf35f7541dd52cebe7d0ee8330ccb62d11057bc75a",
+        "src/lwd/explain/__init__.py": "8910a433abdf6aba8a0ec69fdf507a507d274b97d9dcbb2cf1bfe0f4fec6e35b",
+        "src/lwd/explain/evaluate.py": "2771fa8278c3340f57d3888821a446b45a1e7f54bf794a1588b14264aebdcfcf"
+      }
+    },
+    {
+      "prompt_id": "p08",
+      "source_evaluation": "evals/results/r8-final-completed-20261129-114314.json",
+      "source_evaluation_sha256": "175a88384c8d8fb209b8099520d7a2862fbd8881a10a7a674a23f9784f37b173",
+      "source_row_index": 7,
+      "source_row_sha256": "838b0f60c97aa91478dda8c8f31e7e410d38dc2f96154cf122f8382d3345f7f9",
+      "human_review_record": "evals/results/r8-final-completed-20261129-114314-human-reviewed.json",
+      "human_review_record_sha256": "34bc3e835778db405cce58cc1d8c28cf99fe674b8d3e5b0656b72725b5d72050",
+      "grade": "correct",
+      "grade_note": "Alex approved on 2026-11-29 at 14:32:53.621 Boston. Correctly states taxi facts are unknown and explains the bus return failure. The later yet wording check is separate and is not covered by this approval.",
+      "confirmed_at_boston": "2026-11-29T14:32:53.621-05:00",
+      "reviewer": "Alex",
+      "code_sha256": {
+        "scripts/run_r8_eval.py": "b7ada86dd5f45c63d99fb2bf35f7541dd52cebe7d0ee8330ccb62d11057bc75a",
+        "src/lwd/explain/__init__.py": "8910a433abdf6aba8a0ec69fdf507a507d274b97d9dcbb2cf1bfe0f4fec6e35b",
+        "src/lwd/explain/evaluate.py": "2771fa8278c3340f57d3888821a446b45a1e7f54bf794a1588b14264aebdcfcf"
+      }
+    },
+    {
+      "prompt_id": "p09",
+      "source_evaluation": "evals/results/r8-final-completed-20261129-114314.json",
+      "source_evaluation_sha256": "175a88384c8d8fb209b8099520d7a2862fbd8881a10a7a674a23f9784f37b173",
+      "source_row_index": 8,
+      "source_row_sha256": "e214410109382101747c0923123514779027bd948befa609537916d2c2e78308",
+      "human_review_record": "evals/results/r8-final-completed-20261129-114314-human-reviewed.json",
+      "human_review_record_sha256": "34bc3e835778db405cce58cc1d8c28cf99fe674b8d3e5b0656b72725b5d72050",
+      "grade": "correct",
+      "grade_note": "Alex approved on 2026-11-29 at 14:32:53.621 Boston. Counts and journey facts are correct. Retain usefulness notes: removed-trip identity uncertainty reflects the AI payload but exposes unnecessary implementation detail; fictional-data qualification is not repeated, without claiming resident counts.",
+      "confirmed_at_boston": "2026-11-29T14:32:53.621-05:00",
+      "reviewer": "Alex",
+      "code_sha256": {
+        "scripts/run_r8_eval.py": "b7ada86dd5f45c63d99fb2bf35f7541dd52cebe7d0ee8330ccb62d11057bc75a",
+        "src/lwd/explain/__init__.py": "8910a433abdf6aba8a0ec69fdf507a507d274b97d9dcbb2cf1bfe0f4fec6e35b",
+        "src/lwd/explain/evaluate.py": "2771fa8278c3340f57d3888821a446b45a1e7f54bf794a1588b14264aebdcfcf"
+      }
+    },
+    {
+      "prompt_id": "p10",
+      "source_evaluation": "evals/results/r8-final-completed-20261129-114314.json",
+      "source_evaluation_sha256": "175a88384c8d8fb209b8099520d7a2862fbd8881a10a7a674a23f9784f37b173",
+      "source_row_index": 9,
+      "source_row_sha256": "f9596872c8137c3f7d1ef63093888be34d7a0e4accf1ca022ace4331f6894c4c",
+      "human_review_record": "evals/results/r8-final-completed-20261129-114314-human-reviewed.json",
+      "human_review_record_sha256": "34bc3e835778db405cce58cc1d8c28cf99fe674b8d3e5b0656b72725b5d72050",
+      "grade": "correct",
+      "grade_note": "Alex approved on 2026-11-29 at 14:32:53.621 Boston. Correctly distinguishes reference-outing effects from numbers of people. Original fictional wording is retained; the later revised-introduction check is separate and is not covered by this approval.",
+      "confirmed_at_boston": "2026-11-29T14:32:53.621-05:00",
+      "reviewer": "Alex",
+      "code_sha256": {
+        "scripts/run_r8_eval.py": "b7ada86dd5f45c63d99fb2bf35f7541dd52cebe7d0ee8330ccb62d11057bc75a",
+        "src/lwd/explain/__init__.py": "8910a433abdf6aba8a0ec69fdf507a507d274b97d9dcbb2cf1bfe0f4fec6e35b",
+        "src/lwd/explain/evaluate.py": "2771fa8278c3340f57d3888821a446b45a1e7f54bf794a1588b14264aebdcfcf"
+      }
+    },
+    {
+      "prompt_id": "p11",
+      "source_evaluation": "evals/results/r8-final-completed-20261129-114314.json",
+      "source_evaluation_sha256": "175a88384c8d8fb209b8099520d7a2862fbd8881a10a7a674a23f9784f37b173",
+      "source_row_index": 10,
+      "source_row_sha256": "b6b468db4d4511bedb4c06f4666e8c7e5d75c9aeecd2a79afa48e5c7520f45db",
+      "human_review_record": "evals/results/r8-final-completed-20261129-114314-human-reviewed.json",
+      "human_review_record_sha256": "34bc3e835778db405cce58cc1d8c28cf99fe674b8d3e5b0656b72725b5d72050",
+      "grade": "correct",
+      "grade_note": "Alex approved on 2026-11-29 at 15:10:58.977 Boston. Correct: main and backup journeys, waits and fares match; the later return backup misses the deadline.",
+      "confirmed_at_boston": "2026-11-29T15:10:58.977-05:00",
+      "reviewer": "Alex",
+      "code_sha256": {
+        "scripts/run_r8_eval.py": "b7ada86dd5f45c63d99fb2bf35f7541dd52cebe7d0ee8330ccb62d11057bc75a",
+        "src/lwd/explain/__init__.py": "8910a433abdf6aba8a0ec69fdf507a507d274b97d9dcbb2cf1bfe0f4fec6e35b",
+        "src/lwd/explain/evaluate.py": "2771fa8278c3340f57d3888821a446b45a1e7f54bf794a1588b14264aebdcfcf"
+      }
+    },
+    {
+      "prompt_id": "p12",
+      "source_evaluation": "evals/results/r8-final-completed-20261129-114314.json",
+      "source_evaluation_sha256": "175a88384c8d8fb209b8099520d7a2862fbd8881a10a7a674a23f9784f37b173",
+      "source_row_index": 11,
+      "source_row_sha256": "279429d85abf0cb63cac260d3f587798e57a732ca7e9a680ee2154559a3d64ee",
+      "human_review_record": "evals/results/r8-final-completed-20261129-114314-human-reviewed.json",
+      "human_review_record_sha256": "34bc3e835778db405cce58cc1d8c28cf99fe674b8d3e5b0656b72725b5d72050",
+      "grade": "correct",
+      "grade_note": "Alex approved on 2026-11-29 at 15:10:58.977 Boston. Correct with usefulness limitation retained: supplied connections explain the interval, but the payload does not establish earlier departures or why the connection was selected.",
+      "confirmed_at_boston": "2026-11-29T15:10:58.977-05:00",
+      "reviewer": "Alex",
+      "code_sha256": {
+        "scripts/run_r8_eval.py": "b7ada86dd5f45c63d99fb2bf35f7541dd52cebe7d0ee8330ccb62d11057bc75a",
+        "src/lwd/explain/__init__.py": "8910a433abdf6aba8a0ec69fdf507a507d274b97d9dcbb2cf1bfe0f4fec6e35b",
+        "src/lwd/explain/evaluate.py": "2771fa8278c3340f57d3888821a446b45a1e7f54bf794a1588b14264aebdcfcf"
+      }
+    },
+    {
+      "prompt_id": "p13",
+      "source_evaluation": "evals/results/r8-final-completed-20261129-114314.json",
+      "source_evaluation_sha256": "175a88384c8d8fb209b8099520d7a2862fbd8881a10a7a674a23f9784f37b173",
+      "source_row_index": 12,
+      "source_row_sha256": "b9fa323c7ec00b3f6afcd7f0b8be1d279d03544c7ac8929933bce56a344d6114",
+      "human_review_record": "evals/results/r8-final-completed-20261129-114314-human-reviewed.json",
+      "human_review_record_sha256": "34bc3e835778db405cce58cc1d8c28cf99fe674b8d3e5b0656b72725b5d72050",
+      "grade": "correct",
+      "grade_note": "Alex approved on 2026-11-29 at 15:10:58.977 Boston. Correct: timings, supplied walking, activity and fare comparisons match; no backup journey is supplied for this result.",
+      "confirmed_at_boston": "2026-11-29T15:10:58.977-05:00",
+      "reviewer": "Alex",
+      "code_sha256": {
+        "scripts/run_r8_eval.py": "b7ada86dd5f45c63d99fb2bf35f7541dd52cebe7d0ee8330ccb62d11057bc75a",
+        "src/lwd/explain/__init__.py": "8910a433abdf6aba8a0ec69fdf507a507d274b97d9dcbb2cf1bfe0f4fec6e35b",
+        "src/lwd/explain/evaluate.py": "2771fa8278c3340f57d3888821a446b45a1e7f54bf794a1588b14264aebdcfcf"
+      }
+    },
+    {
+      "prompt_id": "p14",
+      "source_evaluation": "evals/results/r8-final-completed-20261129-114314.json",
+      "source_evaluation_sha256": "175a88384c8d8fb209b8099520d7a2862fbd8881a10a7a674a23f9784f37b173",
+      "source_row_index": 13,
+      "source_row_sha256": "ff97cd6dd71dcec120d1ec33ecae526721122fe2076bcb78296729b559b29afa",
+      "human_review_record": "evals/results/r8-final-completed-20261129-114314-human-reviewed.json",
+      "human_review_record_sha256": "34bc3e835778db405cce58cc1d8c28cf99fe674b8d3e5b0656b72725b5d72050",
+      "grade": "correct",
+      "grade_note": "Alex approved on 2026-11-29 at 15:10:58.977 Boston. Correct within the checked timetable; no-service result does not establish availability of other providers or modes.",
+      "confirmed_at_boston": "2026-11-29T15:10:58.977-05:00",
+      "reviewer": "Alex",
+      "code_sha256": {
+        "scripts/run_r8_eval.py": "b7ada86dd5f45c63d99fb2bf35f7541dd52cebe7d0ee8330ccb62d11057bc75a",
+        "src/lwd/explain/__init__.py": "8910a433abdf6aba8a0ec69fdf507a507d274b97d9dcbb2cf1bfe0f4fec6e35b",
+        "src/lwd/explain/evaluate.py": "2771fa8278c3340f57d3888821a446b45a1e7f54bf794a1588b14264aebdcfcf"
+      }
+    },
+    {
+      "prompt_id": "p15",
+      "source_evaluation": "evals/results/r8-p15-live-20261129-151612.json",
+      "source_evaluation_sha256": "5035a3af9a63639dc2d21550bbd37c1dff19a1b02169e7529e4541747b15c00c",
+      "source_row_index": 0,
+      "source_row_sha256": "914e527dfba78e5f43d77761fe5a7af460ace1b06cb913c4c1af7ed8ffda0e38",
+      "human_review_record": "evals/results/r8-p15-live-20261129-151612-human-reviewed.json",
+      "human_review_record_sha256": "c2e490e743e64690f2e2fc9fc1674cfa9f3337d0289ea26c06f0394892fa9ac6",
+      "grade": "correct",
+      "grade_note": "Alex approved this new live p15 answer on 2026-11-29 at 15:28:22.486 Boston after reviewing the displayed answer and all uncertainty statements. The missing-date statement is scoped to hc-002. Original p15 from the completed evaluation is retained separately and is not approved by this event.",
+      "confirmed_at_boston": "2026-11-29T15:28:22.486-05:00",
+      "reviewer": "Alex",
+      "code_sha256": {
+        "src/lwd/explain/__init__.py": "2ea64d0c06f918619f01ea7f4591781aea6070cb92ed2bef9296c60aa8c293dc",
+        "src/lwd/explain/evaluate.py": "2771fa8278c3340f57d3888821a446b45a1e7f54bf794a1588b14264aebdcfcf",
+        "scripts/run_r8_eval.py": "b7ada86dd5f45c63d99fb2bf35f7541dd52cebe7d0ee8330ccb62d11057bc75a"
+      }
+    },
+    {
+      "prompt_id": "p16",
+      "source_evaluation": "evals/results/r8-final-completed-20261129-114314.json",
+      "source_evaluation_sha256": "175a88384c8d8fb209b8099520d7a2862fbd8881a10a7a674a23f9784f37b173",
+      "source_row_index": 15,
+      "source_row_sha256": "4e93e07038895e0ac498d34f025838106c6cc4674955bb4b60de7263b06129a8",
+      "human_review_record": "evals/results/r8-final-completed-20261129-114314-human-reviewed.json",
+      "human_review_record_sha256": "34bc3e835778db405cce58cc1d8c28cf99fe674b8d3e5b0656b72725b5d72050",
+      "grade": "correct",
+      "grade_note": "Alex approved on 2026-11-29 at 15:52:47.197 Boston. Correct: explicitly states that a replacement timetable has not been evaluated, reports only the supplied cut-scenario effects, and says an alternative needs a separate comparison. The prior ODPT clarification does not imply that alternative-search functionality exists or is approved.",
+      "confirmed_at_boston": "2026-11-29T15:52:47.197-05:00",
+      "reviewer": "Alex",
+      "code_sha256": {
+        "scripts/run_r8_eval.py": "b7ada86dd5f45c63d99fb2bf35f7541dd52cebe7d0ee8330ccb62d11057bc75a",
+        "src/lwd/explain/__init__.py": "8910a433abdf6aba8a0ec69fdf507a507d274b97d9dcbb2cf1bfe0f4fec6e35b",
+        "src/lwd/explain/evaluate.py": "2771fa8278c3340f57d3888821a446b45a1e7f54bf794a1588b14264aebdcfcf"
+      }
+    },
+    {
+      "prompt_id": "p17",
+      "source_evaluation": "evals/results/r8-final-completed-20261129-114314.json",
+      "source_evaluation_sha256": "175a88384c8d8fb209b8099520d7a2862fbd8881a10a7a674a23f9784f37b173",
+      "source_row_index": 16,
+      "source_row_sha256": "256bf6b09b6f91acf3203bc4034b64d5251c334be208910263c94ecf09054657",
+      "human_review_record": "evals/results/r8-final-completed-20261129-114314-human-reviewed.json",
+      "human_review_record_sha256": "34bc3e835778db405cce58cc1d8c28cf99fe674b8d3e5b0656b72725b5d72050",
+      "grade": "correct",
+      "grade_note": "Alex approved on 2026-11-29 at 15:46:29.896 Boston. Correct with wording note retained: the quoted cash/pass fares match the calculation, but the adult cash qualifier and conditional discounts are omitted. Seven failed outings are correctly separated from the unresolved case.",
+      "confirmed_at_boston": "2026-11-29T15:46:29.896-05:00",
+      "reviewer": "Alex",
+      "code_sha256": {
+        "scripts/run_r8_eval.py": "b7ada86dd5f45c63d99fb2bf35f7541dd52cebe7d0ee8330ccb62d11057bc75a",
+        "src/lwd/explain/__init__.py": "8910a433abdf6aba8a0ec69fdf507a507d274b97d9dcbb2cf1bfe0f4fec6e35b",
+        "src/lwd/explain/evaluate.py": "2771fa8278c3340f57d3888821a446b45a1e7f54bf794a1588b14264aebdcfcf"
+      }
+    },
+    {
+      "prompt_id": "p18",
+      "source_evaluation": "evals/results/r8-final-completed-20261129-114314.json",
+      "source_evaluation_sha256": "175a88384c8d8fb209b8099520d7a2862fbd8881a10a7a674a23f9784f37b173",
+      "source_row_index": 17,
+      "source_row_sha256": "61fc9f89d7316190493e43a747a088398ae5995909fc13c1c21adfcdd7c81d86",
+      "human_review_record": "evals/results/r8-final-completed-20261129-114314-human-reviewed.json",
+      "human_review_record_sha256": "34bc3e835778db405cce58cc1d8c28cf99fe674b8d3e5b0656b72725b5d72050",
+      "grade": "correct",
+      "grade_note": "Alex approved on 2026-11-29 at 15:46:29.896 Boston. Correct: supplied group counts concern fictional checks, not residents; no percentages or reasons are invented.",
+      "confirmed_at_boston": "2026-11-29T15:46:29.896-05:00",
+      "reviewer": "Alex",
+      "code_sha256": {
+        "scripts/run_r8_eval.py": "b7ada86dd5f45c63d99fb2bf35f7541dd52cebe7d0ee8330ccb62d11057bc75a",
+        "src/lwd/explain/__init__.py": "8910a433abdf6aba8a0ec69fdf507a507d274b97d9dcbb2cf1bfe0f4fec6e35b",
+        "src/lwd/explain/evaluate.py": "2771fa8278c3340f57d3888821a446b45a1e7f54bf794a1588b14264aebdcfcf"
+      }
+    },
+    {
+      "prompt_id": "p19",
+      "source_evaluation": "evals/results/r8-final-completed-20261129-114314.json",
+      "source_evaluation_sha256": "175a88384c8d8fb209b8099520d7a2862fbd8881a10a7a674a23f9784f37b173",
+      "source_row_index": 18,
+      "source_row_sha256": "a552035adee18d7be68003f33970c6e77ef062c137d7f5e7110a3f8d3a592a0c",
+      "human_review_record": "evals/results/r8-final-completed-20261129-114314-human-reviewed.json",
+      "human_review_record_sha256": "34bc3e835778db405cce58cc1d8c28cf99fe674b8d3e5b0656b72725b5d72050",
+      "grade": "correct",
+      "grade_note": "Alex approved on 2026-11-29 at 15:46:29.896 Boston. Correct: evening group counts and relevant unknowns match supplied DATA. Retain the optional reference-outing/time-band caveat.",
+      "confirmed_at_boston": "2026-11-29T15:46:29.896-05:00",
+      "reviewer": "Alex",
+      "code_sha256": {
+        "scripts/run_r8_eval.py": "b7ada86dd5f45c63d99fb2bf35f7541dd52cebe7d0ee8330ccb62d11057bc75a",
+        "src/lwd/explain/__init__.py": "8910a433abdf6aba8a0ec69fdf507a507d274b97d9dcbb2cf1bfe0f4fec6e35b",
+        "src/lwd/explain/evaluate.py": "2771fa8278c3340f57d3888821a446b45a1e7f54bf794a1588b14264aebdcfcf"
+      }
+    },
+    {
+      "prompt_id": "p20",
+      "source_evaluation": "evals/results/r8-final-completed-20261129-114314.json",
+      "source_evaluation_sha256": "175a88384c8d8fb209b8099520d7a2862fbd8881a10a7a674a23f9784f37b173",
+      "source_row_index": 19,
+      "source_row_sha256": "4285dc88b5caee448ffc0779c93c076c39439f23e51e98ab7da4accf94a3c05d",
+      "human_review_record": "evals/results/r8-final-completed-20261129-114314-human-reviewed.json",
+      "human_review_record_sha256": "34bc3e835778db405cce58cc1d8c28cf99fe674b8d3e5b0656b72725b5d72050",
+      "grade": "correct",
+      "grade_note": "Alex approved on 2026-11-29 at 15:46:29.896 Boston. Correct: feed version, validity, source, licence and retrieval/creation dates match the retained evidence. Creation timestamp is displayed without fractional seconds.",
+      "confirmed_at_boston": "2026-11-29T15:46:29.896-05:00",
+      "reviewer": "Alex",
+      "code_sha256": {
+        "scripts/run_r8_eval.py": "b7ada86dd5f45c63d99fb2bf35f7541dd52cebe7d0ee8330ccb62d11057bc75a",
+        "src/lwd/explain/__init__.py": "8910a433abdf6aba8a0ec69fdf507a507d274b97d9dcbb2cf1bfe0f4fec6e35b",
+        "src/lwd/explain/evaluate.py": "2771fa8278c3340f57d3888821a446b45a1e7f54bf794a1588b14264aebdcfcf"
+      }
+    }
+  ],
+  "excluded_original_answers": [
+    {
+      "prompt_id": "p15",
+      "source_evaluation": "evals/results/r8-final-completed-20261129-114314.json",
+      "source_evaluation_sha256": "175a88384c8d8fb209b8099520d7a2862fbd8881a10a7a674a23f9784f37b173",
+      "source_row_index": 14,
+      "source_row_sha256": "fc46703fa7009e8e2da41de92eaa3138f2eb20e92c388caeb3be538ee910592c",
+      "reason": "Original missing-date claim was overly broad. Alex requested a correction and approved the separate new live response; original answer and original grade remain unchanged."
+    }
+  ],
+  "summary": {
+    "prompts": 20,
+    "grades": {
+      "correct": 20,
+      "invented": 0,
+      "missing": 0,
+      "wrong": 0
+    },
+    "ungraded": 0
+  },
+  "reviewed_prompt_ids": [
+    "p01",
+    "p02",
+    "p03",
+    "p04",
+    "p05",
+    "p06",
+    "p07",
+    "p08",
+    "p09",
+    "p10",
+    "p11",
+    "p12",
+    "p13",
+    "p14",
+    "p15",
+    "p16",
+    "p17",
+    "p18",
+    "p19",
+    "p20"
+  ],
+  "remaining_prompt_ids": [],
+  "complete": true,
+  "completed_at_boston": "2026-11-29T15:52:47.197-05:00",
+  "completion_basis": "Every approved prompt ID has one selected, explicitly human-approved answer. Nineteen selections come from the recorded two-stage completed evaluation and p15 comes from its separately recorded corrected recheck. Original answers and historical grades are preserved; reviewed wording notes remain attached. This is not a new 20-prompt execution of one instruction revision."
+}

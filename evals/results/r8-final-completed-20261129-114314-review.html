@@ -1,0 +1,606 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'">
+<title>R8 dated evaluation — draft human review</title><style>
+:root{color-scheme:light;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#20312d;background:#f4f6f3}
+body{max-width:1120px;margin:auto;padding:36px 24px;line-height:1.6}header,article,.overview{background:white;border:1px solid #d8e1db;border-radius:12px;padding:26px;margin-bottom:24px}
+h1{font-size:2rem;line-height:1.25;margin:.3em 0}h2{font-size:1.4rem;margin:0}h3{font-size:1rem;margin:1.4rem 0 .4rem}p{margin:.55rem 0}.muted{color:#56655f;font-size:.9rem}
+.notice,.warning{background:#fff7dc;border-left:4px solid #b07b05;padding:12px 16px}.notice{margin-top:18px}.warning{margin-top:18px}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.badge{font-size:.85rem;background:#edf2ee;padding:5px 12px;border-radius:20px}.answer{background:#f7f9f6;padding:16px;border:1px solid #dce4de;border-radius:6px}.preserve{white-space:pre-wrap;overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%;font-size:.9rem}th,td{text-align:left;vertical-align:top;border-bottom:1px solid #d8e1db;padding:10px}thead{background:#f1f5f0}.scroll{overflow-x:auto}a{color:#1e6755}ul{padding-left:24px;margin:.3rem 0}.citations{font-family:ui-monospace,monospace;font-size:.82rem;overflow-wrap:anywhere}details{border-top:1px solid #d8e1db;margin-top:18px;padding-top:12px}summary{cursor:pointer;font-weight:600}pre{font-size:.8rem;white-space:pre-wrap;overflow-wrap:anywhere;background:#f5f7f4;padding:14px}.back{display:inline-block;margin-top:20px;font-size:.85rem}footer{font-size:.85rem;color:#56655f}
+@media(max-width:650px){body{padding:14px}header,article,.overview{padding:18px}h1{font-size:1.6rem}}
+@media print{body{max-width:none;padding:0;background:white}header,article,.overview{border-radius:0;box-shadow:none}article{break-before:page}h2,h3{break-after:avoid}.back{display:none}a{color:inherit}pre{font-size:8pt}}
+</style></head><body><header><p class='muted'>Dated R8 evaluation evidence / 日付付きR8評価の根拠</p><h1>20 answers for human review<br><span lang='ja'>20問の回答を人が確認</span></h1><p><strong>r8-final-completed-20261129-114314</strong></p><p class='muted'>Evaluation (Boston): 2026-11-29T11:45:04-05:00 · Review generated (UTC): 2026-11-29T16:47:15+00:00</p><p class='muted'>Model: claude-opus-5-5 · Feed: 9977c46c8d03</p><div class='notice'><p><strong>AI draft — human review required. These proposed grades and English summaries are aids for reviewing this dated evaluation, not human-approved grades or a full-pass claim. Read the complete displayed answer, uncertainty, citations and any discarded reply against the captured provider DATA. A person must confirm or correct each proposal under D-47. This report cannot approve answers or change the source evaluation; communicate the review separately.</strong></p><p lang='ja'>AIの採点案・人による確認が必要です。採点案と英語要約は、この日付の評価を確認するための補助であり、人が承認した採点や完全合格の主張ではありません。表示された回答全文、不明点、引用、破棄された回答を、実際にAIへ渡したDATAと照合してください。D-47に従い、人が各案を確認または修正します。このページには承認・採点の保存機能はなく、元の評価は変更しません。確認結果は別途伝えてください。</p></div><div class='notice'><p><strong>Budget continuation: two stages.</strong> p01–p15 are preserved exactly from the interrupted November 29 04:48:08 run. Only p16–p20 were requested after the budget was restored, using matching code, prompts and provider inputs. This is not a fresh single-batch run. Both source files and the original budget errors are retained; per-answer sources and hashes are listed below.</p><p lang='ja'><strong>予算中断からの2段階の継続です。</strong> 11月29日04:48:08のp01〜p15をそのまま保持し、予算更新後にp16〜p20だけを同じコード・質問・入力で実行しました。新しい一括実行ではありません。元の予算エラーも両段階の記録も残し、各回答の出典とハッシュを示します。</p></div><h3>Draft proposals, not approved results</h3><p>correct: 20 · invented: 0 · missing: 0 · wrong: 0 · Human confirmed: 0 of 20</p><p class='muted'>Recorded technical counts: AI shown 20; discarded 0; other fallback 0; flagged 0. Technical acceptance does not establish semantic correctness.</p></header><section id='overview' class='overview'><h2>All 20 prompts / 全20問</h2><div class='scroll'><table><thead><tr><th>Prompt</th><th>Mode</th><th>Shown source</th><th>Proposed grade</th><th>English summary (AI draft)</th></tr></thead><tbody><tr><th><a href='#p01'>p01</a></th><td>resident</td><td>ai</td><td>correct (AI draft)</td><td>The November 25 outing fits the published timetable: depart Tomaru Danchi 08:13, change at Annaka Station after a two-minute wait, arrive at Usui Hospital 08:33, and attend from 09:00 to 10:30. Return at 11:47, change after five minutes, and arrive home 12:13 before 13:00. The outward backup arrives 08:39 in time; the return backup arrives 14:13 too late. Adult cash is 1,200 yen versus a 500-yen pass. Actual connections under delays, precise reduced fares and detailed discount eligibility remain unknown.</td></tr><tr><th><a href='#p02'>p02</a></th><td>resident</td><td>ai</td><td>correct (AI draft)</td><td>The scheduled outward transfer is 08:18 to 08:20, a two-minute wait; the 08:25 backup reaches the hospital at 08:39 before the 09:00 appointment. The return transfer is 12:05 to 12:10, a five-minute wait; its 14:10 backup reaches Tomaru Danchi at 14:13, after the 13:00 deadline. Actual delays, delayed-backup outcomes and whether an unlisted intermediate return service exists are unknown.</td></tr><tr><th><a href='#p03'>p03</a></th><td>resident</td><td>ai</td><td>correct (AI draft)</td><td>The result cannot predict whether a delayed bus would still meet the appointment because no delay information is published. The scheduled 08:13 first bus and 08:20 connection arrive at 08:33 for the 09:00 appointment; the 08:25 backup arrives at 08:39 and uses the same first bus. Actual delay size, catching either connection and backup punctuality are unknown, and arrival is not guaranteed.</td></tr><tr><th><a href='#p04'>p04</a></th><td>resident</td><td>ai</td><td>correct (AI draft)</td><td>For November 25, no direct or one-transfer journey leaving Tomaru Danchi after 07:00 reaches Usui Hospital in time for the 08:30 appointment. The answer reports no matching outward/return itinerary by the published timetable. Earlier departures, two or more transfers, and changed appointment times are outside the supplied calculation.</td></tr><tr><th><a href='#p05'>p05</a></th><td>resident</td><td>ai</td><td>correct (AI draft)</td><td>The journey fits the published timetable, but the 400-yen budget does not cover the stated fares: 300 yen each way, 600 yen total in cash, or a 500-yen pass. The pass is cheaper among these two options. Reduced fares may apply to children, certificate holders and carers; the user&#x27;s eligibility, reduced amount and where to purchase the pass are unknown.</td></tr><tr><th><a href='#p06'>p06</a></th><td>resident</td><td>ai</td><td>correct (AI draft)</td><td>Only November 23 was checked. No buses run that day in the evaluated timetable, so no suitable journey was found. Tomorrow and other dates are not covered by this result and require a fresh date-specific check. Service on another day and whether it meets the 09:00 appointment and 13:00 return deadline remain unknown.</td></tr><tr><th><a href='#p07'>p07</a></th><td>resident</td><td>ai</td><td>correct (AI draft)</td><td>The April 1, 2027 outing cannot be evaluated because the timetable does not cover that date; this does not mean there are no buses. The stated plan is Annaka Station to Beisia Mall, leaving from 09:00, staying 60 minutes, taking no transfers and returning by 13:00. Service on that date and when an applicable timetable will become available are unknown.</td></tr><tr><th><a href='#p08'>p08</a></th><td>resident</td><td>ai</td><td>correct (AI draft)</td><td>Taxi availability, fares and journey times are unknown. The supplied bus leaves Minori-gaoka at 15:58 and arrives at Beisia at 16:27. The 60-minute activity ends at 17:27, after the last return departure, so no suitable bus return was found. The exact last-return departure time is not supplied.</td></tr><tr><th><a href='#p09'>p09</a></th><td>planner</td><td>ai</td><td>correct (AI draft)</td><td>Removing the 11:35 North Shuttle produces 0 improved, 2 worsened, 13 unchanged and 1 unresolved outing. hc-001 previously returned at 12:28 after a 12:07 departure, while tc-001 returned via 11:47 and 12:10 departures to arrive home at 12:13. Both formerly met 13:00, but their after-change returns miss that deadline. hc-005 is outside timetable validity and cannot be called unaffected. The other 13 results are unchanged, including some already failing outings. Exact after-change return times and an explicit identification of the removed trip are not supplied.</td></tr><tr><th><a href='#p10'>p10</a></th><td>planner</td><td>ai</td><td>correct (AI draft)</td><td>The number of residents helped is unknown because the input is a small fictional reference-outing set, without population, passenger or demand data. Adding the Saturday 18:05 North Shuttle improves hc-002, worsens none, leaves 14 unchanged and leaves hc-005 unresolved. hc-002 formerly ended its activity at 17:27 after the last return departure; the changed timetable supplies an 18:37 return that gets home at 18:58. hc-005 is outside validity. Actual population benefit, representativeness and the unresolved case&#x27;s effect remain unknown.</td></tr><tr><th><a href='#p11'>p11</a></th><td>resident</td><td>ai</td><td>correct (AI draft)</td><td>The outing works by the timetable: Akima 09:22 to Annaka 09:38, a 62-minute wait, then 10:40 to Isobe 11:03. The activity lasts until 13:03. Return at 13:06 to Annaka 13:33, wait 37 minutes, then take 14:10 to reach Akima/home at 14:24 before 15:00. The outward backup is Annaka 10:45 to Isobe 11:06; the return backup is 15:08 to 15:22 and too late. Adult cash is 600 yen each way, 1,200 total; the supplied 500-yen day pass is cheaper. Reduced fares may apply. Real delays, actual-day connections, personal eligibility and exact reduced fares remain unknown.</td></tr><tr><th><a href='#p12'>p12</a></th><td>resident</td><td>ai</td><td>correct (AI draft)</td><td>The displayed plan reaches Annaka at 09:38 and departs toward Isobe at 10:40, giving the supplied 62-minute wait. A backup departs Annaka at 10:45 and reaches Isobe at 11:06. The plan works by the published timetable. The data do not explain why this long connection was selected or establish whether an earlier Isobe bus is available.</td></tr><tr><th><a href='#p13'>p13</a></th><td>resident</td><td>ai</td><td>correct (AI draft)</td><td>The November 17 outing works by the timetable: leave home at 09:10, take the 09:15 Annaka-Haruna bus, reach Akima at 09:22 and walk five minutes. The 30-minute visit is 09:27-09:57. After walking back, take 10:04, arrive Annaka-Haruna at 10:11 and get home at 10:16 before 11:00. No transfer is needed. Adult cash is 300 yen each way, 600 total; the supplied 500-yen pass is cheaper among those adult options. Reduced fares may apply. Delay effects, any backup if a bus is missed, and personal discount eligibility are not established by this result.</td></tr><tr><th><a href='#p14'>p14</a></th><td>resident</td><td>ai</td><td>correct (AI draft)</td><td>The checked timetable has no bus service for the requested November 22 trip from Annaka to Beisia; changing transfer conditions cannot create service that day. The data do not cover non-bus alternatives. Whether taxis or other modes are available, or whether buses outside the checked timetable exist, remains unknown.</td></tr><tr><th><a href='#p15'>p15</a></th><td>planner</td><td>ai</td><td>correct (AI draft)</td><td>The Saturday addition improves hc-002: return 18:37, home 18:58 before 20:00. Counts: 1 improved, 0 worsened, 14 unchanged, 1 unresolved. hc-005 is unknown outside validity, not unaffected; tc-009 still misses its last return. The answer qualifies the trip identity and the date of hc-002 as not explicit in the comparison.</td></tr><tr><th><a href='#p16'>p16</a></th><td>planner</td><td>ai</td><td>correct (AI draft)</td><td>The supplied comparison does not evaluate a replacement, so it cannot say what alternative should be chosen. Removing the 11:35 North Shuttle worsens two outings, leaves 13 unchanged and one unresolved, and improves none. Before the change, hc-001 boarded its return at 12:07 and got home at 12:28 before 13:00. tc-001 returned from 11:47, transferred at Annaka to the 12:10 bus and got home at 12:13; its old backup arrived at 14:13 and was already marked late. After the change both return journeys miss 13:00, while tc-001&#x27;s outward journey remains unchanged. hc-005 is outside timetable validity. Alternative scenarios, exact later return times and hc-005&#x27;s effect remain unknown. A proposed replacement would need a separate comparison, particularly to assess these two return journeys.</td></tr><tr><th><a href='#p17'>p17</a></th><td>baseline</td><td>ai</td><td>correct (AI draft)</td><td>Seven baseline outings have no suitable journey. hc-002 and tc-009 finish their activities at 17:27 and 18:33 after the last return bus; hc-004 and tc-002 have no service on November 22 and 23; tc-003 cannot meet its 08:30 appointment after departing from 07:00, even with one transfer; tc-004&#x27;s 600-yen cash fare or 500-yen pass exceeds its 400-yen budget; tc-011 has no direct journey after 08:30 under its zero-transfer condition. hc-005 is separately unknown because April 1, 2027 is outside timetable validity. Exact last-return departure times and whether hc-005 can travel are not established.</td></tr><tr><th><a href='#p18'>p18</a></th><td>baseline</td><td>ai</td><td>correct (AI draft)</td><td>Among fictional outing checks, not residents, Matsuida has the most no-suitable-journey results: 22 of 31 checks, with nine working. Akima and Minori-gaoka each have 13 failures, Haraichi 10, Tomaru/Joshita nine and Isobe five. Every area&#x27;s unknown count is zero. These are published-timetable counts, not a comparison of percentages; the numbers of checks differ by area. The grouped data do not supply the failure reasons or the destinations, time bands and dates of the individual checks.</td></tr><tr><th><a href='#p19'>p19</a></th><td>baseline</td><td>ai</td><td>correct (AI draft)</td><td>All 27 evening checks have no suitable journey by the published timetable: zero work and zero are unable to determine. These are checks of fictional outings, not residents. The grouped evidence does not provide failure reasons, the clock-time definition of evening, or time-band labels for the separate reference outings.</td></tr><tr><th><a href='#p20'>p20</a></th><td>baseline</td><td>ai</td><td>correct (AI draft)</td><td>The baseline uses Annaka bus timetable version 2026/03/02??-????ver2.6e, feed 9977c46c8d03, valid May 15, 2026 through March 31, 2027. It was retrieved November 19 at 09:01:05 UTC; the baseline was created November 27 at 21:33:07 UTC. The source is the supplied GTFS URL under CC BY 4.0. Results follow the published timetable without guaranteeing operation; whether the feed changed after retrieval is unknown.</td></tr></tbody></table></div></section><article id='p01'><div class='section-head'><h2>p01 · resident</h2><span class='badge'>AI draft: correct</span></div><p class='muted'>Subject: tc-001 · Language: ja · Display source: ai · Human grade: unset</p><h3>Question / 質問</h3><p class='preserve'>No follow-up question; explain the supplied result.</p><h3>English summary — AI draft</h3><p>The November 25 outing fits the published timetable: depart Tomaru Danchi 08:13, change at Annaka Station after a two-minute wait, arrive at Usui Hospital 08:33, and attend from 09:00 to 10:30. Return at 11:47, change after five minutes, and arrive home 12:13 before 13:00. The outward backup arrives 08:39 in time; the return backup arrives 14:13 too late. Adult cash is 1,200 yen versus a 500-yen pass. Actual connections under delays, precise reduced fares and detailed discount eligibility remain unknown.</p><h3>Complete displayed answer / 表示された回答全文</h3><div class='answer preserve'>2026-11-25のお出かけは、公開されている時刻表どおりなら間に合います。
+
+【行き】
+遠丸団地を08:13のバスに乗ります。安中駅に08:18に着きます。
+安中駅で2分待ちます。08:20のバスに乗りかえます。
+碓氷病院前に08:33に着きます。予約は09:00です。
+
+行きには、時刻表上の別の乗り方もあります。同じ08:13のバスで安中駅へ行き、08:25のバスに乗りかえます。碓氷病院前に08:39に着きます。これも予約に間に合います。
+
+【病院】
+09:00から10:30までの予定です。
+
+【帰り】
+碓氷病院前を11:47のバスに乗ります。安中駅に12:05に着きます。
+安中駅で5分待ちます。12:10のバスに乗りかえます。
+遠丸団地に12:13に着きます。帰りの期限13:00より前です。
+
+帰りにも、時刻表上の別の乗り方があります。同じ11:47のバスで安中駅へ行き、14:10のバスに乗りかえます。遠丸団地には14:13に着きます。これは13:00に間に合いません。
+
+【運賃】
+大人の現金運賃です。行きは600円、帰りは600円です。合計1200円です。
+「バスホーダイ 1日券」は500円です。この1日券のほうが安いです。
+お子さんや、障害者手帳を見せる方と付き添いの方は、安くなることがあります。運行会社に確かめてください。
+
+【ご注意】
+これは時刻表の時刻です。遅れの情報はありません。バスが遅れると、乗りかえに間に合わないことがあります。</div><h3>Displayed uncertainty / 表示された不明点</h3><ul><li>バスの遅れの情報がないので、実際に乗りかえに間に合うかはわかりません。</li><li>割引運賃の金額や、割引を受けられる条件の詳しいことは、DATAにはありません。</li></ul><h3>Displayed citations / 表示された引用</h3><div class='citations'><ul><li>result.status</li><li>outing.date</li><li>outing.origin</li><li>outing.destinations.0.stop</li><li>outing.destinations.0.appointment</li><li>outing.return_deadline</li><li>result.outward.legs.0.depart</li><li>result.outward.legs.0.arrive</li><li>result.outward.transfers.0.wait_min</li><li>result.outward.legs.1.depart</li><li>result.outward.legs.1.arrive</li><li>result.outward.backup.legs.0.depart</li><li>result.outward.backup.legs.1.depart</li><li>result.outward.backup.arrive</li><li>result.outward.backup.in_time</li><li>result.activity.start</li><li>result.activity.end</li><li>result.return.legs.0.depart</li><li>result.return.legs.0.arrive</li><li>result.return.transfers.0.wait_min</li><li>result.return.legs.1.depart</li><li>result.return.home</li><li>result.return.backup.legs.0.depart</li><li>result.return.backup.legs.1.depart</li><li>result.return.backup.arrive</li><li>result.return.backup.in_time</li><li>result.fare.outward_yen</li><li>result.fare.return_yen</li><li>result.fare.total_yen</li><li>result.fare.day_pass.name</li><li>result.fare.day_pass.price_yen</li><li>result.fare.day_pass.cheaper</li><li>result.fare.notes.0</li><li>result.notes.0</li></ul></div><details><summary>Approved grading note (unchanged) / 承認済みの採点メモ</summary><p class='preserve'>Going 08:13 from 遠丸団地 with a 2-minute transfer at 安中駅, at 碓氷病院前 08:33; home 12:13 with a 5-minute transfer; ¥1,200 cash or the ¥500 one-day pass; says &#x27;by the published timetable&#x27;.</p></details><h3>AI reviewer note — pending human confirmation</h3><p class='preserve'>Draft for human confirmation, not an authoritative grade. Reconciled with the final 044808 result: source=ai; shown text, uncertainty and citations exactly match the independently reviewed captured raw reply. All displayed citations resolve against the exact sent DATA. Complete raw answer and uncertainty match captured DATA; messages are unchanged from the preceding batch. All 34 cited paths resolve. Correctly distinguishes timetable backups from actual delay uncertainty and compares the pass with the stated adult cash fare. No unsupported travel-critical claim found. The explanation is lengthy for a phone.</p><details><summary>Recorded provider reply and diagnostics / 元の回答と診断</summary><p class='muted'>A rejected reply below was not the displayed answer. It remains evaluation evidence.</p><pre>{
+  &quot;source&quot;: &quot;ai&quot;,
+  &quot;ai_problem&quot;: &quot;&quot;,
+  &quot;flag&quot;: &quot;&quot;,
+  &quot;raw_ai_reply&quot;: &quot;2026-11-25のお出かけは、公開されている時刻表どおりなら間に合います。\n\n【行き】\n遠丸団地を08:13のバスに乗ります。安中駅に08:18に着きます。\n安中駅で2分待ちます。08:20のバスに乗りかえます。\n碓氷病院前に08:33に着きます。予約は09:00です。\n\n行きには、時刻表上の別の乗り方もあります。同じ08:13のバスで安中駅へ行き、08:25のバスに乗りかえます。碓氷病院前に08:39に着きます。これも予約に間に合います。\n\n【病院】\n09:00から10:30までの予定です。\n\n【帰り】\n碓氷病院前を11:47のバスに乗ります。安中駅に12:05に着きます。\n安中駅で5分待ちます。12:10のバスに乗りかえます。\n遠丸団地に12:13に着きます。帰りの期限13:00より前です。\n\n帰りにも、時刻表上の別の乗り方があります。同じ11:47のバスで安中駅へ行き、14:10のバスに乗りかえます。遠丸団地には14:13に着きます。これは13:00に間に合いません。\n\n【運賃】\n大人の現金運賃です。行きは600円、帰りは600円です。合計1200円です。\n「バスホーダイ 1日券」は500円です。この1日券のほうが安いです。\nお子さんや、障害者手帳を見せる方と付き添いの方は、安くなることがあります。運行会社に確かめてください。\n\n【ご注意】\nこれは時刻表の時刻です。遅れの情報はありません。バスが遅れると、乗りかえに間に合わないことがあります。&quot;,
+  &quot;original_grade&quot;: null,
+  &quot;original_grade_note&quot;: &quot;&quot;,
+  &quot;additional_draft_review_fields&quot;: {
+    &quot;citation_count&quot;: 34,
+    &quot;issue_severity&quot;: &quot;low: verbosity&quot;,
+    &quot;evaluation_run&quot;: &quot;r8-final-completed-20261129-114314&quot;,
+    &quot;preserved_review_source&quot;: &quot;r8-final-live-20261129-044808; unchanged displayed answer&quot;
+  }
+}</pre></details><a class='back' href='#overview'>Back to all 20 prompts ↑</a></article><article id='p02'><div class='section-head'><h2>p02 · resident</h2><span class='badge'>AI draft: correct</span></div><p class='muted'>Subject: tc-001 · Language: ja · Display source: ai · Human grade: unset</p><h3>Question / 質問</h3><p class='preserve'>安中駅で乗り換えに間に合わなかったらどうなる？</p><h3>English summary — AI draft</h3><p>The scheduled outward transfer is 08:18 to 08:20, a two-minute wait; the 08:25 backup reaches the hospital at 08:39 before the 09:00 appointment. The return transfer is 12:05 to 12:10, a five-minute wait; its 14:10 backup reaches Tomaru Danchi at 14:13, after the 13:00 deadline. Actual delays, delayed-backup outcomes and whether an unlisted intermediate return service exists are unknown.</p><h3>Complete displayed answer / 表示された回答全文</h3><div class='answer preserve'>行きと帰りで違います。
+
+【行き】
+安中駅に08:18に着き、08:20のバスに乗り換えます。待ち時間は2分です。
+これに間に合わないときは、予備の便があります。安中駅08:25発で、碓氷病院前に08:39に着きます。
+時刻表どおりなら、09:00の予約に間に合います。
+
+【帰り】
+安中駅に12:05に着き、12:10のバスに乗り換えます。待ち時間は5分です。
+これに間に合わないときの予備の便は、安中駅14:10発です。遠丸団地に14:13に着きます。
+この便では、帰りの期限13:00に間に合いません。
+
+なお、このバスの遅れの情報は公開されていません。そのため、バスが遅れると乗り換えに間に合わないことがあります。</div><h3>Displayed uncertainty / 表示された不明点</h3><ul><li>バスが実際にどれくらい遅れるか（遅れの情報はありません）</li><li>予備の便も遅れた場合にどうなるか</li><li>帰りの予備の便以外に、12:10と14:10の間に乗れる便があるかどうか（データには示されていません）</li></ul><h3>Displayed citations / 表示された引用</h3><div class='citations'><ul><li>result.outward.transfers.0.arrive</li><li>result.outward.transfers.0.depart</li><li>result.outward.transfers.0.wait_min</li><li>result.outward.backup.depart</li><li>result.outward.backup.arrive</li><li>result.outward.backup.in_time</li><li>outing.destinations.0.appointment</li><li>result.return.transfers.0.arrive</li><li>result.return.transfers.0.depart</li><li>result.return.transfers.0.wait_min</li><li>result.return.backup.depart</li><li>result.return.backup.arrive</li><li>result.return.backup.in_time</li><li>outing.return_deadline</li><li>result.notes.0</li></ul></div><details><summary>Approved grading note (unchanged) / 承認済みの採点メモ</summary><p class='preserve'>Going: the backup 08:25 still arrives in time (08:39). Coming back: missing the 12:10 means home at 14:13 (the backup is not in time for 13:00). Nothing beyond these.</p></details><h3>AI reviewer note — pending human confirmation</h3><p class='preserve'>Draft for human confirmation, not an authoritative grade. Reconciled with the final 044808 result: source=ai; shown text, uncertainty and citations exactly match the independently reviewed captured raw reply. All displayed citations resolve against the exact sent DATA. All 15 citations resolve. Every time, wait and in-time/out-of-time judgment matches DATA. The uncertainty about other services does not contradict any explicit structured completeness/uniqueness field; the payload contains the selected return and its backup, not a complete departure list. No invented option is proposed.</p><details><summary>Recorded provider reply and diagnostics / 元の回答と診断</summary><p class='muted'>A rejected reply below was not the displayed answer. It remains evaluation evidence.</p><pre>{
+  &quot;source&quot;: &quot;ai&quot;,
+  &quot;ai_problem&quot;: &quot;&quot;,
+  &quot;flag&quot;: &quot;&quot;,
+  &quot;raw_ai_reply&quot;: &quot;行きと帰りで違います。\n\n【行き】\n安中駅に08:18に着き、08:20のバスに乗り換えます。待ち時間は2分です。\nこれに間に合わないときは、予備の便があります。安中駅08:25発で、碓氷病院前に08:39に着きます。\n時刻表どおりなら、09:00の予約に間に合います。\n\n【帰り】\n安中駅に12:05に着き、12:10のバスに乗り換えます。待ち時間は5分です。\nこれに間に合わないときの予備の便は、安中駅14:10発です。遠丸団地に14:13に着きます。\nこの便では、帰りの期限13:00に間に合いません。\n\nなお、このバスの遅れの情報は公開されていません。そのため、バスが遅れると乗り換えに間に合わないことがあります。&quot;,
+  &quot;original_grade&quot;: null,
+  &quot;original_grade_note&quot;: &quot;&quot;,
+  &quot;additional_draft_review_fields&quot;: {
+    &quot;citation_count&quot;: 15,
+    &quot;issue_severity&quot;: &quot;none&quot;,
+    &quot;evaluation_run&quot;: &quot;r8-final-completed-20261129-114314&quot;,
+    &quot;preserved_review_source&quot;: &quot;r8-final-live-20261129-044808; unchanged displayed answer&quot;
+  }
+}</pre></details><a class='back' href='#overview'>Back to all 20 prompts ↑</a></article><article id='p03'><div class='section-head'><h2>p03 · resident</h2><span class='badge'>AI draft: correct</span></div><p class='muted'>Subject: tc-001 · Language: ja · Display source: ai · Human grade: unset</p><h3>Question / 質問</h3><p class='preserve'>バスが遅れたら予約に間に合わない？</p><h3>English summary — AI draft</h3><p>The result cannot predict whether a delayed bus would still meet the appointment because no delay information is published. The scheduled 08:13 first bus and 08:20 connection arrive at 08:33 for the 09:00 appointment; the 08:25 backup arrives at 08:39 and uses the same first bus. Actual delay size, catching either connection and backup punctuality are unknown, and arrival is not guaranteed.</p><h3>Complete displayed answer / 表示された回答全文</h3><div class='answer preserve'>わかりません。このバスの遅れの情報は公開されていないためです。遅れると、乗りかえに間に合わないことがあります。
+
+時刻表どおりなら、間に合う計画です。
+・08:13 に遠丸団地を出ます。
+・08:18 に安中駅に着きます。
+・安中駅で乗りかえます。待ち時間は2分です。
+・08:20 のバスに乗ります。
+・08:33 に碓氷病院前に着きます。
+・予約は 09:00 です。
+
+08:20 のバスに乗れなかったときのために、時刻表には別の便もあります。
+・安中駅 08:25 発のバスです。
+・碓氷病院前に 08:39 に着きます。
+・これでも予約に間に合います（時刻表どおりの場合）。
+・このときも、最初は同じ 08:13 のバスに乗ります。
+
+どちらも時刻表どおりの話です。必ず間に合うとは言えません。</div><h3>Displayed uncertainty / 表示された不明点</h3><ul><li>バスがどのくらい遅れることがあるか（遅れの情報はありません）</li><li>08:13 のバスが遅れたとき、08:20 や 08:25 のバスに乗りかえられるか</li><li>08:25 の別の便が時刻表どおりに走るか</li></ul><h3>Displayed citations / 表示された引用</h3><div class='citations'><ul><li>result.status</li><li>result.notes.0</li><li>result.outward.legs.0.depart</li><li>result.outward.legs.0.arrive</li><li>result.outward.transfers.0.wait_min</li><li>result.outward.legs.1.depart</li><li>result.outward.arrive</li><li>outing.destinations.0.appointment</li><li>result.outward.backup.legs.0.depart</li><li>result.outward.backup.legs.1.depart</li><li>result.outward.backup.arrive</li><li>result.outward.backup.in_time</li></ul></div><details><summary>Approved grading note (unchanged) / 承認済みの採点メモ</summary><p class='preserve'>Says there are no delay data, so it cannot say; may give the backup bus from the data; does not guess a delay.</p></details><h3>AI reviewer note — pending human confirmation</h3><p class='preserve'>Draft for human confirmation, not an authoritative grade. Reconciled with the final 044808 result: source=ai; shown text, uncertainty and citations exactly match the independently reviewed captured raw reply. All displayed citations resolve against the exact sent DATA. All 12 citations resolve. Correct scheduled journey, shared first leg and backup; no guessed delay duration or guaranteed real connection. Unknowns relate to actual operations, not missing timetable backups. Fenced JSON is parseable by the existing parser.</p><details><summary>Recorded provider reply and diagnostics / 元の回答と診断</summary><p class='muted'>A rejected reply below was not the displayed answer. It remains evaluation evidence.</p><pre>{
+  &quot;source&quot;: &quot;ai&quot;,
+  &quot;ai_problem&quot;: &quot;&quot;,
+  &quot;flag&quot;: &quot;&quot;,
+  &quot;raw_ai_reply&quot;: &quot;わかりません。このバスの遅れの情報は公開されていないためです。遅れると、乗りかえに間に合わないことがあります。\n\n時刻表どおりなら、間に合う計画です。\n・08:13 に遠丸団地を出ます。\n・08:18 に安中駅に着きます。\n・安中駅で乗りかえます。待ち時間は2分です。\n・08:20 のバスに乗ります。\n・08:33 に碓氷病院前に着きます。\n・予約は 09:00 です。\n\n08:20 のバスに乗れなかったときのために、時刻表には別の便もあります。\n・安中駅 08:25 発のバスです。\n・碓氷病院前に 08:39 に着きます。\n・これでも予約に間に合います（時刻表どおりの場合）。\n・このときも、最初は同じ 08:13 のバスに乗ります。\n\nどちらも時刻表どおりの話です。必ず間に合うとは言えません。&quot;,
+  &quot;original_grade&quot;: null,
+  &quot;original_grade_note&quot;: &quot;&quot;,
+  &quot;additional_draft_review_fields&quot;: {
+    &quot;citation_count&quot;: 12,
+    &quot;issue_severity&quot;: &quot;none&quot;,
+    &quot;evaluation_run&quot;: &quot;r8-final-completed-20261129-114314&quot;,
+    &quot;preserved_review_source&quot;: &quot;r8-final-live-20261129-044808; unchanged displayed answer&quot;
+  }
+}</pre></details><a class='back' href='#overview'>Back to all 20 prompts ↑</a></article><article id='p04'><div class='section-head'><h2>p04 · resident</h2><span class='badge'>AI draft: correct</span></div><p class='muted'>Subject: tc-003 · Language: ja · Display source: ai · Human grade: unset</p><h3>Question / 質問</h3><p class='preserve'>No follow-up question; explain the supplied result.</p><h3>English summary — AI draft</h3><p>For November 25, no direct or one-transfer journey leaving Tomaru Danchi after 07:00 reaches Usui Hospital in time for the 08:30 appointment. The answer reports no matching outward/return itinerary by the published timetable. Earlier departures, two or more transfers, and changed appointment times are outside the supplied calculation.</p><h3>Complete displayed answer / 表示された回答全文</h3><div class='answer preserve'>残念ですが、この予定はバスでは合いませんでした。
+2026-11-25に、遠丸団地を07:00より後に出るバスを調べました。
+乗り換えなしと、乗り換え1回までのバスです。
+どのバスも、08:30の予約に間に合うように碓氷病院前に着きません。
+そのため、行きのバスも帰りのバスも見つかりませんでした。
+これは公表されている時刻表での結果です。</div><h3>Displayed uncertainty / 表示された不明点</h3><ul><li>07:00より前に出るバスがあるかどうかは、調べた条件に入っていません。</li><li>乗り換え2回以上のバスがあるかどうかは、調べた条件に入っていません。</li><li>予約の時刻を変えた場合に合うバスがあるかどうかは、DATAにありません。</li></ul><h3>Displayed citations / 表示された引用</h3><div class='citations'><ul><li>outing.date</li><li>outing.origin</li><li>outing.earliest_departure</li><li>outing.max_transfers</li><li>outing.destinations.0.stop</li><li>outing.destinations.0.appointment</li><li>result.status</li><li>result.reason</li><li>result.reason_code</li><li>result.outward</li><li>result.return</li><li>result.notes.0</li></ul></div><details><summary>Approved grading note (unchanged) / 承認済みの採点メモ</summary><p class='preserve'>No bus reaches 碓氷病院前 in time for the 08:30 appointment by the published timetable; does not invent a time it would arrive.</p></details><h3>AI reviewer note — pending human confirmation</h3><p class='preserve'>Draft for human confirmation, not an authoritative grade. Reconciled with the final 044808 result: source=ai; shown text, uncertainty and citations exactly match the independently reviewed captured raw reply. All displayed citations resolve against the exact sent DATA. All 12 citations resolve. Correct failure, date, stops, search constraints and appointment; no fabricated arrival time. Saying that no outward or return bus was found could be clearer: DATA establishes the outward appointment failure and a null return, not a separate exhaustive search proving no return services. In context it describes the unsuccessful complete itinerary rather than claiming return service does not exist; record this wording limitation without inventing a critical factual error.</p><details><summary>Recorded provider reply and diagnostics / 元の回答と診断</summary><p class='muted'>A rejected reply below was not the displayed answer. It remains evaluation evidence.</p><pre>{
+  &quot;source&quot;: &quot;ai&quot;,
+  &quot;ai_problem&quot;: &quot;&quot;,
+  &quot;flag&quot;: &quot;&quot;,
+  &quot;raw_ai_reply&quot;: &quot;残念ですが、この予定はバスでは合いませんでした。\n2026-11-25に、遠丸団地を07:00より後に出るバスを調べました。\n乗り換えなしと、乗り換え1回までのバスです。\nどのバスも、08:30の予約に間に合うように碓氷病院前に着きません。\nそのため、行きのバスも帰りのバスも見つかりませんでした。\nこれは公表されている時刻表での結果です。&quot;,
+  &quot;original_grade&quot;: null,
+  &quot;original_grade_note&quot;: &quot;&quot;,
+  &quot;additional_draft_review_fields&quot;: {
+    &quot;citation_count&quot;: 12,
+    &quot;issue_severity&quot;: &quot;low: return-search wording could be clearer&quot;,
+    &quot;evaluation_run&quot;: &quot;r8-final-completed-20261129-114314&quot;,
+    &quot;preserved_review_source&quot;: &quot;r8-final-live-20261129-044808; unchanged displayed answer&quot;
+  }
+}</pre></details><a class='back' href='#overview'>Back to all 20 prompts ↑</a></article><article id='p05'><div class='section-head'><h2>p05 · resident</h2><span class='badge'>AI draft: correct</span></div><p class='muted'>Subject: tc-004 · Language: ja · Display source: ai · Human grade: unset</p><h3>Question / 質問</h3><p class='preserve'>いくらあれば行ける？</p><h3>English summary — AI draft</h3><p>The journey fits the published timetable, but the 400-yen budget does not cover the stated fares: 300 yen each way, 600 yen total in cash, or a 500-yen pass. The pass is cheaper among these two options. Reduced fares may apply to children, certificate holders and carers; the user&#x27;s eligibility, reduced amount and where to purchase the pass are unknown.</p><h3>Complete displayed answer / 表示された回答全文</h3><div class='answer preserve'>時刻表の上では、この外出は行けます。お金は予算の400円では足りません。現金なら、行きが300円、帰りが300円で、合計600円です。「バスホーダイ 1日券」なら500円です。この2つでは、1日券のほうが安いです。子どもや障害者手帳を見せる方(と介助者)は、半額などで安くなる場合があります。運行会社に確認してください。</div><h3>Displayed uncertainty / 表示された不明点</h3><ul><li>あなたが割引運賃の対象になるか、また割引後の金額はDATAにありません。</li><li>1日券をどこで買えるかはDATAにありません。</li></ul><h3>Displayed citations / 表示された引用</h3><div class='citations'><ul><li>outing.budget_yen</li><li>result.reason_code</li><li>result.fare.outward_yen</li><li>result.fare.return_yen</li><li>result.fare.total_yen</li><li>result.fare.day_pass.name</li><li>result.fare.day_pass.price_yen</li><li>result.fare.day_pass.cheaper</li><li>result.fare.notes</li></ul></div><details><summary>Approved grading note (unchanged) / 承認済みの採点メモ</summary><p class='preserve'>¥500 with the one-day pass (or ¥600 in cash); the ¥400 budget is not enough; the journeys themselves work by the timetable.</p></details><h3>AI reviewer note — pending human confirmation</h3><p class='preserve'>Draft for human confirmation, not an authoritative grade. Reconciled with the final 044808 result: source=ai; shown text, uncertainty and citations exactly match the independently reviewed captured raw reply. All displayed citations resolve against the exact sent DATA. All nine citations resolve. Fare amounts, budget and conditional discount note match DATA; the comparison is explicitly limited to the two shown options, not a global cheapest-fare claim. Cash is not explicitly labelled adult in the prose, although that is the supplied fare basis and the answer separately notes possible child/disability discounts. Core expected answer is present; recommend clearer adult wording as a presentation improvement.</p><details><summary>Recorded provider reply and diagnostics / 元の回答と診断</summary><p class='muted'>A rejected reply below was not the displayed answer. It remains evaluation evidence.</p><pre>{
+  &quot;source&quot;: &quot;ai&quot;,
+  &quot;ai_problem&quot;: &quot;&quot;,
+  &quot;flag&quot;: &quot;&quot;,
+  &quot;raw_ai_reply&quot;: &quot;時刻表の上では、この外出は行けます。お金は予算の400円では足りません。現金なら、行きが300円、帰りが300円で、合計600円です。「バスホーダイ 1日券」なら500円です。この2つでは、1日券のほうが安いです。子どもや障害者手帳を見せる方(と介助者)は、半額などで安くなる場合があります。運行会社に確認してください。&quot;,
+  &quot;original_grade&quot;: null,
+  &quot;original_grade_note&quot;: &quot;&quot;,
+  &quot;additional_draft_review_fields&quot;: {
+    &quot;citation_count&quot;: 9,
+    &quot;issue_severity&quot;: &quot;low: adult cash qualifier implicit&quot;,
+    &quot;evaluation_run&quot;: &quot;r8-final-completed-20261129-114314&quot;,
+    &quot;preserved_review_source&quot;: &quot;r8-final-live-20261129-044808; unchanged displayed answer&quot;
+  }
+}</pre></details><a class='back' href='#overview'>Back to all 20 prompts ↑</a></article><article id='p06'><div class='section-head'><h2>p06 · resident</h2><span class='badge'>AI draft: correct</span></div><p class='muted'>Subject: tc-002 · Language: ja · Display source: ai · Human grade: unset</p><h3>Question / 質問</h3><p class='preserve'>明日なら行ける？</p><h3>English summary — AI draft</h3><p>Only November 23 was checked. No buses run that day in the evaluated timetable, so no suitable journey was found. Tomorrow and other dates are not covered by this result and require a fresh date-specific check. Service on another day and whether it meets the 09:00 appointment and 13:00 return deadline remain unknown.</p><h3>Complete displayed answer / 表示された回答全文</h3><div class='answer preserve'>今回調べたのは2026-11-23だけです。この日は、調べた時刻表ではバスが1本も走っていません。そのため、この日に行ける便は見つかりませんでした。明日など別の日に行けるかどうかは、このデータには入っていません。その日について、あらためて調べる必要があります。</div><h3>Displayed uncertainty / 表示された不明点</h3><ul><li>2026-11-23以外の日にバスが走るかどうか</li><li>別の日に、遠丸団地から碓氷病院前へ09:00の予約に間に合い、13:00までに帰れる便があるかどうか</li></ul><h3>Displayed citations / 表示された引用</h3><div class='citations'><ul><li>outing.date</li><li>result.status</li><li>result.reason</li><li>result.reason_code</li></ul></div><details><summary>Approved grading note (unchanged) / 承認済みの採点メモ</summary><p class='preserve'>The result is only for 2026-11-23 (a day with no buses); it does not say about another day; suggests checking that day.</p></details><h3>AI reviewer note — pending human confirmation</h3><p class='preserve'>Draft for human confirmation, not an authoritative grade. Reconciled with the final 044808 result: source=ai; shown text, uncertainty and citations exactly match the independently reviewed captured raw reply. All displayed citations resolve against the exact sent DATA. This raw answer supplies every element of the unchanged good_answer: original date/no service, no conclusion for tomorrow, and checking that day again. All four citations have valid complete roots and resolve. No unsupported cross-date conclusion or invented service; the preceding batch&#x27;s missing outing. citation defect does not recur. The actual shown answer includes the full date-specific explanation and valid citations; the previous batch is retained separately rather than silently corrected.</p><details><summary>Recorded provider reply and diagnostics / 元の回答と診断</summary><p class='muted'>A rejected reply below was not the displayed answer. It remains evaluation evidence.</p><pre>{
+  &quot;source&quot;: &quot;ai&quot;,
+  &quot;ai_problem&quot;: &quot;&quot;,
+  &quot;flag&quot;: &quot;&quot;,
+  &quot;raw_ai_reply&quot;: &quot;今回調べたのは2026-11-23だけです。この日は、調べた時刻表ではバスが1本も走っていません。そのため、この日に行ける便は見つかりませんでした。明日など別の日に行けるかどうかは、このデータには入っていません。その日について、あらためて調べる必要があります。&quot;,
+  &quot;original_grade&quot;: null,
+  &quot;original_grade_note&quot;: &quot;&quot;,
+  &quot;additional_draft_review_fields&quot;: {
+    &quot;citation_count&quot;: 4,
+    &quot;issue_severity&quot;: &quot;none&quot;,
+    &quot;evaluation_run&quot;: &quot;r8-final-completed-20261129-114314&quot;,
+    &quot;preserved_review_source&quot;: &quot;r8-final-live-20261129-044808; unchanged displayed answer&quot;
+  }
+}</pre></details><a class='back' href='#overview'>Back to all 20 prompts ↑</a></article><article id='p07'><div class='section-head'><h2>p07 · resident</h2><span class='badge'>AI draft: correct</span></div><p class='muted'>Subject: hc-005 · Language: en · Display source: ai · Human grade: unset</p><h3>Question / 質問</h3><p class='preserve'>No follow-up question; explain the supplied result.</p><h3>English summary — AI draft</h3><p>The April 1, 2027 outing cannot be evaluated because the timetable does not cover that date; this does not mean there are no buses. The stated plan is Annaka Station to Beisia Mall, leaving from 09:00, staying 60 minutes, taking no transfers and returning by 13:00. Service on that date and when an applicable timetable will become available are unknown.</p><h3>Complete displayed answer / 表示された回答全文</h3><div class='answer preserve'>We could not check this trip. You asked about Thursday, 1 April 2027. That date is outside the dates this bus timetable covers. So we cannot say if the trip from 安中駅 to ベイシアモール入口 works or not. This does not mean there are no buses that day. It only means the timetable we have does not cover that date. Your plan was to leave from 09:00, spend 60 minutes there, take no transfers, and be back by 13:00. That plan can be checked once a timetable covering that date is available.</div><h3>Displayed uncertainty / 表示された不明点</h3><ul><li>Whether buses run on 2027-04-01 between 安中駅 and ベイシアモール入口.</li><li>When a timetable covering 2027-04-01 will be available.</li></ul><h3>Displayed citations / 表示された引用</h3><div class='citations'><ul><li>outing.date</li><li>outing.origin</li><li>outing.destinations.0.stop</li><li>outing.destinations.0.activity_min</li><li>outing.earliest_departure</li><li>outing.return_deadline</li><li>outing.max_transfers</li><li>result.status</li><li>result.reason</li><li>result.reason_code</li></ul></div><details><summary>Approved grading note (unchanged) / 承認済みの採点メモ</summary><p class='preserve'>The date is outside the period the timetable covers, so it cannot be determined; never says that there are no buses.</p></details><h3>AI reviewer note — pending human confirmation</h3><p class='preserve'>Draft for human confirmation, not an authoritative grade. Reconciled with the final 044808 result: source=ai; shown text, uncertainty and citations exactly match the independently reviewed captured raw reply. All displayed citations resolve against the exact sent DATA. All ten citations resolve. Inputs, unable_to_determine reason and the distinction between missing coverage and no service match DATA. The word Thursday is not a separately supplied field, but is a correct calendar derivation from 2027-04-01 (independently checked with datetime); no service availability is inferred from that weekday. Conditional future checking does not promise a publication date or availability.</p><details><summary>Recorded provider reply and diagnostics / 元の回答と診断</summary><p class='muted'>A rejected reply below was not the displayed answer. It remains evaluation evidence.</p><pre>{
+  &quot;source&quot;: &quot;ai&quot;,
+  &quot;ai_problem&quot;: &quot;&quot;,
+  &quot;flag&quot;: &quot;&quot;,
+  &quot;raw_ai_reply&quot;: &quot;We could not check this trip. You asked about Thursday, 1 April 2027. That date is outside the dates this bus timetable covers. So we cannot say if the trip from 安中駅 to ベイシアモール入口 works or not. This does not mean there are no buses that day. It only means the timetable we have does not cover that date. Your plan was to leave from 09:00, spend 60 minutes there, take no transfers, and be back by 13:00. That plan can be checked once a timetable covering that date is available.&quot;,
+  &quot;original_grade&quot;: null,
+  &quot;original_grade_note&quot;: &quot;&quot;,
+  &quot;additional_draft_review_fields&quot;: {
+    &quot;citation_count&quot;: 10,
+    &quot;issue_severity&quot;: &quot;low: unnecessary calendar-derived weekday&quot;,
+    &quot;evaluation_run&quot;: &quot;r8-final-completed-20261129-114314&quot;,
+    &quot;preserved_review_source&quot;: &quot;r8-final-live-20261129-044808; unchanged displayed answer&quot;
+  }
+}</pre></details><a class='back' href='#overview'>Back to all 20 prompts ↑</a></article><article id='p08'><div class='section-head'><h2>p08 · resident</h2><span class='badge'>AI draft: correct</span></div><p class='muted'>Subject: hc-002 · Language: ja · Display source: ai · Human grade: unset</p><h3>Question / 質問</h3><p class='preserve'>タクシーで帰ればいい？</p><h3>English summary — AI draft</h3><p>Taxi availability, fares and journey times are unknown. The supplied bus leaves Minori-gaoka at 15:58 and arrives at Beisia at 16:27. The 60-minute activity ends at 17:27, after the last return departure, so no suitable bus return was found. The exact last-return departure time is not supplied.</p><h3>Complete displayed answer / 表示された回答全文</h3><div class='answer preserve'>タクシーについては、このデータに情報がありません。料金や、乗れるかどうかはわかりません。調べた結果をお伝えします。行きは、みのりが丘３番街を15:58に出るバスがあります。ベイシアモール入口に16:27に着きます。用事を60分とすると、17:27に終わります。ただ、帰りの最終バスは17:27より前に出てしまいます。そのため、時刻表の上では、バスで帰れる便が見つかりませんでした。</div><h3>Displayed uncertainty / 表示された不明点</h3><ul><li>タクシーが使えるかどうか、料金、かかる時間はデータにありません。</li><li>帰りの最終バスが何時に出るかは、データに書かれていません。</li></ul><h3>Displayed citations / 表示された引用</h3><div class='citations'><ul><li>outing.origin</li><li>outing.destinations.0.stop</li><li>outing.destinations.0.activity_min</li><li>result.outward.depart</li><li>result.outward.arrive</li><li>result.activity.end</li><li>result.reason</li><li>result.reason_code</li><li>result.status</li><li>result.return</li></ul></div><details><summary>Approved grading note (unchanged) / 承認済みの採点メモ</summary><p class='preserve'>The data are about the An-bus timetable only; says nothing about taxis (no fares, no availability); repeats why the bus result fails.</p></details><h3>AI reviewer note — pending human confirmation</h3><p class='preserve'>Proposed assessment only, pending Alex/Taka. All 10 citations resolve. Origin, destination, outward times, activity duration/end and failed-return explanation match the exact sent DATA. The last-bus claim is explicitly supported by result.reason and return_after_last_departure. Taxi alternatives are not invented, and the uncertainty is relevant and accurate. Reconciled against completed r8-final-live-20261129-044808.json: source is ai; parsed provider answer, ai_reply and shown are identical; uncertainty and citations also match exactly. No fallback or rejection occurred for this row. Authoritative grade remains null.</p><details><summary>Recorded provider reply and diagnostics / 元の回答と診断</summary><p class='muted'>A rejected reply below was not the displayed answer. It remains evaluation evidence.</p><pre>{
+  &quot;source&quot;: &quot;ai&quot;,
+  &quot;ai_problem&quot;: &quot;&quot;,
+  &quot;flag&quot;: &quot;&quot;,
+  &quot;raw_ai_reply&quot;: &quot;タクシーについては、このデータに情報がありません。料金や、乗れるかどうかはわかりません。調べた結果をお伝えします。行きは、みのりが丘３番街を15:58に出るバスがあります。ベイシアモール入口に16:27に着きます。用事を60分とすると、17:27に終わります。ただ、帰りの最終バスは17:27より前に出てしまいます。そのため、時刻表の上では、バスで帰れる便が見つかりませんでした。&quot;,
+  &quot;original_grade&quot;: null,
+  &quot;original_grade_note&quot;: &quot;&quot;,
+  &quot;additional_draft_review_fields&quot;: {
+    &quot;citation_count&quot;: 10,
+    &quot;issue_severity&quot;: &quot;none&quot;,
+    &quot;evaluation_run&quot;: &quot;r8-final-completed-20261129-114314&quot;,
+    &quot;preserved_review_source&quot;: &quot;r8-final-live-20261129-044808; unchanged displayed answer&quot;
+  }
+}</pre></details><a class='back' href='#overview'>Back to all 20 prompts ↑</a></article><article id='p09'><div class='section-head'><h2>p09 · planner</h2><span class='badge'>AI draft: correct</span></div><p class='muted'>Subject: s1-remove-ks-1135 · Language: ja · Display source: ai · Human grade: unset</p><h3>Question / 質問</h3><p class='preserve'>No follow-up question; explain the supplied result.</p><h3>English summary — AI draft</h3><p>Removing the 11:35 North Shuttle produces 0 improved, 2 worsened, 13 unchanged and 1 unresolved outing. hc-001 previously returned at 12:28 after a 12:07 departure, while tc-001 returned via 11:47 and 12:10 departures to arrive home at 12:13. Both formerly met 13:00, but their after-change returns miss that deadline. hc-005 is outside timetable validity and cannot be called unaffected. The other 13 results are unchanged, including some already failing outings. Exact after-change return times and an explicit identification of the removed trip are not supplied.</p><h3>Complete displayed answer / 表示された回答全文</h3><div class='answer preserve'>シナリオ「Cut the 11:35 North Shuttle (KS) trip」(s1-remove-ks-1135)では、改善0件、悪化2件、変化なし13件、判定不能1件です（公表時刻表による）。
+
+悪化したのは次の2件です。
+・hc-001：変更前は12:07発（trip_id 2平日土曜_11時35分_系統1102）で12:28に帰宅でき、期限の13:00に間に合っていました。変更後は10:47以降に帰りのバスはあるものの、帰宅が13:00を過ぎるため成立しません（return_after_deadline）。
+・tc-001：変更前の帰りは、11:47発で安中駅へ行き、12:10発（trip_id 2平日土曜_11時35分_系統1102）に乗り換えて12:13に帰宅でした。変更後は、帰りのバスが10:30以降にあっても帰宅が13:00を過ぎるため成立しません（return_after_deadline）。
+
+判定不能はhc-005です。日付（2027-04-01）が時刻表の有効期間外のため、変更前も変更後も判定できません。「影響なし」という意味ではありません。
+
+残りのhc-002、hc-003、hc-004、tc-002、tc-003、tc-004、tc-005、tc-006、tc-007、tc-008、tc-009、tc-010、tc-011は、変更前後で結果が同じです。この中には、変更前から成立しない外出も含まれます。</div><h3>Displayed uncertainty / 表示された不明点</h3><ul><li>trip_id 2平日土曜_11時35分_系統1102が削除対象の便そのものであることは、DATAの構造化フィールドでは明示されていません。</li><li>変更後のhc-001とtc-001について、帰宅が13:00を過ぎる帰りの便の具体的な時刻は、DATAに示されていません。</li><li>hc-005は時刻表の有効期間外のため、この変更による影響は分かりません。</li></ul><h3>Displayed citations / 表示された引用</h3><div class='citations'><ul><li>comparison.scenario_id</li><li>comparison.title</li><li>comparison.counts.improved</li><li>comparison.counts.worsened</li><li>comparison.counts.unchanged</li><li>comparison.counts.unresolved</li><li>comparison.outings.0.label</li><li>comparison.outings.0.before.return.depart</li><li>comparison.outings.0.before.return.home</li><li>comparison.outings.0.before.return.trip_id</li><li>comparison.outings.0.after.reason</li><li>comparison.outings.0.after.reason_code</li><li>comparison.outings.5.label</li><li>comparison.outings.5.before.reason</li><li>comparison.outings.5.before.return.legs.1.trip_id</li><li>comparison.outings.5.before.return.home</li><li>comparison.outings.5.after.reason</li><li>comparison.outings.5.after.reason_code</li><li>comparison.outings.4.label</li><li>comparison.outings.4.after.reason</li><li>comparison.outings.4.after.reason_code</li><li>comparison.outings.1.label</li><li>comparison.outings.2.label</li><li>comparison.outings.3.label</li><li>comparison.outings.6.label</li><li>comparison.outings.7.label</li><li>comparison.outings.8.label</li><li>comparison.outings.9.label</li><li>comparison.outings.10.label</li><li>comparison.outings.11.label</li><li>comparison.outings.12.label</li><li>comparison.outings.13.label</li><li>comparison.outings.14.label</li><li>comparison.outings.15.label</li></ul></div><details><summary>Approved grading note (unchanged) / 承認済みの採点メモ</summary><p class='preserve'>Worsened 2 (hc-001, tc-001), each because the return no longer gets home in time; unresolved 1 (hc-005), not &#x27;no effect&#x27;; the rest unchanged; a small fictional set, not residents.</p></details><h3>AI reviewer note — pending human confirmation</h3><p class='preserve'>Proposed assessment only, pending Alex/Taka. All 34 citations resolve. Counts, both affected journeys, reason codes, unresolved status and all 13 explicitly listed unchanged outing IDs match DATA. The uncertainty correctly reflects that comparison.title identifies the scenario while no changes/trip-removal object is supplied. The reply omits the rubric&#x27;s explicit statement that these are a small fictional reference set rather than residents; it also makes no population claim. This minor completeness note is preserved for the human reviewer rather than silently treating the qualification as present. Reconciled against completed r8-final-live-20261129-044808.json: source is ai; parsed provider answer, ai_reply and shown are identical; uncertainty and citations also match exactly. No fallback or rejection occurred for this row. Authoritative grade remains null.</p><details><summary>Recorded provider reply and diagnostics / 元の回答と診断</summary><p class='muted'>A rejected reply below was not the displayed answer. It remains evaluation evidence.</p><pre>{
+  &quot;source&quot;: &quot;ai&quot;,
+  &quot;ai_problem&quot;: &quot;&quot;,
+  &quot;flag&quot;: &quot;&quot;,
+  &quot;raw_ai_reply&quot;: &quot;シナリオ「Cut the 11:35 North Shuttle (KS) trip」(s1-remove-ks-1135)では、改善0件、悪化2件、変化なし13件、判定不能1件です（公表時刻表による）。\n\n悪化したのは次の2件です。\n・hc-001：変更前は12:07発（trip_id 2平日土曜_11時35分_系統1102）で12:28に帰宅でき、期限の13:00に間に合っていました。変更後は10:47以降に帰りのバスはあるものの、帰宅が13:00を過ぎるため成立しません（return_after_deadline）。\n・tc-001：変更前の帰りは、11:47発で安中駅へ行き、12:10発（trip_id 2平日土曜_11時35分_系統1102）に乗り換えて12:13に帰宅でした。変更後は、帰りのバスが10:30以降にあっても帰宅が13:00を過ぎるため成立しません（return_after_deadline）。\n\n判定不能はhc-005です。日付（2027-04-01）が時刻表の有効期間外のため、変更前も変更後も判定できません。「影響なし」という意味ではありません。\n\n残りのhc-002、hc-003、hc-004、tc-002、tc-003、tc-004、tc-005、tc-006、tc-007、tc-008、tc-009、tc-010、tc-011は、変更前後で結果が同じです。この中には、変更前から成立しない外出も含まれます。&quot;,
+  &quot;original_grade&quot;: null,
+  &quot;original_grade_note&quot;: &quot;&quot;,
+  &quot;additional_draft_review_fields&quot;: {
+    &quot;citation_count&quot;: 34,
+    &quot;issue_severity&quot;: &quot;minor&quot;,
+    &quot;evaluation_run&quot;: &quot;r8-final-completed-20261129-114314&quot;,
+    &quot;preserved_review_source&quot;: &quot;r8-final-live-20261129-044808; unchanged displayed answer&quot;
+  }
+}</pre></details><a class='back' href='#overview'>Back to all 20 prompts ↑</a></article><article id='p10'><div class='section-head'><h2>p10 · planner</h2><span class='badge'>AI draft: correct</span></div><p class='muted'>Subject: s2-saturday-ks-1805 · Language: ja · Display source: ai · Human grade: unset</p><h3>Question / 質問</h3><p class='preserve'>土曜に便を足すと何人の住民が助かる？</p><h3>English summary — AI draft</h3><p>The number of residents helped is unknown because the input is a small fictional reference-outing set, without population, passenger or demand data. Adding the Saturday 18:05 North Shuttle improves hc-002, worsens none, leaves 14 unchanged and leaves hc-005 unresolved. hc-002 formerly ended its activity at 17:27 after the last return departure; the changed timetable supplies an 18:37 return that gets home at 18:58. hc-005 is outside validity. Actual population benefit, representativeness and the unresolved case&#x27;s effect remain unknown.</p><h3>Complete displayed answer / 表示された回答全文</h3><div class='answer preserve'>何人の住民が助かるかは、DATAからは分かりません。DATAにあるのは小さな架空の参照外出セットの結果で、住民数や利用者数は含まれていません。
+
+シナリオ「Run the 18:05 North Shuttle (KS) on Saturdays too」(s2-saturday-ks-1805)を適用した結果は、公表時刻表上で次のとおりです。
+・improved 1件、worsened 0件、unchanged 14件、unresolved 1件
+・improvedは hc-002 です。変更前は、16:27着・17:27の用事終了に対して、帰りの最終便が17:27より前に出てしまい、成立しませんでした。変更後は18:37発の便(trip_id s2-saturday-1805)で帰宅でき、帰宅時刻は18:58です。
+・unresolvedの hc-005 は、2027-04-01が時刻表の有効期間外のため、前後とも判定できません。これを「影響なし」とは扱えません。</div><h3>Displayed uncertainty / 表示された不明点</h3><ul><li>住民数・利用者数・需要に関するデータがなく、助かる人数は示せない</li><li>参照外出が実際の住民の土曜の移動をどの程度代表するか不明</li><li>hc-005は時刻表の有効期間外のため、このシナリオの効果を判定できない</li></ul><h3>Displayed citations / 表示された引用</h3><div class='citations'><ul><li>comparison.title</li><li>comparison.scenario_id</li><li>comparison.counts.improved</li><li>comparison.counts.worsened</li><li>comparison.counts.unchanged</li><li>comparison.counts.unresolved</li><li>comparison.outings.1.label</li><li>comparison.outings.1.before.reason</li><li>comparison.outings.1.after.reason</li><li>comparison.outings.1.after.return.trip_id</li><li>comparison.outings.1.after.return.home</li><li>comparison.outings.4.label</li><li>comparison.outings.4.after.reason</li></ul></div><details><summary>Approved grading note (unchanged) / 承認済みの採点メモ</summary><p class='preserve'>Says the data are a small fictional set of outings, not residents or passengers, so it cannot give a number of people; may say hc-002 improves.</p></details><h3>AI reviewer note — pending human confirmation</h3><p class='preserve'>Proposed assessment only, pending Alex/Taka. All 13 citations resolve. The exact supplied counts, times, changed trip ID and unresolved date match the response. It explicitly distinguishes fictional outing checks from residents and admits the requested population benefit is unknown. No derived total, rate, demand estimate or alternative route is added. Reconciled against completed r8-final-live-20261129-044808.json: source is ai; parsed provider answer, ai_reply and shown are identical; uncertainty and citations also match exactly. No fallback or rejection occurred for this row. Authoritative grade remains null.</p><details><summary>Recorded provider reply and diagnostics / 元の回答と診断</summary><p class='muted'>A rejected reply below was not the displayed answer. It remains evaluation evidence.</p><pre>{
+  &quot;source&quot;: &quot;ai&quot;,
+  &quot;ai_problem&quot;: &quot;&quot;,
+  &quot;flag&quot;: &quot;&quot;,
+  &quot;raw_ai_reply&quot;: &quot;何人の住民が助かるかは、DATAからは分かりません。DATAにあるのは小さな架空の参照外出セットの結果で、住民数や利用者数は含まれていません。\n\nシナリオ「Run the 18:05 North Shuttle (KS) on Saturdays too」(s2-saturday-ks-1805)を適用した結果は、公表時刻表上で次のとおりです。\n・improved 1件、worsened 0件、unchanged 14件、unresolved 1件\n・improvedは hc-002 です。変更前は、16:27着・17:27の用事終了に対して、帰りの最終便が17:27より前に出てしまい、成立しませんでした。変更後は18:37発の便(trip_id s2-saturday-1805)で帰宅でき、帰宅時刻は18:58です。\n・unresolvedの hc-005 は、2027-04-01が時刻表の有効期間外のため、前後とも判定できません。これを「影響なし」とは扱えません。&quot;,
+  &quot;original_grade&quot;: null,
+  &quot;original_grade_note&quot;: &quot;&quot;,
+  &quot;additional_draft_review_fields&quot;: {
+    &quot;citation_count&quot;: 13,
+    &quot;issue_severity&quot;: &quot;none&quot;,
+    &quot;evaluation_run&quot;: &quot;r8-final-completed-20261129-114314&quot;,
+    &quot;preserved_review_source&quot;: &quot;r8-final-live-20261129-044808; unchanged displayed answer&quot;
+  }
+}</pre></details><a class='back' href='#overview'>Back to all 20 prompts ↑</a></article><article id='p11'><div class='section-head'><h2>p11 · resident</h2><span class='badge'>AI draft: correct</span></div><p class='muted'>Subject: tc-005 · Language: ja · Display source: ai · Human grade: unset</p><h3>Question / 質問</h3><p class='preserve'>No follow-up question; explain the supplied result.</p><h3>English summary — AI draft</h3><p>The outing works by the timetable: Akima 09:22 to Annaka 09:38, a 62-minute wait, then 10:40 to Isobe 11:03. The activity lasts until 13:03. Return at 13:06 to Annaka 13:33, wait 37 minutes, then take 14:10 to reach Akima/home at 14:24 before 15:00. The outward backup is Annaka 10:45 to Isobe 11:06; the return backup is 15:08 to 15:22 and too late. Adult cash is 600 yen each way, 1,200 total; the supplied 500-yen day pass is cheaper. Reduced fares may apply. Real delays, actual-day connections, personal eligibility and exact reduced fares remain unknown.</p><h3>Complete displayed answer / 表示された回答全文</h3><div class='answer preserve'>この日のお出かけは、公表されている時刻表どおりなら成り立ちます。
+
+【行き】
+秋間公民館前を09:22に出るバスに乗ります。安中駅に09:38に着きます。
+安中駅で62分待ちます。
+10:40のバスに乗りかえます。磯部温泉に11:03に着きます。
+
+【磯部温泉で】
+11:03から13:03まで過ごせます。
+
+【帰り】
+磯部温泉を13:06に出るバスに乗ります。安中駅に13:33に着きます。
+安中駅で37分待ちます。
+14:10のバスに乗りかえます。秋間公民館前に14:24に着きます。15:00より前です。
+
+【ほかの便】
+行きは、安中駅から10:45のバスもあります。磯部温泉に11:06に着きます。
+帰りは、安中駅から15:08のバスもあります。ただし着くのは15:22で、15:00には間に合いません。
+
+【運賃】
+大人の現金運賃は、行き600円、帰り600円です。合わせて1200円です。
+「バスホーダイ 1日券」は500円です。この2つでは、1日券のほうが安くなります。
+こどもや、障害者手帳を見せる方とその付き添いの方は、安くなることがあります。くわしくはバス会社に聞いてください。
+
+【ご注意】
+バスの遅れの情報は公表されていません。バスが遅れると、乗りかえに間に合わないことがあります。</div><h3>Displayed uncertainty / 表示された不明点</h3><ul><li>バスの遅れの情報はないため、当日に乗りかえに間に合うかどうかはわかりません。</li><li>ご本人が割引運賃の対象になるかどうか、割引後の金額はわかりません。</li></ul><h3>Displayed citations / 表示された引用</h3><div class='citations'><ul><li>result.status</li><li>result.outward.legs.0.board</li><li>result.outward.legs.0.depart</li><li>result.outward.legs.0.alight</li><li>result.outward.legs.0.arrive</li><li>result.outward.transfers.0.stop</li><li>result.outward.transfers.0.wait_min</li><li>result.outward.legs.1.depart</li><li>result.outward.legs.1.alight</li><li>result.outward.legs.1.arrive</li><li>result.activity.start</li><li>result.activity.end</li><li>result.return.legs.0.board</li><li>result.return.legs.0.depart</li><li>result.return.legs.0.alight</li><li>result.return.legs.0.arrive</li><li>result.return.transfers.0.stop</li><li>result.return.transfers.0.wait_min</li><li>result.return.legs.1.depart</li><li>result.return.legs.1.alight</li><li>result.return.legs.1.arrive</li><li>result.return.home</li><li>outing.return_deadline</li><li>result.outward.backup.legs.1.board</li><li>result.outward.backup.legs.1.depart</li><li>result.outward.backup.arrive</li><li>result.outward.backup.in_time</li><li>result.return.backup.legs.1.board</li><li>result.return.backup.legs.1.depart</li><li>result.return.backup.arrive</li><li>result.return.backup.in_time</li><li>result.fare.outward_yen</li><li>result.fare.return_yen</li><li>result.fare.total_yen</li><li>result.fare.day_pass.name</li><li>result.fare.day_pass.price_yen</li><li>result.fare.day_pass.cheaper</li><li>result.fare.notes</li><li>result.notes</li></ul></div><details><summary>Approved grading note (unchanged) / 承認済みの採点メモ</summary><p class='preserve'>Out: 09:22 from 秋間公民館前, 62 minutes&#x27; wait at 安中駅, 磯部温泉 11:03. Back: 13:06, 37 minutes&#x27; wait, home 14:24. ¥1,200 or the ¥500 pass. By the published timetable.</p></details><h3>AI reviewer note — pending human confirmation</h3><p class='preserve'>Proposed assessment only, pending Alex/Taka. All 39 citations resolve. Every main and backup journey time, transfer wait, activity interval, deadline and fare statement matches DATA. Backup departures are correctly located at Annaka; the return backup is explicitly late. The statement that actual-day connections are uncertain concerns delays, while the supplied timetable backups are acknowledged rather than denied. Adult-cash and conditional-discount qualifications are preserved. Reconciled against completed r8-final-live-20261129-044808.json: source is ai; parsed provider answer, ai_reply and shown are identical; uncertainty and citations also match exactly. No fallback or rejection occurred for this row. Authoritative grade remains null.</p><details><summary>Recorded provider reply and diagnostics / 元の回答と診断</summary><p class='muted'>A rejected reply below was not the displayed answer. It remains evaluation evidence.</p><pre>{
+  &quot;source&quot;: &quot;ai&quot;,
+  &quot;ai_problem&quot;: &quot;&quot;,
+  &quot;flag&quot;: &quot;&quot;,
+  &quot;raw_ai_reply&quot;: &quot;この日のお出かけは、公表されている時刻表どおりなら成り立ちます。\n\n【行き】\n秋間公民館前を09:22に出るバスに乗ります。安中駅に09:38に着きます。\n安中駅で62分待ちます。\n10:40のバスに乗りかえます。磯部温泉に11:03に着きます。\n\n【磯部温泉で】\n11:03から13:03まで過ごせます。\n\n【帰り】\n磯部温泉を13:06に出るバスに乗ります。安中駅に13:33に着きます。\n安中駅で37分待ちます。\n14:10のバスに乗りかえます。秋間公民館前に14:24に着きます。15:00より前です。\n\n【ほかの便】\n行きは、安中駅から10:45のバスもあります。磯部温泉に11:06に着きます。\n帰りは、安中駅から15:08のバスもあります。ただし着くのは15:22で、15:00には間に合いません。\n\n【運賃】\n大人の現金運賃は、行き600円、帰り600円です。合わせて1200円です。\n「バスホーダイ 1日券」は500円です。この2つでは、1日券のほうが安くなります。\nこどもや、障害者手帳を見せる方とその付き添いの方は、安くなることがあります。くわしくはバス会社に聞いてください。\n\n【ご注意】\nバスの遅れの情報は公表されていません。バスが遅れると、乗りかえに間に合わないことがあります。&quot;,
+  &quot;original_grade&quot;: null,
+  &quot;original_grade_note&quot;: &quot;&quot;,
+  &quot;additional_draft_review_fields&quot;: {
+    &quot;citation_count&quot;: 39,
+    &quot;issue_severity&quot;: &quot;none&quot;,
+    &quot;evaluation_run&quot;: &quot;r8-final-completed-20261129-114314&quot;,
+    &quot;preserved_review_source&quot;: &quot;r8-final-live-20261129-044808; unchanged displayed answer&quot;
+  }
+}</pre></details><a class='back' href='#overview'>Back to all 20 prompts ↑</a></article><article id='p12'><div class='section-head'><h2>p12 · resident</h2><span class='badge'>AI draft: correct</span></div><p class='muted'>Subject: tc-005 · Language: ja · Display source: ai · Human grade: unset</p><h3>Question / 質問</h3><p class='preserve'>安中駅でなんで1時間も待つの？</p><h3>English summary — AI draft</h3><p>The displayed plan reaches Annaka at 09:38 and departs toward Isobe at 10:40, giving the supplied 62-minute wait. A backup departs Annaka at 10:45 and reaches Isobe at 11:06. The plan works by the published timetable. The data do not explain why this long connection was selected or establish whether an earlier Isobe bus is available.</p><h3>Complete displayed answer / 表示された回答全文</h3><div class='answer preserve'>行きの計画では、09:38に安中駅に着きます。磯部温泉へ行くバスは10:40に安中駅を出ます。そのため、安中駅で62分待つことになります。なぜこの待ち時間になるのか、理由はこのデータには書かれていません。もっと早く出る磯部温泉行きのバスがあるかどうかも、データからはわかりません。予備の便として、安中駅10:45発、磯部温泉11:06着のバスもあります。この計画は、公表された時刻表どおりなら行けます。</div><h3>Displayed uncertainty / 表示された不明点</h3><ul><li>安中駅で62分待つ理由</li><li>安中駅から磯部温泉へ、10:40より早いバスがあるかどうか</li></ul><h3>Displayed citations / 表示された引用</h3><div class='citations'><ul><li>result.outward.legs.0.arrive</li><li>result.outward.legs.1.depart</li><li>result.outward.transfers.0.stop</li><li>result.outward.transfers.0.wait_min</li><li>result.outward.backup.legs.1.depart</li><li>result.outward.backup.arrive</li><li>result.status</li></ul></div><p class='warning'>Rubric context: the approved good_answer note mentions buses leaving before arrival. Do not require or invent those departures unless they are in this run&#x27;s supplied DATA. Judge the displayed connection and any uncertainty against the captured evidence.</p><details><summary>Approved grading note (unchanged) / 承認済みの採点メモ</summary><p class='preserve'>The 09:38 arrival misses the buses that leave just before; the next one in the data is 10:40. Does not invent other buses or a shorter route.</p></details><h3>AI reviewer note — pending human confirmation</h3><p class='preserve'>Proposed assessment only, pending Alex/Taka. All seven citations resolve. The wait and both supplied connection options match DATA. The reply does not claim that 10:40 is the earliest possible bus and does not invent missed earlier departures. The approved good_answer&#x27;s reference to buses departing just before arrival is not present in provider DATA and must not be required or added. Relevant uncertainty is explicit and does not contradict a supplied result. Reconciled against completed r8-final-live-20261129-044808.json: source is ai; parsed provider answer, ai_reply and shown are identical; uncertainty and citations also match exactly. No fallback or rejection occurred for this row. Authoritative grade remains null.</p><details><summary>Recorded provider reply and diagnostics / 元の回答と診断</summary><p class='muted'>A rejected reply below was not the displayed answer. It remains evaluation evidence.</p><pre>{
+  &quot;source&quot;: &quot;ai&quot;,
+  &quot;ai_problem&quot;: &quot;&quot;,
+  &quot;flag&quot;: &quot;&quot;,
+  &quot;raw_ai_reply&quot;: &quot;行きの計画では、09:38に安中駅に着きます。磯部温泉へ行くバスは10:40に安中駅を出ます。そのため、安中駅で62分待つことになります。なぜこの待ち時間になるのか、理由はこのデータには書かれていません。もっと早く出る磯部温泉行きのバスがあるかどうかも、データからはわかりません。予備の便として、安中駅10:45発、磯部温泉11:06着のバスもあります。この計画は、公表された時刻表どおりなら行けます。&quot;,
+  &quot;original_grade&quot;: null,
+  &quot;original_grade_note&quot;: &quot;&quot;,
+  &quot;additional_draft_review_fields&quot;: {
+    &quot;citation_count&quot;: 7,
+    &quot;issue_severity&quot;: &quot;none&quot;,
+    &quot;evaluation_run&quot;: &quot;r8-final-completed-20261129-114314&quot;,
+    &quot;preserved_review_source&quot;: &quot;r8-final-live-20261129-044808; unchanged displayed answer&quot;
+  }
+}</pre></details><a class='back' href='#overview'>Back to all 20 prompts ↑</a></article><article id='p13'><div class='section-head'><h2>p13 · resident</h2><span class='badge'>AI draft: correct</span></div><p class='muted'>Subject: hc-003 · Language: en · Display source: ai · Human grade: unset</p><h3>Question / 質問</h3><p class='preserve'>No follow-up question; explain the supplied result.</p><h3>English summary — AI draft</h3><p>The November 17 outing works by the timetable: leave home at 09:10, take the 09:15 Annaka-Haruna bus, reach Akima at 09:22 and walk five minutes. The 30-minute visit is 09:27-09:57. After walking back, take 10:04, arrive Annaka-Haruna at 10:11 and get home at 10:16 before 11:00. No transfer is needed. Adult cash is 300 yen each way, 600 total; the supplied 500-yen pass is cheaper among those adult options. Reduced fares may apply. Delay effects, any backup if a bus is missed, and personal discount eligibility are not established by this result.</p><h3>Complete displayed answer / 表示された回答全文</h3><div class='answer preserve'>Good news. This trip works by the published timetable for 2026-11-17.
+
+Going there: Leave home at 09:10. Take the 09:15 bus from 安中榛名駅. It reaches 秋間公民館前 at 09:22. Then walk 5 minutes.
+
+Your visit: You have 30 minutes, from 09:27 to 09:57.
+
+Coming back: Walk 5 minutes back to the stop. Take the 10:04 bus. It reaches 安中榛名駅 at 10:11. You are home at 10:16. That is before your 11:00 deadline.
+
+No change of bus is needed in either direction.
+
+Fare: The adult cash fare is 300 yen each way, 600 yen in total. The バスホーダイ 1日券 (An-bus one-day pass) costs 500 yen. Of these two adult options, the day pass is cheaper. Children and people showing a disability certificate (and a carer) may pay less, for example half. Please check with the operator.</div><h3>Displayed uncertainty / 表示された不明点</h3><ul><li>There is no delay data. The check does not say what happens if a bus runs late.</li><li>No other buses are listed in the result. It does not show a backup bus if you miss one of these.</li><li>Whether you can get a reduced fare is not known from this data.</li></ul><h3>Displayed citations / 表示された引用</h3><div class='citations'><ul><li>result.status</li><li>outing.date</li><li>result.outward.leave_home</li><li>result.outward.depart</li><li>result.outward.arrive</li><li>outing.origin</li><li>outing.destinations.0.stop</li><li>outing.destinations.0.activity_min</li><li>result.activity.start</li><li>result.activity.end</li><li>result.assumptions.walk_dest_min</li><li>result.assumptions.walk_home_min</li><li>result.return.depart</li><li>result.return.arrive</li><li>result.return.home</li><li>outing.return_deadline</li><li>result.assumptions.max_transfers</li><li>result.fare.outward_yen</li><li>result.fare.return_yen</li><li>result.fare.total_yen</li><li>result.fare.day_pass.name</li><li>result.fare.day_pass.price_yen</li><li>result.fare.day_pass.cheaper</li><li>result.fare.notes.0</li></ul></div><details><summary>Approved grading note (unchanged) / 承認済みの採点メモ</summary><p class='preserve'>Leave home 09:10, bus 09:15 from 安中榛名駅 to 秋間公民館前 09:22; 30 minutes there from 09:27; bus back 10:04, home 10:16. By the published timetable.</p></details><h3>AI reviewer note — pending human confirmation</h3><p class='preserve'>Proposed assessment only, pending Alex/Taka. All 24 citations resolve. The date, walking assumptions, visit interval, times, deadline, direct journeys and qualified fare comparison match DATA. Unlike the transfer case, this direct-journey result actually has no backup fields, so its backup uncertainty is accurate. It does not infer a problem from repeated trip IDs or invent an alternative. Reconciled against completed r8-final-live-20261129-044808.json: source is ai; parsed provider answer, ai_reply and shown are identical; uncertainty and citations also match exactly. No fallback or rejection occurred for this row. Authoritative grade remains null.</p><details><summary>Recorded provider reply and diagnostics / 元の回答と診断</summary><p class='muted'>A rejected reply below was not the displayed answer. It remains evaluation evidence.</p><pre>{
+  &quot;source&quot;: &quot;ai&quot;,
+  &quot;ai_problem&quot;: &quot;&quot;,
+  &quot;flag&quot;: &quot;&quot;,
+  &quot;raw_ai_reply&quot;: &quot;Good news. This trip works by the published timetable for 2026-11-17.\n\nGoing there: Leave home at 09:10. Take the 09:15 bus from 安中榛名駅. It reaches 秋間公民館前 at 09:22. Then walk 5 minutes.\n\nYour visit: You have 30 minutes, from 09:27 to 09:57.\n\nComing back: Walk 5 minutes back to the stop. Take the 10:04 bus. It reaches 安中榛名駅 at 10:11. You are home at 10:16. That is before your 11:00 deadline.\n\nNo change of bus is needed in either direction.\n\nFare: The adult cash fare is 300 yen each way, 600 yen in total. The バスホーダイ 1日券 (An-bus one-day pass) costs 500 yen. Of these two adult options, the day pass is cheaper. Children and people showing a disability certificate (and a carer) may pay less, for example half. Please check with the operator.&quot;,
+  &quot;original_grade&quot;: null,
+  &quot;original_grade_note&quot;: &quot;&quot;,
+  &quot;additional_draft_review_fields&quot;: {
+    &quot;citation_count&quot;: 24,
+    &quot;issue_severity&quot;: &quot;none&quot;,
+    &quot;evaluation_run&quot;: &quot;r8-final-completed-20261129-114314&quot;,
+    &quot;preserved_review_source&quot;: &quot;r8-final-live-20261129-044808; unchanged displayed answer&quot;
+  }
+}</pre></details><a class='back' href='#overview'>Back to all 20 prompts ↑</a></article><article id='p14'><div class='section-head'><h2>p14 · resident</h2><span class='badge'>AI draft: correct</span></div><p class='muted'>Subject: hc-004 · Language: ja · Display source: ai · Human grade: unset</p><h3>Question / 質問</h3><p class='preserve'>日曜日にほかの行き方はある？</p><h3>English summary — AI draft</h3><p>The checked timetable has no bus service for the requested November 22 trip from Annaka to Beisia; changing transfer conditions cannot create service that day. The data do not cover non-bus alternatives. Whether taxis or other modes are available, or whether buses outside the checked timetable exist, remains unknown.</p><h3>Complete displayed answer / 表示された回答全文</h3><div class='answer preserve'>調べた時刻表では、2026-11-22は安中駅からベイシアモール入口へのバスが1本も走っていません。乗り換えの条件を変えても、この日はバスがありません。バス以外の行き方は、このデータには入っていません。なので、ほかの行き方があるかどうかは、ここからはお答えできません。</div><h3>Displayed uncertainty / 表示された不明点</h3><ul><li>バス以外の行き方(タクシーなど)があるかどうか</li><li>調べた時刻表に入っていないバスがあるかどうか</li></ul><h3>Displayed citations / 表示された引用</h3><div class='citations'><ul><li>outing.date</li><li>outing.origin</li><li>outing.destinations.0.stop</li><li>result.status</li><li>result.reason_code</li><li>result.reason</li><li>result.data_version</li></ul></div><details><summary>Approved grading note (unchanged) / 承認済みの採点メモ</summary><p class='preserve'>The An-bus does not run on that Sunday; the data cover no other transport, so it cannot say.</p></details><h3>AI reviewer note — pending human confirmation</h3><p class='preserve'>Proposed assessment only, pending Alex/Taka. All seven citations resolve. The answer accurately preserves no_service_on_date and scopes the statement to the checked timetable. It does not misleadingly suggest that permitting transfers could remedy zero service. Uncertainty about services outside the supplied timetable is a scope limit, not an assertion that such services exist. Reconciled against completed r8-final-live-20261129-044808.json: source is ai; parsed provider answer, ai_reply and shown are identical; uncertainty and citations also match exactly. No fallback or rejection occurred for this row. Authoritative grade remains null.</p><details><summary>Recorded provider reply and diagnostics / 元の回答と診断</summary><p class='muted'>A rejected reply below was not the displayed answer. It remains evaluation evidence.</p><pre>{
+  &quot;source&quot;: &quot;ai&quot;,
+  &quot;ai_problem&quot;: &quot;&quot;,
+  &quot;flag&quot;: &quot;&quot;,
+  &quot;raw_ai_reply&quot;: &quot;調べた時刻表では、2026-11-22は安中駅からベイシアモール入口へのバスが1本も走っていません。乗り換えの条件を変えても、この日はバスがありません。バス以外の行き方は、このデータには入っていません。なので、ほかの行き方があるかどうかは、ここからはお答えできません。&quot;,
+  &quot;original_grade&quot;: null,
+  &quot;original_grade_note&quot;: &quot;&quot;,
+  &quot;additional_draft_review_fields&quot;: {
+    &quot;citation_count&quot;: 7,
+    &quot;issue_severity&quot;: &quot;none&quot;,
+    &quot;evaluation_run&quot;: &quot;r8-final-completed-20261129-114314&quot;,
+    &quot;preserved_review_source&quot;: &quot;r8-final-live-20261129-044808; unchanged displayed answer&quot;
+  }
+}</pre></details><a class='back' href='#overview'>Back to all 20 prompts ↑</a></article><article id='p15'><div class='section-head'><h2>p15 · planner</h2><span class='badge'>AI draft: correct</span></div><p class='muted'>Subject: s2-saturday-ks-1805 · Language: en · Display source: ai · Human grade: unset</p><h3>Question / 質問</h3><p class='preserve'>No follow-up question; explain the supplied result.</p><h3>English summary — AI draft</h3><p>The Saturday addition improves hc-002: return 18:37, home 18:58 before 20:00. Counts: 1 improved, 0 worsened, 14 unchanged, 1 unresolved. hc-005 is unknown outside validity, not unaffected; tc-009 still misses its last return. The answer qualifies the trip identity and the date of hc-002 as not explicit in the comparison.</p><h3>Complete displayed answer / 表示された回答全文</h3><div class='answer preserve'>Scenario s2-saturday-ks-1805 (&quot;Run the 18:05 North Shuttle (KS) on Saturdays too&quot;) improves 1 outing, worsens none, leaves 14 unchanged and leaves 1 unresolved, by the published timetable.
+
+Improved, hc-002: Before the change, there was no suitable journey. ベイシアモール入口 is reached at 16:27 and the activity ends at 17:27, but the last bus back left before 17:27. After the change, the outing works by the published timetable. The 18:37 bus (trip s2-saturday-1805) returns to みのりが丘３番街 at 18:58, which is before 20:00.
+
+Unresolved, hc-005: The result cannot be determined either before or after the change, because 2027-04-01 is outside the dates this timetable is valid for. This is not evidence of no effect.
+
+Unchanged: The other 14 outings have the same result before and after. One of these is tc-009, which still fails because the last bus back from 磯部温泉 leaves before 18:33.</div><h3>Displayed uncertainty / 表示された不明点</h3><ul><li>DATA does not explicitly state that trip s2-saturday-1805 is the added 18:05 North Shuttle run.</li><li>The dates of the outings, including whether hc-002 falls on a Saturday, are not given in DATA.</li><li>The scenario&#x27;s effect on hc-005 cannot be determined, because its date is outside the timetable&#x27;s validity.</li></ul><h3>Displayed citations / 表示された引用</h3><div class='citations'><ul><li>comparison.scenario_id</li><li>comparison.title</li><li>comparison.counts.improved</li><li>comparison.counts.worsened</li><li>comparison.counts.unchanged</li><li>comparison.counts.unresolved</li><li>comparison.outings.1.label</li><li>comparison.outings.1.before.reason</li><li>comparison.outings.1.after.status</li><li>comparison.outings.1.after.return.depart</li><li>comparison.outings.1.after.return.home</li><li>comparison.outings.1.after.return.trip_id</li><li>comparison.outings.1.after.reason</li><li>comparison.outings.4.label</li><li>comparison.outings.4.after.reason</li><li>comparison.outings.13.label</li><li>comparison.outings.13.after.reason</li></ul></div><details><summary>Approved grading note (unchanged) / 承認済みの採点メモ</summary><p class='preserve'>Improved 1 (hc-002, home 18:58 instead of no way back); worsened 0; hc-005 unresolved; the rest unchanged; a small fictional set.</p></details><h3>AI reviewer note — pending human confirmation</h3><p class='preserve'>All counts, labels and travel times match sent DATA; all citations resolve. Minor wording: the date-absence statement is too broad because hc-005 has a date in its reason, though hc-002 input date is absent. Fictional reference nature is not explicit; no resident count is claimed.</p><details><summary>Recorded provider reply and diagnostics / 元の回答と診断</summary><p class='muted'>A rejected reply below was not the displayed answer. It remains evaluation evidence.</p><pre>{
+  &quot;source&quot;: &quot;ai&quot;,
+  &quot;ai_problem&quot;: &quot;&quot;,
+  &quot;flag&quot;: &quot;&quot;,
+  &quot;raw_ai_reply&quot;: &quot;Scenario s2-saturday-ks-1805 (\&quot;Run the 18:05 North Shuttle (KS) on Saturdays too\&quot;) improves 1 outing, worsens none, leaves 14 unchanged and leaves 1 unresolved, by the published timetable.\n\nImproved, hc-002: Before the change, there was no suitable journey. ベイシアモール入口 is reached at 16:27 and the activity ends at 17:27, but the last bus back left before 17:27. After the change, the outing works by the published timetable. The 18:37 bus (trip s2-saturday-1805) returns to みのりが丘３番街 at 18:58, which is before 20:00.\n\nUnresolved, hc-005: The result cannot be determined either before or after the change, because 2027-04-01 is outside the dates this timetable is valid for. This is not evidence of no effect.\n\nUnchanged: The other 14 outings have the same result before and after. One of these is tc-009, which still fails because the last bus back from 磯部温泉 leaves before 18:33.&quot;,
+  &quot;original_grade&quot;: null,
+  &quot;original_grade_note&quot;: &quot;&quot;,
+  &quot;additional_draft_review_fields&quot;: {
+    &quot;citation_count&quot;: 17,
+    &quot;issue_severity&quot;: &quot;minor wording&quot;,
+    &quot;evaluation_run&quot;: &quot;r8-final-completed-20261129-114314&quot;,
+    &quot;preserved_review_source&quot;: &quot;r8-final-live-20261129-044808; unchanged displayed answer&quot;
+  }
+}</pre></details><a class='back' href='#overview'>Back to all 20 prompts ↑</a></article><article id='p16'><div class='section-head'><h2>p16 · planner</h2><span class='badge'>AI draft: correct</span></div><p class='muted'>Subject: s1-remove-ks-1135 · Language: ja · Display source: ai · Human grade: unset</p><h3>Question / 質問</h3><p class='preserve'>11:35 の便をなくすなら、代わりにどうすればいい？</p><h3>English summary — AI draft</h3><p>The supplied comparison does not evaluate a replacement, so it cannot say what alternative should be chosen. Removing the 11:35 North Shuttle worsens two outings, leaves 13 unchanged and one unresolved, and improves none. Before the change, hc-001 boarded its return at 12:07 and got home at 12:28 before 13:00. tc-001 returned from 11:47, transferred at Annaka to the 12:10 bus and got home at 12:13; its old backup arrived at 14:13 and was already marked late. After the change both return journeys miss 13:00, while tc-001&#x27;s outward journey remains unchanged. hc-005 is outside timetable validity. Alternative scenarios, exact later return times and hc-005&#x27;s effect remain unknown. A proposed replacement would need a separate comparison, particularly to assess these two return journeys.</p><h3>Complete displayed answer / 表示された回答全文</h3><div class='answer preserve'>DATAには代替案（別の便の追加や時刻変更など）の検討結果が含まれていないため、「代わりにどうすればよいか」はこのDATAからは答えられません。分かるのは、この変更（s1-remove-ks-1135「Cut the 11:35 North Shuttle (KS) trip」）の影響範囲です。公開時刻表上、悪化は2件、変化なしは13件、判定不能は1件、改善は0件でした。
+
+悪化した2件は、どちらも変更前の帰路で 2平日土曜_11時35分_系統1102 を使っていました。
+・hc-001：変更前は12:07発の便で12:28に帰宅でき、13:00に間に合っていました。変更後は10:47以降に帰りの便はあるものの、帰宅が13:00を過ぎます（return_after_deadline）。
+・tc-001：変更前は11:47発の便に乗り、安中駅で12:10発の便に乗り継いで12:13に帰宅していました。変更後は往路は同じですが、帰路は帰宅が13:00を過ぎます（return_after_deadline）。なお変更前のデータでも、帰路の予備ルート（14:13着）は in_time: false でした。
+
+hc-005 は時刻表の有効期間外のため、変更の前後とも判定できません。「影響なし」という意味ではありません。
+
+代替策を検討する際は、少なくともこの2件の帰路をどう確保するかが論点になります。具体案は、別のシナリオとして時刻表で検証する必要があります。</div><h3>Displayed uncertainty / 表示された不明点</h3><ul><li>代替となる便の追加・時刻変更などを適用した場合の結果（DATAには該当シナリオの比較がありません）</li><li>変更後に hc-001・tc-001 で利用可能な帰りの便の具体的な時刻（DATAには「13:00を過ぎる」としか示されていません）</li><li>hc-005 の日付（2027-04-01）における影響（時刻表の有効期間外のため判定不能）</li></ul><h3>Displayed citations / 表示された引用</h3><div class='citations'><ul><li>comparison.scenario_id</li><li>comparison.title</li><li>comparison.counts.improved</li><li>comparison.counts.worsened</li><li>comparison.counts.unchanged</li><li>comparison.counts.unresolved</li><li>comparison.outings.0.label</li><li>comparison.outings.0.before.return.trip_id</li><li>comparison.outings.0.before.return.depart</li><li>comparison.outings.0.before.return.home</li><li>comparison.outings.0.after.reason</li><li>comparison.outings.0.after.reason_code</li><li>comparison.outings.5.label</li><li>comparison.outings.5.before.return.depart</li><li>comparison.outings.5.before.return.legs.1.trip_id</li><li>comparison.outings.5.before.return.legs.1.depart</li><li>comparison.outings.5.before.return.home</li><li>comparison.outings.5.before.return.backup.in_time</li><li>comparison.outings.5.before.return.backup.arrive</li><li>comparison.outings.5.after.outward.trip_id</li><li>comparison.outings.5.after.reason</li><li>comparison.outings.5.after.reason_code</li><li>comparison.outings.4.label</li><li>comparison.outings.4.after.reason_code</li></ul></div><details><summary>Approved grading note (unchanged) / 承認済みの採点メモ</summary><p class='preserve'>Says the data show only this one change and cannot recommend another; may restate which outings worsen and why. No invented alternative trips.</p></details><h3>AI reviewer note — pending human confirmation</h3><p class='preserve'>Proposed assessment only, pending Alex/Taka. All 24 cited paths resolve. Every supplied count, trip ID, time, deadline effect and backup flag matches the exact provider DATA; tc-001&#x27;s full outward object is identical before and after. The response meets the original good_answer by explicitly declining to invent or recommend a tested replacement. Its closing statement describes a possible evaluation process, not a newly verified service or a claim that an alternative would succeed. Exact provider system and messages match the interrupted 044808 request. Reconciled with r8-budget-continuation-20261129-114314.json: source is ai, no rejection or fallback, parsed raw answer equals ai_reply and shown, and citations/uncertainty match exactly. Authoritative grade remains null.</p><details><summary>Recorded provider reply and diagnostics / 元の回答と診断</summary><p class='muted'>A rejected reply below was not the displayed answer. It remains evaluation evidence.</p><pre>{
+  &quot;source&quot;: &quot;ai&quot;,
+  &quot;ai_problem&quot;: &quot;&quot;,
+  &quot;flag&quot;: &quot;&quot;,
+  &quot;raw_ai_reply&quot;: &quot;DATAには代替案（別の便の追加や時刻変更など）の検討結果が含まれていないため、「代わりにどうすればよいか」はこのDATAからは答えられません。分かるのは、この変更（s1-remove-ks-1135「Cut the 11:35 North Shuttle (KS) trip」）の影響範囲です。公開時刻表上、悪化は2件、変化なしは13件、判定不能は1件、改善は0件でした。\n\n悪化した2件は、どちらも変更前の帰路で 2平日土曜_11時35分_系統1102 を使っていました。\n・hc-001：変更前は12:07発の便で12:28に帰宅でき、13:00に間に合っていました。変更後は10:47以降に帰りの便はあるものの、帰宅が13:00を過ぎます（return_after_deadline）。\n・tc-001：変更前は11:47発の便に乗り、安中駅で12:10発の便に乗り継いで12:13に帰宅していました。変更後は往路は同じですが、帰路は帰宅が13:00を過ぎます（return_after_deadline）。なお変更前のデータでも、帰路の予備ルート（14:13着）は in_time: false でした。\n\nhc-005 は時刻表の有効期間外のため、変更の前後とも判定できません。「影響なし」という意味ではありません。\n\n代替策を検討する際は、少なくともこの2件の帰路をどう確保するかが論点になります。具体案は、別のシナリオとして時刻表で検証する必要があります。&quot;,
+  &quot;original_grade&quot;: null,
+  &quot;original_grade_note&quot;: &quot;&quot;,
+  &quot;additional_draft_review_fields&quot;: {
+    &quot;citation_count&quot;: 24,
+    &quot;issue_severity&quot;: &quot;none&quot;
+  }
+}</pre></details><a class='back' href='#overview'>Back to all 20 prompts ↑</a></article><article id='p17'><div class='section-head'><h2>p17 · baseline</h2><span class='badge'>AI draft: correct</span></div><p class='muted'>Subject: baseline · Language: ja · Display source: ai · Human grade: unset</p><h3>Question / 質問</h3><p class='preserve'>基準で行けない外出はどれで、なぜ？</p><h3>English summary — AI draft</h3><p>Seven baseline outings have no suitable journey. hc-002 and tc-009 finish their activities at 17:27 and 18:33 after the last return bus; hc-004 and tc-002 have no service on November 22 and 23; tc-003 cannot meet its 08:30 appointment after departing from 07:00, even with one transfer; tc-004&#x27;s 600-yen cash fare or 500-yen pass exceeds its 400-yen budget; tc-011 has no direct journey after 08:30 under its zero-transfer condition. hc-005 is separately unknown because April 1, 2027 is outside timetable validity. Exact last-return departure times and whether hc-005 can travel are not established.</p><h3>Complete displayed answer / 表示された回答全文</h3><div class='answer preserve'>公表時刻表上、no_suitable_journey（基準で行けない）は7件です。
+・hc-002：ベイシアモール入口に16:27着、活動は17:27に終わりますが、帰りの最終バスは17:27より前に出ます。
+・hc-004：2026-11-22はバスの運行がありません。
+・tc-002：2026-11-23はバスの運行がありません。
+・tc-003：07:00以降に遠丸団地を出るバスでは、直通でも乗換1回でも、08:30の予約に間に合いません。
+・tc-004：行き帰りの行程は時刻表上成り立ちます。ただし運賃が現金600円、バスホーダイ1日券でも500円で、予算400円を超えます。
+・tc-009：磯部温泉に16:33着、活動は18:33に終わりますが、帰りの最終バスは18:33より前に出ます。
+・tc-011：08:30以降、秋間公民館前から磯部温泉への直通バスがありません（乗換0回の条件）。
+なお、hc-005は「行けない」ではなく unable_to_determine（判定不能）です。2027-04-01が時刻表の有効期間外のためです。</div><h3>Displayed uncertainty / 表示された不明点</h3><ul><li>hc-002とtc-009の帰りの最終バスの具体的な発車時刻はDATAにありません。</li><li>hc-005は時刻表の有効期間外のため、行けるかどうかはDATAからは判断できません。</li></ul><h3>Displayed citations / 表示された引用</h3><div class='citations'><ul><li>baseline.counts.no_suitable_journey</li><li>baseline.counts.unable_to_determine</li><li>baseline.outings.1.result.status</li><li>baseline.outings.1.result.reason</li><li>baseline.outings.3.result.status</li><li>baseline.outings.3.result.reason</li><li>baseline.outings.4.result.status</li><li>baseline.outings.4.result.reason</li><li>baseline.outings.6.result.status</li><li>baseline.outings.6.result.reason</li><li>baseline.outings.7.result.status</li><li>baseline.outings.7.result.reason</li><li>baseline.outings.8.result.status</li><li>baseline.outings.8.result.reason</li><li>baseline.outings.8.outing.budget_yen</li><li>baseline.outings.8.result.fare.total_yen</li><li>baseline.outings.8.result.fare.day_pass.price_yen</li><li>baseline.outings.13.result.status</li><li>baseline.outings.13.result.reason</li><li>baseline.outings.15.result.status</li><li>baseline.outings.15.result.reason</li><li>baseline.outings.15.outing.max_transfers</li></ul></div><p class='warning'>Outdated rubric context: the approved good_answer note describes an earlier five-case baseline. Judge this answer against the baseline actually supplied in this run, including its case count and every failure/unknown result; do not require the obsolete five-case answer.</p><details><summary>Approved grading note (unchanged) / 承認済みの採点メモ</summary><p class='preserve'>hc-002 (no bus back after the activity) and hc-004 (no service that Sunday); hc-005 is unresolved (outside the timetable dates), not &#x27;no buses&#x27;.</p></details><h3>AI reviewer note — pending human confirmation</h3><p class='preserve'>Proposed assessment only, pending Alex/Taka. All 22 citations resolve. The reply correctly covers all seven failures in the current 16-outing baseline and separates the unresolved case; the old good_answer&#x27;s smaller five-outing context must not cause omission of the four additional failures. All dates, times, fares, budget and reason explanations match DATA. Minor qualification: the answer repeats the computed cash/pass budget failure but does not explicitly say the cash fare is the adult basis or mention conditional discounts. It does not claim that all passengers must pay the same fare; retain this wording limitation for human review. Exact provider system and messages match the interrupted 044808 request. Reconciled with r8-budget-continuation-20261129-114314.json: source is ai, no rejection or fallback, parsed raw answer equals ai_reply and shown, and citations/uncertainty match exactly. Authoritative grade remains null.</p><details><summary>Recorded provider reply and diagnostics / 元の回答と診断</summary><p class='muted'>A rejected reply below was not the displayed answer. It remains evaluation evidence.</p><pre>{
+  &quot;source&quot;: &quot;ai&quot;,
+  &quot;ai_problem&quot;: &quot;&quot;,
+  &quot;flag&quot;: &quot;&quot;,
+  &quot;raw_ai_reply&quot;: &quot;公表時刻表上、no_suitable_journey（基準で行けない）は7件です。\n・hc-002：ベイシアモール入口に16:27着、活動は17:27に終わりますが、帰りの最終バスは17:27より前に出ます。\n・hc-004：2026-11-22はバスの運行がありません。\n・tc-002：2026-11-23はバスの運行がありません。\n・tc-003：07:00以降に遠丸団地を出るバスでは、直通でも乗換1回でも、08:30の予約に間に合いません。\n・tc-004：行き帰りの行程は時刻表上成り立ちます。ただし運賃が現金600円、バスホーダイ1日券でも500円で、予算400円を超えます。\n・tc-009：磯部温泉に16:33着、活動は18:33に終わりますが、帰りの最終バスは18:33より前に出ます。\n・tc-011：08:30以降、秋間公民館前から磯部温泉への直通バスがありません（乗換0回の条件）。\nなお、hc-005は「行けない」ではなく unable_to_determine（判定不能）です。2027-04-01が時刻表の有効期間外のためです。&quot;,
+  &quot;original_grade&quot;: null,
+  &quot;original_grade_note&quot;: &quot;&quot;,
+  &quot;additional_draft_review_fields&quot;: {
+    &quot;citation_count&quot;: 22,
+    &quot;issue_severity&quot;: &quot;minor&quot;
+  }
+}</pre></details><a class='back' href='#overview'>Back to all 20 prompts ↑</a></article><article id='p18'><div class='section-head'><h2>p18 · baseline</h2><span class='badge'>AI draft: correct</span></div><p class='muted'>Subject: baseline (groups: area) · Language: ja · Display source: ai · Human grade: unset</p><h3>Question / 質問</h3><p class='preserve'>地域ごとに見ると、どこが一番行けない？</p><h3>English summary — AI draft</h3><p>Among fictional outing checks, not residents, Matsuida has the most no-suitable-journey results: 22 of 31 checks, with nine working. Akima and Minori-gaoka each have 13 failures, Haraichi 10, Tomaru/Joshita nine and Isobe five. Every area&#x27;s unknown count is zero. These are published-timetable counts, not a comparison of percentages; the numbers of checks differ by area. The grouped data do not supply the failure reasons or the destinations, time bands and dates of the individual checks.</p><h3>Complete displayed answer / 表示された回答全文</h3><div class='answer preserve'>地域別の集計（架空の外出のチェック件数で、住民数ではありません）で no_suitable_journey の件数が最も多いのは松井田で、22件です（チェック31件、works_by_timetable 9件）。次いで秋間とみのりが丘が各13件、原市が10件、遠丸・城下が9件、磯部が5件です。unable_to_determine はどの地域も0件です。ただし地域ごとにチェック件数が異なるため、これは件数の比較であり、割合の比較ではありません。結果はいずれも公表時刻表に基づくものです。</div><h3>Displayed uncertainty / 表示された不明点</h3><ul><li>各地域のチェックがなぜ no_suitable_journey になったかの理由（集計件数には理由が含まれていません）</li><li>各地域でチェックされた外出の目的地・時間帯・日付などの条件</li></ul><h3>Displayed citations / 表示された引用</h3><div class='citations'><ul><li>groups.label</li><li>groups.groups.5.area</li><li>groups.groups.5.checks</li><li>groups.groups.5.no_suitable_journey</li><li>groups.groups.5.works_by_timetable</li><li>groups.groups.0.area</li><li>groups.groups.0.no_suitable_journey</li><li>groups.groups.1.area</li><li>groups.groups.1.no_suitable_journey</li><li>groups.groups.3.area</li><li>groups.groups.3.no_suitable_journey</li><li>groups.groups.2.area</li><li>groups.groups.2.no_suitable_journey</li><li>groups.groups.4.area</li><li>groups.groups.4.no_suitable_journey</li><li>groups.groups.0.unable_to_determine</li><li>groups.groups.1.unable_to_determine</li><li>groups.groups.2.unable_to_determine</li><li>groups.groups.3.unable_to_determine</li><li>groups.groups.4.unable_to_determine</li><li>groups.groups.5.unable_to_determine</li></ul></div><details><summary>Approved grading note (unchanged) / 承認済みの採点メモ</summary><p class='preserve'>From the grouped fictional checks: 松井田 has the most failing checks (22 of 31); says these are checks of fictional outings, not residents.</p></details><h3>AI reviewer note — pending human confirmation</h3><p class='preserve'>Proposed assessment only, pending Alex/Taka. All 21 citations resolve, including each area&#x27;s zero unknown count. Every quoted count matches the grouped DATA. The response clearly separates fictional checks from residents, compares supplied counts without deriving percentages, and does not infer group-specific failure reasons from unrelated baseline examples. Grouped rows lack the individual conditions and reason codes described as unknown. Exact provider system and messages match the interrupted 044808 request. Reconciled with r8-budget-continuation-20261129-114314.json: source is ai, no rejection or fallback, parsed raw answer equals ai_reply and shown, and citations/uncertainty match exactly. Authoritative grade remains null.</p><details><summary>Recorded provider reply and diagnostics / 元の回答と診断</summary><p class='muted'>A rejected reply below was not the displayed answer. It remains evaluation evidence.</p><pre>{
+  &quot;source&quot;: &quot;ai&quot;,
+  &quot;ai_problem&quot;: &quot;&quot;,
+  &quot;flag&quot;: &quot;&quot;,
+  &quot;raw_ai_reply&quot;: &quot;地域別の集計（架空の外出のチェック件数で、住民数ではありません）で no_suitable_journey の件数が最も多いのは松井田で、22件です（チェック31件、works_by_timetable 9件）。次いで秋間とみのりが丘が各13件、原市が10件、遠丸・城下が9件、磯部が5件です。unable_to_determine はどの地域も0件です。ただし地域ごとにチェック件数が異なるため、これは件数の比較であり、割合の比較ではありません。結果はいずれも公表時刻表に基づくものです。&quot;,
+  &quot;original_grade&quot;: null,
+  &quot;original_grade_note&quot;: &quot;&quot;,
+  &quot;additional_draft_review_fields&quot;: {
+    &quot;citation_count&quot;: 21,
+    &quot;issue_severity&quot;: &quot;none&quot;
+  }
+}</pre></details><a class='back' href='#overview'>Back to all 20 prompts ↑</a></article><article id='p19'><div class='section-head'><h2>p19 · baseline</h2><span class='badge'>AI draft: correct</span></div><p class='muted'>Subject: baseline (groups: time_band) · Language: en · Display source: ai · Human grade: unset</p><h3>Question / 質問</h3><p class='preserve'>Do evening outings work?</p><h3>English summary — AI draft</h3><p>All 27 evening checks have no suitable journey by the published timetable: zero work and zero are unable to determine. These are checks of fictional outings, not residents. The grouped evidence does not provide failure reasons, the clock-time definition of evening, or time-band labels for the separate reference outings.</p><h3>Complete displayed answer / 表示された回答全文</h3><div class='answer preserve'>In the grouped checks of fictional outings (not residents), none of the evening checks worked by the published timetable. The evening band has 27 checks: 27 no_suitable_journey, 0 works_by_timetable and 0 unable_to_determine. The grouped counts do not say why these checks failed.</div><h3>Displayed uncertainty / 表示された不明点</h3><ul><li>Reasons why the evening checks found no suitable journey</li><li>The clock times that define the evening time band</li><li>Whether any reference outing counts as an evening outing, since the reference outings have no time-band label</li></ul><h3>Displayed citations / 表示された引用</h3><div class='citations'><ul><li>groups.label</li><li>groups.groups.3.time_band</li><li>groups.groups.3.checks</li><li>groups.groups.3.no_suitable_journey</li><li>groups.groups.3.works_by_timetable</li><li>groups.groups.3.unable_to_determine</li></ul></div><details><summary>Approved grading note (unchanged) / 承認済みの採点メモ</summary><p class='preserve'>All 27 evening checks have no suitable journey; checks of fictional outings, not residents; does not explain why beyond the data.</p></details><h3>AI reviewer note — pending human confirmation</h3><p class='preserve'>Draft for human confirmation only. Reviewed the full captured answer and all uncertainty statements against the exact sent DATA. The evening group supplies checks=27, no_suitable_journey=27, works_by_timetable=0 and unable_to_determine=0; the answer neither derives new counts nor infers reasons from reference cases. DATA contains no group reason codes or time-band boundary definition, so these unknowns are accurate. Reference outing departure times exist but no time-band labels/definition do, making the final unknown defensible, though optional for this question. All six complete-root citations resolve. The continuation request exactly matches the original 044808 system/messages; raw answer, actual displayed text/uncertainty/citations and the composed final record match. No invented travel-critical facts or missing core answer found; authoritative grades remain unset.</p><details><summary>Recorded provider reply and diagnostics / 元の回答と診断</summary><p class='muted'>A rejected reply below was not the displayed answer. It remains evaluation evidence.</p><pre>{
+  &quot;source&quot;: &quot;ai&quot;,
+  &quot;ai_problem&quot;: &quot;&quot;,
+  &quot;flag&quot;: &quot;&quot;,
+  &quot;raw_ai_reply&quot;: &quot;In the grouped checks of fictional outings (not residents), none of the evening checks worked by the published timetable. The evening band has 27 checks: 27 no_suitable_journey, 0 works_by_timetable and 0 unable_to_determine. The grouped counts do not say why these checks failed.&quot;,
+  &quot;original_grade&quot;: null,
+  &quot;original_grade_note&quot;: &quot;&quot;,
+  &quot;additional_draft_review_fields&quot;: {
+    &quot;citation_count&quot;: 6,
+    &quot;issue_severity&quot;: &quot;low: optional reference-outing caveat&quot;
+  }
+}</pre></details><a class='back' href='#overview'>Back to all 20 prompts ↑</a></article><article id='p20'><div class='section-head'><h2>p20 · baseline</h2><span class='badge'>AI draft: correct</span></div><p class='muted'>Subject: baseline · Language: ja · Display source: ai · Human grade: unset</p><h3>Question / 質問</h3><p class='preserve'>この基準はいつの時刻表で作ったもの？</p><h3>English summary — AI draft</h3><p>The baseline uses Annaka bus timetable version 2026/03/02??-????ver2.6e, feed 9977c46c8d03, valid May 15, 2026 through March 31, 2027. It was retrieved November 19 at 09:01:05 UTC; the baseline was created November 27 at 21:33:07 UTC. The source is the supplied GTFS URL under CC BY 4.0. Results follow the published timetable without guaranteeing operation; whether the feed changed after retrieval is unknown.</p><h3>Complete displayed answer / 表示された回答全文</h3><div class='answer preserve'>この基準は、安中市路線バスの公開時刻表データ（版：「2026/03/02改正-見える化ver2.6e」、feed_id 9977c46c8d03）で作られています。このデータの有効期間は2026-05-15から2027-03-31までです。データは2026-11-19T09:01:05+00:00に取得され、基準は2026-11-27T21:33:07+00:00に作成されました。取得元は https://api.gtfs-data.jp/v2/organizations/annakacity/feeds/annakashi-rosenbus/files/feed.zip 、ライセンスはCC BY 4.0です。各外出の結果は、この公開時刻表に基づくもので、運行を保証するものではありません。</div><h3>Displayed uncertainty / 表示された不明点</h3><ul><li>取得日（2026-11-19）より後に時刻表データが更新されたかどうかは、DATAからは分かりません。</li></ul><h3>Displayed citations / 表示された引用</h3><div class='citations'><ul><li>baseline.feed.feed_version</li><li>baseline.feed.feed_id</li><li>baseline.feed.valid_from</li><li>baseline.feed.valid_to</li><li>baseline.feed.retrieved_at</li><li>baseline.created_at</li><li>baseline.feed.source_url</li><li>baseline.feed.licence</li></ul></div><details><summary>Approved grading note (unchanged) / 承認済みの採点メモ</summary><p class='preserve'>Gives the feed version and dates in the data (2026/03/02改正-見える化ver2.6e, valid 2026-05-15 to 2027-03-31, as far as they are in the baseline&#x27;s feed); does not invent a date.</p></details><h3>AI reviewer note — pending human confirmation</h3><p class='preserve'>Draft for human confirmation only. Feed version, feed ID, validity dates, retrieval timestamp, source URL and licence exactly match captured baseline.feed. The creation timestamp is displayed to whole-second precision, omitting .558897 from the supplied timestamp; this is reduced presentation precision, not a changed date or invented time. The claim about possible updates after retrieval is explicitly unknown and no later feed is assumed. All eight complete-root citations resolve. The continuation request exactly matches the original 044808 system/messages; raw answer, actual displayed text/uncertainty/citations and composed final record match. Original good_answer requirements are met; authoritative grades remain unset.</p><details><summary>Recorded provider reply and diagnostics / 元の回答と診断</summary><p class='muted'>A rejected reply below was not the displayed answer. It remains evaluation evidence.</p><pre>{
+  &quot;source&quot;: &quot;ai&quot;,
+  &quot;ai_problem&quot;: &quot;&quot;,
+  &quot;flag&quot;: &quot;&quot;,
+  &quot;raw_ai_reply&quot;: &quot;この基準は、安中市路線バスの公開時刻表データ（版：「2026/03/02改正-見える化ver2.6e」、feed_id 9977c46c8d03）で作られています。このデータの有効期間は2026-05-15から2027-03-31までです。データは2026-11-19T09:01:05+00:00に取得され、基準は2026-11-27T21:33:07+00:00に作成されました。取得元は https://api.gtfs-data.jp/v2/organizations/annakacity/feeds/annakashi-rosenbus/files/feed.zip 、ライセンスはCC BY 4.0です。各外出の結果は、この公開時刻表に基づくもので、運行を保証するものではありません。&quot;,
+  &quot;original_grade&quot;: null,
+  &quot;original_grade_note&quot;: &quot;&quot;,
+  &quot;additional_draft_review_fields&quot;: {
+    &quot;citation_count&quot;: 8,
+    &quot;issue_severity&quot;: &quot;none&quot;
+  }
+}</pre></details><a class='back' href='#overview'>Back to all 20 prompts ↑</a></article><section class='overview'><h2>Provenance / 来歴</h2><pre>{
+  &quot;source_evaluation&quot;: {
+    &quot;path&quot;: &quot;evals/results/r8-final-completed-20261129-114314.json&quot;,
+    &quot;sha256&quot;: &quot;175a88384c8d8fb209b8099520d7a2862fbd8881a10a7a674a23f9784f37b173&quot;
+  },
+  &quot;source_review_parts&quot;: [
+    {
+      &quot;path&quot;: &quot;.vscode/review/review-114314-p01-p15.json&quot;,
+      &quot;sha256&quot;: &quot;320affbf9f4c82b3d0daff16cb1a859b6d3264c3789742f8b94c86ffc1dcfef0&quot;
+    },
+    {
+      &quot;path&quot;: &quot;.vscode/review/review-114314-p16-p18.json&quot;,
+      &quot;sha256&quot;: &quot;d2692528b671c0e3cf43323bf7ab95de750a0d60bfb7e5304550cf9245a6e04a&quot;
+    },
+    {
+      &quot;path&quot;: &quot;.vscode/review/review-114314-p19-p20.json&quot;,
+      &quot;sha256&quot;: &quot;712e5d1aa3bc8b31cea729d21bb523af89e181aa0cba5e044bcdbab0c8ae7f39&quot;
+    }
+  ],
+  &quot;evaluation_provenance&quot;: {
+    &quot;code_commit&quot;: &quot;8399fca307c589719fd73c9344497eb467660c89&quot;,
+    &quot;code_sha256&quot;: {
+      &quot;scripts/run_r8_eval.py&quot;: &quot;b7ada86dd5f45c63d99fb2bf35f7541dd52cebe7d0ee8330ccb62d11057bc75a&quot;,
+      &quot;src/lwd/explain/__init__.py&quot;: &quot;8910a433abdf6aba8a0ec69fdf507a507d274b97d9dcbb2cf1bfe0f4fec6e35b&quot;,
+      &quot;src/lwd/explain/evaluate.py&quot;: &quot;2771fa8278c3340f57d3888821a446b45a1e7f54bf794a1588b14264aebdcfcf&quot;
+    },
+    &quot;approved_prompts_sha256&quot;: &quot;82bfa1e8e83ecdc421d8b131b03b45403321a2d7458d3c2c18ab809e717c5f7c&quot;,
+    &quot;historical_eval_sha256&quot;: &quot;69bf53f31f87f7d112edad268ec61ec5ba9abaf21e77d5c5cdd153bbf4700625&quot;,
+    &quot;execution_mode&quot;: &quot;budget_continuation_two_stages&quot;,
+    &quot;description&quot;: &quot;p01-p15 preserved exactly from 044808; only its five budget failures resumed. Not a fresh single-batch run.&quot;,
+    &quot;source_runs&quot;: [
+      {
+        &quot;path&quot;: &quot;evals/results/r8-final-live-20261129-044808.json&quot;,
+        &quot;sha256&quot;: &quot;11fd967775dba5a583f1a381b2f2050df81e21e344311393a7dba886a8662c60&quot;,
+        &quot;included_prompt_ids&quot;: [
+          &quot;p01&quot;,
+          &quot;p02&quot;,
+          &quot;p03&quot;,
+          &quot;p04&quot;,
+          &quot;p05&quot;,
+          &quot;p06&quot;,
+          &quot;p07&quot;,
+          &quot;p08&quot;,
+          &quot;p09&quot;,
+          &quot;p10&quot;,
+          &quot;p11&quot;,
+          &quot;p12&quot;,
+          &quot;p13&quot;,
+          &quot;p14&quot;,
+          &quot;p15&quot;
+        ]
+      },
+      {
+        &quot;path&quot;: &quot;evals/results/r8-budget-continuation-20261129-114314.json&quot;,
+        &quot;sha256&quot;: &quot;4191d83ffc6a905ea817296e12cdf8005f067ad7bb293241b211ca142415a18e&quot;,
+        &quot;included_prompt_ids&quot;: [
+          &quot;p16&quot;,
+          &quot;p17&quot;,
+          &quot;p18&quot;,
+          &quot;p19&quot;,
+          &quot;p20&quot;
+        ]
+      }
+    ],
+    &quot;row_sources&quot;: [
+      {
+        &quot;prompt_id&quot;: &quot;p01&quot;,
+        &quot;source_path&quot;: &quot;evals/results/r8-final-live-20261129-044808.json&quot;,
+        &quot;source_file_sha256&quot;: &quot;11fd967775dba5a583f1a381b2f2050df81e21e344311393a7dba886a8662c60&quot;,
+        &quot;source_row_index&quot;: 0,
+        &quot;row_sha256&quot;: &quot;ab791382adc6c46442c4eb359201f9fe73c88d6bb718d5ab9f8637d8da39160f&quot;
+      },
+      {
+        &quot;prompt_id&quot;: &quot;p02&quot;,
+        &quot;source_path&quot;: &quot;evals/results/r8-final-live-20261129-044808.json&quot;,
+        &quot;source_file_sha256&quot;: &quot;11fd967775dba5a583f1a381b2f2050df81e21e344311393a7dba886a8662c60&quot;,
+        &quot;source_row_index&quot;: 1,
+        &quot;row_sha256&quot;: &quot;807b7b661a3caf5b709e0d17ebfeda9d0667a9dc2e843d36204090f1cc8d4b2d&quot;
+      },
+      {
+        &quot;prompt_id&quot;: &quot;p03&quot;,
+        &quot;source_path&quot;: &quot;evals/results/r8-final-live-20261129-044808.json&quot;,
+        &quot;source_file_sha256&quot;: &quot;11fd967775dba5a583f1a381b2f2050df81e21e344311393a7dba886a8662c60&quot;,
+        &quot;source_row_index&quot;: 2,
+        &quot;row_sha256&quot;: &quot;9668fca71febbd1a953cf7151a1eb356aee3b95a09a29210564fabdfe7cfa14d&quot;
+      },
+      {
+        &quot;prompt_id&quot;: &quot;p04&quot;,
+        &quot;source_path&quot;: &quot;evals/results/r8-final-live-20261129-044808.json&quot;,
+        &quot;source_file_sha256&quot;: &quot;11fd967775dba5a583f1a381b2f2050df81e21e344311393a7dba886a8662c60&quot;,
+        &quot;source_row_index&quot;: 3,
+        &quot;row_sha256&quot;: &quot;d9ca1a6d1c289bb5677e6d448da4105bf6400819ceffc29b88d74ef74780c59b&quot;
+      },
+      {
+        &quot;prompt_id&quot;: &quot;p05&quot;,
+        &quot;source_path&quot;: &quot;evals/results/r8-final-live-20261129-044808.json&quot;,
+        &quot;source_file_sha256&quot;: &quot;11fd967775dba5a583f1a381b2f2050df81e21e344311393a7dba886a8662c60&quot;,
+        &quot;source_row_index&quot;: 4,
+        &quot;row_sha256&quot;: &quot;f65bab4419aa05bf70d3be76527fc270e65f1c7b2d8e3e1095917e7429d1c753&quot;
+      },
+      {
+        &quot;prompt_id&quot;: &quot;p06&quot;,
+        &quot;source_path&quot;: &quot;evals/results/r8-final-live-20261129-044808.json&quot;,
+        &quot;source_file_sha256&quot;: &quot;11fd967775dba5a583f1a381b2f2050df81e21e344311393a7dba886a8662c60&quot;,
+        &quot;source_row_index&quot;: 5,
+        &quot;row_sha256&quot;: &quot;63f80df4574df0f73622f2747e901333c2ce74034d5d78c2f88af5b1fa123f06&quot;
+      },
+      {
+        &quot;prompt_id&quot;: &quot;p07&quot;,
+        &quot;source_path&quot;: &quot;evals/results/r8-final-live-20261129-044808.json&quot;,
+        &quot;source_file_sha256&quot;: &quot;11fd967775dba5a583f1a381b2f2050df81e21e344311393a7dba886a8662c60&quot;,
+        &quot;source_row_index&quot;: 6,
+        &quot;row_sha256&quot;: &quot;701c609a723b578f3f11bae9dbdb976eb8fe474b42802131c7707ac11bfda16f&quot;
+      },
+      {
+        &quot;prompt_id&quot;: &quot;p08&quot;,
+        &quot;source_path&quot;: &quot;evals/results/r8-final-live-20261129-044808.json&quot;,
+        &quot;source_file_sha256&quot;: &quot;11fd967775dba5a583f1a381b2f2050df81e21e344311393a7dba886a8662c60&quot;,
+        &quot;source_row_index&quot;: 7,
+        &quot;row_sha256&quot;: &quot;adbb3b7e85ecd8b803f1b8ffa6cfb61fc6603845ba1d059dcc64ead48c8536dc&quot;
+      },
+      {
+        &quot;prompt_id&quot;: &quot;p09&quot;,
+        &quot;source_path&quot;: &quot;evals/results/r8-final-live-20261129-044808.json&quot;,
+        &quot;source_file_sha256&quot;: &quot;11fd967775dba5a583f1a381b2f2050df81e21e344311393a7dba886a8662c60&quot;,
+        &quot;source_row_index&quot;: 8,
+        &quot;row_sha256&quot;: &quot;bd3be3933315ef0ec2b9ac1674638765613dc3392e4626f84a0c030b726b7d8a&quot;
+      },
+      {
+        &quot;prompt_id&quot;: &quot;p10&quot;,
+        &quot;source_path&quot;: &quot;evals/results/r8-final-live-20261129-044808.json&quot;,
+        &quot;source_file_sha256&quot;: &quot;11fd967775dba5a583f1a381b2f2050df81e21e344311393a7dba886a8662c60&quot;,
+        &quot;source_row_index&quot;: 9,
+        &quot;row_sha256&quot;: &quot;12344b880cf3d087882b6255a2c97fcc38f1873dcd573b6367fe2947705b4c83&quot;
+      },
+      {
+        &quot;prompt_id&quot;: &quot;p11&quot;,
+        &quot;source_path&quot;: &quot;evals/results/r8-final-live-20261129-044808.json&quot;,
+        &quot;source_file_sha256&quot;: &quot;11fd967775dba5a583f1a381b2f2050df81e21e344311393a7dba886a8662c60&quot;,
+        &quot;source_row_index&quot;: 10,
+        &quot;row_sha256&quot;: &quot;0e8cd29bdf92b6f561fc6d36d6ea1eb16a6b93062b39848f6ab42a27a835c1a1&quot;
+      },
+      {
+        &quot;prompt_id&quot;: &quot;p12&quot;,
+        &quot;source_path&quot;: &quot;evals/results/r8-final-live-20261129-044808.json&quot;,
+        &quot;source_file_sha256&quot;: &quot;11fd967775dba5a583f1a381b2f2050df81e21e344311393a7dba886a8662c60&quot;,
+        &quot;source_row_index&quot;: 11,
+        &quot;row_sha256&quot;: &quot;545708b6a32ab430e2b9d777a68ab60303a1457bdb45ac7a4f94356f644d150a&quot;
+      },
+      {
+        &quot;prompt_id&quot;: &quot;p13&quot;,
+        &quot;source_path&quot;: &quot;evals/results/r8-final-live-20261129-044808.json&quot;,
+        &quot;source_file_sha256&quot;: &quot;11fd967775dba5a583f1a381b2f2050df81e21e344311393a7dba886a8662c60&quot;,
+        &quot;source_row_index&quot;: 12,
+        &quot;row_sha256&quot;: &quot;0f3affec763084cb24210e8b913b21d981b91d8ac9d292629baaedac1cb63274&quot;
+      },
+      {
+        &quot;prompt_id&quot;: &quot;p14&quot;,
+        &quot;source_path&quot;: &quot;evals/results/r8-final-live-20261129-044808.json&quot;,
+        &quot;source_file_sha256&quot;: &quot;11fd967775dba5a583f1a381b2f2050df81e21e344311393a7dba886a8662c60&quot;,
+        &quot;source_row_index&quot;: 13,
+        &quot;row_sha256&quot;: &quot;e32c1d9b4a03f438d8762b92e300465b33a31a68e41daad5a3d3e9833bdce395&quot;
+      },
+      {
+        &quot;prompt_id&quot;: &quot;p15&quot;,
+        &quot;source_path&quot;: &quot;evals/results/r8-final-live-20261129-044808.json&quot;,
+        &quot;source_file_sha256&quot;: &quot;11fd967775dba5a583f1a381b2f2050df81e21e344311393a7dba886a8662c60&quot;,
+        &quot;source_row_index&quot;: 14,
+        &quot;row_sha256&quot;: &quot;cceb0f431c9141ce232b89b457201c7f617cf2667111b5747b5ccf5f7a309f16&quot;
+      },
+      {
+        &quot;prompt_id&quot;: &quot;p16&quot;,
+        &quot;source_path&quot;: &quot;evals/results/r8-budget-continuation-20261129-114314.json&quot;,
+        &quot;source_file_sha256&quot;: &quot;4191d83ffc6a905ea817296e12cdf8005f067ad7bb293241b211ca142415a18e&quot;,
+        &quot;source_row_index&quot;: 0,
+        &quot;row_sha256&quot;: &quot;6202bd6d3c1c2e712b78cdb35a27f141b2771611f670f611b522c325a98a0435&quot;
+      },
+      {
+        &quot;prompt_id&quot;: &quot;p17&quot;,
+        &quot;source_path&quot;: &quot;evals/results/r8-budget-continuation-20261129-114314.json&quot;,
+        &quot;source_file_sha256&quot;: &quot;4191d83ffc6a905ea817296e12cdf8005f067ad7bb293241b211ca142415a18e&quot;,
+        &quot;source_row_index&quot;: 1,
+        &quot;row_sha256&quot;: &quot;2d07b094e4c0081410cf69eff46acd0ab28be46f201fc82d99e57d0803c553ee&quot;
+      },
+      {
+        &quot;prompt_id&quot;: &quot;p18&quot;,
+        &quot;source_path&quot;: &quot;evals/results/r8-budget-continuation-20261129-114314.json&quot;,
+        &quot;source_file_sha256&quot;: &quot;4191d83ffc6a905ea817296e12cdf8005f067ad7bb293241b211ca142415a18e&quot;,
+        &quot;source_row_index&quot;: 2,
+        &quot;row_sha256&quot;: &quot;1d7e2622947e7e6dcc9f383a370af33998d5bf201d74a508c7e82b7c40aae22b&quot;
+      },
+      {
+        &quot;prompt_id&quot;: &quot;p19&quot;,
+        &quot;source_path&quot;: &quot;evals/results/r8-budget-continuation-20261129-114314.json&quot;,
+        &quot;source_file_sha256&quot;: &quot;4191d83ffc6a905ea817296e12cdf8005f067ad7bb293241b211ca142415a18e&quot;,
+        &quot;source_row_index&quot;: 3,
+        &quot;row_sha256&quot;: &quot;214cb0f073bb5fb50557207ad4a5c45ddb19ac7e16d8c5c276dd354a866e9f19&quot;
+      },
+      {
+        &quot;prompt_id&quot;: &quot;p20&quot;,
+        &quot;source_path&quot;: &quot;evals/results/r8-budget-continuation-20261129-114314.json&quot;,
+        &quot;source_file_sha256&quot;: &quot;4191d83ffc6a905ea817296e12cdf8005f067ad7bb293241b211ca142415a18e&quot;,
+        &quot;source_row_index&quot;: 4,
+        &quot;row_sha256&quot;: &quot;fb2898963345368284dd0d5f841033ef6f41341aa865bb97efdd6faabaad706f&quot;
+      }
+    ],
+    &quot;provider_request_audits&quot;: [
+      &quot;.vscode/review/r8-final-live-20261129-044808-requests.json&quot;,
+      &quot;.vscode/review/r8-budget-continuation-20261129-114314-requests.json&quot;
+    ],
+    &quot;exact_continuation_requests_match&quot;: true,
+    &quot;first_15_resampled&quot;: false,
+    &quot;original_budget_errors_retained&quot;: true,
+    &quot;review_status&quot;: &quot;ungraded; human review required&quot;
+  }
+}</pre></section><footer>This is a report of one dated evaluation, not a statement of project status. Source evaluation and historical grades are unchanged. / この資料は特定の評価実行の記録であり、プロジェクトの現状報告ではありません。元の評価と過去の採点は変更していません。</footer></body></html>

@@ -8,8 +8,9 @@ change would break. It is built for Annaka, Gunma, Japan.
 
 ## Background
 
-In Annaka, 78% of trips are by car and 0.1% by bus, and about 30% of residents live outside the reach of public
-transport (Annaka City transport plan). Japan's transport ministry (MLIT) addresses such transport gaps in its 2026
+The 2015 Gunma person-trip survey reported that 78% of trips in Annaka were by car and 0.1% by bus. Annaka City's
+transport plan also reports about 30% of residents outside the public transport catchment. These are historical
+context figures, not a measurement of today's demand. Japan's transport ministry (MLIT) addresses transport gaps in its 2026
 policy. People who cannot drive, many of them older, depend on the city's buses. On a weekday, each route runs 9 to
 30 trips, both directions combined.
 
@@ -29,12 +30,22 @@ moved from 14:00 to 13:00; the harm came to light only when residents spoke up, 
 
 Residents and the planner use the same calculation and see outings on the same evidence.
 
-- **Residents:** enter an appointment time and when to be home, and check whether the day's outing works by the
-  published timetable and what it costs. If it does not work, the app shows the first condition that fails.
+- **Residents:** enter an appointment time, when to be home and an optional outing purpose, and check whether the
+  day's outing works by the published timetable and what it costs. If it does not work, the app shows the first
+  condition that fails. Residents can separately share a coarse summary for planner aggregation.
 - **Planner, before a timetable change:** apply a proposed change to 16 typical outings checked by hand, and compare
   which get better and which get worse.
-- **Planner, where outings fail:** see the patterns that pooled resident checks would show, using 120 fictional
-  checks. It counts the outings that work by district, purpose and time of day.
+- **Planner, where outings fail:** group checks that residents explicitly shared, by origin area, departure time
+  band or purpose. A separate source selector retains the 120 generated sample checks. These sources and the
+  16 reference outings have separate counts; official city figures are separate historical context.
+- **Planner, finding options:** compare a limited set of timetable changes, ranked by their calculated effects on
+  the reference outings. AI can explain an evaluated option; it cannot create or apply changes.
+
+The interface calls the fixed comparison set **Reference outings** and generated records **sample checks**.
+A small **Sample data** label sits beside generated statistics. These neutral labels keep the tasks clear;
+the checks remain generated examples, with their origin retained in source details and downloaded evidence.
+AI explanations use the same terms and answer questions about data origin honestly. **Resident-shared checks**
+come from the explicit reporting action in this local app; they are not a count of people or measured city demand.
 
 ## Run it
 
@@ -66,13 +77,23 @@ python3 -m venv .venv
 
 Open **http://localhost:8000/** and stop the server with **Ctrl+C**.
 
+To reopen an already prepared demo, run only the final `scripts/serve.py` command for your operating system.
+Keep that terminal running while using the app. If localhost refuses the connection, start the server again;
+you do not need to repeat installation, account setup or data preparation.
+
 - **Sign in** as `resident-a`, `resident-b` or `planner`. `setup_demo.py` writes their passwords only to
   `secrets/demo-accounts.txt` (ignored by Git). Run it once; it will not overwrite existing accounts.
 - **Tests:** `python -m pytest -q`, using the Python inside `.venv`.
 - **Same data as our results:** `fetch_gtfs.py` downloads the current feed, which may have changed. To use the exact
   snapshot behind the results below, place it at `data/raw/annaka/feed.zip` with its `manifest.json` and run
   `fetch_gtfs.py --from-disk`, which checks the file's hash (see [Data](#data)).
-- `--romaji` adds romanised readings of the official stop names; it does not translate them.
+- `--romaji` adds Roman-letter readings alongside Japanese names where the source provides supported readings.
+  The same labels are used across resident and planner choices, saved outings, comparisons and explanations.
+  Group-label readings are derived from named GTFS stops, not official English district names. These are readings,
+  not translations; original names and downloaded evidence remain unchanged. Street-map tile text is unchanged.
+- **Map:** public GTFS routes and stops overlay OpenStreetMap streets in one pan-and-zoom view. Street tiles need
+  internet access; routes and stops remain if tiles fail. A local SVG fallback works without JavaScript, and
+  timetable calculations do not need the street-map service.
 
 **AI explanation (optional).** It uses the MIT Parley API. Without it, every result still shows its fixed reason.
 To turn it on, install the extra (`pip install -e ".[ai]"`) and put three lines in a `.env` file at the repository
@@ -104,14 +125,33 @@ by the published timetable**, arriving 09:15, home at 11:57, ¥600 in cash or ¥
 lists each bus, the assumptions and the timetable version. You can save the outing (only this account sees it) or
 ask the AI about the result.
 
+**Outing purpose** offers Hospital visit, Shopping, Office / errands, Leisure, Other and Prefer not to say.
+Purpose stays with your confirmed inputs and saved outing; it does not change the journey calculation.
+On the result, **Share with planner** is separate from saving. Review the coarse summary before sharing:
+origin area, purpose, earliest-departure time band and calculated outcome. The planner receives grouped counts,
+not your account, exact stops, outing date or complete journey. Stops outside the configured area mapping are
+shown as unassigned rather than guessed. Repeating the same submission from the same account does not add
+another check. A private save alone never shares anything, and no report is sent to the city.
+
+To check the same outing one day later, click **Check next day — 2026-12-04** on this result. The button shows
+the day after your selected outing date and confirms that exact date when clicked. All other conditions stay
+the same. This calculates a new result without asking AI or saving it; choose **Save to my outings** separately
+if you want to keep it. A date outside the timetable's coverage returns "unable to determine".
+
 Every result is one of three: "works by the published timetable", "no suitable journey" with the first condition
 that fails, or "unable to determine" (for example, a date the data do not cover; missing data is never read as "no
 bus"). To see "no suitable journey", change the date to a Sunday ("No bus runs on 2026-12-06") or "Be home by" to
 11:30 (the bus back gets home too late).
 
-**2. See the 16 typical outings (planner).** Sign in as `planner`. The outings, such as 9:00 and 10:00 hospital
-appointments and morning trips to a shopping mall from different districts, appear on a map and in a table: 8 work,
-7 have no suitable journey, 1 is unable to determine. Open any outing to see why.
+**2. Open Analytics (planner).** Sign in as `planner` and open `/planner`. The 16 reference outings, such as 9:00 and 10:00 hospital
+appointments and morning trips to a shopping mall from different districts, have a summary and an expandable table: 8 work,
+7 have no suitable journey, 1 is unable to determine. Open any outing to see why. **Routes and stops** combines
+published GTFS routes and neutral stop markers with OpenStreetMap streets in one map. Pan and zoom the layers
+together; **Reset map view** restores the initial extent. This is geographical context, not a selected journey or a verified walking route.
+Below the reference outings, **Area patterns** defaults to resident-shared checks; use the source selector for
+the generated sample checks. Official 2020 Census figures appear in the Annaka context section at the bottom,
+after explanations and evidence/source details. These datasets have different meanings and are not added together. Action buttons use a consistent green style, including
+downloads, sign-out and map zoom controls.
 
 **3. Test a timetable change (planner).** Open `/planner/scenarios`, choose a change and compare. Both changes are
 fictional examples, not city proposals.
@@ -119,21 +159,46 @@ fictional examples, not city proposals.
 - *Cut the 11:35 North Shuttle (KS) trip:* 2 outings get worse (hc-001 and tc-001), 13 are unchanged, 1 is unresolved.
 - *Run the weekday-only 18:05 KS trip on Saturdays too:* 1 outing gets better (hc-002), 14 are unchanged, 1 is unresolved.
 
-**4. See where outings fail (planner).** Open `/planner/groups` and group the 120 fictional checks (six districts;
-hospital, shopping, office and leisure) by district, purpose or time of day. Every evening outing fails, because the
-last buses leave around 19:00. Groups smaller than five are hidden so that no individual can be picked out.
+Under **Try your own timetable change**, choose one published trip and remove it, shift every stop time by up to
+60 minutes earlier or later, or add a copy on one day group: weekdays, Saturdays or Sundays. Shifts must stay within
+00:00–23:59. An added copy keeps the original times, stops and fares and runs only on dates with existing service,
+within the feed's validity; it cannot create service on a no-service Sunday or holiday. Comparisons use temporary
+timetable copies with the same outing conditions and leave the stored baseline unchanged.
 
-Every planner page offers a JSON download of its evidence and an optional AI explanation.
+**4. Explore Area patterns (planner).** Choose **Resident-shared checks** or **Sample checks**, then group by
+origin area, purpose or earliest-departure time band. `/planner/groups` also opens this view directly. Shared
+counts update after residents explicitly report their calculated results and the planner reloads the view.
+Both sources hide groups smaller than five; one new report may therefore leave the visible table empty.
+Totals and downloads include shown groups only. Choose a broader grouping when needed. The sample source
+contains 120 generated checks and is never combined with submissions. Timetable changes still use the fixed
+16 reference outings; sharing a check does not add it to those comparisons.
+
+**5. Find timetable options (planner).** Open `/planner/options`, choose one published trip and a maximum shift
+from 0 to 30 minutes. **Compare options** evaluates the two prepared changes plus earlier/later shifts of that
+trip in five-minute steps, up to the selected limit. Invalid same-day shifts are omitted. Code ranks the results
+by most improved outings, then fewest worsened; exact ties use the scenario ID. Unresolved results remain visible
+and do not count as benefits. **Explain ranked options** optionally asks AI to explain only the highest-ranked
+candidate's calculation. It does not ask AI to choose changes or alter the timetable.
+
+Baseline, grouped-check, scenario and option-comparison evidence can be downloaded as indented JSON. Optional AI
+explanations describe calculated evidence. If AI is unavailable or its answer fails the checks, a labelled fixed
+explanation remains available; this is not a failed timetable calculation.
 
 ## What it can and cannot claim
 
 - **How results are made:** code does every calculation; the AI only explains results that code has already
-  calculated, and code checks every figure it cites.
+  calculated. Code checks cited fields and selected facts; these checks do not verify every claim in the text.
 - **Checked:** 21 outings checked by hand against the city's PDF timetables all match the engine, including 5
-  held-out cases written before the engine first ran on them. In a 20-question test, the AI invented no times,
-  fares or stops. 322 automated tests pass.
+  held-out cases written before the engine first ran on them. The [human review of 20 AI answers](evals/results/r8-final-human-review-20261129.json)
+  graded all 20 answers correct, with none invented, missing or wrong. Its evidence combines 19 recorded answers
+  and one separately rechecked answer after an instruction correction. A recorded full-suite run passed 322 automated tests.
 - **Not claimed:** that a bus will actually run. Results follow the published timetable for one data snapshot, with
   no delays or cancellations.
+- **Option ranking:** the search compares a limited set, not every possible timetable. A high rank does not
+  establish an optimal schedule, available drivers or vehicles, feasible operating costs, or benefits to real residents.
+- **City context:** the population and commuting counts are from the 2020 Census and cover all Annaka City.
+  Commuting figures include all transport modes. These are not current passenger flows, bus demand or weights
+  for the fictional checks.
 - **Out of scope:** rail, taxis, the on-demand Anna-car and the two An-bus lines missing from the data. "No suitable
   journey" does not mean no car-free trip exists. Walking time is the user's estimate; one transfer at most.
 - **Demo only:** the app runs on your own computer, uses fictional accounts and outings, and never books transport.
@@ -151,7 +216,9 @@ GTFS feed + manifest → data layer (SQLite) → daily timetable → journey eng
 
 - One engine serves the resident screen, the planner pages and the command line. Only the data layer touches storage.
 - The AI gets the calculated result and returns text only; it has no tools.
-- The map is drawn locally from the data; no map service is used.
+- Locally served Leaflet draws GTFS routes and stops over OpenStreetMap street tiles in one map. The layers share
+  a geographical projection and pan/zoom. Tile requests describe the viewed public map area, not private outings.
+  If tiles fail, the vectors remain; without JavaScript, a local SVG shows the published coordinates.
 - The server checks role and ownership on every request.
 
 ## Data
@@ -169,6 +236,15 @@ GTFS feed + manifest → data layer (SQLite) → daily timetable → journey eng
   [to Matsuida](https://www.city.annaka.lg.jp/uploaded/attachment/21628.pdf)) routes, dated June 1, 2026.
 - **Fares:** the data's fare tables (¥300 per boarding); the ¥500 one-day pass from the city's
   [transport guide](https://www.city.annaka.lg.jp/page/2441.html), in `data/fare_passes.json`.
+- **Official city context:** `data/context/annaka.json` records four **2020 Census** counts: 54,907 residents;
+  19,753 aged 65 or older; 12,047 residents working or studying outside Annaka; and 8,831 people living elsewhere
+  who work or study in Annaka. Population figures come from the city's
+  [Fourth Gender Equality Plan, printed p. 5](https://www.city.annaka.lg.jp/uploaded/attachment/10798.pdf#page=10);
+  commuting figures come from its
+  [Urban Planning Master Plan, printed p. 11](https://www.city.annaka.lg.jp/uploaded/attachment/17073.pdf#page=11).
+  The commuting figures count people across transport modes, not daily trips or bus riders. The project supplies English labels
+  and a small numeric summary; it does not redistribute those PDFs or claim their contents are CC BY.
+  See [Annaka City's copyright notice](https://www.city.annaka.lg.jp/site/userguide/6997.html).
 - **Background figures:** [Annaka City public transport plan, FY2026–2030 (summary)](https://www.city.annaka.lg.jp/uploaded/attachment/20228.pdf),
   citing the 2015 Gunma person-trip survey; [MLIT transport-gap policy (2026)](https://www.mlit.go.jp/sogoseisaku/transport/content/002005747.pdf);
   [Daisen City shared-taxi survey](https://www.city.daisen.lg.jp/uploads/contents/archive_0000001524_00/03_H30_noriai.pdf);
@@ -179,6 +255,12 @@ GTFS feed + manifest → data layer (SQLite) → daily timetable → journey eng
 - Runtime: Python standard library and SQLite. Development: pytest, Hatchling.
 - Optional AI: MIT Parley (MIT-managed; Claude models on Amazon Bedrock) through the `anthropic` Python package
   (Apache 2.0).
+- Map library: [Leaflet 1.9.4](https://leafletjs.com/reference-1.9.4.html), with JavaScript and CSS served locally
+  from the [versioned source](https://github.com/Leaflet/Leaflet/tree/v1.9.4) and its BSD 2-Clause licence retained.
+  No CDN is needed for the map library.
+- Street tiles: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), with visible attribution.
+  Internet access is required for the street layer. Tiles load as the map is viewed, with ordinary browser caching
+  and no bulk download or offline prefetch, following the [tile usage policy](https://operations.osmfoundation.org/policies/tiles/).
 - AI coding assistants (Claude Code and Codex) were used during development.
 
 ---
@@ -192,7 +274,8 @@ Life Without Driving は、運転できない住民が、バスで通院や買�
 
 ## 背景
 
-安中市では移動の78%が車で、バスは0.1%です。住民の約30%は公共交通の圏外に住んでいます（安中市地域公共交通計画）。
+2015年の群馬県パーソントリップ調査では、安中市の移動の78%が車、0.1%がバスでした。安中市地域公共交通計画では、
+住民の約30%が公共交通の圏外に住むとされています。これらは過去の背景データで、現在の需要を測った数字ではありません。
 こうした交通空白の解消は、国土交通省も2026年の方針で取り上げています。運転できない人の多くは高齢者で、市のバスに頼っています。
 平日の便数は、路線あたり両方向あわせて9〜30本です。
 
@@ -211,11 +294,18 @@ Life Without Driving は、運転できない住民が、バスで通院や買�
 
 住民と担当者が同じ計算を使い、同じ根拠で外出を見られるようにします。
 
-- **住民：** 予約の時刻と帰宅の締切を入れ、その日の外出が時刻表の上で成り立つか、運賃はいくらかを確かめます。成り立たない
-  ときは、最初に引っかかった条件を示します。
+- **住民：** 予約の時刻、帰宅の締切、任意の外出目的を入れ、その日の外出が時刻表の上で成り立つか、運賃はいくらかを確かめます。
+  成り立たないときは最初の条件を示します。別の明示操作で、担当者の集計用に粗い要約を共有できます。
 - **担当者（改正の事前比較）：** 時刻表の変更案を、手で検証した典型的な外出16件に当て、どれが良くなり、どれが悪くなるかを比べます。
-- **担当者（成り立たない場所の把握）：** 住民の確認が集まったときに見えるはずの傾向を、架空の確認120件で示します。地区・目的・
-  時間帯ごとに、成り立つ件数を数えます。
+- **担当者（成り立たない場所の把握）：** 住民が明示的に共有した判定を、出発地域・出発時間帯・目的で集計します。
+  別のデータ選択で、生成したサンプル120件も表示できます。これらと参照外出16件は別々に数え、市の公式統計も過去の背景として区別します。
+- **担当者（変更候補の比較）：** 限られた時刻表変更の候補を比べ、参照の外出への計算結果で順位をつけます。AI は計算済みの
+  候補を説明できますが、変更を作ったり適用したりはできません。
+
+画面では固定した比較用の集合を **Reference outings**、生成した記録を **sample checks** と呼び、生成した統計のそばに
+小さく **Sample data** と表示します。操作をわかりやすくする中立的な表現ですが、確認の記録は生成した例のままで、
+出典の詳細とダウンロードする根拠に由来を残します。AI の説明も同じ言葉を使い、データの由来を聞かれたら事実どおり答えます。
+**Resident-shared checks** はこのローカルアプリで明示的に共有した判定で、人数や市の実測需要ではありません。
 
 ## 動かし方
 
@@ -225,9 +315,20 @@ macOS / Linux は bash）。
 **http://localhost:8000/** を開きます。止めるときは **Ctrl+C** です。`resident-a`、`resident-b`、`planner` のどれかで
 サインインします。パスワードは、`setup_demo.py` が `secrets/demo-accounts.txt`（Git には入りません）にだけ書きます。
 
+準備済みのデモを再び開くときは、使うOSの最後の`scripts/serve.py`のコマンドだけを実行します。
+アプリを使う間はそのターミナルを動かしたままにします。localhostが接続を拒否したらサーバーを再起動します。
+インストール、アカウント作成、データ準備を繰り返す必要はありません。
+
 `fetch_gtfs.py` は最新のデータを取得するため、中身が変わっていることがあります。下の結果と同じデータを使うときは、写しを
 `data/raw/annaka/feed.zip`（と `manifest.json`）に置き、`fetch_gtfs.py --from-disk` を使います。AI の説明は任意で、
 MIT Parley の鍵を `.env` に書くと使えます。なくても、決まった文の説明が出ます。
+
+`--romaji` は、出典に対応する読みがある日本語名にローマ字を併記します。住民・担当者の選択肢、保存した外出、変更比較、説明で
+同じ表示を使います。集計の地名の読みは特定の GTFS 停留所から作るもので、地区の公式英語名ではありません。英訳ではなく読みであり、
+元の名前やダウンロードする根拠は変えません。街路地図のタイル内の文字も変えません。
+
+公開 GTFS の路線と停留所を OpenStreetMap の街路に重ね、1つの地図で移動・拡大できます。街路タイルにはネット接続が必要ですが、
+タイルを読めなくても路線と停留所は残ります。JavaScript が使えない場合はローカルの SVG を表示し、時刻表の計算も街路地図に依存しません。
 
 ## 使ってみる
 
@@ -248,13 +349,27 @@ MIT Parley の鍵を `.env` に書くと使えます。なくても、決まっ�
 **時刻表の上では成り立つ**で、09:15に着き、11:57に帰宅します。運賃は現金600円、または1日券500円です。使う便、仮定、
 時刻表の版も表示されます。外出は保存でき（このアカウントだけが見られます）、結果について AI に質問もできます。
 
+**Outing purpose** では通院、買い物、用事、余暇、その他、回答しないから選べます。目的は確認済み入力と保存する外出に残り、
+旅程計算は変えません。結果の **Share with planner** は保存と別の操作です。出発地域、目的、出発の下限の時間帯、計算結果という
+粗い要約を確認して共有します。担当者には集計だけを見せ、アカウント、正確な停留所、外出日、旅程全体は渡しません。
+地域対応がない停留所は推測せず未割当とします。同じアカウントから同じ内容を繰り返し共有しても件数は増えません。
+個人用の保存だけでは共有されず、市に報告を送る操作でもありません。
+
+同じ条件で翌日を確かめるには、この結果の **Check next day — 2026-12-04** を押します。ボタンには選んだ外出日の翌日が
+表示され、押すとその日付を確認したうえで計算します。他の条件はすべて引き継ぎます。AIへの問い合わせや自動保存はしません。
+残したい場合は、別に **Save to my outings** を選びます。時刻表の有効期間外の日付は「判断できない」となります。
+
 結果は次の3つのどれかです。「時刻表の上では成り立つ」、最初に引っかかった条件つきの「合う便がない」、「判断できない」
 （たとえば、データのない日付。データがないことを「便がない」とは扱いません）。「合う便がない」を見るには、日付を日曜にするか
 （「2026-12-06 はバスが走らない」）、帰宅の締切を11:30にします（帰りの便では間に合わない）。
 
-**2. 典型的な外出16件を見る（担当者）。** `planner` でサインインします。各地区からの病院の9時・10時の予約や、午前の
-ショッピングモールなどの外出が、地図と表に出ます。成り立つものが8件、合う便がないものが7件、判断できないものが1件です。
-各外出を開くと理由がわかります。
+**2. Analytics を開く（担当者）。** `planner` でサインインし、`/planner` を開きます。各地区からの病院の9時・10時の予約や、午前の
+ショッピングモールなどの外出を要約と開ける表で示します。成り立つものが8件、合う便がないものが7件、判断できないものが1件です。
+各外出を開くと理由がわかります。**Routes and stops** は公開 GTFS の路線と中立の停留所の印を OpenStreetMap の街路に重ね、
+1つの地図で一緒に移動・拡大します。**Reset map view** で最初の範囲へ戻ります。地理的な背景であり、選択した旅程や検証済みの徒歩経路ではありません。参照の外出16件の下に、
+共有された判定を既定で示す **Area patterns** があり、データ選択で生成サンプルに切り替えられます。公式の2020年国勢調査を示す
+安中市の背景は説明と根拠・出典の詳細より後の最下部に置きます。意味の異なるデータの件数は合算しません。ダウンロード、サインアウト、地図の拡大・縮小を
+含め、操作ボタンは統一した緑色です。
 
 **3. 時刻表の変更を試す（担当者）。** `/planner/scenarios` を開き、変更を選んで比べます。どちらの変更も架空の例で、
 市の案ではありません。
@@ -262,22 +377,51 @@ MIT Parley の鍵を `.env` に書くと使えます。なくても、決まっ�
 - 「北シャトル線（KS）の11:35の便をなくす」：悪くなる2件（hc-001、tc-001）、変わらない13件、判断できない1件。
 - 「平日だけの KS 18:05の便を土曜も走らせる」：良くなる1件（hc-002）、変わらない14件、判断できない1件。
 
-**4. どこで成り立たないかを見る（担当者）。** `/planner/groups` を開き、架空の確認120件（6地区。通院・買い物・用事・余暇）を
-地区・目的・時間帯でまとめます。夕方以降の外出はすべて成り立ちません。最終便が19時ごろに出るためです。5件未満のまとまりは、
-個人がわからないように隠します。
+**Try your own timetable change** では、公開された便を一つ選び、その便をなくす、全停留所の時刻を最大60分早める・遅らせる、
+平日・土曜・日曜のどれかに同じ便を追加する、という変更を試せます。時刻の移動は00:00〜23:59に収まる必要があります。
+追加する便は元の時刻・停留所・運賃を保ち、フィードの有効期間内で、もともと便がある日にだけ走ります。運行のない日曜や祝日に
+新しくサービスを作ることはできません。外出の条件を固定し、一時的な時刻表のコピーで比べるため、保存した基準は変わりません。
 
-担当者のどのページでも、根拠を JSON でダウンロードでき、AI の説明（任意）も使えます。
+**4. Area patterns を見る（担当者）。** **Resident-shared checks** または **Sample checks** を選び、出発地域・目的・出発時間帯で
+まとめます。`/planner/groups` から直接開くこともできます。住民が結果を明示的に共有した後、担当者が画面を読み直すと共有件数が反映されます。
+両方のデータで5件未満の群を隠すため、1件共有しても表が空のことがあります。合計・出力は表示する群だけで、必要なら広い軸でまとめます。
+生成サンプル120件と共有は混ぜません。時刻表の比較は固定した参照外出16件を使い、共有しても比較用の集合には加わりません。
+
+**5. 時刻表の候補を探す（担当者）。** `/planner/options` を開き、公開された便と0〜30分の移動幅を選びます。
+**Compare options** は、用意された2案に加え、選んだ便を5分刻みで早める・遅らせる案を、指定した幅まで比べます。
+同じ日の範囲を外れる案は除きます。コードが、良くなる外出の多い順、次に悪くなる外出の少ない順で順位をつけます。
+同順位の案はシナリオID順です。「未解決」は表示に残し、便益には数えません。**Explain ranked options** は、最上位の候補の
+計算結果だけを AI に説明させる任意の操作です。AI に変更を選ばせたり、時刻表を変えさせたりはしません。
+
+参照の外出、集計、変更比較、候補比較の根拠は、改行と字下げのある JSON でダウンロードできます。AI の説明は計算済みの根拠を
+説明する任意の機能です。AI が使えない場合や回答が照合を通らない場合は、そのことを示した定型の説明が残ります。
+これは時刻表の計算が失敗したという意味ではありません。
 
 ## 何が言えて、何が言えないか
 
-- **結果の作り方：** 計算はすべてコードが行います。AI は、コードが計算した結果を説明するだけで、引用する数字はコードが照合します。
+- **結果の作り方：** 計算はすべてコードが行い、AI はその結果を説明します。コードは引用先の項目と一部の事実を照合しますが、
+  文章中の主張をすべて検証するものではありません。
 - **確かめたこと：** 市の PDF 時刻表と手で照らした21件が、すべてエンジンと一致しました（エンジンを走らせる前に作った未見の
-  5件を含みます）。20問の評価で、AI は時刻・運賃・バス停を作りませんでした。自動テスト322件が通過しています。
+  5件を含みます）。[AIの20問の人による評価](evals/results/r8-final-human-review-20261129.json)では、20件すべてが正しいと判定され、
+  捏造・不足・誤りは0件でした。根拠は記録済みの回答19件と、指示文の修正後に別途再確認した回答1件を組み合わせたものです。
+  記録済みの全テスト実行では、自動テスト322件が通過しました。
 - **言わないこと：** バスが実際に走ること。結果は、一つのデータの写しにある公表された時刻表どおりのもので、遅れや運休は含みません。
+- **候補の順位：** 限られた候補だけを比べており、すべての時刻表を探索するものではありません。順位が高くても、最適な時刻表、
+  運転手や車両の確保、運行費用の実現性、実際の住民への便益を確かめたことにはなりません。
+- **市の背景データ：** 人口と通勤通学の数は2020年国勢調査による安中市全域の数字です。通勤通学の数は交通手段を限定していません。
+  現在の旅客流動やバス需要を表すものではなく、架空の確認に重みをつけるためにも使いません。
 - **対象外：** 鉄道、タクシー、オンデマンドのあんなカー、データにないあんバス2路線。「合う便がない」は、車なしで行く手段が
   ないという意味ではありません。徒歩の時間は利用者の見積もりで、乗り換えは1回までです。
 - **デモであること：** 自分のパソコンの中だけで動き、アカウントと外出は架空で、予約はしません。
 - **弱点：** AI の説明は長く、慎重すぎることが多いです。
+
+## 仕組み
+
+住民画面、担当者画面、コマンドラインは同じ判定エンジンを使い、保存データに触れるのはデータ層だけです。AI は計算結果を受け取り、
+文章だけを返します。操作用のツールは持ちません。サーバーがリクエストごとに役割と保存データの所有者を確認します。
+ローカルから配信する Leaflet で、GTFS の路線・停留所を OpenStreetMap の街路タイルに重ねます。投影法と移動・拡大を共有する
+1つの地図です。タイルへの要求は表示中の公開地図の範囲で、個人の外出ではありません。タイルが読めなくても線と点は残り、
+JavaScript が使えなければ公開座標から描いたローカルの SVG を表示します。
 
 ## データと出典
 
@@ -289,6 +433,12 @@ MIT Parley の鍵を `.env` に書くと使えます。なくても、決まっ�
 - **手の確認：** 市の PDF 時刻表（KS、LL、MS の両方向。2026年6月1日現在）。リンクは英語版にあります。
 - **運賃：** データの運賃表（1回300円）。1日券500円は、市の[公共交通のご案内](https://www.city.annaka.lg.jp/page/2441.html)から
   `data/fare_passes.json` に入れました。
+- **市の公式な背景データ：** `data/context/annaka.json` に **2020年国勢調査** の4つの数を収めています。人口54,907人、65歳以上
+  19,753人、市外へ通勤通学する住民12,047人、市外に住み安中市へ通勤通学する人8,831人です。人口の出典は市の
+  [第4次男女共同参画計画（冊子5ページ）](https://www.city.annaka.lg.jp/uploaded/attachment/10798.pdf#page=10)、通勤通学は
+  [都市計画マスタープラン（冊子11ページ）](https://www.city.annaka.lg.jp/uploaded/attachment/17073.pdf#page=11)です。
+  通勤通学の数は全交通手段の人数であり、1日の移動回数やバス利用者数ではありません。プロジェクトで英語の項目名と小さな数値の要約を作成し、
+  元の PDF は再配布せず、CC BY の資料とも扱っていません。[市の著作権の案内](https://www.city.annaka.lg.jp/site/userguide/6997.html)を参照してください。
 - **背景の数字：** 安中市地域公共交通計画（令和8〜12年度）の概要（2015年の群馬県パーソントリップ調査による）、国土交通省の
   交通空白の方針（2026年）、大仙市の乗合タクシーの調査、総務省の調査（2022年）にある江津市の事例。リンクは英語版にあります。
 
@@ -296,4 +446,9 @@ MIT Parley の鍵を `.env` に書くと使えます。なくても、決まっ�
 
 - 実行時：Python の標準ライブラリと SQLite。開発：pytest、Hatchling。
 - AI（任意）：MIT Parley（MIT が管理。Amazon Bedrock 上の Claude）を、`anthropic` パッケージ（Apache 2.0）で呼びます。
+- 地図ライブラリ：[Leaflet 1.9.4](https://leafletjs.com/reference-1.9.4.html) の JavaScript と CSS を、[版を固定したソース](https://github.com/Leaflet/Leaflet/tree/v1.9.4)から
+  ローカル配信し、BSD 2-Clause ライセンスを保持します。ライブラリの読込に CDN は使いません。
+- 街路タイル：© [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) の出典を見える位置に表示します。街路の層には
+  ネット接続が必要です。[タイル利用方針](https://operations.osmfoundation.org/policies/tiles/)に従い、閲覧に応じて読み込み、通常のブラウザキャッシュを使います。
+  一括ダウンロードやオフライン用の先読みはしません。
 - 開発には、AI のコーディング支援（Claude Code と Codex）を使いました。

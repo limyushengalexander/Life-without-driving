@@ -45,6 +45,17 @@ Rules:
 - Focus on the requested explanation or question; omit unrelated comparisons and background.
 - If DATA does not answer the question, say so plainly. Under "uncertain", list only missing facts relevant to
   the requested explanation or question, not generic unrelated caveats.
+- If asked about taxis and DATA has no taxi information, describe the limitation as "Taxi information is not
+  included in this version yet" (translated into the requested language). Do not promise future coverage or
+  invent taxi availability, fares or journey times.
+- Uncertainty must not contradict the supplied result or deny information already in DATA. A supplied backup
+  is a timetable option; distinguish it from unknown real-world delays. Preserve the scope of the stated
+  reason: no_service_on_date means no service in the checked feed on that date, regardless of transfer limits.
+- Do not infer a service problem or recommend checking a journey merely from an internal identifier.
+- Fare comparisons concern the supplied adult cash and pass options only; do not claim a globally cheapest
+  fare when eligibility or reduced fares are unknown.
+- Each cited_fields entry must be a complete, existing path from the DATA root, starting with outing. or
+  result. Never omit the root prefix, even for nested destination fields. Check every path before replying.
 - Write {language}, in short, plain sentences, for someone reading on a phone. Times as they appear in DATA.
 - Reply with JSON only, no other text:
   {{"answer": "<your explanation>", "cited_fields": ["<dotted paths into DATA you used, e.g. result.outward.depart
@@ -229,7 +240,11 @@ and after it; you did not calculate anything and you must not add to it.
 Rules:
 - Use only facts in DATA (the comparison: the scenario, the counts per label and each outing's results before and
   after). Do not add times, fares, stops, routes, numbers of passengers or residents, costs, or recommendations
-  that are not in DATA. The outings are a small fictional reference set, not a survey of residents.
+  that are not in DATA. The outings are a small synthetic reference set, not a survey of residents.
+- In routine explanations, call these "reference outings" (translated as needed). Keep clear that counts
+  describe outing checks, not residents, passengers or measured demand. Do not add class-project, demonstration
+  or prototype framing. If asked about the data's origin or realism, explain that the outings are prepared
+  example cases, not observed residents' trips; the timetable used to check them is published data.
 - Use supplied counts directly. Do not derive new counts, totals, percentages or rates, or compare derived
   shares, even qualitatively as "similar" or "higher".
 - Do not call a bus the "only", "last" or unique option unless a structured DATA field explicitly establishes
@@ -240,6 +255,16 @@ Rules:
 - Focus on the requested explanation or question; omit unrelated comparisons and background.
 - If DATA does not answer the question, say so plainly. Under "uncertain", list only missing facts relevant to
   the requested explanation or question, not generic unrelated caveats.
+- Uncertainty must not contradict the supplied results or deny information already in DATA. A supplied backup
+  is a timetable option, not evidence about real-world delays. Preserve the scope of each stated reason;
+  do not infer a service problem from an internal identifier.
+- Before saying a fact is missing, check both structured fields and supplied reason text. When information is
+  absent for one outing, name that outing and the specific missing fact; do not generalize this to all outings.
+  A missing dedicated field does not mean the fact is absent from a supplied reason.
+  Keep uncertainty about an outing's date specific to that outing, without denying dates supplied for others.
+  Use those supplied facts as given; do not infer missing dates from scenario titles or internal identifiers.
+- Each cited_fields entry must be a complete, existing path from the DATA root, starting with comparison.
+  Never omit that prefix. Check every path before replying.
 - Write {language}, briefly, for a planner.
 - Reply with JSON only, no other text:
   {{"answer": "<your explanation>", "cited_fields": ["<dotted paths into DATA you used, e.g.
@@ -346,13 +371,22 @@ def client_from_env(env: Mapping[str, str]):
 # --- P2 (Tier 3): the planner asks the AI about the baseline (R8c on the baseline) ---------------------------
 
 BASELINE_SYSTEM = """You answer a transport planner's questions about the baseline in Annaka, Japan: a small set of
-fictional reference outings, each checked by code against the published timetable, and possibly the grouped counts
-of checks of fictional resident outings. You did not calculate anything and you must not add to it.
+reference outings, each checked by code against the published timetable, and possibly grouped outing checks.
+You did not calculate anything and you must not add to it.
 
 Rules:
 - Use only facts in DATA (the baseline: its counts per status and each outing with its result; and, if present,
   the grouped counts). Do not add times, fares, stops, routes, numbers of passengers or residents, costs, or
-  recommendations that are not in DATA. The outings and the grouped checks are fictional, not residents.
+  recommendations that are not in DATA. The reference outings are prepared examples.
+- Respect the grouped source: groups.source = resident_reports means checks explicitly shared through the
+  resident form. Call them "resident-shared checks". They are planned checks, not verified trips taken,
+  passenger counts or measured demand. Otherwise the grouped collection contains generated "sample checks".
+  Never merge these sources or claim private saved outings were shared. A purpose is resident-selected for
+  shared checks, and generated for sample checks; it does not come from the published timetable.
+- In routine explanations, use "reference outings" and the correct grouped source label above (translated
+  as needed). Counts describe checks, not residents or passengers. Do not add class-project, demonstration
+  or prototype framing. If asked about origin, explain the supplied source accurately; the timetable is
+  published data. Hidden groups provide no individual records, sizes, purposes or outcomes to infer.
 - Use supplied counts directly. Do not derive new counts, totals, percentages or rates, or compare derived
   shares, even qualitatively as "similar" or "higher".
 - Do not call a bus the "only", "last" or unique option unless a structured DATA field explicitly establishes
@@ -363,6 +397,12 @@ Rules:
 - Focus on the requested explanation or question; omit unrelated comparisons and background.
 - If DATA does not answer the question, say so plainly. Under "uncertain", list only missing facts relevant to
   the requested explanation or question, not generic unrelated caveats.
+- Uncertainty must not contradict the supplied results or deny information already in DATA. Preserve the scope
+  of each stated reason; do not infer a service problem from an internal identifier.
+- Keep grouped checks separate from reference outings. Do not use a reference outing's reason to explain a
+  group's count; grouped counts alone do not give reasons for those checks.
+- Each cited_fields entry must be a complete, existing path from the DATA root, starting with baseline. or
+  groups. Never omit the root prefix. Check every path before replying.
 - Write {language}, briefly, for a planner.
 - Reply with JSON only, no other text:
   {{"answer": "<your answer>", "cited_fields": ["<dotted paths into DATA you used, e.g.

@@ -82,6 +82,20 @@ affected (D-27), screens (Alex), comparison with a stored baseline snapshot (the
 
 Newest first. Old entries are not rewritten.
 
+### 2026-11-29 15:41:50.717 — Locate the ODPT alternative-suggestion proposal (D-32/D-33)
+
+- **Question:** during the p16 review, Alex asked whether suggesting alternatives was already planned for ODPT.
+- **Existing proposal:** OR12 and candidate R17 search over shifts of existing trips, bounded by at most [k] shifts of at most [s] minutes; those limits are not yet chosen. R18 reports which failing outings become possible, which working outings become unsuccessful, and the operating assumptions. The option table starts with shifting trips; adding a trip is a later extension. Code would calculate candidate effects and AI would explain the evaluated evidence.
+- **Scope distinction:** D-32 and the D-33 build order remain open proposals: change search is the proposed second ODPT stage. Separately, OR6/candidate R12 concern resident alternatives such as another time or on-demand service, conditional on available data, with the Anna-car data check planned for December 4. This does not establish that a replacement for the 11:35 cut has been evaluated.
+- **Decision:** clarification of the existing proposal only; no new approval, scope change, implementation or p16 grade. Current implementation status stays in plan.md.
+
+### 2026-11-29 03:30:04.424 — Clarify specified changes versus searching for replacements
+
+- **Question:** after accepting the p16 fallback correction, Alex asked whether evaluating alternative timetables belongs now or in ODPT.
+- **Clarification:** R6 already evaluates the two specified changes in D-44; the engine's remove/shift/copy operations also support a developer-authored scenario through the CLI, while the web comparison allowlist exposes only the two agreed scenarios. p16's supplied comparison contains no evaluated replacement for its cut. The Saturday addition is a separate scenario, not evidence that it repairs the 11:35 removal.
+- **Guidance:** a single explicitly defined replacement could be evaluated as a bounded extension using the same inputs and timetable-copy comparison; creating a planner editor or automatically searching/ranking replacements is the ODPT direction in OR12/R17 and open D-32. Operating constraints would need to be specified, and AI would explain code-calculated comparisons. Recommend retaining the two agreed class scenarios while completing human testing and the final recording.
+- **Decision:** this answers a scope question; it does not approve a new scenario, accept D-32 or implement a feature. No contract or status change.
+
 ### 2026-11-24 14:09 — Unit created; scenario format, rules and two scenarios (D-44)
 
 - **Question:** how are timetable changes written, how is each outing labelled, and which two changes are frozen?
@@ -154,6 +168,20 @@ Newest first. Old entries are not rewritten.
 ## 経緯
 
 新しい順。過去の項目は書き換えない。
+
+### 2026-11-29 15:41:50.717 — ODPTの代替案提案の位置づけを確認（D-32/D-33）
+
+- **問い：** p16の確認中、代替案を提案する機能がODPT向けの計画にすでにあるかをAlexが尋ねた。
+- **既存の案：** OR12と候補R17では、既存便を1本あたり最大[s]分、最大[k]本までずらす範囲で探索する。上限値は未決。R18は解決する外出、成立しなくなる外出と運行の前提を示す。選択肢表では便の時刻移動から始め、便の追加は後の拡張。候補の影響をコードで計算し、AIは評価された根拠を説明する。
+- **範囲の区別：** D-32とD-33の作業順は未決の案で、変更探索はODPTの第2段階として提案されている。別にOR6・候補R12では住民向けの別の時間やオンデマンドの代替を扱うが、利用可能なデータが条件。Anna-carのデータ確認は12月4日の予定。11:35便の削減を補う代替案が評価済みという意味ではない。
+- **決定：** 既存案の説明だけで、新しい承認・範囲変更・実装・p16の採点は行わない。実装の現状はplan.mdに置く。
+
+### 2026-11-29 03:30:04.424 — 指定した変更の評価と代替案の探索を区別
+
+- **問い：** p16の定型文の修正を受け入れたうえで、代替時刻表の評価を今行うかODPTで行うかをAlexが尋ねた。
+- **整理：** R6はD-44の指定済み2変更を評価する。エンジンの削除・時刻移動・コピー操作は開発者が書いた追加シナリオをCLIで評価できるが、画面の許可リストは合意した2件のみ。p16へ渡す比較には削減を補う代替案の評価がなく、土曜の追加は別のシナリオで11:35削減を補える根拠ではない。
+- **案内：** 明確に指定した代替案1件なら、同じ入力と時刻表コピーによる比較を用いる限定した拡張として評価できる。担当者の編集画面や代替案の自動探索・順位付けはOR12/R17と未決のD-32にあるODPTの方向。運行制約を定め、AIはコードによる比較結果を説明する。授業では合意済み2件を維持し、人による確認と最終録画を終えることを推奨する。
+- **決定：** 範囲への質問に答えたもので、新シナリオの承認、D-32の採用、機能実装ではない。契約や状態は変更しない。
 
 ### 2026-11-24 14:09 — 単位を作った。シナリオの形、決まり、2つのシナリオ（D-44）
 

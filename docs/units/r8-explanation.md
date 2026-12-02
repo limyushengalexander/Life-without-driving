@@ -35,7 +35,14 @@ scenarios/s1-remove-ks-1135.json --explain [--question "..."] [--lang en]`.
    qualitative comparisons of derived shares. A supplied journey does not establish that a bus is the only,
    last or unique option; that claim requires an explicit structured fact. Answers and uncertainty should
    address the requested question. These are instructions to the model, not additional semantic proof from
-   the code checks, so live answers still need review.
+   the code checks, so live answers still need review. Uncertainty must not contradict supplied facts, reasons
+   or timetable backups. Internal identifiers do not establish service problems. Resident fare comparisons
+   are limited to the supplied adult cash/pass options, and grouped counts cannot inherit reasons from
+   unrelated reference outings. Citation instructions require complete paths from the DATA root, retaining
+   the outing/result, comparison or baseline/groups prefix; an invalid path is still rejected.
+   For a taxi question with no taxi data, describe the limit as "Taxi information is not included in this
+   version yet", translated into the requested language. "Yet" does not promise future coverage or establish
+   taxi availability, fares or journey times.
 2. Code checks the reply before showing it. Every clock time (`8:13`, `8時13分`, `9時半`), yen amount (`1,200円`,
    `¥500`), number of minutes and known stop name in the answer must be in the data or in the person's own
    questions, and every cited field must exist in the data. Otherwise the answer is discarded.
@@ -54,7 +61,15 @@ scenarios/s1-remove-ks-1135.json --explain [--question "..."] [--lang en]`.
    format is best-effort and server-side fallback after a refusal is not available, so step 2 and step 3 matter.
 5. Planner (P1, D-46): the same steps with `{"comparison"}` as the data and planner rules (the outings are a small
    fictional set, not residents; never treat "unresolved" as "no effect"; no passenger numbers, costs or
-   recommendations). The check adds: every count of outings (`2件`, `3 outings`) must be one of the counts or the
+   recommendations). The introduction calls them a "small set of reference outings" without repeating
+   "fictional" there. The scenario panel separately labels the data as fictional demonstration outings, not
+   resident or passenger counts. The answer must still distinguish outing counts from people; if asked about
+   the data's origin or realism, it must explain that these are fictional cases, not observed residents' trips.
+   Before saying information is absent, inspect both structured fields and supplied reason text. Name the
+   specific outing and missing fact; do not generalize one outing's absent field to the entire set. A missing
+   dedicated date field does not erase a date present in a reason. Use supplied dates as given, without
+   inferring another outing's date from the scenario title or internal identifiers.
+   The check adds: every count of outings (`2件`, `3 outings`) must be one of the counts or the
    number of outings, and every outing id (`hc-001`) must be in the comparison; cited fields must start with
    `comparison.`. The fixed text is a summary written by code: the counts and the outings for each label except
    "unchanged". Yen amounts written inside the data's text (for example a reason's "budget of ¥400") count as data,
@@ -96,7 +111,7 @@ with their reasons, hc-005 as unresolved (not "no buses"), and 松井田 as the 
 also compared shares by area itself (13 of 18 against 22 of 31), arithmetic not in the data that the checks cannot
 see. `prepare_demo.py` creates a new immutable baseline when inputs, results or provenance change; it retains
 older snapshots and leaves accounts untouched. Identical content returns the same snapshot. P2 uses the stored
-snapshot selected by the application, not a live recomputation. The active demo baseline is reported in README.
+snapshot selected by the application, not a live recomputation. The active demo baseline is reported in plan.md Current status.
 
 ## Evaluation ([P] = 10 for Tier 2, 20 for Tier 3; D-47)
 
@@ -125,15 +140,182 @@ were sent the outing files' expected answers and notes, and 11:18 also had the "
 inspect arithmetic not supplied by code, such as p18 comparing area shares, rather than treating passing code
 checks as semantic proof.
 
+**Budget-only continuation.** When a provider budget prevents a subset from returning any model reply, those
+prompts may be continued separately if code, approved questions, model and exact provider inputs still match.
+Keep the interrupted record intact and record per-row sources and file hashes in a two-stage completion record.
+This is not a fresh single-batch evaluation or permission to replace weak answers. Human grading still covers
+all 20 displayed answers, including any remaining fallback.
+
 ## Not in this unit
 
-Screen layout and route authorization (Alex; [workspace unit](midpoint-workspaces.md)), and re-checking the
-outing with new conditions from a question (the engine would have to run again). The 20-prompt evaluation is
-part of this unit. The explanation client exposes no action tools or tool-execution loop.
+Screen layout and route authorization (Alex; [workspace unit](midpoint-workspaces.md)), and calculating a new
+outing from a question. Under D-52, the resident application offers a button labelled with the next calendar
+date after the checked outing's date. Only an explicit click starts the ordinary deterministic check for that
+date with the other outing conditions unchanged. Asking about another day or receiving an explanation does
+not activate that action. The 20-prompt evaluation is part of this unit. The explanation client exposes no
+action tools or tool-execution loop; the dated button belongs to the workspace, not the AI layer.
 
 ## Decision log
 
 Newest first. Old entries are not rewritten.
+
+### 2026-11-29 16:14:16.054 (Boston) — Clarify the class access-control assessment wording
+
+- **Request:** Alex asked to describe access control as a pass for implemented UI/API checks, with AI-action-tool testing not applicable to the class project and possible ODPT tools still under discussion.
+- **Wording:** Updated only the latest bilingual assessment in [plan.md Current status](../plan.md#current-status), stating the absence of class AI action tools as the reason for non-applicability. Preserved historical assessments and the distinction between an inapplicable test and a passed test.
+- **Boundary:** No implementation or scope change under D-45/D-46/D-49, and no approval of ODPT tool calling or D-32; this is assessment wording, not a new design decision.
+
+### 2026-11-29 16:04:17.898 (Boston) — Clarify AI action tools and the ODPT proposals (D-32/D-45/D-46/D-49)
+
+- **Question:** What is an AI action tool, and was it committed to for ODPT?
+- **Clarification:** A model-callable tool lets the AI request an application function, such as checking a different date, retrieving authorized evidence or comparing a proposed timetable. A tool can be read-only or change stored state. The application executes the function and enforces permissions; the model does not grant itself access. The explanation client supplies no tool definitions or execution loop. The D-52 next-day button is an explicit user action, not an AI tool.
+- **Scope reviewed:** OR6/R12 describe resident alternatives, and OR12/R17/R18 describe planner change search. D-32 and the D-33 build order are open proposals. Those functions can use ordinary code with AI explaining calculated results; they do not establish an accepted commitment to AI tool calling. The proposal's AI-tool access-test wording is distinct from a decision to implement such tools.
+- **Disposition:** Explanation of the existing boundary only; no feature, scope or acceptance decision, and no body or current-status change.
+
+### 2026-11-29 15:52:47.197 (Boston) — Approve p16 and close the acceptance review (D-47)
+
+- **Question:** does Alex approve the remaining p16 answer, which explains only the supplied scenario and
+  says that no replacement timetable has been evaluated?
+- **Decision:** Alex said **“p16 approved”**. Together with the explicit p17–p20 approval at 15:46:29.896,
+  this completes human review of the 20 selected answers under D-47. It does not approve an ODPT
+  alternative-timetable search or expand the class scope.
+- **Evidence:** the [acceptance index](../../evals/results/r8-final-human-review-20261129.json) selects original
+  p01–p14 and p16–p20 from the two-stage evaluation, plus the separately approved corrected p15. Source
+  answers, per-row provenance and wording/usefulness notes remain intact. The original p15 remains excluded
+  and ungraded; the historical November 25 result is unchanged. This is acceptance across recorded instruction
+  versions, not a fresh all-20 run on the latest code or a new test result.
+- **Body changes:** no explanation-contract change. Record the confirmation here and the completed AI
+  reliability condition in plan.md; usability, reproduction and video work retain their separate requirements.
+
+### 2026-11-29 15:28:22.486 (Boston) — Approve the separate corrected p15 (D-47)
+
+- **Question:** does Alex approve the new p15 answer from the separate live check, after reviewing its answer
+  and uncertainty?
+- **Decision:** Alex replied **“Yes”**, approving that answer as `correct` under the existing D-47 review.
+  This approval applies to p15 in [the 15:16:12 live record](../../evals/results/r8-p15-live-20261129-151612.json),
+  not the original p15 in the completed two-stage evaluation, and does not approve p16–p20.
+- **Evidence and recording:** retain the live record unchanged and put the grade and confirmation in its
+  [human-review derivative](../../evals/results/r8-p15-live-20261129-151612-human-reviewed.json).
+  The [acceptance index](../../evals/results/r8-final-human-review-20261129.json) references original p01–p14,
+  this corrected p15, and original p16–p20, with each of the 20 prompt IDs listed once and source provenance
+  preserved. It explicitly selects the new p15 for acceptance; it does not replace a source row or represent
+  a new 20-prompt execution. The original p15 remains unapproved in its original-answer review record.
+- **Body changes:** none to the explanation contract. Record the new confirmation here and update approval
+  counts only in plan.md. This is grading under D-47, not a new design decision, model run or full-suite check.
+
+### 2026-11-29 15:10:58.977 — Approve p11–p14 and request a separate p15 correction (D-46/D-47)
+
+- **Question:** which original answers are approved, and how should p15's overly broad uncertainty be corrected?
+- **Decision:** Alex explicitly approved the original p11–p14 and requested changes to p15. This does not
+  approve the original p15 or an answer that has not yet been produced. Record the four approvals in the
+  separate human-review record without changing the source evaluation.
+- **Evidence:** p15 says outing dates are not given, but the supplied reason text contains dates for hc-004,
+  hc-005 and tc-002. Its narrower uncertainty about hc-002's date is supported. Counts and journey effects
+  match the comparison; the correction concerns how missing information is described.
+- **Considered:** rewrite the recorded answer manually, insert a new answer into the old 20-prompt record,
+  or clarify the general scenario instructions and retain a separate audited live check.
+- **Chosen method:** use the separate check. Missing-information claims must name the relevant outing or
+  field, and supplied reason text counts as evidence even without a dedicated date field. Do not add
+  case-specific expected answers, change the engine result or relax existing validation. Keep the original
+  answer and all earlier evidence; a new response requires its own human review under D-47.
+- **Dated verification:** 73 existing explanation/evaluation tests passed in 11.04 seconds after the final
+  instruction edit. The [first targeted attempt](../../evals/results/r8-p15-live-20261129-151439.json)
+  returned an API connection error, with no model reply, and displayed the unchanged fixed summary. Retain
+  this attempt; it does not demonstrate a corrected model answer.
+- **Separate live result:** [r8-p15-live-20261129-151612.json](../../evals/results/r8-p15-live-20261129-151612.json)
+  ran at 15:16:12–15:16:37 Boston and displayed one AI answer, with no rejection, fallback or flag. The answer
+  limits date uncertainty to hc-002 while retaining hc-005's date and unresolved result. The supplied counts,
+  journey times and adult cash/pass fares are preserved. Content review proposes `correct`; the authoritative
+  grade remains null. The audited request excludes expected answers and review notes. This is a separate
+  targeted check, not a full 20-prompt rerun or a replacement in the frozen record. The running server was not
+  restarted during the work.
+- **Body changes:** document the general distinction between an absent field and facts already supplied in
+  other fields, including the ban on inferring dates from scenario titles or internal identifiers. Current
+  approval counts belong only in plan.md.
+
+### 2026-11-29 13:46:21.338 — Keep the dated next-day check separate from AI explanations (D-52)
+
+- **Question:** how should a resident act on the explanation that another date needs a new timetable check?
+- **Considered:** editing the date manually, letting a natural-language question trigger recalculation, or
+  offering an explicit button showing the target date.
+- **Decision:** Alex chose the dated button. The target is the calendar day after the checked outing's date,
+  not an inferred date from the computer clock. The application keeps the other outing conditions and runs
+  the deterministic check only when the person clicks. A question or AI reply cannot activate it.
+  This records Alex's explicit choice; it does not infer Taka's approval.
+- **Boundary:** D-52 covers the workspace action. D-45/D-46 still give the AI only supplied results to explain;
+  no action tools, automatic rerun or alternative-timetable search are added. The button does not change a
+  recorded answer's human grade or replace evidence in the frozen 20-prompt evaluation.
+- **Body changes:** clarify the next-day application's responsibility and the explanation layer's unchanged
+  boundary under "Not in this unit"; implementation detail belongs in the [workspace unit](midpoint-workspaces.md).
+
+### 2026-11-29 13:43:40.400 — Refine taxi and reference-outing wording (D-45/D-46)
+
+- **Question:** can p08 say taxi information is not included "yet", and can p10 omit "fictional" from its
+  introductory reference-outing sentence while keeping the data's nature clear elsewhere?
+- **Considered:** repeat the full data label in each introduction, or use the requested wording with a separate
+  visible disclosure and preserve a truthful answer when the origin or realism of the cases is asked about.
+- **Implementation:** refine the existing resident and scenario instructions generally. When taxi information
+  is absent, say it is not included in this version yet, without promising future coverage. Call the planner's
+  input a small set of reference outings in the introduction; keep the scenario panel's separate fictional-data
+  label and the rule to explain their fictional origin when asked. No resident/passenger counts or taxi facts
+  are invented. These wording refinements remain within D-45/D-46; they do not add taxi service or observed trips.
+- **Dated verification:** [r8-wording-live-20261129-140100.json](../../evals/results/r8-wording-live-20261129-140100.json)
+  records two live answers, both displayed, with no rejected answers, fallbacks or flags. Review against the
+  exact sent DATA found the requested wording, valid citations and supported uncertainty, and proposed
+  `correct` for both. The proposals are not human approval; the two authoritative grades remain null in that
+  record. Expected answers and review notes were not sent to the model.
+- **Evidence boundary:** retain this targeted check separately. It does not replace either answer in the frozen
+  20-prompt records, rerun the full evaluation, or extend the five existing human approvals to new answers.
+- **Body changes:** add the taxi wording rule and clarify the scenario introduction and separate disclosure.
+
+### 2026-11-29 11:31:28.299 — Continue only the five budget-blocked prompts (D-47)
+
+- **Question:** after updating the Parley budget, can the latest evaluation continue from its 15 live answers?
+- **Process:** yes. The prompts are independent requests, with no shared conversation. Preserve p01–p15 from
+  `r8-final-live-20261129-044808.json` exactly; call only p16–p20, whose recorded failures were budget errors
+  with no model reply. Verify the code/prompt hashes and exact supplied DATA, system instructions and question
+  against the interrupted run before calling the provider. A mismatch prevents this continuation.
+- **Evidence:** retain the original 20-row interrupted record and its five errors. Save the five new responses
+  separately. A completed 20-prompt record must name both stages, source file hashes and the source of every
+  row; label it a budget continuation, not a fresh single-batch run. Do not select better answers from older runs.
+- **Grading:** preserve null authoritative grades until a person reviews all 20 displayed answers and any raw
+  rejected output. The same good-answer criteria, model and D-47 human-review requirement apply.
+- **Body changes:** clarify how a budget-only interruption can be continued without silently replacing evidence;
+  this is an evaluation-process choice, not a new feature or changed pass condition.
+
+### 2026-11-29 04:49:03.230 — Require complete citation paths in the existing reply format (D-45/D-46/D-49)
+
+- **Question:** why did the second full rerun reject a useful answer to the question about tomorrow?
+- **Evidence before the edit:** in `evals/results/r8-final-live-20261129-044142.json`, p06 cited
+  `destinations.0.stop` instead of `outing.destinations.0.stop`. Its correct date-specific explanation was
+  discarded; the safe fixed display did not supply the original rubric's advice to check the new date.
+  Draft semantic review therefore retains this as a missing displayed answer, not an automatic pass for abstaining.
+- **Implementation:** explicitly require complete existing paths with the root prefix for each of the three
+  explanation modes. This clarifies the existing validation contract; it does not repair or accept an invalid
+  citation, change the fallback, add expected answers or change the question set.
+- **Verification:** the captured invalid citation precedes the edit; all 73 existing explanation/evaluation tests
+  passed afterwards. Preserve this second run and rerun the complete approved set separately. Human grades
+  remain unset until review; do not splice successful answers across runs or erase raw failures.
+- **Body changes:** document complete-path guidance under the existing grounding procedure.
+
+### 2026-11-29 04:42:02.867 — Re-evaluate uncertainty against supplied evidence (D-45/D-46/D-47/D-49)
+
+- **Question:** can a fresh evaluation close the historical missing p16 answer without changing old grades?
+- **Evidence before the edit:** a separate live p16 pilot supplied an explicit, cited limitation. The first full
+  rerun, `evals/results/r8-final-live-20261129-043236.json`, displayed all 20 answers, but draft semantic review
+  found p01 denying supplied backup information and p14 suggesting transfers might overcome a date with no
+  service in the checked feed. Technical acceptance therefore did not establish correctness. Fare and
+  identifier wording also needed qualification. This run is retained, with authoritative grades unset.
+- **Implementation:** clarify the existing grounding instructions, not the journey calculation or data contract.
+  Uncertainty must respect supplied facts/reasons/backups; identifiers do not prove service problems; adult
+  cash/pass comparisons do not establish the cheapest fare for every rider; group reasons cannot be borrowed
+  from reference outings. No expected answers, case-specific values or new alternative-timetable feature are added.
+- **Verification method:** the retained live failures precede the instruction edit; 73 existing explanation and
+  evaluation tests passed afterwards. Rerun all 20 approved prompts as one separately named batch, never splice
+  a successful pilot into a batch. Keep historical hashes and per-request provenance; human grading remains
+  required by D-47. The original p17 note describes five cases, so review against the actual 16-case DATA;
+  p12 must not invent earlier departures merely because the old grading note mentions them.
+- **Body changes:** clarify grounding boundaries and correct the baseline-status pointer to plan.md.
 
 ### 2026-11-27 17:47:43.963 — Alex accepts the revised fallback (D-45/D-46/D-49)
 
@@ -294,7 +476,12 @@ Newest first. Old entries are not rewritten.
    「時刻表のうえでは行ける」と言う、足りないことは言う、JSON（`answer`、`cited_fields`、`uncertain`）で答える
    住民・比較・基準の指示は、件数・合計・割合・率の計算や、計算していない割合の定性的な比較も禁止する。表示された経路だけで
    「唯一」「最終」の便とは言えず、構造化されたデータにその事実が必要。説明と不明点は質問に関係するものに絞る。
-   これはモデルへの指示であり、コードが意味全体を証明するものではないため、実際の回答の確認は必要
+   これはモデルへの指示であり、コードが意味全体を証明するものではないため、実際の回答の確認は必要。
+   不明点は渡した事実・理由・時刻表上の予備経路と矛盾してはならず、内部IDだけから運行上の問題を推測しない。
+   住民の運賃比較は渡した大人の現金・1日券に限り、集計の理由を別の参照外出から推定しない。引用はDATAのルートからの
+   完全なパスで、outing/result・comparison・baseline/groupsの接頭辞を残すよう指示する。不正なパスは引き続き捨てる
+   タクシーについて質問され、そのデータがない場合は、指定された言語で「タクシーの情報は、このバージョンにはまだ含まれていません」と
+   説明する。「まだ」は将来の対応を約束するものではなく、利用可否・運賃・所要時間を示すものでもない
 2. 答えを出す前にコードが確かめる。答えに出てくる時刻（`8:13`、`8時13分`、`9時半`）、金額（`1,200円`、`¥500`）、分数、知っている停留所名は、データか本人の
    質問の中になければならない。挙げた欄はデータになければならない。そうでなければ答えを捨てる
 3. 決まった文（R8b、D-45/D-46/D-49）：AI の設定がない、AI のエラー、拒否、決まった JSON でない、答えを捨てた、のどれでも、住民にはエンジンが書く
@@ -307,7 +494,13 @@ Newest first. Old entries are not rewritten.
    コミットしない `.env` に置き、キーは表示しない。Parley が Claude を動かす Bedrock では、答えの形の指定は守られる保証がなく、拒否されたときの自動の
    切り替えもないので、2 と 3 が大事
 5. 担当者（P1、D-46）：データを `{"comparison"}` にし、担当者向けの決まり（外出は少数の架空のもので住民ではない、「判断できない」を「影響なし」と
-   しない、乗客数・費用・提言は言わない）で同じ手順。確認を足す：外出の件数（`2件`、`3 outings`）は件数のどれかか外出の総数、外出の ID（`hc-001`）は
+   しない、乗客数・費用・提言は言わない）で同じ手順。導入では「少数の参照外出」と呼び、そこで「架空」を繰り返さない。
+   シナリオ画面の別の表示には、架空のデモ外出であり住民数・利用者数ではないことを明記する。回答も外出件数と人数を区別し、
+   データの出所や現実の移動かを聞かれたら、観測した住民の移動ではなく架空の例と説明する。
+   情報がないと述べる前に、構造化された項目と渡した理由の文の両方を確認する。該当する外出と不足する事実を示し、
+   ある外出に項目がないことを集合全体に広げない。専用の日付欄がなくても理由の文にある日付は使える。
+   渡した日付はそのまま使い、シナリオ名や内部IDから別の外出の日付を推測しない。
+   確認を足す：外出の件数（`2件`、`3 outings`）は件数のどれかか外出の総数、外出の ID（`hc-001`）は
    比較の中になければならない。挙げる欄は `comparison.` で始まる。決まった文は、コードが書く要約（件数と、「変化なし」以外のラベルの外出）。データの
    文の中の金額（理由の「budget of ¥400」など）もデータとみなす（住民向けも同じ）。確かめないこと：文が外出と正しいラベルを結びつけているか
 
@@ -336,7 +529,7 @@ ID は基準の中、件数はデータの中の数のどれか、挙げる欄�
 テストは `tests/test_explain_baseline.py`。本物での確認（11/25、地域ごとのまとめつき）：行けないのは hc-002 と hc-004 で理由つき、hc-005 は判断できない
 （「バスがない」ではない）、行けない判定がいちばん多い地域は松井田、と答えた。AI は地域ごとの割合（18件中13件と31件中22件）も自分で比べた。データにない計算で、
 確認では見えない。`prepare_demo.py` は入力・結果・出典が変わると新しい変更不可の基準を作り、以前の基準を保存し、アカウントは変えない。
-同じ内容なら同じ基準を返す。P2はアプリが選んだ保存済みの基準を使い、その場で再計算しない。使用中のデモ基準はREADMEに記載する。
+同じ内容なら同じ基準を返す。P2はアプリが選んだ保存済みの基準を使い、その場で再計算しない。使用中のデモ基準はplan.mdの「今の状態」に記載する。
 
 ## 評価（Tier 2 は [P] = 10、Tier 3 は 20。D-47）
 
@@ -356,14 +549,142 @@ ID は基準の中、件数はデータの中の数のどれか、挙げる欄�
 それより前の実行（11:07・11:18・11:23）は採点しない：住民の問いに外出のファイルの期待値とメモが送られ、11:18には「2時間」の不具合もあった。
 採点では、p18の地域ごとの割合比較など、コードが渡していない計算も調べる。コードの確認を通ったことを意味内容の正しさの証明にしない。
 
+**予算だけによる中断の継続。** 予算のため一部の問にモデルの返答がなかった場合、コード・承認済みの質問・モデル・送信内容が同じなら、
+その問だけを別に続けられる。中断した記録を保ち、2段階の完了記録に各行の出典とファイルのハッシュを示す。新しい一括評価や、
+弱い答えを差し替える許可ではない。定型文が残る場合も含め、人が20件すべての表示回答を採点する。
+
 ## この単位でやらないこと
 
-画面の配置と経路の権限制御（Alex、[画面の単位](midpoint-workspaces.md)）、質問の新しい条件で外出を判定し直すこと（エンジンをもう一度動かす必要がある）。
-20問の評価はこの単位に含む。説明クライアントには操作ツールやツール実行処理はない。
+画面の配置と経路の権限制御（Alex、[画面の単位](midpoint-workspaces.md)）、質問から新しい外出を計算すること。
+D-52では、住民アプリに、判定した外出の日付の翌日を明示したボタンを用意する。本人が明示的に押したときだけ、日付以外の条件を保って
+通常の決定的な計算を行う。別の日を質問したり説明を受けたりしても、この操作は起動しない。20問の評価はこの単位に含む。
+説明クライアントには操作ツールやツール実行処理はなく、日付つきのボタンはAI層ではなく画面の機能である。
 
 ## 経緯
 
 新しい順。過去の項目は書き換えない。
+
+### 2026-11-29 16:14:16.054（Boston）— 授業版のアクセス制御評価の表現を明確化
+
+- **依頼：** Alexは実装済みUI/APIの検査についてアクセス制御を合格と表現し、授業ではAI操作ツールの検査を対象外、ODPTへの導入の可能性は検討中とするよう求めた。
+- **表現：** [plan.mdの今の状態](../plan.md#今の状態)にある最新の英日評価のみを更新し、授業版にAI操作ツールがないことを対象外の理由として明記。過去の評価を保持し、対象外の検査と合格した検査を区別した。
+- **境界：** D-45/D-46/D-49の実装や範囲を変えず、ODPTのツール呼び出しやD-32を承認しない。評価の表現であり、新しい設計決定ではない。
+
+### 2026-11-29 16:04:17.898（Boston）— AI操作ツールとODPT案の区別（D-32/D-45/D-46/D-49）
+
+- **質問：** AI操作ツールとは何か。ODPTで組み込むと合意していたか。
+- **説明：** モデルが呼べるツールとは、別の日の判定、権限のある証拠の取得、変更した時刻表の比較など、アプリの関数の実行をAIが要求できる仕組み。読み取り専用にも保存内容を変える操作にも使える。関数を実行し権限を確認するのはアプリで、モデル自身がアクセスを許可するわけではない。説明クライアントにはツールの定義や実行処理がない。D-52の翌日ボタンは本人の明示的な操作で、AIツールではない。
+- **確認した範囲：** OR6/R12は住民向けの代替、OR12/R17/R18は担当者向けの変更探索を扱う。D-32とD-33の作業順は未決の案。通常のコードが計算しAIが結果を説明する形でも実現でき、AIのツール呼び出しを採用する合意ではない。提案書のAIツール経由の権限試験という表現と、そのツールを実装する決定は別である。
+- **扱い：** 既存の境界の説明のみ。機能・範囲・受入条件は決定せず、本文や現在の状態も変更しない。
+
+### 2026-11-29 15:52:47.197（Boston）— p16を承認し受入確認を完了（D-47）
+
+- **問い：** 渡されたシナリオだけを説明し、代替時刻表は未評価とする残りのp16をAlexは承認するか。
+- **決定：** Alexは**「p16 approved」**と明示した。15:46:29.896のp17〜p20への明示的な承認と合わせ、
+  選んだ20回答のD-47に基づく人の確認が完了した。ODPT向け代替時刻表探索の承認や授業の範囲拡張は含まない。
+- **根拠：** [受入確認の索引](../../evals/results/r8-final-human-review-20261129.json)は、2段階の評価の元のp01〜p14・p16〜p20と、
+  別に承認した修正後のp15を選ぶ。元の回答、行ごとの来歴、表現・有用性の指摘は保持する。
+  元のp15は対象外・未採点のままで、11月25日の過去結果も変更しない。記録された複数の指示の版にまたがる受入であり、
+  最新コードによる新しい全20問実行や、新しいテスト結果ではない。
+- **本文の変更：** 説明の契約は変えない。ここに承認を記録し、AIの信頼性の条件の完了はplan.mdに記す。
+  使いやすさ・再現・動画の作業は、それぞれの要件を維持する。
+
+### 2026-11-29 15:28:22.486（Boston）— 別に修正したp15を承認（D-47）
+
+- **問い：** 別の実AI確認で得た新しいp15について、回答・不明点を確認したAlexは承認するか。
+- **決定：** Alexは**「Yes」**と答え、既存のD-47の確認としてこの回答を `correct` と承認した。
+  対象は[15:16:12開始の実AI記録](../../evals/results/r8-p15-live-20261129-151612.json)のp15であり、
+  2段階で完了した評価にある元のp15ではない。p16〜p20もこの承認には含めない。
+- **根拠と記録：** 実AIの元記録は変更せず、その[人の確認用派生記録](../../evals/results/r8-p15-live-20261129-151612-human-reviewed.json)に
+  採点と承認を残す。[受入確認の索引](../../evals/results/r8-final-human-review-20261129.json)は、元のp01〜p14、
+  今回修正したp15、元のp16〜p20を参照し、20個の質問IDを重複なく記して出典の来歴を保持する。
+  受入対象として新しいp15を明示して選ぶが、元の行を差し替えたり、新しい全20問実行と扱ったりしない。
+  元のp15は、元の回答に対応する確認記録で未承認のまま残す。
+- **本文の変更：** 説明の契約は変えない。この承認を経緯に追加し、承認件数の現状はplan.mdだけに更新する。
+  D-47に基づく採点であり、新しい設計判断・モデル実行・全テストの確認ではない。
+
+### 2026-11-29 15:10:58.977 — p11〜p14を承認し、p15を別に修正（D-46/D-47）
+
+- **問い：** 元のどの回答を承認し、p15の広すぎる不明点をどう修正するか。
+- **決定：** Alexは元のp11〜p14を明示的に承認し、p15の変更を依頼した。元のp15や、まだ生成していない回答への承認ではない。
+  元の評価を変えず、別の人の確認記録に4件の承認を残す。
+- **根拠：** p15は外出の日付がないと言うが、渡した理由の文にはhc-004・hc-005・tc-002の日付がある。
+  hc-002の日付が不明という限定した説明は裏付けられる。件数と行程への影響は比較に一致し、修正対象は不足情報の表現である。
+- **検討：** 記録済みの回答を手で直す、新しい回答を古い20問記録に差し込む、または一般的なシナリオ指示を明確にして別の送信記録つき実AI確認を残す。
+- **選んだ方法：** 独立した確認を使う。不足情報は該当する外出や項目を示し、専用の日付欄がなくても渡した理由の文にある事実を根拠として扱う。
+  ケース固有の期待する回答を加えず、計算結果や既存の検証条件を変えない。元の回答と以前の根拠を保持し、新しい回答はD-47に従って別途人が確認する。
+- **日付つきの確認：** 最後の指示編集後、既存の説明・評価テスト73件が11.04秒で成功。
+  [最初の対象を絞った実行](../../evals/results/r8-p15-live-20261129-151439.json)はAPI接続エラーでモデルの返答がなく、変更していない定型要約を表示した。
+  この試行は保持するが、モデルの回答が修正された証拠にはしない。
+- **別の実AI結果：** [r8-p15-live-20261129-151612.json](../../evals/results/r8-p15-live-20261129-151612.json)を
+  ボストン時間15:16:12〜15:16:37に実施。AI回答1件を表示し、破棄・定型文・フラグは0件。日付の不明点をhc-002に限定し、
+  hc-005の日付と判定不能の結果を保った。渡した件数・時刻・大人の現金と1日券の運賃も保持した。
+  内容確認では`correct`を提案するが正式な採点は空欄。記録した送信内容に期待する回答や確認メモは含めない。
+  これは独立した対象を絞った確認であり、全20問の再実行や固定した記録への差し替えではない。作業中に稼働サーバーは再起動していない。
+- **本文の変更：** 項目がないことと他の項目にすでにある事実の違いを一般的な規則として記し、シナリオ名や内部IDから日付を推測しないことも明記。承認件数の現状はplan.mdだけに置く。
+
+### 2026-11-29 13:46:21.338 — 日付つき翌日確認をAIの説明から分ける（D-52）
+
+- **問い：** 別の日には時刻表を調べ直す必要があるという説明を受け、住民がどう操作できるようにするか。
+- **検討：** 日付を手で直す、自然言語の質問で再計算する、または対象日を示した明示的なボタンを用意する。
+- **決定：** Alexは日付つきのボタンを選んだ。対象は判定した外出の日付の翌日で、コンピューターの現在日から推測しない。
+  アプリは日付以外の条件を保ち、本人が押したときだけ決定的な計算を行う。質問やAIの回答では起動しない。
+  これはAlexの明示的な選択の記録で、Takaの承認を推定しない。
+- **境界：** D-52は画面操作を扱う。D-45/D-46では引き続き渡した結果だけをAIが説明し、操作ツール・自動再計算・代替時刻表の探索は追加しない。
+  ボタンは、記録済みの回答の人による採点を変えず、固定した20問評価の根拠を差し替えない。
+- **本文の変更：** 「この単位でやらないこと」に翌日確認のアプリ側の責務と説明層の境界を明記。実装の詳細は[画面の単位](midpoint-workspaces.md)に置く。
+
+### 2026-11-29 13:43:40.400 — タクシーと参照外出の表現を調整（D-45/D-46）
+
+- **問い：** p08でタクシー情報は「まだ」含まれていないと言い、p10では導入の参照外出の文から「架空」を省きつつ、別の場所でデータの性質を明示できるか。
+- **検討：** 導入ごとにデータの説明を繰り返す、または希望された表現と別の見える表示を使い、出所や現実の移動かを聞かれたときは事実を答える。
+- **実装：** 既存の住民・シナリオの指示を一般的に調整。タクシー情報がない場合、このバージョンにはまだ含まれていないと述べるが将来の対応は約束しない。
+  担当者向けの導入は少数の参照外出と呼び、シナリオ画面の別の架空データ表示と、聞かれたら架空の出所を説明する規則を保つ。
+  住民数・利用者数やタクシーの事実は作らない。D-45/D-46内の表現調整で、タクシーサービスや観測した移動を追加するものではない。
+- **日付つきの確認：** [r8-wording-live-20261129-140100.json](../../evals/results/r8-wording-live-20261129-140100.json)は
+  実AI回答2件を記録し、どちらも表示され、回答破棄・定型文・フラグは0件。実際に渡したDATAとの確認では希望の表現・実在する引用・裏付けのある不明点を確認し、
+  両方に`correct`を提案した。提案は人の承認ではなく、この記録の正式な採点2件は空欄のまま。期待する回答や確認メモはモデルに送っていない。
+- **根拠の境界：** この対象を絞った確認は別に残す。固定した20問記録の回答を差し替えず、全問評価の再実行ともせず、既存の人による承認5件を新しい回答に広げない。
+- **本文の変更：** タクシーの表現規則を加え、シナリオの導入と別の表示を明記。
+
+### 2026-11-29 11:31:28.299 — 予算で止まった5問だけを継続（D-47）
+
+- **問い：** Parleyの予算更新後、最新の実AI回答15件から評価を続けられるか。
+- **手順：** 可能。各問は独立した要求で、会話を共有しない。`r8-final-live-20261129-044808.json`のp01〜p15をそのまま保ち、
+  予算エラーでモデルの返答がなかったp16〜p20だけを呼ぶ。呼出し前にコード・質問のハッシュと、実際のDATA・システム指示・質問が
+  中断した実行と完全に同じであることを確認し、違えばこの継続を止める。
+- **根拠：** 元の20行と5件のエラーを残し、新しい5回答を別に保存。完了した20問の記録は両段階、ファイルのハッシュ、各行の出典を示し、
+  新しい一括実行ではなく予算中断からの継続と明記する。古い実行の良い答えを選んで混ぜない。
+- **採点：** 人が20件の表示と捨てた生の出力を確認するまで正式な採点は空欄。同じ期待する回答の基準・モデル・D-47の人の確認を維持する。
+- **本文の変更：** 根拠を黙って差し替えずに予算だけによる中断を続ける方法を明記。評価手順の選択で、新機能や合格条件の変更ではない。
+
+### 2026-11-29 04:49:03.230 — 既存の回答形式で完全な引用パスを明示（D-45/D-46/D-49）
+
+- **問い：** 2回目の全問再実行で、明日についての有用な回答がなぜ捨てられたか。
+- **編集前の根拠：** `evals/results/r8-final-live-20261129-044142.json` のp06は、
+  `outing.destinations.0.stop` を `destinations.0.stop` と引用した。日付に応じた正しい説明は捨てられ、
+  安全な定型表示には元の評価基準にある「新しい日付で調べ直す」という案内がなかった。
+  確認案では表示回答の不足とし、回答を控えたことだけで合格にはしない。
+- **実装：** 3種類の説明で、ルートの接頭辞から始まる実在する完全なパスを明記。既存の検証契約の明確化であり、
+  不正な引用の修復・受理、定型文の変更、期待値の追加、質問集合の変更はしない。
+- **確認：** 編集前の不正な引用を保存し、編集後に既存の説明・評価テスト73件が通過。この2回目の実行を残し、
+  承認済みの全問を別の一式で再実行する。人の採点前は正式な評価を空欄とし、成功した回答の切り貼りや失敗の削除はしない。
+- **本文の変更：** 既存の根拠手順に完全な引用パスの指示を追記。
+
+### 2026-11-29 04:42:02.867 — 渡した根拠と不確実性を照合して再評価（D-45/D-46/D-47/D-49）
+
+- **問い：** 過去の採点を変えず、新しい評価でp16の不足を解消できるか。
+- **編集前の根拠：** 独立したp16の実AI確認は引用と明確な限界を示した。最初の20問再実行
+  `evals/results/r8-final-live-20261129-043236.json` は全回答を表示したが、意味内容の確認案ではp01が渡した予備経路を
+  不明とし、p14が対象フィードの運行のない日に乗換で解決できる可能性を示した。コードの受理だけでは正しさは証明できない。
+  運賃・識別子の言い方も限定が必要。この実行は正式な採点を空欄のまま保存する。
+- **実装：** 既存の根拠に限定する指示を明確にし、計算や入力契約は変えない。不明点は渡した事実・理由・予備経路を尊重し、
+  識別子から運行上の問題を推測しない。大人の現金・1日券の比較をすべての人の最安運賃とせず、集計に別の参照外出の理由を当てはめない。
+  期待値・個別ケースの答え・代替時刻表の新機能は追加しない。
+- **確認方法：** 編集前の実AIの問題を保存し、編集後に既存の説明・評価テスト73件が通過。承認済み20問を別名の一式として再実行し、
+  成功した単発の答えを差し込まない。過去のハッシュと送信単位の根拠を保持し、D-47の人による採点を維持する。
+  p17の旧メモは5件なので実際に渡す16件で照合し、p12も旧メモにあるだけの早い便の時刻を推測させない。
+- **本文の変更：** 根拠の制約を明確にし、基準の状態の参照先をplan.mdに修正。
 
 ### 2026-11-27 17:47:43.963 — Alexが修正した定型文を受け入れる（D-45/D-46/D-49）
 

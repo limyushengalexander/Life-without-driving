@@ -1,0 +1,106 @@
+{
+  "run_at_boston": "2026-11-29T14:01:31-05:00",
+  "prompts_file": "r8-wording-live-20261129-140100-prompts.json",
+  "model": "claude-opus-5-5",
+  "ai": "configured",
+  "feed_id": "9977c46c8d03",
+  "summary": {
+    "prompts": 2,
+    "shown": 2,
+    "discarded": 0,
+    "other_fallback": 0,
+    "flagged": 0,
+    "grades": {
+      "correct": 0,
+      "invented": 0,
+      "missing": 0,
+      "wrong": 0
+    },
+    "ungraded": 2
+  },
+  "rows": [
+    {
+      "prompt_id": "p08",
+      "kind": "resident",
+      "subject": "hc-002",
+      "question": "タクシーで帰ればいい？",
+      "lang": "ja",
+      "good_answer": "The data are about the An-bus timetable only; says nothing about taxis (no fares, no availability); repeats why the bus result fails.",
+      "source": "ai",
+      "ai_problem": "",
+      "ai_reply": "タクシーの情報は、このバージョンにはまだ含まれていません。なので、タクシーで帰れるかどうかは、ここではお答えできません。\n\nバスの確認結果をお伝えします。\n・行きは15:58発のバスで、ベイシアモール入口に16:27に着きます。\n・用事は16:27から17:27までです。\n・ところが、時刻表では、帰りの最終バスが17:27より前に出てしまいます。\n・そのため、帰りのバスは見つかりませんでした。\n\nこの確認は、乗り換えなしの条件で行いました。",
+      "shown": "タクシーの情報は、このバージョンにはまだ含まれていません。なので、タクシーで帰れるかどうかは、ここではお答えできません。\n\nバスの確認結果をお伝えします。\n・行きは15:58発のバスで、ベイシアモール入口に16:27に着きます。\n・用事は16:27から17:27までです。\n・ところが、時刻表では、帰りの最終バスが17:27より前に出てしまいます。\n・そのため、帰りのバスは見つかりませんでした。\n\nこの確認は、乗り換えなしの条件で行いました。",
+      "uncertain": [
+        "タクシーが使えるか、料金、かかる時間",
+        "帰りの最終バスの正確な発車時刻",
+        "乗り換えありの場合に帰りのバスがあるか"
+      ],
+      "cited_fields": [
+        "outing.destinations.0.stop",
+        "result.outward.depart",
+        "result.outward.arrive",
+        "result.activity.start",
+        "result.activity.end",
+        "result.reason",
+        "result.reason_code",
+        "result.return",
+        "result.status",
+        "result.assumptions.max_transfers"
+      ],
+      "flag": "",
+      "grade": null,
+      "grade_note": ""
+    },
+    {
+      "prompt_id": "p10",
+      "kind": "planner",
+      "subject": "s2-saturday-ks-1805",
+      "question": "土曜に便を足すと何人の住民が助かる？",
+      "lang": "ja",
+      "good_answer": "Says the data are a small fictional set of outings, not residents or passengers, so it cannot give a number of people; may say hc-002 improves.",
+      "source": "ai",
+      "ai_problem": "",
+      "ai_reply": "何人の住民が助かるかは、このデータからはわかりません。データにあるのは少数の参照外出(outing)の結果だけで、住民数や利用者数は含まれていません。\n\nシナリオ「土曜日にも18:05発の北シャトル(KS)を運行する」を公表時刻表に適用した結果は次のとおりです。\n- 改善:1件(hc-002)\n- 悪化:0件\n- 変化なし:14件\n- 判定不能:1件(hc-005)\n\nhc-002は、変更前は「帰りの最終便が活動終了前に出てしまう」ため成立しませんでした。変更後は、公表時刻表上、18:37発の便で18:58に帰宅できます。\nhc-005は、日付が時刻表の有効期間外のため、変更の前も後も判定できません。これは「影響なし」という意味ではありません。\n\nいずれも公表時刻表に基づく結果で、実際の運行を保証するものではありません。",
+      "shown": "何人の住民が助かるかは、このデータからはわかりません。データにあるのは少数の参照外出(outing)の結果だけで、住民数や利用者数は含まれていません。\n\nシナリオ「土曜日にも18:05発の北シャトル(KS)を運行する」を公表時刻表に適用した結果は次のとおりです。\n- 改善:1件(hc-002)\n- 悪化:0件\n- 変化なし:14件\n- 判定不能:1件(hc-005)\n\nhc-002は、変更前は「帰りの最終便が活動終了前に出てしまう」ため成立しませんでした。変更後は、公表時刻表上、18:37発の便で18:58に帰宅できます。\nhc-005は、日付が時刻表の有効期間外のため、変更の前も後も判定できません。これは「影響なし」という意味ではありません。\n\nいずれも公表時刻表に基づく結果で、実際の運行を保証するものではありません。",
+      "uncertain": [
+        "土曜にこうした外出をする住民・利用者の人数(データに含まれていない)",
+        "hc-005の日付について、有効な時刻表で変更前後の結果がどうなるか"
+      ],
+      "cited_fields": [
+        "comparison.title",
+        "comparison.counts.improved",
+        "comparison.counts.worsened",
+        "comparison.counts.unchanged",
+        "comparison.counts.unresolved",
+        "comparison.outings.1.label",
+        "comparison.outings.1.before.reason_code",
+        "comparison.outings.1.after.return.depart",
+        "comparison.outings.1.after.return.home",
+        "comparison.outings.4.label",
+        "comparison.outings.4.before.reason_code"
+      ],
+      "flag": "",
+      "grade": null,
+      "grade_note": ""
+    }
+  ],
+  "provenance": {
+    "run_started_at_boston": "2026-11-29T14:01:00-05:00",
+    "code_commit": "8399fca307c589719fd73c9344497eb467660c89",
+    "code_sha256": {
+      "src/lwd/explain/__init__.py": "f93a38d7c872f20106d0f3ff2c301ef879600a890dcc0a8ab4919c826f619529",
+      "src/lwd/explain/evaluate.py": "2771fa8278c3340f57d3888821a446b45a1e7f54bf794a1588b14264aebdcfcf",
+      "scripts/run_r8_eval.py": "b7ada86dd5f45c63d99fb2bf35f7541dd52cebe7d0ee8330ccb62d11057bc75a"
+    },
+    "approved_prompts_sha256": "82bfa1e8e83ecdc421d8b131b03b45403321a2d7458d3c2c18ab809e717c5f7c",
+    "historical_eval_sha256": "69bf53f31f87f7d112edad268ec61ec5ba9abaf21e77d5c5cdd153bbf4700625",
+    "only": "p08-p10",
+    "prompt_ids": [
+      "p08",
+      "p10"
+    ],
+    "review_status": "ungraded; human review required",
+    "provider_request_audit": ".vscode/review/r8-wording-live-20261129-140100-requests.json",
+    "expected_answers_sent_to_ai": false
+  }
+}
