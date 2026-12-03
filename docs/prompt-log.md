@@ -3757,3 +3757,9 @@ and commit IDs are retained. Interface-generated context and tool messages are n
 - **EN:** ok do a final check and check the readme if its good. Then push to github. Update the Readme in github to the latest readme. Check that github access is public.
 - **JA:** 最終確認とREADMEの内容チェックをしてからGitHubにpushし、GitHubのREADMEを最新版に更新して、一般公開されているか確認してください。
 - **Done:** Checked the tests and video, updated the bilingual README and final materials for `main`, and verified signed-out GitHub access in [the hand-in checklist](plan.md#current-status).
+
+### 00:57:50.374 — Codex
+
+- **EN:** ok github is public now
+- **JA:** GitHub リポジトリを公開しました。
+- **Done:** Verified public access to the repository, README and final video download and updated [the hand-in checklist](plan.md#current-status).

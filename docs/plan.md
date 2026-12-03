@@ -15,10 +15,9 @@ only place for current status (build brief §0). The latest December 2 reporting
 
 The [final video](<../1.125 Project Final Video.mp4>) runs **3:29**. Its video and audio tracks both decoded through the end. The English and Japanese README sections link to the MP4 in the submission package on `main`. All five class acceptance checks passed within their recorded scope. The December 3 full-suite run passed **476 tests in 167.61 seconds**.
 
-**Remaining for Alex on December 3**
+**Grader access verified on December 3.** GitHub lists the repository as public with `main` as its default branch. Signed-out requests opened the repository, README and final video page. A separate request successfully downloaded the first 32 bytes of the MP4.
 
-1. Confirm access for the grading staff. GitHub returned 404 for the repository while signed out on December 3. Alex will decide how to grant grading access.
-2. Submit the working project, the GitHub repository with the installation/run README, and the finished video to the class. Record the submission confirmation.
+**Remaining for Alex on December 3.** Submit the [project repository and README](https://github.com/limyushengalexander/Life-without-driving#readme) and [final video](https://github.com/limyushengalexander/Life-without-driving/blob/main/1.125%20Project%20Final%20Video.mp4) through the class submission site and record the confirmation.
 
 **After hand-in**, Alex and Taka will agree on the ODPT scope. The first data check is Anna-car availability on December 4. Define the ride-log work and the public demo, assign owners and work toward the January 7 internal finish target. See [After the class final](#after-the-class-final-rough-estimate) for estimated hours and the proposed division of work.
 
@@ -1015,10 +1014,9 @@ Newest first. Old entries are not rewritten.
 
 [最終動画](<../1.125 Project Final Video.mp4>)は**3分29秒**で、音声・映像とも終端までデコードできました。英語・日本語の README から `main` の提出一式に含まれる MP4 を開けます。授業版の受入5項目は記録された範囲で合格し、12月3日の全自動テストは**476件合格（167.61秒）**でした。
 
-**12月3日のAlexの残作業**
+**12月3日に採点者のアクセスを確認しました。** GitHub 上でリポジトリは公開され、既定のブランチは `main` です。ログインせずにリポジトリ、README、最終動画のページを開き、MP4 の先頭32バイトもダウンロードできました。
 
-1. 採点者がアクセスできるか確認します。12月3日の確認では、GitHubにログインせずリポジトリを開くと404でした。採点者への共有方法はAlexが決めます。
-2. 動作するプロジェクト、インストール・実行方法を記した README のある GitHub リポジトリ、完成動画を授業に提出し、受領確認を記録します。
+**12月3日のAlexの残作業。** 授業の提出サイトで[リポジトリと README](https://github.com/limyushengalexander/Life-without-driving#readme)と[最終動画](https://github.com/limyushengalexander/Life-without-driving/blob/main/1.125%20Project%20Final%20Video.mp4)を提出し、受領確認を記録します。
 
 **提出後**はAlexとTakaがODPT版の範囲を決めます。12月4日にAnna-carのデータの有無を確認し、乗車ログと公開デモの作業と担当を決め、1月7日の内部完成目標に向けて進めます。
 
