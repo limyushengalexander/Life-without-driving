@@ -4,7 +4,7 @@ Life Without Driving lets residents who cannot drive check in advance whether th
 by bus and back home, and lets the city's transport planner check, before changing a timetable, whose outings the
 change would break. It is built for Annaka, Gunma, Japan.
 
-**Video:** (link to be added) · English first; Japanese below.
+[Watch or download the final project video (MP4, 3:29)](1.125%20Project%20Final%20Video.mp4) · English first, followed by Japanese.
 
 ## Background
 
@@ -49,7 +49,10 @@ come from the explicit reporting action in this local app; they are not a count 
 
 ## Run it
 
-You need Python 3.9 or later. Run from the repository root.
+You need Python 3.9 or later. Run these commands from the repository root.
+For the exact class results, first place the retained `feed.zip` and its `manifest.json` in `data/raw/annaka/`.
+Check the manifest’s SHA-256 against the fingerprint under [Data](#data), then add `--from-disk` to the
+`scripts/fetch_gtfs.py` command below. Running that command without the flag downloads the current feed.
 
 **Windows (PowerShell)**
 
@@ -83,10 +86,8 @@ you do not need to repeat installation, account setup or data preparation.
 
 - **Sign in** as `resident-a`, `resident-b` or `planner`. `setup_demo.py` writes their passwords only to
   `secrets/demo-accounts.txt` (ignored by Git). Run it once; it will not overwrite existing accounts.
-- **Tests:** `python -m pytest -q`, using the Python inside `.venv`.
-- **Same data as our results:** `fetch_gtfs.py` downloads the current feed, which may have changed. To use the exact
-  snapshot behind the results below, place it at `data/raw/annaka/feed.zip` with its `manifest.json` and run
-  `fetch_gtfs.py --from-disk`, which checks the file's hash (see [Data](#data)).
+- **Tests.** Open another terminal in the repository root. Run `.\.venv\Scripts\python.exe -m pytest -q` on Windows
+  or `.venv/bin/python -m pytest -q` on macOS or Linux.
 - `--romaji` adds Roman-letter readings alongside Japanese names where the source provides supported readings.
   The same labels are used across resident and planner choices, saved outings, comparisons and explanations.
   Group-label readings are derived from named GTFS stops, not official English district names. These are readings,
@@ -96,8 +97,9 @@ you do not need to repeat installation, account setup or data preparation.
   timetable calculations do not need the street-map service.
 
 **AI explanation (optional).** It uses the MIT Parley API. Without it, every result still shows its fixed reason.
-To turn it on, install the extra (`pip install -e ".[ai]"`) and put three lines in a `.env` file at the repository
-root (ignored by Git; never share the key):
+To enable it, run `.\.venv\Scripts\python.exe -m pip install -e ".[ai]"` on Windows or
+`.venv/bin/python -m pip install -e ".[ai]"` on macOS or Linux. Put the following three settings in `.env` at the
+repository root, then restart the server. Keep the key private. Git ignores this file.
 
 ```
 LWD_AI_API_KEY=<your Parley key>
@@ -188,10 +190,14 @@ explanation remains available; this is not a failed timetable calculation.
 
 - **How results are made:** code does every calculation; the AI only explains results that code has already
   calculated. Code checks cited fields and selected facts; these checks do not verify every claim in the text.
-- **Checked:** 21 outings checked by hand against the city's PDF timetables all match the engine, including 5
-  held-out cases written before the engine first ran on them. The [human review of 20 AI answers](evals/results/r8-final-human-review-20261129.json)
-  graded all 20 answers correct, with none invented, missing or wrong. Its evidence combines 19 recorded answers
-  and one separately rechecked answer after an instruction correction. A recorded full-suite run passed 322 automated tests.
+- **Journey checks.** The engine matched the manually recorded expectations for all **21 outings** (16 development
+  cases and 5 held out). Reviewers used the city’s PDF timetables for scheduled journeys and GTFS validity dates for
+  the two held-out date-boundary cases. The expected results for the held-out set were recorded before its first engine run.
+- **AI explanations.** The human review graded 20 of 20 answers correct, with zero invented, missing or wrong answers.
+  It includes 19 recorded answers and one rechecked after an instruction correction. [Grading record](evals/results/r8-final-human-review-20261129.json)
+- **Usability and reproduction.** Three testers completed the core tasks. A student outside the build team used the README
+  and retained timetable to reproduce the 16-outing baseline and both scenario results.
+- **Software tests.** All 476 automated tests passed in the December 3, 2026 run.
 - **Not claimed:** that a bus will actually run. Results follow the published timetable for one data snapshot, with
   no delays or cancellations.
 - **Option ranking:** the search compares a limited set, not every possible timetable. A high rank does not
@@ -200,7 +206,8 @@ explanation remains available; this is not a failed timetable calculation.
   Commuting figures include all transport modes. These are not current passenger flows, bus demand or weights
   for the fictional checks.
 - **Out of scope:** rail, taxis, the on-demand Anna-car and the two An-bus lines missing from the data. "No suitable
-  journey" does not mean no car-free trip exists. Walking time is the user's estimate; one transfer at most.
+  journey" does not mean no car-free trip exists. Users supply walking times at the two ends. Transfer walking is
+  estimated from stop coordinates. The engine allows up to one transfer in each direction.
 - **Demo only:** the app runs on your own computer, uses fictional accounts and outings, and never books transport.
 - **Known weakness:** the AI explanation is often wordy and over-cautious.
 
@@ -253,8 +260,7 @@ GTFS feed + manifest → data layer (SQLite) → daily timetable → journey eng
 ## Outside material
 
 - Runtime: Python standard library and SQLite. Development: pytest, Hatchling.
-- Optional AI: MIT Parley (MIT-managed; Claude models on Amazon Bedrock) through the `anthropic` Python package
-  (Apache 2.0).
+- Optional AI: MIT Parley (Claude models on Amazon Bedrock) through the [Anthropic Python SDK](https://github.com/anthropics/anthropic-sdk-python).
 - Map library: [Leaflet 1.9.4](https://leafletjs.com/reference-1.9.4.html), with JavaScript and CSS served locally
   from the [versioned source](https://github.com/Leaflet/Leaflet/tree/v1.9.4) and its BSD 2-Clause licence retained.
   No CDN is needed for the map library.
@@ -270,7 +276,7 @@ GTFS feed + manifest → data layer (SQLite) → daily timetable → journey eng
 Life Without Driving は、運転できない住民が、バスで通院や買い物に行って帰ってこられるかを前もって確かめ、市の交通担当者が、
 時刻表を変える前にどの住民の外出が成り立たなくなるかを確かめるためのウェブアプリです。舞台は群馬県安中市です。
 
-**動画：**（リンクを追加予定）
+[最終発表の動画を見る・ダウンロードする（MP4、3分29秒）](1.125%20Project%20Final%20Video.mp4)
 
 ## 背景
 
@@ -319,9 +325,14 @@ macOS / Linux は bash）。
 アプリを使う間はそのターミナルを動かしたままにします。localhostが接続を拒否したらサーバーを再起動します。
 インストール、アカウント作成、データ準備を繰り返す必要はありません。
 
-`fetch_gtfs.py` は最新のデータを取得するため、中身が変わっていることがあります。下の結果と同じデータを使うときは、写しを
-`data/raw/annaka/feed.zip`（と `manifest.json`）に置き、`fetch_gtfs.py --from-disk` を使います。AI の説明は任意で、
-MIT Parley の鍵を `.env` に書くと使えます。なくても、決まった文の説明が出ます。
+授業の結果を再現するには、上のコマンドを実行する前に、保存した `feed.zip` と `manifest.json` を `data/raw/annaka/` に置きます。
+マニフェストの SHA-256 を[データと出典](#データと出典)の値と照合し、英語版の手順の `scripts/fetch_gtfs.py` に `--from-disk` を付けてください。
+この指定を省くと最新データをダウンロードします。
+
+テストは別のターミナルで、Windows では `.\.venv\Scripts\python.exe -m pytest -q`、macOS / Linux では `.venv/bin/python -m pytest -q` を実行します。
+任意の AI 説明を使う場合は、[英語版の手順](#run-it)にある OS 別コマンドで追加パッケージを入れます。
+リポジトリ直下の `.env` に `LWD_AI_API_KEY`、`LWD_AI_BASE_URL`、`LWD_AI_MODEL` を設定し、サーバーを再起動します。鍵は共有しないでください。
+AI を使えない場合も定型の説明が表示されます。
 
 `--romaji` は、出典に対応する読みがある日本語名にローマ字を併記します。住民・担当者の選択肢、保存した外出、変更比較、説明で
 同じ表示を使います。集計の地名の読みは特定の GTFS 停留所から作るもので、地区の公式英語名ではありません。英訳ではなく読みであり、
@@ -401,17 +412,18 @@ MIT Parley の鍵を `.env` に書くと使えます。なくても、決まっ�
 
 - **結果の作り方：** 計算はすべてコードが行い、AI はその結果を説明します。コードは引用先の項目と一部の事実を照合しますが、
   文章中の主張をすべて検証するものではありません。
-- **確かめたこと：** 市の PDF 時刻表と手で照らした21件が、すべてエンジンと一致しました（エンジンを走らせる前に作った未見の
-  5件を含みます）。[AIの20問の人による評価](evals/results/r8-final-human-review-20261129.json)では、20件すべてが正しいと判定され、
-  捏造・不足・誤りは0件でした。根拠は記録済みの回答19件と、指示文の修正後に別途再確認した回答1件を組み合わせたものです。
-  記録済みの全テスト実行では、自動テスト322件が通過しました。
+- **旅程の検証。** 開発用16件と未見5件の計21件すべてで、エンジンの結果が人手で記録した期待値と一致しました。
+  運行時刻は市の PDF 時刻表で、未見のうち有効期間の境界を扱う2件は GTFS の有効日で確認しました。未見5件の期待値は最初の実行前に記録しました。
+- **AI の説明。** 人が評価した20件はすべて正解で、捏造・不足・誤りは0件でした。記録済みの19件と指示文の修正後に再確認した1件を含みます。[評価記録](evals/results/r8-final-human-review-20261129.json)
+- **操作性と再現性。** テスター3人が主要課題を完了しました。開発チーム外の学生が README と同じ時刻表を使い、参照外出16件の基準結果と変更2案の結果を再現しました。
+- **自動テスト。** 2026年12月3日の実行で全476件が通過しました。
 - **言わないこと：** バスが実際に走ること。結果は、一つのデータの写しにある公表された時刻表どおりのもので、遅れや運休は含みません。
 - **候補の順位：** 限られた候補だけを比べており、すべての時刻表を探索するものではありません。順位が高くても、最適な時刻表、
   運転手や車両の確保、運行費用の実現性、実際の住民への便益を確かめたことにはなりません。
 - **市の背景データ：** 人口と通勤通学の数は2020年国勢調査による安中市全域の数字です。通勤通学の数は交通手段を限定していません。
   現在の旅客流動やバス需要を表すものではなく、架空の確認に重みをつけるためにも使いません。
 - **対象外：** 鉄道、タクシー、オンデマンドのあんなカー、データにないあんバス2路線。「合う便がない」は、車なしで行く手段が
-  ないという意味ではありません。徒歩の時間は利用者の見積もりで、乗り換えは1回までです。
+  ないという意味ではありません。両端の徒歩時間は利用者が入力し、乗り換え時の徒歩時間は停留所の座標から推定します。乗り換えは片道1回までです。
 - **デモであること：** 自分のパソコンの中だけで動き、アカウントと外出は架空で、予約はしません。
 - **弱点：** AI の説明は長く、慎重すぎることが多いです。
 
@@ -445,7 +457,7 @@ JavaScript が使えなければ公開座標から描いたローカルの SVG �
 ## 外部の素材
 
 - 実行時：Python の標準ライブラリと SQLite。開発：pytest、Hatchling。
-- AI（任意）：MIT Parley（MIT が管理。Amazon Bedrock 上の Claude）を、`anthropic` パッケージ（Apache 2.0）で呼びます。
+- AI（任意）：[Anthropic Python SDK](https://github.com/anthropics/anthropic-sdk-python) を使い、MIT Parley 経由で Amazon Bedrock 上の Claude を呼びます。
 - 地図ライブラリ：[Leaflet 1.9.4](https://leafletjs.com/reference-1.9.4.html) の JavaScript と CSS を、[版を固定したソース](https://github.com/Leaflet/Leaflet/tree/v1.9.4)から
   ローカル配信し、BSD 2-Clause ライセンスを保持します。ライブラリの読込に CDN は使いません。
 - 街路タイル：© [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) の出典を見える位置に表示します。街路の層には

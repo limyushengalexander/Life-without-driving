@@ -2,7 +2,7 @@
 
 Use this guide for the December 3 class video: the problem, technology, code, working demonstration and important limitations. The main sequence is a complete resident outing, optional purpose and explicit sharing, followed by the planner's separate grouped reports and fixed-input comparisons of benefits and harm. Current validation records live in [plan.md](plan.md#current-status); the [midpoint recording guide](midpoint-video.md) remains the historical November deliverable.
 
-English narration first; Japanese translation below. The main English script is **389 words** (whitespace count). At Alex's earlier measured pace (448 words in 3:10), that is approximately **2:45 of speech**, leaving about **45 seconds** within 3:30 for pauses, clicks and cuts. These are editing targets, not measured final timings. Rehearse aloud and time the complete export.
+English narration first; Japanese translation below. The main English script is **469 words** (whitespace count). At Alex’s earlier measured pace (448 words in 3:10), this is approximately **3:19 of speech**, before pauses. The earlier section timestamps are rough placeholders: the expanded introduction and revised 40–45-second closing need retiming in the edit. Replace the old ending rather than adding another segment; rehearse the whole video and trim narration or pauses to keep near the professor’s approximately 3:30 target.
 
 ## Timed script and screen sequence
 
@@ -15,6 +15,8 @@ English narration first; Japanese translation below. The main English script is 
 ### 0:20–0:45 Technology
 
 > The interface uses HTML and CSS, with Python and SQLite behind it. Published GTFS schedules supply bus times and service dates. Code calculates journeys and fares. Claude, through MIT Parley, explains calculated evidence. If the AI is unavailable or an answer fails our checks, a fixed explanation keeps the result usable.
+
+**Graphic:** [Slide-ready PNG (1920 × 1080)](assets/final-architecture.png) · [Editable SVG](assets/final-architecture.svg).
 
 **Show:** Show a small architecture graphic: **HTML/CSS → Python WSGI → data layer ↔ SQLite**, with loaded timetable/inputs sent to **journey engine → structured result**; a separate branch sends prepared results to **Claude via MIT Parley → checks → explanation or fixed fallback**. Caption development tools **Codex / Claude Code**, testing **pytest**. The recorded configuration is `claude-opus-5-5`; do not display `.env`.
 
@@ -36,11 +38,13 @@ English narration first; Japanese translation below. The main English script is 
 
 **Show:** Use two enlarged excerpts: about **8 seconds** on `check_outing` where it connects activity and the return deadline, **8 seconds** on `get_grouped_reports` where it filters the feed and suppresses groups below five, **7 seconds** on the human-check record, and **7 seconds** on a genuine completed pytest summary. Caption **21 human-reviewed cases = 16 development + 5 held out** separately from the actual software-test count. Search by function name because line numbers move.
 
-### 2:55–3:30 Limitations and close
+### Final 40–45 seconds — Validation, limitations and ODPT
 
-> The scope is selected bus services, one destination and at most one transfer each way; rail and Anna-car are outside scope. Home and destination walking times are supplied; transfer walking is estimated. Results depend on timetable validity, and only the first failure reason is shown. Grouped checks are not people or measured demand. AI checks do not prove every sentence correct. These results describe a published timetable, not a guarantee of travel.
+> We’ve delivered the core class milestones. All five acceptance checks pass within their recorded scope, and the latest recorded automated run passed all 476 tests. These results still cover selected buses and valid dates, with supplied or estimated walking. Grouped checks are not people, and AI remains fallible. A timetable result is not a travel guarantee. We’re now preparing for the Japan ODPT Challenge: assessing Anna-car data, defining the ride-log scope and preparing a public demo. The class project gives us a tested foundation for that next stage.
 
-**Show:** Use one limits slide: **Selected buses and valid dates; one destination; at most one transfer; supplied/estimated walking; first failure only; checks ≠ people; AI remains fallible**. End over the app with **Works by the published timetable ≠ guaranteed travel**. Keep the repository link visible without reading it aloud.
+**Graphic:** [Editable PowerPoint](assets/final-validation.pptx) · [Closing PNG (1920 × 1080)](assets/final-validation.png) · [Editable SVG](assets/final-validation.svg).
+
+**Show:** Replace the old closing with this evidence graphic. Use the full-width table: **Criterion / result → Proposed pass condition → What we did — evidence supporting Pass**. Trace each condition to its evidence across the same row, keeping **within their recorded class scope** visible. The separate **476 passed** line is the latest recorded software run; use the actual terminal footage from the preceding code shot and update the asset if a newer run changes the count. End on **Preparing for the Japan ODPT Challenge**. Retain the limits footer and the access-control row’s AI-action-tool **not applicable** statement. The core build milestones refer to delivered outputs, not proof that every original deadline was met or that the final video/submission is finished. Anna-car depends on data availability, and ride-log scope still needs definition. The original three tester sessions and 20-answer AI acceptance set apply to their recorded versions, not every later feature.
 
 ## Recording setup
 
@@ -129,6 +133,24 @@ If the first recording is long, cut a second AI answer, long JSON scrolling, ext
 
 ## Decision log
 
+### 2026-12-02 23:04:39.183 (Boston) — Provide the closing table as PowerPoint
+
+- **Request:** provide the revised condition/evidence table in PowerPoint.
+- **Editing choice:** retain the one-slide 16:9 design and all evidence/limits, using a native editable table and editable text; include the closing narration and evidence references in speaker notes.
+- **Body changes:** link the PPTX alongside the existing graphic formats. The spoken narration, accepted scope and underlying validation records are unchanged; this is a format conversion, with no new design decision.
+
+### 2026-12-02 22:19:12.006 (Boston) — Link each proposed condition to its evidence
+
+- **Request:** redo the closing table to show the proposed pass condition for each of the five criteria and what supports Pass.
+- **Editing choice:** use a full-width, three-column table with the original 20–30-case target and the other four original conditions, followed by concise recorded evidence. Keep the access-control AI-tool portion explicitly not applicable and the 476 automated tests separate from human journey/AI counts.
+- **Body changes:** replace the closing SVG/PNG and revise its screen directions; keep the spoken narration, existing acceptance scope, recorded versions and ODPT preparation wording unchanged. This is a presentation edit, with no new tests or software-design decision.
+
+### 2026-12-02 21:46:59.661 (Boston) — Close with class evidence and ODPT preparation
+
+- **Request:** show achieved milestones, passed tests and preparation for the ODPT challenge in the final part.
+- **Editing choice:** show the delivered core build outputs and five acceptance checks within their recorded scope, with the latest recorded automated run separate from the human cases; do not imply every original deadline or final submission is complete.
+- **Body changes:** replace the ending with a 40–45-second evidence/limits/ODPT close and a linked PNG/SVG; preserve the user's English introduction, align its Japanese translation and recalculate the narration length. No new acceptance test or software-design decision is made by this recording edit.
+
 ### 2026-12-02 12:32:31.366 (Boston) — Select the updated resident-to-planner story
 
 - **Request:** walk through the revised workspaces, choose footage, and update the final video to cover problem,
@@ -170,13 +192,13 @@ The main narration and historical evaluation evidence are unchanged; design auth
 
 12月3日の授業の動画用です。課題、技術、コード、動く実演、重要な限界を示します。住民の外出全体、任意の目的と明示共有から、担当者の別枠の集計と固定入力での利益・不利益の比較へ進みます。現在の検証記録は[plan.md](plan.md#今の状態)、中間の記録は[midpoint-video.md](midpoint-video.md)です。
 
-英語の主原稿は空白区切りで389語です。以前の実測448語・3分10秒と同じ速さなら発話は約2分45秒、3分30秒内に操作・間・カット用の約45秒が残ります。下の時間は編集の目安であり、完成動画の実測ではありません。英語で通読し、書き出した動画全体を計測してください。
+英語の主原稿は空白区切りで469語です。以前の実測448語・3分10秒と同じ速さなら発話だけで約3分19秒です。前半の各時刻は仮の編集目安です。長くなった導入と最後の40〜45秒を含めて時間を合わせ、締めは追加ではなく置き換えてください。全体を通読・計測し、教授の約3分30秒という目安に向けて発話や間を調整します。
 
 ## 時間割と原稿の日本語訳
 
 ### 0:00–0:20 課題
 
-> 運転しなくなった人にとって、予約先へ行くことは問題の半分です。現地で用事を済ませる時間と、帰宅する手段も必要です。Life Without Drivingは、日本の安中市でこの外出全体を判定し、担当者が時刻表変更の影響を確かめられるようにします。
+> 運転しなくなった人や運転しない人にとって、予約先へ行くことは問題の半分です。現地で用事を済ませる時間と、帰宅する手段も必要です。Life Without Drivingは外出全体を判定し、交通計画担当者が時刻表変更の影響を確かめられるようにします。これは1.125の授業プロジェクトを、公共交通オープンデータを使って地域の移動課題を解決するサービスを競うJapan ODPT Challenge 2026へつなぐものです。授業では経路計算エンジンと住民・担当者のワークスペースを構築・検証し、12月の最終発表後にその基盤をODPTの成果物へ発展させる計画です。最初の対象地域は日本の安中市です。
 
 **画面：** 題名、既存の安中の地図、「行き→用事→帰り」を1画面で見せます。
 
@@ -204,11 +226,13 @@ The main narration and historical evaluation evidence are unchanged; design auth
 
 **画面：** check_outingの用事と帰宅期限の部分を約8秒、get_grouped_reportsのフィード指定と5件未満の抑制を8秒、人の照合記録を7秒、実際のpytest結果を7秒。人の21件（開発16＋未見5）と実際のソフトウェアテスト数を分け、移動する行番号でなく関数名で探します。
 
-### 2:55–3:30 限界と締め
+### 最後の40〜45秒 — 検証、限界、ODPTへ
 
-> 対象は選択したバス路線、1か所の目的地、片道最大1回の乗り換えで、鉄道とAnna-carは対象外です。自宅側と目的地側の徒歩時間は入力値、乗換徒歩は推定です。結果は時刻表の有効期間に依存し、最初の失敗理由だけを示します。集計した判定は人数や実測需要ではありません。AIの検査は全文章の正しさを証明しません。結果は公開時刻表についての説明であり、移動の保証ではありません。
+> 授業の主要な開発マイルストーンを達成しました。5つの受入条件は記録された範囲で合格し、記録上の最新の自動テストでは476件すべてが合格しました。対象は選択したバスと有効期間内の日付に限られ、徒歩時間は入力または推定です。集計の判定件数は人数ではなく、AIも間違う可能性があります。時刻表に合う結果は実際の移動の保証ではありません。次は日本のODPTチャレンジに向けて、Anna-carのデータを調べ、乗車ログの範囲を定義し、公開デモを準備します。授業プロジェクトは、その次の段階のための検証済みの基盤です。
 
-**画面：** 対象バスと有効日、目的地1か所・片道乗換1回、入力／推定の徒歩、最初の失敗理由、判定は人数ではない、AIの限界を1枚に。Works by the published timetable ≠ guaranteed travelとアプリ・リポジトリのリンクで締めます。
+**図：** [編集可能なPowerPoint](assets/final-validation.pptx) · [終了画面PNG](assets/final-validation.png) · [編集用SVG](assets/final-validation.svg)。
+
+**画面：** 以前の締めをこの図に置き換えます。全幅の表で「基準／結果→提案時の合格条件→合格を支える実施内容」を同じ行で対応させ、最後にODPTの次段階を示します。記録された授業版の範囲という条件と、アクセス制御のAI操作ツール部分は対象外という記載を残します。別行の476件は記録上の最新の自動テストで、人の21件とは別です。前のコード映像には実際の端末結果を使い、最新の実行で件数が変わったら図も更新してください。限界とAI操作ツールの対象外表記を残します。成果物が揃ったことは、元の全期限に間に合ったことや動画・提出の完了を意味しません。Anna-carはデータの有無に依存し、乗車ログの範囲は未定です。元の3人のテストと20回答のAI評価は、それぞれ記録された版の証拠です。
 
 ## 録画の準備
 

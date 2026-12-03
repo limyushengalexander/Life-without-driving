@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="title desc">
+  <title id="title">Life Without Driving: code calculates, AI explains</title>
+  <desc id="desc">The HTML and CSS interface sends requests to a Python WSGI app. Only the data layer accesses SQLite. Validated outing inputs and a loaded timetable go to the Python journey engine, which produces a structured result displayed in the app. An optional explanation request sends prepared evidence to Claude through MIT Parley. Response checks select an AI explanation or a fixed summary from code. The calculated result remains available independently of AI.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M1 1 L8 5 L1 9" fill="none" stroke="#55766b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="gold-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M1 1 L8 5 L1 9" fill="none" stroke="#a6782d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <style>
+      text { font-family: 'Segoe UI', Arial, sans-serif; fill: #173e35; }
+      .eyebrow { font-size: 23px; font-weight: 600; letter-spacing: 3px; }
+      .heading { font-family: Georgia, serif; font-size: 60px; }
+      .subtitle { font-size: 29px; fill: #557065; }
+      .label { font-size: 33px; font-weight: 600; }
+      .detail { font-size: 25px; fill: #557065; }
+      .lane { font-size: 23px; font-weight: 600; letter-spacing: 2px; }
+      .note { font-size: 24px; fill: #557065; }
+      .card { fill: #fffef9; stroke: #cfdbd1; stroke-width: 1.5; }
+      .dark { fill: #1d5949; }
+      .white { fill: #fffef9; }
+      .pale { fill: #e0eee5; }
+      .ai { fill: #fbf4e6; stroke: #dfcba7; stroke-width: 1.5; }
+      .wire { fill: none; stroke: #55766b; stroke-width: 2.7; stroke-linejoin: round; marker-end: url(#arrow); }
+      .optional { fill: none; stroke: #a6782d; stroke-width: 2.7; stroke-linejoin: round; marker-end: url(#gold-arrow); }
+    </style>
+  </defs>
+  <rect width="1920" height="1080" fill="#f2f5ef"/>
+  <text class="eyebrow" x="72" y="64">LIFE WITHOUT DRIVING / SYSTEM ARCHITECTURE</text>
+  <text class="heading" x="72" y="139">Code calculates. AI explains.</text>
+  <text class="subtitle" x="73" y="185">The calculated result remains available, even when AI is unavailable.</text>
+
+  <!-- Web requests and storage access -->
+  <text class="lane" x="73" y="232">WEB &amp; DATA</text>
+  <g data-node="browser">
+    <rect class="card" x="72" y="254" width="360" height="136" rx="17"/>
+    <text class="label" x="100" y="309">HTML / CSS</text>
+    <text class="detail" x="100" y="351">Resident + planner screens</text>
+  </g>
+  <g data-node="wsgi">
+    <rect class="card" x="532" y="254" width="360" height="136" rx="17"/>
+    <text class="label" x="560" y="309">Python WSGI</text>
+    <text class="detail" x="560" y="351">Inputs + permissions</text>
+  </g>
+  <g data-node="data">
+    <rect class="card" x="992" y="254" width="360" height="136" rx="17"/>
+    <text class="label" x="1020" y="309">Data layer</text>
+    <text class="detail" x="1020" y="351">Loads + stores evidence</text>
+  </g>
+  <g data-node="sqlite">
+    <rect class="card" x="1452" y="254" width="396" height="136" rx="17"/>
+    <text class="label" x="1480" y="309">SQLite</text>
+    <text class="detail" x="1480" y="351">Timetable + app stores</text>
+  </g>
+  <path class="wire" d="M442 322 H520"/>
+  <path class="wire" d="M902 322 H980"/>
+  <path class="wire" marker-start="url(#arrow)" d="M1364 322 H1440"/>
+
+  <!-- The engine receives loaded data; it never opens storage -->
+  <path class="wire" d="M622 390 V511"/>
+  <text class="note" x="406" y="452">Validated inputs</text>
+  <path class="wire" d="M1172 390 V443 H802 V511"/>
+  <rect x="906" y="423" width="236" height="39" fill="#f2f5ef"/>
+  <text class="note" x="919" y="451">Loaded timetable</text>
+  <text class="lane" x="73" y="555">CODE</text>
+  <text class="lane" x="73" y="589">CALCULATES</text>
+  <g data-node="engine">
+    <rect class="dark" x="532" y="523" width="360" height="136" rx="17"/>
+    <text class="label white" x="560" y="578">Journey engine</text>
+    <text class="detail pale" x="560" y="620">Outward · activity · return</text>
+  </g>
+  <g data-node="result">
+    <rect class="dark" x="992" y="523" width="360" height="136" rx="17"/>
+    <text class="label white" x="1020" y="578">Structured result</text>
+    <text class="detail pale" x="1020" y="620">Status · times · fares</text>
+  </g>
+  <g data-node="display">
+    <rect class="card" x="1452" y="523" width="396" height="136" rx="17"/>
+    <text class="label" x="1480" y="578">Displayed result</text>
+    <text class="detail" x="1480" y="620">Returned through the app</text>
+  </g>
+  <path class="wire" d="M902 591 H980"/>
+  <path class="wire" d="M1362 591 H1440"/>
+
+  <!-- Optional explanation: prepared evidence, with no AI action tools -->
+  <path class="optional" d="M1172 659 V709 H516 V781"/>
+  <circle cx="1172" cy="659" r="5" fill="#a6782d"/>
+  <rect x="573" y="686" width="537" height="45" fill="#f2f5ef"/>
+  <text class="note" x="590" y="717" style="fill:#94651e">Prepared evidence · on request</text>
+  <text class="lane" x="73" y="755" style="fill:#94651e">OPTIONAL AI EXPLANATION</text>
+  <g data-node="claude">
+    <rect class="ai" x="72" y="793" width="480" height="144" rx="17"/>
+    <text class="label" x="100" y="843">Claude via MIT Parley</text>
+    <text class="detail" x="100" y="882">Explains the calculated evidence</text>
+    <text class="note" x="100" y="916">Recorded model: claude-opus-5-5</text>
+  </g>
+  <g data-node="checks">
+    <rect class="ai" x="672" y="793" width="420" height="144" rx="17"/>
+    <text class="label" x="700" y="843">Response checks</text>
+    <text class="detail" x="700" y="882">Cited fields + selected facts</text>
+    <text class="note" x="700" y="916">Checks are partial</text>
+  </g>
+  <path class="optional" d="M564 865 H660"/>
+  <path class="optional" d="M1104 831 H1280"/>
+  <text class="note" x="1153" y="813" style="fill:#94651e">Pass</text>
+  <path class="optional" d="M1104 903 H1280"/>
+  <text class="note" x="1118" y="961" text-anchor="start" style="fill:#94651e;font-size:22px">Unavailable / rejected</text>
+  <g data-node="ai-explanation">
+    <rect class="card" x="1292" y="793" width="556" height="66" rx="13"/>
+    <text class="label" x="1320" y="836">AI explanation</text>
+  </g>
+  <g data-node="fallback">
+    <rect class="card" x="1292" y="875" width="556" height="62" rx="13"/>
+    <text x="1320" y="915" style="font-size:29px;font-weight:600">Fixed fallback</text>
+    <text class="note" x="1542" y="915">Summary from code</text>
+  </g>
+
+  <path d="M72 981 H1848" stroke="#cfdbd1" stroke-width="1.5"/>
+  <text class="note" x="73" y="1025">Development tools <tspan font-weight="600" fill="#173e35">Codex / Claude Code</tspan></text>
+  <text class="note" x="1848" y="1025" text-anchor="end">Automated testing <tspan font-weight="600" fill="#173e35">pytest</tspan></text>
+</svg>

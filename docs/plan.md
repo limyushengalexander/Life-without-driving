@@ -11,6 +11,25 @@ We do most of the work together in the meetings. Meetings end by 18:00. Dec 11 i
 Moved here from the README on Nov 27 (D-51); the README is now written for outside readers. This section is the
 only place for current status (build brief §0). The latest December 2 reporting and final-video updates follow the second-round feedback, map and human-validation assessments. Earlier acceptance results apply to their recorded versions and scope; dated history is retained.
 
+### Final video complete and class hand-in — December 3, 2026
+
+The [final video](<../1.125 Project Final Video.mp4>) runs **3:29**. Its video and audio tracks both decoded through the end. The English and Japanese README sections link to the MP4 in the submission package on `main`. All five class acceptance checks passed within their recorded scope. The December 3 full-suite run passed **476 tests in 167.61 seconds**.
+
+**Remaining for Alex on December 3**
+
+1. Confirm access for the grading staff. GitHub returned 404 for the repository while signed out on December 3. Alex will decide how to grant grading access.
+2. Submit the working project, the GitHub repository with the installation/run README, and the finished video to the class. Record the submission confirmation.
+
+**After hand-in**, Alex and Taka will agree on the ODPT scope. The first data check is Anna-car availability on December 4. Define the ride-log work and the public demo, assign owners and work toward the January 7 internal finish target. See [After the class final](#after-the-class-final-rough-estimate) for estimated hours and the proposed division of work.
+
+### Final-video closing and evidence graphic — December 2, 2026
+
+At **21:46:59.661 Boston**, Alex requested a closing that shows achieved milestones, passed checks and ODPT preparation. Updated the recording guide's closing and prepared the architecture/acceptance graphics from the existing evidence. The narration is now **469 words**, with an estimated **3:19 of speech** at the earlier measured pace; the whole edit still needs timing. The user's English introduction is preserved. No new software, live-AI or human test was run for these recording assets; the existing 476-test and scoped five-check evidence remains the source. Final recording, editing, review, synchronization and submission are still in progress. This is a video wording/process choice, with no new design or scope decision.
+
+At **22:19:12.006 Boston**, Alex requested the original proposed conditions beside the evidence supporting each Pass. The closing graphic now uses a full-width three-column table, with the 476 automated test count separate and the original AI-tool condition explicitly scoped as not applicable. Narration and acceptance evidence are unchanged; this added no new test result or design decision.
+
+At **23:04:39.183 Boston**, Alex requested PowerPoint format. Created a one-slide, editable PPTX of the same closing table, with native cells, text and speaker notes. It was saved, reopened and rendered in PowerPoint; the content and layout were inspected. This format conversion introduced no software/evaluation result or scope change; the video and submission remain in progress.
+
 ### GitHub synchronization and video in progress — December 2, 2026
 
 At **17:02:57.286 Boston**, Alex reported that video work is underway and requested a push. Fetched origin and confirmed **main**, with no incoming commits. Implementation checkpoint **82f30b5** was committed and pushed to `origin/main`: the resident/reporting and planner changes, map assets, evaluation records, tests and documentation. The previously completed **476-test** run and retained-data/browser checks recorded below apply; no code changed during this push. Secrets, local databases, downloaded raw feeds and ignored QA artifacts were excluded.
@@ -991,6 +1010,25 @@ Newest first. Old entries are not rewritten.
 
 11/27 に README から移した（D-51）。README は外の読み手向けに書き直した。今の状態を書くのはこの節だけ（build brief 0節）。
 以下の最新の12月2日の報告機能・最終動画更新は、2回目の意見・統合地図・人による検証の後のものです。過去の受入結果は記録した版と範囲についての根拠であり、日付付きの履歴を保持します。
+
+### 最終動画が完成、授業の提出準備 — 2026年12月3日
+
+[最終動画](<../1.125 Project Final Video.mp4>)は**3分29秒**で、音声・映像とも終端までデコードできました。英語・日本語の README から `main` の提出一式に含まれる MP4 を開けます。授業版の受入5項目は記録された範囲で合格し、12月3日の全自動テストは**476件合格（167.61秒）**でした。
+
+**12月3日のAlexの残作業**
+
+1. 採点者がアクセスできるか確認します。12月3日の確認では、GitHubにログインせずリポジトリを開くと404でした。採点者への共有方法はAlexが決めます。
+2. 動作するプロジェクト、インストール・実行方法を記した README のある GitHub リポジトリ、完成動画を授業に提出し、受領確認を記録します。
+
+**提出後**はAlexとTakaがODPT版の範囲を決めます。12月4日にAnna-carのデータの有無を確認し、乗車ログと公開デモの作業と担当を決め、1月7日の内部完成目標に向けて進めます。
+
+### 最終動画の締めと根拠の図 — 2026年12月2日
+
+Alexは**ボストン21:46:59.661**に、達成したマイルストーン、合格した確認項目、ODPTの準備を締めに示すよう依頼しました。録画ガイドの締めを更新し、既存の根拠から構成図と受入結果の図を用意しました。原稿は**469語**、以前の速度で発話約**3分19秒**で、完成動画全体の時間調整が必要です。ユーザーの英語の導入は保持しています。この素材作成で新たなソフトウェア・実AI・人のテストは行っておらず、既存の476件と範囲を限定した5項目の根拠を使います。録画・編集・確認・同期・提出は作業中です。動画内の表現・手順の選択であり、新たな設計や範囲の決定はありません。
+
+**ボストン22:19:12.006**にAlexが元の合格条件と各Passの根拠の併記を依頼しました。終了画面は全幅の3列表とし、476件の自動テストを別行に、元のAI操作ツールの条件は対象外と明示しています。原稿と受入根拠は変更せず、新たなテスト結果や設計決定も追加していません。
+
+**ボストン23:04:39.183**にAlexがPowerPoint形式を依頼しました。同じ終了表を、ネイティブの表・テキストと発表者ノートを持つ編集可能な1枚のPPTXにしました。PowerPointで保存・再オープン・画像出力し、内容と配置を確認しました。形式変換による新たなソフトウェア／評価結果や範囲の変更はなく、動画と提出は引き続き作業中です。
 
 ### GitHub同期と動画の作業中 — 2026年12月2日
 

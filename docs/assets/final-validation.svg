@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="title desc">
+<title id="title">Life Without Driving: proposed pass conditions and supporting evidence</title>
+<desc id="desc">Five class acceptance checks compared with their original proposed pass conditions and the recorded work supporting Pass. Journey correctness uses 21 human-reviewed cases including five held out. Two scenarios reproduce benefits and harm. The 20-prompt human-reviewed AI acceptance set has no invented critical facts and retains citations or uncertainty. UI and API access checks pass; AI action tools are not implemented and that portion is not applicable. Three testers completed core tasks and an outside-team student reproduced the same-snapshot demo. The latest recorded automated software run passed 476 tests, a separate count.</desc>
+<style>text { font-family: 'Segoe UI',Arial,sans-serif; fill:#173e35; } .body {font-size:26px;} .criterion {font-size:27px;font-weight:600;} .pass {font-size:23px;font-weight:700;fill:#21664f;letter-spacing:2px;} .note {font-size:23px;fill:#557065;} </style>
+<rect width="1920" height="1080" fill="#f2f5ef"/>
+<text x="64" y="48" font-size="22" font-weight="600" letter-spacing="3">LIFE WITHOUT DRIVING / CLASS PROJECT RESULTS</text>
+<text x="64" y="112" style="font-family:Georgia,serif" font-size="55">Class milestones achieved. Next: ODPT.</text>
+<text x="65" y="158" font-size="29">Five acceptance checks passed within their recorded class scope.</text>
+<rect x="64" y="192" width="1792" height="56" rx="9" fill="#245c52"/>
+<text x="85" y="230" font-size="25" font-weight="600" style="fill:#fffef9">Criterion / result</text>
+<text x="381" y="230" font-size="25" font-weight="600" style="fill:#fffef9">Proposed pass condition</text>
+<text x="1017" y="230" font-size="25" font-weight="600" style="fill:#fffef9">What we did — evidence supporting Pass</text>
+
+<rect x="64" y="248" width="1792" height="112" fill="#e9efe7"/>
+<g data-node="row-0-64"><rect x="64" y="248" width="296" height="112" fill="none"/>
+<text class="criterion" x="85" y="286">Journey correctness</text>
+<text class="pass" x="85" y="321" style="font-size:21px">PASS</text>
+</g>
+<g data-node="row-0-360"><rect x="360" y="248" width="636" height="112" fill="none"/>
+<text class="body" x="381" y="295.5">20–30 manually checked cases agree,</text>
+<text class="body" x="381" y="328.5">including a held-out subset.</text>
+</g>
+<g data-node="row-0-996"><rect x="996" y="248" width="860" height="112" fill="none"/>
+<text class="body" x="1017" y="279.0" style="font-size:25px">21 cases agreed: 16 development + 5 held out.</text>
+<text class="body" x="1017" y="312.0" style="font-size:25px">Human-reviewed expectations; held-out cases</text>
+<text class="body" x="1017" y="345.0" style="font-size:25px">matched on their first engine run.</text>
+</g>
+<path d="M360 248 V360 M996 248 V360" stroke="#f2f5ef" stroke-width="2"/>
+<rect x="64" y="360" width="1792" height="112" fill="#fffef9"/>
+<g data-node="row-1-64"><rect x="64" y="360" width="296" height="112" fill="none"/>
+<text class="criterion" x="85" y="398">Scenario integrity</text>
+<text class="pass" x="85" y="433" style="font-size:21px">PASS</text>
+</g>
+<g data-node="row-1-360"><rect x="360" y="360" width="636" height="112" fill="none"/>
+<text class="body" x="381" y="407.5">Repeatable before-and-after results</text>
+<text class="body" x="381" y="440.5">include journeys made worse.</text>
+</g>
+<g data-node="row-1-996"><rect x="996" y="360" width="860" height="112" fill="none"/>
+<text class="body" x="1017" y="391.0" style="font-size:25px">Repeated both scenarios with fixed outing inputs:</text>
+<text class="body" x="1017" y="424.0" style="font-size:25px">cut → 2 worsened; Saturday addition → 1 improved.</text>
+<text class="body" x="1017" y="457.0" style="font-size:25px">Evidence downloads matched; baseline unchanged.</text>
+</g>
+<path d="M360 360 V472 M996 360 V472" stroke="#f2f5ef" stroke-width="2"/>
+<rect x="64" y="472" width="1792" height="124" fill="#e9efe7"/>
+<g data-node="row-2-64"><rect x="64" y="472" width="296" height="124" fill="none"/>
+<text class="criterion" x="85" y="510">AI reliability</text>
+<text class="pass" x="85" y="545" style="font-size:21px">PASS</text>
+</g>
+<g data-node="row-2-360"><rect x="360" y="472" width="636" height="124" fill="none"/>
+<text class="body" x="381" y="525.5">20 test prompts: zero invented critical facts,</text>
+<text class="body" x="381" y="558.5">with citations or explicit uncertainty.</text>
+</g>
+<g data-node="row-2-996"><rect x="996" y="472" width="860" height="124" fill="none"/>
+<text class="body" x="1017" y="509.0" style="font-size:25px">20 prompts human-reviewed: 20 correct;</text>
+<text class="body" x="1017" y="542.0" style="font-size:25px">0 invented, 0 wrong, 0 missing.</text>
+<text class="body" x="1017" y="575.0" style="font-size:25px">Citations/uncertainty retained; includes rechecked p15.</text>
+</g>
+<path d="M360 472 V596 M996 472 V596" stroke="#f2f5ef" stroke-width="2"/>
+<rect x="64" y="596" width="1792" height="132" fill="#fffef9"/>
+<g data-node="row-3-64"><rect x="64" y="596" width="296" height="132" fill="none"/>
+<text class="criterion" x="85" y="634">Access control</text>
+<text class="pass" x="85" y="669" style="font-size:21px">PASS · class scope</text>
+</g>
+<g data-node="row-3-360"><rect x="360" y="596" width="636" height="132" fill="none"/>
+<text class="body" x="381" y="637.0">Direct UI, API and AI-tool tests block other</text>
+<text class="body" x="381" y="670.0">users’ private data and unauthorised</text>
+<text class="body" x="381" y="703.0">scenario changes.</text>
+</g>
+<g data-node="row-3-996"><rect x="996" y="596" width="860" height="132" fill="none"/>
+<text class="body" x="1017" y="637.0" style="font-size:25px">UI/API checks blocked cross-user records and</text>
+<text class="body" x="1017" y="670.0" style="font-size:25px">unauthorised scenario actions; role checks passed.</text>
+<text class="body" x="1017" y="703.0" style="font-size:25px">AI action tools are absent: that part is not applicable.</text>
+</g>
+<path d="M360 596 V728 M996 596 V728" stroke="#f2f5ef" stroke-width="2"/>
+<rect x="64" y="728" width="1792" height="132" fill="#e9efe7"/>
+<g data-node="row-4-64"><rect x="64" y="728" width="296" height="132" fill="none"/>
+<text class="criterion" x="85" y="766">Usability +</text>
+<text class="criterion" x="85" y="799">repeatability</text>
+<text class="pass" x="85" y="834" style="font-size:21px">PASS</text>
+</g>
+<g data-node="row-4-360"><rect x="360" y="728" width="636" height="132" fill="none"/>
+<text class="body" x="381" y="769.0">3 proxy testers complete the core tasks;</text>
+<text class="body" x="381" y="802.0">another student can run the documented</text>
+<text class="body" x="381" y="835.0">demo from the same data snapshot.</text>
+</g>
+<g data-node="row-4-996"><rect x="996" y="728" width="860" height="132" fill="none"/>
+<text class="body" x="1017" y="769.0" style="font-size:25px">3 testers reported completing all core tasks.</text>
+<text class="body" x="1017" y="802.0" style="font-size:25px">An outside-team student followed the README and</text>
+<text class="body" x="1017" y="835.0" style="font-size:25px">reproduced baseline + both scenarios on the same snapshot.</text>
+</g>
+<path d="M360 728 V860 M996 728 V860" stroke="#f2f5ef" stroke-width="2"/>
+<text x="65" y="897" font-size="25">Automated software tests: <tspan font-weight="700">476 passed</tspan><tspan class="note"> · latest recorded run</tspan></text>
+<text class="note" x="1856" y="897" text-anchor="end">Acceptance evidence covers recorded evaluation versions.</text>
+<rect x="64" y="923" width="1792" height="67" rx="12" fill="#245c52"/>
+<text x="86" y="967" font-size="28" style="fill:#fffef9"><tspan font-weight="700">PREPARING FOR ODPT</tspan>   ·   Assess Anna-car data   ·   Define ride-log scope   ·   Prepare a public demo</text>
+<text class="note" x="65" y="1027">Limits: selected buses and valid dates; one destination; ≤1 transfer each way; supplied / estimated walking.</text>
+<text class="note" x="65" y="1060">First failure only; checks ≠ people; AI remains fallible. A timetable result is not a travel guarantee.</text>
+</svg>

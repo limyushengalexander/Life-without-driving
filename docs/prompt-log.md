@@ -3708,3 +3708,52 @@ and commit IDs are retained. Interface-generated context and tool messages are n
 - **EN:** ok I am working on the video now. but first can we push to guthub
 - **JA:** はい、今動画を作っています。その前にGitHubへpushできますか？
 - **Done:** Reviewed the pending files, fetched origin with no incoming changes, and pushed implementation checkpoint 82f30b5 to main while preserving the user's edited video script; the synchronization record is in [plan.md Current status](plan.md#current-status).
+
+### 17:18:13.974 — Codex
+
+- **EN:** "**Show:** Show a small architecture graphic: **HTML/CSS → Python WSGI → data layer ↔ SQLite**, with loaded timetable/inputs sent to **journey engine → structured result**; a separate branch sends prepared results to **Claude via MIT Parley → checks → explanation or fixed fallback**. Caption development tools **Codex / Claude Code**, testing **pytest**. The recorded configuration is `claude-opus-5-5`; do not display `.env`. "  can you create the graphic
+- **JA:** 「**表示:** **HTML/CSS → Python WSGI → データ層 ↔ SQLite**、読み込んだ時刻表と入力を**経路計算エンジン → 構造化結果**へ渡し、別の分岐で準備済みの結果を**MIT Parley経由のClaude → チェック → 説明または固定文の代替表示**へ送る小さな構成図を表示してください。開発ツールは**Codex / Claude Code**、テストは**pytest**と記載してください。記録された設定は`claude-opus-5-5`です。`.env`は表示しないでください。」この図を作成できますか？
+- **Done:** Created and visually checked a 16:9 [architecture graphic](assets/final-architecture.png) with an [editable SVG](assets/final-architecture.svg), linked it from the recording guide, and preserved the user's narration.
+
+### 20:59:33.338 — Codex
+
+- **EN:**
+  > **Show:** Use two enlarged excerpts: about **8 seconds** on `check_outing` where it connects activity and the return deadline, **8 seconds** on `get_grouped_reports` where it filters the feed and suppresses groups below five, **7 seconds** on the human-check record, and **7 seconds** on a genuine completed pytest summary. Caption **21 human-reviewed cases = 16 development + 5 held out** separately from the actual software-test count. Search by function name because line numbers move. &#x20;
+  >
+  > Can you show me step by step where to find the screens and what I should do
+  >
+  > where is `check_outing` and `get_grouped_reports`
+- **JA:** 「表示：check_outingの用事と帰宅期限をつなぐ部分を約8秒、get_grouped_reportsのフィード指定と5件未満の抑制を8秒、人の照合記録を7秒、実際に完了したpytestの結果を7秒、拡大して見せてください。人が確認した21件＝開発16件＋未見5件という字幕は、ソフトウェアのテスト数と分けてください。行番号は変わるため関数名で検索してください。」画面の場所と操作を順番に教えてください。check_outingとget_grouped_reportsはどこですか？
+- **Done:** Located the two code excerpts and human-review evidence, and provided recording steps plus the fresh-temporary-folder pytest command for the user to run in a separate terminal.
+
+### 21:46:59.661 — Codex
+
+- **EN:** for the last part of the video I want to show we hit all the milestones and passed all the test and are getting ready for the ODPT challenge
+- **JA:** 動画の最後では、すべてのマイルストーンを達成し、すべてのテストに合格して、ODPTチャレンジの準備を進めていることを示したいです。
+- **Done:** Revised the [closing narration and graphic](final-video.md#decision-log) around the recorded five-check acceptance evidence, scoped milestone outputs, limitations and planned ODPT preparation, with the recording status kept in [plan.md](plan.md#current-status).
+
+### 22:19:12.006 — Codex
+
+- **EN:** Can we redo the table to show the proposed pass condition for each of the 5 criteria and what was done that led us to say pass
+- **JA:** 5つの基準それぞれについて、提案した合格条件と、合格と判断するに至った実施内容を示す表に作り直せますか？
+- **Done:** Rebuilt the [closing table](assets/final-validation.png) with original proposed conditions beside supporting evidence, kept the automated test count separate, and updated the [recording directions](final-video.md#decision-log).
+
+### 23:04:39.183 — Codex
+
+- **EN:** can you do it in powerpoint
+- **JA:** PowerPointで作成できますか？
+- **Done:** Created an [editable PowerPoint slide](assets/final-validation.pptx) of the revised acceptance table with its evidence, scope notes and closing narration, and linked it from the [recording guide](final-video.md#decision-log).
+
+## 2026-12-03
+
+### 00:35:35.021 — Codex
+
+- **EN:** ok video is done.  Show me the plan and remaining things to do
+- **JA:** 動画は完成しました。計画と残りの作業を見せてください。
+- **Done:** Recorded the finished video and its duration in [the plan](plan.md#current-status), identified the remaining class hand-in steps, and summarized the planned ODPT work.
+
+### 00:40:00.824 — Codex
+
+- **EN:** ok do a final check and check the readme if its good. Then push to github. Update the Readme in github to the latest readme. Check that github access is public.
+- **JA:** 最終確認とREADMEの内容チェックをしてからGitHubにpushし、GitHubのREADMEを最新版に更新して、一般公開されているか確認してください。
+- **Done:** Checked the tests and video, updated the bilingual README and final materials for `main`, and verified signed-out GitHub access in [the hand-in checklist](plan.md#current-status).
